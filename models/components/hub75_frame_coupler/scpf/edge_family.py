@@ -216,8 +216,23 @@ def _clip_edge_to_top_t(body, *, p):
     return body - cutter
 
 
-def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
-    """Build the configured Edge body before optional tube-interface features."""
+def _build_edge_coupler(*, p, reference_ticks=False, reference_holes=False):
+    """Build the Edge coupler in physical construction order.
+
+    1. Extrude the base profile.
+    2. Extrude the guide stock from the same outline.
+    3. Add support around the two locator/bushing positions.
+    4. Remove the outside stem to obtain the Edge T shape.
+    5. Drill the two mounting-hole stacks.
+    6. Add optional reference marks/holes.
+    7. Shape the guide relief/end rounds and open bushing clearances.
+    8. Add the locator bosses and pins.
+    9. Add the tapered seam guide.
+
+    Unlike Center, the source does not provide separate Edge guide islands.
+    Edge starts from the same outline for base and guide stock; later relief
+    cuts turn that stock into the final guide geometry.
+    """
     datum = p["mid_datum"]
     base_depth = p["mid_base"]
     guide_depth = p["mid_guide"]
@@ -226,8 +241,9 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     support_r = p["mid_bushing_r"] + p["mid_bushing_gap"] + p["mid_wall"]
     screw_xs = (-p["mid_screw_x"], p["mid_screw_x"])
 
-    # Build the retained Edge outline in both base and guide depth, then add
-    # the two circular supports around the panel-bushing positions.
+    # 1. Base profile -> base extrusion.
+    # 2. The same profile -> guide stock extrusion.
+    # 3. Reinforce the two locator/bushing positions.
     profiles = _source_profile("edge", "base", p)
     body = _extrude_profiles(
         name="edge base profile",
@@ -266,7 +282,7 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
             anchor=Anchor.CENTER,
         )
 
-    # Remove the outside (+Z) stem from the retained rounded cross:
+    # 4. Remove the outside (+Z) stem from the rounded cross:
     #
     #          source                 retained Edge
     #             |                     xxxxx
@@ -277,7 +293,7 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     # topological "keep the inward T" operation, not a dimensioned trim.
     body = _clip_edge_to_top_t(body, p=p)
 
-    # Drill both symmetric mounting positions. Each X position gets the same
+    # 5. Drill both symmetric mounting-hole stacks. Each X position gets the same
     # coaxial Y stack:
     #
     #   rear (-Y)                              panel datum
@@ -322,7 +338,7 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
             anchor=Anchor.CENTER,
         )
 
-    # Reference marks/holes are optional inspection aids on the rear base face.
+    # 6. Optional reference marks/holes on the rear base face.
     body = _apply_reference_pattern(
         body,
         p=p,
@@ -331,7 +347,7 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
         reference_holes=reference_holes,
     )
 
-    # Shape the rail-side guide before opening the two bushing clearances.
+    # 7. Shape the guide: tapered relief, rounded ends, then bushing clearances.
     body = _cut_tapered_rail_relief(
         body,
         p=p,
@@ -351,7 +367,7 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
             anchor=Anchor.CENTER,
         )
 
-    # Add the paired locator stacks on the panel side:
+    # 8. Add the paired locator boss + pin stacks on the panel side:
     #
     #      x=-screw_x                         x=+screw_x
     #          |                                  |
@@ -382,7 +398,7 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
             anchor=Anchor.CENTER,
         )
 
-    # The shallow seam key is the final shared Edge body feature.
+    # 9. Add the shallow tapered seam guide.
     return _join_tapered_seam_guide(
         body,
         p=p,
@@ -404,7 +420,7 @@ class Hub75FrameCouplerEdge:
 
     def build(self):
         p = _parameters(self)
-        body = _build_edge_body(
+        body = _build_edge_coupler(
             p=p,
             reference_ticks=self.reference_ticks,
             reference_holes=self.reference_holes,
@@ -414,7 +430,7 @@ class Hub75FrameCouplerEdge:
 
 
 
-def _cut_edge_tube_foot_clearance(body):
+def _cut_edge_clamp_foot_clearances(body):
     """Cut the two rectangular clamp-foot insertion clearances.
 
     XY sketch, schematic:
@@ -446,7 +462,7 @@ def _cut_edge_tube_foot_clearance(body):
     return body - sketch.extrude(CLAMP_FOOT_CLEARANCE_DEPTH)
 
 
-def _cut_edge_tube_bow_clearance(body):
+def _cut_edge_clamp_bow_clearances(body):
     """Cut the shallow paired clearances for the inside clamp bows.
 
     The layout matches the foot-clearance pair above, but this Sketch sits
@@ -503,13 +519,13 @@ def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
 
 
 
-def _add_edge_tube_interface(body, *, p, reference_ticks=False):
+def _add_edge_rail_interface(body, *, p, reference_ticks=False):
     """Existing active rail interface #189/#191/#195/#198 plus #226-230."""
-    body = _cut_edge_tube_foot_clearance(body)
+    body = _cut_edge_clamp_foot_clearances(body)
 
     body = _add_rail_interface(body, *EDGE_RAIL_CENTERS)
 
-    body = _cut_edge_tube_bow_clearance(body)
+    body = _cut_edge_clamp_bow_clearances(body)
     return _add_edge_tube_rear_support(
         body,
         p=p,
@@ -517,10 +533,10 @@ def _add_edge_tube_interface(body, *, p, reference_ticks=False):
     )
 
 
-def _add_edge_tube_receiver_interface(body, *, p, reference_ticks=False):
+def _add_edge_receiver_interface(body, *, p, reference_ticks=False):
     """Alternate source interface with female receivers instead of rails."""
-    body = _cut_edge_tube_foot_clearance(body)
-    body = _cut_edge_tube_bow_clearance(body)
+    body = _cut_edge_clamp_foot_clearances(body)
+    body = _cut_edge_clamp_bow_clearances(body)
     body = _add_edge_tube_rear_support(
         body,
         p=p,
@@ -543,13 +559,13 @@ class Hub75FrameCouplerEdgeTube:
 
     def build(self):
         p = _parameters(self)
-        body = _build_edge_body(
+        body = _build_edge_coupler(
             p=p,
             reference_ticks=self.reference_ticks,
             reference_holes=self.reference_holes,
         )
         body = _cut_panel_pin_pass_through(body, p)
-        return _add_edge_tube_interface(
+        return _add_edge_rail_interface(
             body,
             p=p,
             reference_ticks=self.reference_ticks,
@@ -572,13 +588,13 @@ class Hub75FrameCouplerEdgeTubeReceiver:
 
     def build(self):
         p = _parameters(self)
-        body = _build_edge_body(
+        body = _build_edge_coupler(
             p=p,
             reference_ticks=self.reference_ticks,
             reference_holes=self.reference_holes,
         )
         body = _cut_panel_pin_pass_through(body, p)
-        return _add_edge_tube_receiver_interface(
+        return _add_edge_receiver_interface(
             body,
             p=p,
             reference_ticks=self.reference_ticks,

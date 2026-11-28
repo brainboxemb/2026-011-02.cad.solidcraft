@@ -1,4 +1,4 @@
-"""Center HUB75 frame-coupler implementation.
+r"""Center HUB75 frame-coupler implementation.
 
 Functional XZ layout -- schematic, not to scale.
 
@@ -88,6 +88,24 @@ def _center_base_profiles(p):
 
 
 def _center_guide_profiles(p):
+    """Return the four retained guide loops in a fixed quadrant order.
+
+    Physical XZ quadrant map:
+
+                         +Z
+                          ^
+                          |
+                 loop 2   |   loop 4
+                          |
+              ------------+------------> +X
+                          |
+                 loop 1   |   loop 3
+                          |
+
+    The tuple order below follows that map: (-X,-Z), (-X,+Z), (+X,-Z),
+    (+X,+Z). This is also the symmetry pattern that Forge #678 may later
+    replace with one authored quadrant plus native mirrors.
+    """
     inner_x = p["mid_ix"] + p["mid_wall"] + p["mid_inner_r"]
     inner_z = p["mid_iz"] + p["mid_wall"] + p["mid_inner_r"]
     centers = (

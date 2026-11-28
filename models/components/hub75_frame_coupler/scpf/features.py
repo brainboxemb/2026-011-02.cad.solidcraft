@@ -31,7 +31,22 @@ from models.components.hub75_frame_coupler.scpf.parameters import (
 )
 
 def _native_xz_point(point):
-    """Convert physical local (X, Z) to SolidCraft native XZ sketch (U, V)."""
+    """Map one physical local XZ point into SolidCraft's XZ sketch coordinates.
+
+    The retained source stores geometry as ordinary physical `(X, Z)`.
+    SolidCraft's native XZ sketch plane uses `U = X` but `V = -Z`.
+
+        physical                    sketch
+          +Z                          +V
+           ^                           ^
+           |                           |
+           +----> +X                   +----> +U
+
+        (x, z)  ------------------>  (x, -z)
+
+    This is only a coordinate-frame conversion. It does not choose geometry,
+    dimensions or winding.
+    """
     x, z = point
     return (x, -z)
 
@@ -86,7 +101,24 @@ def _profile_solid(*, name, loops, y, distance):
 
 
 def _multi_profile_solid(*, name, loops, y, distance):
-    """Extrude one SolidCraft XZ Sketch containing all retained closed loops."""
+    """Extrude several disconnected retained XZ loops in one Sketch feature.
+
+    All loops share the same XZ sketch plane at physical Y=`y`:
+
+                       +Z
+                        ^
+                 loop A | loop B
+                  +--+  |  +--+
+                  |  |  |  |  |
+                  +--+  |  +--+
+        --------------+-+--------------> +X
+                       |
+                       Y = y
+
+    One `sketch.extrude(distance)` then produces all disconnected regions in
+    the same SolidCraft history feature. Use `_profile_solid()` when accepted
+    history requires one Sketch/extrude per retained loop.
+    """
     if not loops:
         raise ValueError(f"{name}: source profile contains no closed loops")
     with Sketch(name=name, plane="XZ", offset=y) as sketch:
@@ -95,17 +127,20 @@ def _multi_profile_solid(*, name, loops, y, distance):
     return sketch.extrude(distance)
 
 
-def _axis_y_cylinder(*, diameter, length, x, y, z):
-    return Cylinder(
-        d=diameter,
-        h=length,
-        axis=Axis.Y,
-        anchor=Anchor.CENTER,
-    ).at(x, y, z, anchor=Anchor.CENTER)
-
-
 def _interpolate_loop(start, end, t):
-    """Interpolate matching source loft sections in the normalized XZ frame."""
+    """Interpolate one retained XZ profile between matching loft end sections.
+
+    `start` and `end` must have the same segment sequence. For each point,
+    arc center or arc-through point, `t` selects the linear position between
+    the two sections:
+
+        t=0.0          t=0.5          t=1.0
+        start ---------- mid ---------- end
+
+    Segment kinds and arc winding are preserved. This helper creates only the
+    intermediate 2D loop data used by the tapered relief/seam algorithms; it
+    does not create a Sketch or Solid itself.
+    """
     if len(start["segments"]) != len(end["segments"]):
         raise ValueError("source loft sections have different segment counts")
 
@@ -220,6 +255,21 @@ def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
 
 
 def _reference_pattern_y_rear(p):
+    """Return the common Y plane just behind the coupler base rear face.
+
+    Y section, schematic:
+
+        rear (-Y)                         panel side (+Y)
+            <----------------------------------------->
+                 ^ marks/holes start
+                 |
+             ----|========================|----
+                 |       base depth       |
+                 + 0.05 mm overlap
+
+    The small overlap ensures the reference cutters enter the rear face rather
+    than ending exactly coplanar with it.
+    """
     return (
         -p["mid_datum"]
         - p["mid_base"]
@@ -247,12 +297,16 @@ def _cut_reference_holes(body, *, p, profile_key):
     straight = p["ref_straight_h"] + 0.05
     tip = p["ref_tip_h"]
     for x, z in _source_centers(profile_key, p):
-        body = body - _axis_y_cylinder(
-            diameter=p["ref_d"],
-            length=straight,
-            x=x,
-            y=y_rear + straight / 2.0,
-            z=z,
+        body = body - Cylinder(
+            d=p["ref_d"],
+            h=straight,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            y_rear + straight / 2.0,
+            z,
+            anchor=Anchor.CENTER,
         )
         body = body - Cone(
             d=p["ref_d"],
@@ -480,6 +534,21 @@ def _xy_profile_solid(*, name, loops, z, distance):
 
 
 def _rectangle_xy(*, center_x, width, y_rear, y_front):
+    """Return one axis-aligned XY rectangle around a supplied X center.
+
+                         +Y
+                          ^
+             y_front  +-------+
+                      |   |   |
+                      | center_x
+              y_rear  +-------+
+                          |
+                          +------------> +X
+                     <--- width --->
+
+    This is an internal polygon recipe used by semantic rail/receiver features;
+    callers outside `features.py` should author simple rectangles directly.
+    """
     half = width / 2.0
     return [
         (center_x - half, y_rear),
@@ -545,14 +614,47 @@ def _rail_entry_edges(*centers):
     return picks
 
 
-def _axis_x_cylinder(*, diameter, length, x, y, z):
-    return Cylinder(
-        d=diameter,
-        h=length,
-        axis=Axis.X,
-        anchor=Anchor.CENTER,
-    ).at(x, y, z, anchor=Anchor.CENTER)
+def _add_rail_interface(body, *centers):
+    r"""Add one or more shared male Z-slide rails and chamfer their entries.
 
+    Each `center` is the X location of one identical XY rail profile:
+
+                         +Y (front)
+                          ^
+                          |
+                 +-----------------+
+                 |                 |
+                  \               /
+                   +-------------+
+                   |             |
+                   +-------------+
+                          |
+                       center_x
+                          +------------> +X
+
+    The profile is extruded from `RAIL_PLANE_Z` through `RAIL_HEIGHT`.
+    After joining the rail solids, the five source-owned top entry edges per
+    rail receive the same two-distance chamfer.
+
+    Edge uses two centers; Corner uses one. Type files should call this semantic
+    operation rather than importing the polygon or chamfer-pick helpers.
+    """
+    rails = _xy_profile_solid(
+        name=(
+            "Z-schuifrails op 40 mm hartafstand"
+            if len(centers) > 1
+            else "Zwaluwstaartrail voor hoekschuifklem"
+        ),
+        loops=[_rail_xy(center_x) for center_x in centers],
+        z=RAIL_PLANE_Z,
+        distance=RAIL_HEIGHT,
+    )
+    body = body + rails
+    return body.chamfer(
+        RAIL_ENTRY_CHAMFER,
+        distance2=RAIL_ENTRY_CHAMFER_SECONDARY,
+        edges=_rail_entry_edges(*centers),
+    )
 
 
 def _receiver_xy(center_x):
@@ -600,7 +702,26 @@ def _receiver_xy(center_x):
 
 
 def _add_receiver_interface(body, *centers):
-    """Active source features #234-237 for one or more male-clamp receivers."""
+    r"""Add one or more shared female dovetail receiver interfaces.
+
+    For each X center this semantic feature performs two operations:
+
+        1. ADD support foot                 2. CUT receiver groove
+
+              +---------+                       +---------+
+              | support |                       | \     / |
+              |         |                       |  \___/  |
+              +---------+                       +---------+
+                    +Y                                +Y
+
+    All supports for the requested centers are authored in one XY Sketch and
+    extruded together. A second XY Sketch contains the matching female groove
+    polygons and cuts them through those supports.
+
+    Edge passes two centers; Corner passes one. Type files should call this
+    function directly instead of assembling support rectangles and receiver
+    polygons themselves.
+    """
     support = _xy_profile_solid(
         name="Voeten voor ontvangende zwaluwstaarten",
         loops=[

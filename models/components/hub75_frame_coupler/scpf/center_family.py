@@ -60,7 +60,7 @@ from models.components.hub75_frame_coupler.scpf.parameters import (
 
 
 def _center_base_profiles(p):
-    """Replace the 12 retained base arcs with stable symbolic arc centers.
+    r"""Replace the 12 retained base arcs with stable symbolic arc centers.
 
     The base is one closed, four-way-symmetric contour. The retained source
     walks that contour through twelve rounded transitions. The center list below
@@ -83,13 +83,14 @@ def _center_base_profiles(p):
     Numbers are *arc-center order*, not dimensions. Opposite sectors are the
     same geometric pattern reflected through the origin.
 
-    Parameter-pair legend for one +X/+Z sector:
-      1: (-Ox, +oe) in the source walk before crossing +X
-      2: (+Ox, +oe)
-      3: (+inner_x, +inner_z)
+    The first three entries show the top-to-upper-right transition:
+      1: (-Ox, +oe)       left side of the top bar
+      2: (+Ox, +oe)       right side of the top bar
+      3: (+inner_x, +inner_z)  upper-right inner elbow
 
-    The remaining entries repeat those same outer/inner relationships around
-    the other three sectors. Exact dimensions remain parameter-owned.
+    Entries 4..12 continue clockwise around the right, bottom and left
+    sectors using the same two-outer-rounds + one-inner-elbow pattern.
+    Exact dimensions remain parameter-owned.
     """
     inner_x = p["mid_ix"] + p["mid_wall"] + p["mid_inner_r"]
     inner_z = p["mid_iz"] + p["mid_wall"] + p["mid_inner_r"]
@@ -135,7 +136,7 @@ def _center_base_profiles(p):
 
 
 def _center_guide_profiles(p):
-    """Return four guide loops with explicit quadrant and arc-center mapping.
+    r"""Return four guide loops with explicit quadrant and arc-center mapping.
 
     Each guide island is the same six-arc pattern reflected into one XZ
     quadrant. The retained source currently stores all four loops separately;

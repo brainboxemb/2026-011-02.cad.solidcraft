@@ -79,7 +79,8 @@ from models.components.hub75_frame_coupler.scpf.parameters import (
 # -----------------------------
 # The coupler type modules should use only this small semantic set:
 #
-#   _extrude_profiles()             source profile -> 3D extrusion
+#   _extrude_profiles() /
+#   _extrude_profiles_together()    source profile(s) -> 3D extrusion
 #   _cut_tapered_rail_relief()      shared tapered guide cut
 #   _join_tapered_seam_guide()      shared tapered seam add
 #   _apply_reference_pattern()      optional source-owned marks/holes

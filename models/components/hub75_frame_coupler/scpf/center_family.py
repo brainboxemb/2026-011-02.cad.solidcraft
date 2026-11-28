@@ -1,4 +1,42 @@
-"""Center HUB75 frame-coupler implementation."""
+"""Center HUB75 frame-coupler implementation.
+
+Functional XZ layout -- schematic, not to scale.
+
+The Center coupler is symmetric about both sketch axes. The current retained
+source still supplies the complete profiles; Forge #678 is the later path to
+author one quadrant and mirror it natively.
+
+Base / guide regions:
+
+                    +Z
+                     ^
+                     |
+               [ guide ] [ guide ]
+                     \   /
+              ---------+---------> +X
+                     /   \
+               [ guide ] [ guide ]
+
+Important feature axes:
+
+                    +Z
+                     ^
+                     |
+          G/L  o     |                 o = mounting bore axis
+                     |                 G = guide-clearance axis
+       o-------------+-------------o   L = locator pad/pin axis
+                     |
+                     |     o  G/L
+                     +-----------------> +X
+
+The mounting bores lie on z=0 at +/-mid_screw_x. Guide clearances and locator
+bosses share the diagonal bushing positions:
+(-mid_screw_x, +mid_bushing_z) and
+(+mid_screw_x, -mid_bushing_z).
+
+Y is panel depth. Base material is extruded behind the panel datum (-Y);
+guide/locator geometry grows toward the panel/guide side (+Y).
+"""
 
 from dataclasses import dataclass
 
@@ -150,8 +188,16 @@ class Hub75FrameCouplerCenter:
                 z=z,
             )
 
-        # Drill the two mounting positions. Each position keeps the source
-        # bore, short rear relief and deeper tube clearance visible as one step.
+        # Drill the two mounting positions. The three coaxial cutters are:
+        #
+        #   rear / base side (-Y)                 panel datum
+        #          <-----------------------------------|
+        #       [rear relief]
+        #       [--------- screw bore ---------------]
+        #       [---------- tube clearance -----------]
+        #
+        # The drawing is schematic: exact depths remain parameter-owned.
+        # Keeping the three cuts together makes the mechanical stack obvious.
         for x in (-p["mid_screw_x"], p["mid_screw_x"]):
             body = body - _axis_y_cylinder(
                 diameter=screw_d,
@@ -175,7 +221,13 @@ class Hub75FrameCouplerCenter:
                 z=0.0,
             )
 
-        # Build the two locator bosses on the diagonal bushing positions.
+        # Build the locator stack on the two diagonal bushing positions:
+        #
+        #   panel datum                          +Y
+        #       |------------------------------->
+        #       |==== pad ====|--- pin --->
+        #
+        # pad_h and pin_h remain the dimensional source of truth.
         for x, z in (
             (-p["mid_screw_x"], p["mid_bushing_z"]),
             (p["mid_screw_x"], -p["mid_bushing_z"]),

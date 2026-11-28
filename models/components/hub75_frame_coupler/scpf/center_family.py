@@ -41,11 +41,10 @@ guide/locator geometry grows toward the panel/guide side (+Y).
 
 from dataclasses import dataclass
 
-from scpf import Sketch, component
+from scpf import Anchor, Axis, Cylinder, Sketch, component
 
 from models.components.hub75_frame_coupler.scpf.features import (
     _apply_reference_pattern,
-    _axis_y_cylinder,
     _join_tapered_seam_guide,
 )
 from models.components.hub75_frame_coupler.scpf.parameters import (
@@ -415,12 +414,16 @@ class Hub75FrameCouplerCenter:
             (-p["mid_screw_x"], p["mid_bushing_z"]),
             (p["mid_screw_x"], -p["mid_bushing_z"]),
         ):
-            body = body - _axis_y_cylinder(
-                diameter=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
-                length=guide_depth + 0.1,
-                x=x,
-                y=-datum + guide_depth / 2.0,
-                z=z,
+            body = body - Cylinder(
+                d=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
+                h=guide_depth + 0.1,
+                axis=Axis.Y,
+                anchor=Anchor.CENTER,
+            ).at(
+                x,
+                -datum + guide_depth / 2.0,
+                z,
+                anchor=Anchor.CENTER,
             )
 
         # Drill the two mounting positions. The three coaxial cutters are:
@@ -434,26 +437,38 @@ class Hub75FrameCouplerCenter:
         # The drawing is schematic: exact depths remain parameter-owned.
         # Keeping the three cuts together makes the mechanical stack obvious.
         for x in (-p["mid_screw_x"], p["mid_screw_x"]):
-            body = body - _axis_y_cylinder(
-                diameter=screw_d,
-                length=base_depth + 0.2,
-                x=x,
-                y=-datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
-                z=0.0,
+            body = body - Cylinder(
+                d=screw_d,
+                h=base_depth + 0.2,
+                axis=Axis.Y,
+                anchor=Anchor.CENTER,
+            ).at(
+                x,
+                -datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
+                0.0,
+                anchor=Anchor.CENTER,
             )
-            body = body - _axis_y_cylinder(
-                diameter=screw_d + 0.8,
-                length=0.2,
-                x=x,
-                y=-datum - base_depth + 0.1,
-                z=0.0,
+            body = body - Cylinder(
+                d=screw_d + 0.8,
+                h=0.2,
+                axis=Axis.Y,
+                anchor=Anchor.CENTER,
+            ).at(
+                x,
+                -datum - base_depth + 0.1,
+                0.0,
+                anchor=Anchor.CENTER,
             )
-            body = body - _axis_y_cylinder(
-                diameter=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
-                length=p["mid_tube_depth"],
-                x=x,
-                y=-datum - p["mid_tube_depth"] / 2.0,
-                z=0.0,
+            body = body - Cylinder(
+                d=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
+                h=p["mid_tube_depth"],
+                axis=Axis.Y,
+                anchor=Anchor.CENTER,
+            ).at(
+                x,
+                -datum - p["mid_tube_depth"] / 2.0,
+                0.0,
+                anchor=Anchor.CENTER,
             )
 
         # Build the locator stack on the two diagonal bushing positions:
@@ -467,19 +482,27 @@ class Hub75FrameCouplerCenter:
             (-p["mid_screw_x"], p["mid_bushing_z"]),
             (p["mid_screw_x"], -p["mid_bushing_z"]),
         ):
-            body = body + _axis_y_cylinder(
-                diameter=2.0 * p["mid_pad_r"],
-                length=p["mid_pad_h"],
-                x=x,
-                y=-datum + p["mid_pad_h"] / 2.0,
-                z=z,
+            body = body + Cylinder(
+                d=2.0 * p["mid_pad_r"],
+                h=p["mid_pad_h"],
+                axis=Axis.Y,
+                anchor=Anchor.CENTER,
+            ).at(
+                x,
+                -datum + p["mid_pad_h"] / 2.0,
+                z,
+                anchor=Anchor.CENTER,
             )
-            body = body + _axis_y_cylinder(
-                diameter=2.0 * p["mid_pin_r"],
-                length=p["mid_pin_h"],
-                x=x,
-                y=-datum + p["mid_pad_h"] + p["mid_pin_h"] / 2.0,
-                z=z,
+            body = body + Cylinder(
+                d=2.0 * p["mid_pin_r"],
+                h=p["mid_pin_h"],
+                axis=Axis.Y,
+                anchor=Anchor.CENTER,
+            ).at(
+                x,
+                -datum + p["mid_pad_h"] + p["mid_pin_h"] / 2.0,
+                z,
+                anchor=Anchor.CENTER,
             )
 
         # Join the shallow tapered seam key after the structural features.

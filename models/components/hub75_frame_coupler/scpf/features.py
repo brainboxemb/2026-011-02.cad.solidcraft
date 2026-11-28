@@ -130,7 +130,7 @@ def _extrude_retained_xz_profiles_separately(*, name, profiles, y, distance):
 
     This preserves the accepted history shape for callers that require one
     extrusion per retained profile. Use _extrude_retained_xz_profiles_together when the accepted
-    authoring flow intentionally combines disconnected loops in one Sketch.
+    authoring flow intentionally combines disconnected profiles in one Sketch.
     """
     result = None
     for index, profile in enumerate(profiles, start=1):
@@ -429,7 +429,7 @@ def _cut_panel_pin_pass_through(body, p):
     return body
 
 def _draw_xy_polygon(sketch, points):
-    """Draw one closed polygonal XY loop in the supplied Sketch.
+    """Draw one closed XY polygon in the supplied Sketch.
 
     `points` is already in physical local XY order. The first point is both
     the contour start and the final close target:

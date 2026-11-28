@@ -95,7 +95,7 @@ def _physical_xz_to_sketch_uv(point):
     return (x, -z)
 
 
-def _draw_retained_xz_loop(sketch, loop):
+def _draw_retained_xz_profile(sketch, profile):
     """Lower retained physical local coordinates through the native XZ frame.
 
     source_data.py stores the production geometry in physical local (X, Z).
@@ -103,8 +103,8 @@ def _draw_retained_xz_loop(sketch, loop):
     points are reflected exactly once at this boundary. Primitive cylinders and
     pads remain authored directly in world XYZ.
     """
-    contour = sketch.profile(start=_physical_xz_to_sketch_uv(loop["start"]))
-    for segment in loop["segments"]:
+    contour = sketch.profile(start=_physical_xz_to_sketch_uv(profile["start"]))
+    for segment in profile["segments"]:
         end = _physical_xz_to_sketch_uv(segment["end"])
         if segment["kind"] == "line":
             contour.line_to(end)
@@ -125,33 +125,33 @@ def _draw_retained_xz_loop(sketch, loop):
     contour.close()
 
 
-def _extrude_retained_xz_loops_separately(*, name, loops, y, distance):
-    """Extrude retained source loops separately and join their solids.
+def _extrude_retained_xz_profiles_separately(*, name, profiles, y, distance):
+    """Extrude retained source profiles separately and join their solids.
 
     This preserves the accepted history shape for callers that require one
-    extrusion per retained loop. Use _extrude_retained_xz_loops_together when the accepted
+    extrusion per retained profile. Use _extrude_retained_xz_profiles_together when the accepted
     authoring flow intentionally combines disconnected loops in one Sketch.
     """
     result = None
-    for index, loop in enumerate(loops, start=1):
-        sketch_name = name if len(loops) == 1 else f"{name} {index}"
+    for index, profile in enumerate(profiles, start=1):
+        sketch_name = name if len(profiles) == 1 else f"{name} {index}"
         with Sketch(name=sketch_name, plane="XZ", offset=y) as sketch:
-            _draw_retained_xz_loop(sketch, loop)
+            _draw_retained_xz_profile(sketch, profile)
         part = sketch.extrude(distance)
         result = part if result is None else result + part
     if result is None:
-        raise ValueError(f"{name}: source profile contains no closed loops")
+        raise ValueError(f"{name}: source contains no closed profiles")
     return result
 
 
-def _extrude_retained_xz_loops_together(*, name, loops, y, distance):
-    """Extrude several disconnected retained XZ loops in one Sketch feature.
+def _extrude_retained_xz_profiles_together(*, name, profiles, y, distance):
+    """Extrude several disconnected retained XZ profiles in one Sketch feature.
 
-    All loops share the same XZ sketch plane at physical Y=`y`:
+    All profiles share the same XZ sketch plane at physical Y=`y`:
 
                        +Z
                         ^
-                 loop A | loop B
+                 profile A | profile B
                   +--+  |  +--+
                   |  |  |  |  |
                   +--+  |  +--+
@@ -160,14 +160,14 @@ def _extrude_retained_xz_loops_together(*, name, loops, y, distance):
                        Y = y
 
     One `sketch.extrude(distance)` then produces all disconnected regions in
-    the same SolidCraft history feature. Use `_extrude_retained_xz_loops_separately()` when accepted
-    history requires one Sketch/extrude per retained loop.
+    the same SolidCraft history feature. Use `_extrude_retained_xz_profiles_separately()` when accepted
+    history requires one Sketch/extrude per retained profile.
     """
-    if not loops:
-        raise ValueError(f"{name}: source profile contains no closed loops")
+    if not profiles:
+        raise ValueError(f"{name}: source profile contains no closed profiles")
     with Sketch(name=name, plane="XZ", offset=y) as sketch:
         for loop in loops:
-            _draw_retained_xz_loop(sketch, loop)
+            _draw_retained_xz_profile(sketch, profile)
     return sketch.extrude(distance)
 
 
@@ -182,7 +182,7 @@ def _interpolate_retained_xz_section(start, end, t):
         start ---------- mid ---------- end
 
     Segment kinds and arc winding are preserved. This helper creates only the
-    intermediate 2D loop data used by the tapered relief/seam algorithms; it
+    intermediate 2D profile data used by the tapered relief/seam algorithms; it
     does not create a Sketch or Solid itself.
     """
     if len(start["segments"]) != len(end["segments"]):
@@ -238,7 +238,7 @@ def _cut_tapered_rail_relief(body, *, p, profile_key, steps=12):
     starts = _source_profile(profile_key, "relief", p)
     ends = _source_profile(profile_key, "relief_end", p)
     if len(starts) != 1 or len(ends) != 1:
-        raise ValueError("rail relief expects one source loop per loft section")
+        raise ValueError("rail relief expects one source profile per loft section")
 
     depth = p["mid_guide"] + 0.05
     slice_depth = depth / steps
@@ -247,10 +247,10 @@ def _cut_tapered_rail_relief(body, *, p, profile_key, steps=12):
         # slightly toward insertion depth; using the midpoint left a hairline
         # residual fin at the final face in Edge/Corner previews.
         t = (index + 1.0) / steps
-        loop = _interpolate_retained_xz_section(starts[0], ends[0], t)
-        relief = _extrude_retained_xz_loops_separately(
+        profile = _interpolate_retained_xz_section(starts[0], ends[0], t)
+        relief = _extrude_retained_xz_profiles_separately(
             name=f"{profile_key} rail relief slice {index + 1}",
-            loops=[loop],
+            profiles=[profile],
             y=-p["mid_datum"] + index * slice_depth,
             distance=slice_depth + 0.01,
         )
@@ -278,7 +278,7 @@ def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
     starts = _source_profile(profile_key, "seam", p)
     ends = _source_profile(profile_key, "seam_tip", p)
     if len(starts) != 1 or len(ends) != 1:
-        raise ValueError("seam guide expects one source loop per loft section")
+        raise ValueError("seam guide expects one source profile per loft section")
 
     depth = p["mid_key_h"] + 0.05
     slice_depth = depth / steps
@@ -287,10 +287,10 @@ def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
         # true taper very slightly and avoids the broad-foot fins created by
         # the former straight prism.
         t = (index + 1.0) / steps
-        loop = _interpolate_retained_xz_section(starts[0], ends[0], t)
-        part = _extrude_retained_xz_loops_separately(
+        profile = _interpolate_retained_xz_section(starts[0], ends[0], t)
+        part = _extrude_retained_xz_profiles_separately(
             name=f"{profile_key} seam guide slice {index + 1}",
-            loops=[loop],
+            profiles=[profile],
             y=-p["mid_datum"] - 0.05 + index * slice_depth,
             distance=slice_depth + 0.01,
         )
@@ -302,10 +302,10 @@ def _cut_reference_ticks(body, *, p, profile_key):
     """Cut the optional native reference tick/stripe pattern."""
     # Start 0.05 mm behind the rear base face so the cutter overlaps it.
     y_rear = -p["mid_datum"] - p["mid_base"] - 0.05
-    for index, loop in enumerate(_source_profile(profile_key, "marks", p), start=1):
-        mark = _extrude_retained_xz_loops_separately(
+    for index, profile in enumerate(_source_profile(profile_key, "marks", p), start=1):
+        mark = _extrude_retained_xz_profiles_separately(
             name=f"{profile_key} reference mark {index}",
-            loops=[loop],
+            profiles=[profile],
             y=y_rear,
             distance=cadmath.min(p["ref_mark_depth"], p["mid_base"] - 0.2) + 0.05,
         )
@@ -454,11 +454,11 @@ def _draw_xy_polygon(sketch, points):
     contour.close()
 
 
-def _extrude_xy_polygons(*, name, loops, z, distance):
+def _extrude_xy_polygons(*, name, polygons, z, distance):
     r"""Extrude one or more disconnected XY profiles together in one Sketch.
 
     This is the common lowering step used by the shared tube rail/receiver
-    concepts. Each item in `loops` is one closed XY polygon. All polygons are
+    concepts. Each item in `polygons` is one closed XY polygon. All polygons are
     authored in the *same* Sketch at local Z=`z`, then one extrusion creates
     the 3D solid.
 
@@ -467,7 +467,7 @@ def _extrude_xy_polygons(*, name, loops, z, distance):
                          +Y
                           ^
                           |
-                 loop A   |   loop B
+                 profile A   |   profile B
                 +------+  |  +------+
                 |      |  |  |      |
                 +------+  |  +------+
@@ -482,7 +482,7 @@ def _extrude_xy_polygons(*, name, loops, z, distance):
                               v / ^  along sketch normal (+Z for positive)
 
     Example with two clamp rails:
-    - `loops` contains two translated rail polygons;
+    - `polygons` contains two translated rail polygons;
     - both are placed in one XY Sketch;
     - `sketch.extrude(distance)` creates both disconnected solids in one
       SolidCraft feature.
@@ -492,7 +492,7 @@ def _extrude_xy_polygons(*, name, loops, z, distance):
     calling this lowering helper.
     """
     with Sketch(name=name, plane="XY", offset=z) as sketch:
-        for points in loops:
+        for points in polygons:
             _draw_xy_polygon(sketch, points)
     return sketch.extrude(distance)
 
@@ -584,7 +584,7 @@ def _add_rail_interface(body, *centers):
             if len(centers) > 1
             else "Zwaluwstaartrail voor hoekschuifklem"
         ),
-        loops=[_rail_profile_xy(center_x) for center_x in centers],
+        profiles=[_rail_profile_xy(center_x) for center_x in centers],
         z=RAIL_PLANE_Z,
         distance=RAIL_HEIGHT,
     )
@@ -663,7 +663,7 @@ def _add_receiver_interface(body, *centers):
     """
     support = _extrude_xy_polygons(
         name="Voeten voor ontvangende zwaluwstaarten",
-        loops=[
+        profiles=[
             [
                 (center_x - RECEIVER_SUPPORT_WIDTH / 2.0, RECEIVER_SUPPORT_Y_REAR),
                 (center_x + RECEIVER_SUPPORT_WIDTH / 2.0, RECEIVER_SUPPORT_Y_REAR),
@@ -679,7 +679,7 @@ def _add_receiver_interface(body, *centers):
 
     grooves = _extrude_xy_polygons(
         name="Zwaluwstaartprofielen met speling",
-        loops=[_receiver_groove_profile_xy(center_x) for center_x in centers],
+        profiles=[_receiver_groove_profile_xy(center_x) for center_x in centers],
         z=RECEIVER_GROOVE_Z,
         distance=RECEIVER_GROOVE_DEPTH,
     )

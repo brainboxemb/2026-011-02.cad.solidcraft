@@ -48,7 +48,8 @@ from dataclasses import dataclass
 from scpf import Anchor, Axis, Cylinder, Sketch, cadmath, component
 
 from models.components.hub75_frame_coupler.scpf.features import (
-    _add_rail_interface,
+    _add_rail,
+    _chamfer_rail_entries,
     _add_receiver_interface,
     _apply_reference_pattern,
     _cut_panel_pin_pass_through,
@@ -523,9 +524,11 @@ def _add_edge_rail_interface(body, *, p, reference_ticks=False):
     """Existing active rail interface #189/#191/#195/#198 plus #226-230."""
     body = _cut_edge_clamp_foot_clearances(body)
 
-    body = _add_rail_interface(body, *EDGE_RAIL_CENTERS)
+    body = _add_rail(body, *EDGE_RAIL_CENTERS)
 
     body = _cut_edge_clamp_bow_clearances(body)
+
+    body = _chamfer_rail_entries(body, *EDGE_RAIL_CENTERS)
     return _add_edge_tube_rear_support(
         body,
         p=p,

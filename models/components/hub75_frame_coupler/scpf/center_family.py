@@ -392,17 +392,28 @@ class Hub75FrameCouplerCenter:
     reference_holes: bool = False
 
     def build(self):
+        """Build the Center coupler in physical construction order.
+
+        1. Draw and extrude the base profile.
+        2. Draw and extrude the separate guide profiles.
+        3. Cut clearance around the two locator/bushing positions.
+        4. Drill the two mounting-hole stacks.
+        5. Add the locator bosses and pins.
+        6. Add the tapered seam guide.
+        7. Add optional reference marks/holes.
+        """
         p = _parameters(self)
         datum = p["mid_datum"]
         base_depth = p["mid_base"]
         guide_depth = p["mid_guide"]
         screw_d = p["mid_screw_d"]
 
-        # Author the rounded plus directly, in the same order you would draw it.
+        # 1. Base profile -> base extrusion.
         with Sketch(name="Center base profile", plane="XZ", offset=-datum) as sketch:
             _author_center_base(sketch, p)
         base = sketch.extrude(-base_depth)
 
+        # 2. Separate guide profiles -> guide extrusion.
         # The four guide regions are intentionally explicit until Forge #678 can
         # replace these repeated quadrants with one profile plus native mirrors.
         with Sketch(
@@ -414,7 +425,7 @@ class Hub75FrameCouplerCenter:
         guide = sketch.extrude(guide_depth + 0.05)
         body = base + guide
 
-        # Open the guide around the two panel-bushing positions.
+        # 3. Cut the circular guide clearances around the locator/bushing axes.
         for x, z in (
             (-p["mid_screw_x"], p["mid_bushing_z"]),
             (p["mid_screw_x"], -p["mid_bushing_z"]),
@@ -431,7 +442,8 @@ class Hub75FrameCouplerCenter:
                 anchor=Anchor.CENTER,
             )
 
-        # Drill the two mounting positions. The three coaxial cutters are:
+        # 4. Drill the two mounting-hole stacks. Each position has three
+        # coaxial cutters:
         #
         #   rear / base side (-Y)                 panel datum
         #          <-----------------------------------|
@@ -476,7 +488,7 @@ class Hub75FrameCouplerCenter:
                 anchor=Anchor.CENTER,
             )
 
-        # Build the locator stack on the two diagonal bushing positions:
+        # 5. Add the locator boss + pin at both diagonal guide positions:
         #
         #   panel datum                          +Y
         #       |------------------------------->
@@ -510,7 +522,7 @@ class Hub75FrameCouplerCenter:
                 anchor=Anchor.CENTER,
             )
 
-        # Join the shallow tapered seam key after the structural features.
+        # 6. Add the shallow tapered seam guide.
         body = _join_tapered_seam_guide(
             body,
             p=p,
@@ -518,7 +530,7 @@ class Hub75FrameCouplerCenter:
             steps=8,
         )
 
-        # Reference marks/holes are optional inspection aids, not base geometry.
+        # 7. Optional reference marks/holes; these are inspection aids.
         body = _apply_reference_pattern(
             body,
             p=p,

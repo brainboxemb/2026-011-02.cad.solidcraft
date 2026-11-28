@@ -219,32 +219,6 @@ def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
     return body
 
 
-def _replace_arc_through_with_centers(loops, centers, clockwise):
-    """Replace source three-point arcs while preserving source loop topology."""
-    converted = []
-    for loop_index, loop in enumerate(loops):
-        arc_index = 0
-        segments = []
-        for segment in loop["segments"]:
-            if segment["kind"] != "arc_through":
-                segments.append(segment)
-                continue
-            row = dict(segment)
-            row["kind"] = "arc"
-            row.pop("through", None)
-            row["center"] = centers[loop_index][arc_index]
-            row["clockwise"] = clockwise[loop_index][arc_index]
-            arc_index += 1
-            segments.append(row)
-        if arc_index != len(centers[loop_index]):
-            raise ValueError(
-                f"loop {loop_index}: expected {len(centers[loop_index])} arcs, "
-                f"found {arc_index}"
-            )
-        converted.append({"start": loop["start"], "segments": segments})
-    return converted
-
-
 def _reference_pattern_y_rear(p):
     return (
         -p["mid_datum"]

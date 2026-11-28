@@ -40,7 +40,8 @@ from dataclasses import dataclass
 from scpf import Anchor, Axis, Cylinder, Sketch, component
 
 from models.components.hub75_frame_coupler.scpf.features import (
-    _add_rail_interface,
+    _add_rail,
+    _chamfer_rail_entries,
     _add_receiver_interface,
     _apply_reference_pattern,
     _cut_panel_pin_pass_through,
@@ -368,7 +369,8 @@ def _add_corner_rail_interface(body, *, side):
     """Existing active Corner rail interface #213/#214/#216/#217/#218."""
     body, rail_center = _cut_corner_tube_interface_clearances(body, side=side)
 
-    return _add_rail_interface(body, rail_center)
+    body = _add_rail(body, rail_center)
+    return _chamfer_rail_entries(body, rail_center)
 
 
 def _add_corner_receiver_interface(body, *, side):

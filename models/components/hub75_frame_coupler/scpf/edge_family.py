@@ -53,8 +53,8 @@ from models.components.hub75_frame_coupler.scpf.features import (
     _apply_reference_pattern,
     _cut_panel_pin_pass_through,
     _cut_tapered_rail_relief,
-    _extrude_retained_xz_loops_separately,
-    _extrude_retained_xz_loops_together,
+    _extrude_retained_xz_profiles_separately,
+    _extrude_retained_xz_profiles_together,
     _join_tapered_seam_guide,
 )
 from models.components.hub75_frame_coupler.scpf.parameters import (
@@ -85,18 +85,18 @@ from models.components.hub75_frame_coupler.scpf.source_data import (
 def _edge_guide_end_profiles(p):
     """Return six retained Edge end cuts with their two arc centers explained.
 
-    The source stores six small guide-end cutter loops. They occur as three
+    The source stores six small guide-end cutter profiles. They occur as three
     mirrored left/right pairs. This pairing diagram is *not* a spatial stack;
-    it only documents which loop mirrors which:
+    it only documents which profile mirrors which:
 
-        pair A:   loop 1  <------ X=0 ------>  loop 2
-        pair B:   loop 3  <------ X=0 ------>  loop 4
-        pair C:   loop 5  <------ X=0 ------>  loop 6
+        pair A:   profile 1  <------ X=0 ------>  profile 2
+        pair B:   profile 3  <------ X=0 ------>  profile 4
+        pair C:   profile 5  <------ X=0 ------>  profile 6
 
-    Every loop contains exactly two `arc_through` segments. The `centers`
+    Every profile contains exactly two `arc_through` segments. The `centers`
     table below therefore has the shape:
 
-        centers[loop_index] = (arc A center, arc B center)
+        centers[profile_index] = (arc A center, arc B center)
 
     The two arcs round the two ends of that cutter profile. Left/right mirrors
     swap the winding direction, which is why each pair has complementary
@@ -105,7 +105,7 @@ def _edge_guide_end_profiles(p):
     Exact positions remain parameter-owned; this function only replaces the
     retained three-point arcs with stable symbolic center-point arcs.
     """
-    loops = _source_profile("edge", "guide_end", p)
+    profiles = _source_profile("edge", "guide_end", p)
 
     u = p["edge_end_u"]
     run = p["edge_end_run"]
@@ -118,71 +118,71 @@ def _edge_guide_end_profiles(p):
     centers = (
         # Pair A: horizontal inner-level end cuts.
         (
-            (-u, -(inner_level - outer_offset)),          # loop 1, arc A
-            (-(u + run), -(inner_level + g)),             # loop 1, arc B
+            (-u, -(inner_level - outer_offset)),          # profile 1, arc A
+            (-(u + run), -(inner_level + g)),             # profile 1, arc B
         ),
         (
-            (u, -(inner_level - outer_offset)),           # loop 2, arc A
-            ((u + run), -(inner_level + g)),              # loop 2, arc B
+            (u, -(inner_level - outer_offset)),           # profile 2, arc A
+            ((u + run), -(inner_level + g)),              # profile 2, arc B
         ),
 
         # Pair B: orthogonal stem end cuts.
         (
-            (-(ix - outer_offset), -u),                   # loop 3, arc A
-            (-(ix + g), -(u + run)),                      # loop 3, arc B
+            (-(ix - outer_offset), -u),                   # profile 3, arc A
+            (-(ix + g), -(u + run)),                      # profile 3, arc B
         ),
         (
-            ((ix - outer_offset), -u),                    # loop 4, arc A
-            ((ix + g), -(u + run)),                       # loop 4, arc B
+            ((ix - outer_offset), -u),                    # profile 4, arc A
+            ((ix + g), -(u + run)),                       # profile 4, arc B
         ),
 
         # Pair C: rear-level end cuts.
         (
-            (-u, rear_level - outer_offset),              # loop 5, arc A
-            (-(u + run), rear_level + g),                 # loop 5, arc B
+            (-u, rear_level - outer_offset),              # profile 5, arc A
+            (-(u + run), rear_level + g),                 # profile 5, arc B
         ),
         (
-            (u, rear_level - outer_offset),               # loop 6, arc A
-            ((u + run), rear_level + g),                  # loop 6, arc B
+            (u, rear_level - outer_offset),               # profile 6, arc A
+            ((u + run), rear_level + g),                  # profile 6, arc B
         ),
     )
 
-    # Mirroring a 2D arc reverses winding. Each right-hand loop therefore uses
+    # Mirroring a 2D arc reverses winding. Each right-hand profile therefore uses
     # the complementary winding of its left-hand partner.
     clockwise = (
-        (False, True),   # loop 1
-        (True, False),   # loop 2 = mirror of loop 1
-        (True, False),   # loop 3
-        (False, True),   # loop 4 = mirror of loop 3
-        (True, False),   # loop 5
-        (False, True),   # loop 6 = mirror of loop 5
+        (False, True),   # profile 1
+        (True, False),   # profile 2 = mirror of profile 1
+        (True, False),   # profile 3
+        (False, True),   # profile 4 = mirror of profile 3
+        (True, False),   # profile 5
+        (False, True),   # profile 6 = mirror of profile 5
     )
 
     converted = []
-    for loop_index, loop in enumerate(loops):
+    for profile_index, profile in enumerate(profiles):
         arc_index = 0
         segments = []
-        for segment in loop["segments"]:
+        for segment in profile["segments"]:
             if segment["kind"] != "arc_through":
                 segments.append(segment)
                 continue
             row = dict(segment)
             row["kind"] = "arc"
             row.pop("through", None)
-            row["center"] = centers[loop_index][arc_index]
-            row["clockwise"] = clockwise[loop_index][arc_index]
+            row["center"] = centers[profile_index][arc_index]
+            row["clockwise"] = clockwise[profile_index][arc_index]
             arc_index += 1
             segments.append(row)
-        converted.append({"start": loop["start"], "segments": segments})
+        converted.append({"start": profile["start"], "segments": segments})
     return converted
 
 
 def _cut_edge_guide_end_rounding(body, *, p):
     """Apply native Edge guide-end rounding cut from features 137–138."""
-    for index, loop in enumerate(_edge_guide_end_profiles(p), start=1):
-        cut = _extrude_retained_xz_loops_separately(
+    for index, profile in enumerate(_edge_guide_end_profiles(p), start=1):
+        cut = _extrude_retained_xz_profiles_separately(
             name=f"Edge guide-end rounding {index}",
-            loops=[loop],
+            profiles=[profile],
             y=-p["mid_datum"],
             distance=p["mid_guide"],
         )
@@ -198,7 +198,7 @@ def _clip_edge_to_top_t(body, *, p):
 
     half_width = p["mid_size"] / 2.0 + 10.0
     top = p["mid_size"] + 40.0
-    loop = {
+    profile = {
         "start": [-half_width, clip_z],
         "segments": [
             {"kind": "line", "end": [half_width, clip_z]},
@@ -207,9 +207,9 @@ def _clip_edge_to_top_t(body, *, p):
             {"kind": "line", "end": [-half_width, clip_z]},
         ],
     }
-    cutter = _extrude_retained_xz_loops_separately(
+    cutter = _extrude_retained_xz_profiles_separately(
         name="Edge outside-stem T clip",
-        loops=[loop],
+        profiles=[profile],
         y=-p["mid_datum"] - p["mid_base"] - 1.0,
         distance=p["mid_base"] + p["mid_guide"] + 2.0,
     )
@@ -229,15 +229,15 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     # Build the retained Edge outline in both base and guide depth, then add
     # the two circular supports around the panel-bushing positions.
     profiles = _source_profile("edge", "base", p)
-    body = _extrude_retained_xz_loops_separately(
+    body = _extrude_retained_xz_profiles_separately(
         name="edge base profile",
-        loops=profiles,
+        profiles=profiles,
         y=-datum,
         distance=-base_depth,
     )
-    guide = _extrude_retained_xz_loops_separately(
+    guide = _extrude_retained_xz_profiles_separately(
         name="edge guide stock",
-        loops=profiles,
+        profiles=profiles,
         y=-datum,
         distance=guide_depth,
     )
@@ -471,17 +471,17 @@ def _cut_edge_tube_bow_clearance(body):
 
 def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
     """Final active Edge rear support/base/reference chain #226-230."""
-    rear_support = _extrude_retained_xz_loops_together(
+    rear_support = _extrude_retained_xz_profiles_together(
         name="Symmetrische bulten met R5-overgangen",
-        loops=TUBE_EDGE_REAR_SUPPORT_PROFILES,
+        profiles=TUBE_EDGE_REAR_SUPPORT_PROFILES,
         y=-17.5,
         distance=2.45,
     )
     body = body + rear_support
 
-    base_plate = _extrude_retained_xz_loops_together(
+    base_plate = _extrude_retained_xz_profiles_together(
         name="Doorgetrokken basisplaat rondom de twee klemmen",
-        loops=TUBE_EDGE_BASE_PLATE_PROFILES,
+        profiles=TUBE_EDGE_BASE_PLATE_PROFILES,
         y=-15.15,
         distance=3.9,
     )
@@ -492,9 +492,9 @@ def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
             _source_profile("edge", "marks", p)[index]
             for index in TUBE_EDGE_REAR_REFERENCE_MARK_INDICES
         ]
-        reference_cut = _extrude_retained_xz_loops_together(
+        reference_cut = _extrude_retained_xz_profiles_together(
             name="Referentiepatroon op symmetrische rug",
-            loops=rear_marks,
+            profiles=rear_marks,
             y=-(p["mid_datum"] + p["mid_base"] + 0.05),
             distance=cadmath.min(p["ref_mark_depth"], p["mid_base"] - 0.2) + 0.05,
         )

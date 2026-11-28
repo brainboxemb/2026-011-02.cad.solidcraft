@@ -1,4 +1,39 @@
-"""Corner HUB75 frame-coupler implementation and tube variants."""
+"""Corner HUB75 frame-coupler implementation and tube variants.
+
+Functional orientation -- schematic, not to scale.
+
+Corner Left and Corner Right currently retain their own accepted source
+profiles. Their functional side is selected by the sign of the mounting X
+coordinate:
+
+                         +X
+                          ->
+
+    Corner Right                     Corner Left
+
+       o-----------+                 +-----------o
+   -mid_screw_x    0                 0     +mid_screw_x
+
+    o = mounting bore
+        guide-clearance axis
+        locator pad/pin axis
+
+The right-hand family additionally carries the suppressible panel-pin
+pass-through feature. Left-hand variants do not.
+
+For tube variants the interface follows the same sign convention in XY:
+
+                         +X
+                          ->
+
+    Right receiver/rail               Left receiver/rail
+
+          [R]-----------+             +-----------[R]
+        center=-7       0             0          center=+7
+
+The long tube-clearance cutter runs along X. The rail/receiver profile itself
+is authored in XY and extruded in Z; see features.py for those profile diagrams.
+"""
 
 from dataclasses import dataclass
 
@@ -58,7 +93,14 @@ def _build_corner_body(
     support_r = p["mid_bushing_r"] + p["mid_bushing_gap"] + p["mid_wall"]
 
     # Extrude the retained Corner outline in both directions around the panel
-    # datum, then reinforce the single mounting/bushing position.
+    # datum, then reinforce the single side-owned mounting/bushing position:
+    #
+    #       Right                           Left
+    #
+    #         o----------+              +----------o
+    #      screw_x < 0   0              0   screw_x > 0
+    #
+    # The same sign is reused by the bore, guide clearance and locator stack.
     profiles = _source_profile(profile_key, "base", p)
     body = _profile_solid(
         name=f"{profile_key} base profile",
@@ -88,8 +130,15 @@ def _build_corner_body(
         z=support_z,
     )
 
-    # Drill the Corner mounting position: screw bore, rear relief and the
-    # deeper tube clearance remain visible as one construction stage.
+    # Drill the one Corner mounting position as a coaxial Y stack:
+    #
+    #   rear/base side (-Y)                  panel datum
+    #          <----------------------------------|
+    #       [rear relief]
+    #       [--------- screw bore --------------]
+    #       [---------- tube clearance ---------]
+    #
+    # The later locator stack is on support_z, not on this mount_z row.
     body = body - _axis_y_cylinder(
         diameter=p["mid_screw_d"],
         length=base_depth + 0.2,
@@ -135,7 +184,13 @@ def _build_corner_body(
         z=support_z,
     )
 
-    # Finish with the locating boss and pin on the panel side.
+    # Finish with the locating boss and pin on the panel side:
+    #
+    #       panel datum                      +Y
+    #           |----------------------------->
+    #           |==== pad ====|--- pin --->
+    #
+    # This sits on the same support_z axis as the guide-clearance cutter.
     body = body + _axis_y_cylinder(
         diameter=2.0 * p["mid_pad_r"],
         length=p["mid_pad_h"],
@@ -204,7 +259,21 @@ class Hub75FrameCouplerCornerRight:
 
 
 def _corner_tube_base(body, *, side):
-    """Shared Corner insertion/tube clearances before selecting an interface."""
+    """Shared Corner insertion/tube clearances before selecting an interface.
+
+    XY placement, schematic:
+
+                         +X
+                          ->
+
+        right side                          left side
+    tube cutter <<<<<< [R] ---- + ---- [R] >>>>>> tube cutter
+                          -7    0    +7
+
+    Only one [R] is active for a given Corner. The tube cutter is deliberately
+    long along X so the same cylindrical clearance recipe can serve either
+    side; side selects which half of that cutter intersects the Corner body.
+    """
     if side == "left":
         interface_center = CORNER_LEFT_RAIL_CENTER
         tube_cutter_center_x = 160.0

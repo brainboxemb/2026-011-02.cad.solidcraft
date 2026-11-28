@@ -1,4 +1,17 @@
-"""Shared geometry operations used by multiple HUB75 coupler types."""
+"""Shared geometry operations used by multiple HUB75 coupler types.
+
+Coordinate conventions used by the diagrams in this module:
+
+    XZ profile sketches               XY tube-interface sketches
+
+             +Z                                +Y (front)
+              ^                                 ^
+              |                                 |
+              +----> +X                         +----> +X
+
+Diagrams are schematic and intentionally omit dimensions. Parameter values and
+retained source profiles remain the only dimensional source of truth.
+"""
 
 from scpf import (
     Anchor,
@@ -123,12 +136,25 @@ def _interpolate_loop(start, end, t):
 
 
 def _cut_tapered_rail_relief(body, *, p, profile_key, steps=12):
-    """Approximate the native two-section cut loft without leaving phase-1 fins.
+    r"""Approximate the native two-section cut loft without leaving phase-1 fins.
 
-    Released Forge v0.27 has no public solid-loft feature. The source loft is shallow:
-    its two XZ sections are 6.05 mm apart and differ only slightly.  Twelve
-    overlapping source-interpolated slices retain both native sections and
-    remove the visible prismatic fin/lip artifact from the earlier baseline.
+    The retained source supplies a rear and front XZ section. Until Forge has a
+    public solid loft, the shallow taper is sampled into overlapping slices:
+
+        rear section                         front section
+             A0                                  A1
+              \                                  /
+               \  [1][2][3] ... [N-1][N]       /
+                \______________________________/
+                           +Y depth
+
+    Each thin prism uses the interpolated *far* section of its slice. That
+    slightly under-approximates the true loft and avoids a residual fin on the
+    final face.
+
+    Released Forge v0.27 has no public solid-loft feature. The source loft is
+    shallow: its two XZ sections are 6.05 mm apart and differ only slightly.
+    Twelve overlapping source-interpolated slices retain both native sections.
     """
     starts = _source_profile(profile_key, "relief", p)
     ends = _source_profile(profile_key, "relief_end", p)
@@ -155,7 +181,21 @@ def _cut_tapered_rail_relief(body, *, p, profile_key, steps=12):
 
 
 def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
-    """Approximate the native seam-guide loft using exact foot/tip sections."""
+    r"""Approximate the native seam-guide loft using exact foot/tip sections.
+
+    Side view along the shallow +Y taper, schematic:
+
+        foot / wide section                 tip / narrow section
+              _______
+             /       \
+            / [1][2][3]\...[N]---------------->
+           /___________\
+                         +Y
+
+    Center deliberately uses fewer slices than the historic baseline; the exact
+    accepted count is supplied by the caller. The foot and tip source sections
+    remain exact.
+    """
     starts = _source_profile(profile_key, "seam", p)
     ends = _source_profile(profile_key, "seam_tip", p)
     if len(starts) != 1 or len(ends) != 1:
@@ -177,32 +217,6 @@ def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
         )
         body = body + part
     return body
-
-
-def _replace_arc_through_with_centers(loops, centers, clockwise):
-    """Replace source three-point arcs while preserving source loop topology."""
-    converted = []
-    for loop_index, loop in enumerate(loops):
-        arc_index = 0
-        segments = []
-        for segment in loop["segments"]:
-            if segment["kind"] != "arc_through":
-                segments.append(segment)
-                continue
-            row = dict(segment)
-            row["kind"] = "arc"
-            row.pop("through", None)
-            row["center"] = centers[loop_index][arc_index]
-            row["clockwise"] = clockwise[loop_index][arc_index]
-            arc_index += 1
-            segments.append(row)
-        if arc_index != len(centers[loop_index]):
-            raise ValueError(
-                f"loop {loop_index}: expected {len(centers[loop_index])} arcs, "
-                f"found {arc_index}"
-            )
-        converted.append({"start": loop["start"], "segments": segments})
-    return converted
 
 
 def _reference_pattern_y_rear(p):
@@ -263,7 +277,19 @@ def _apply_reference_pattern(
     reference_ticks=False,
     reference_holes=False,
 ):
-    """Apply independently optional native reference features."""
+    """Apply independently optional native reference features.
+
+    Rear-face XZ view, schematic only:
+
+             tick marks                    blind tapered holes
+             |  |  |  |                        o   o
+        -----|--|--|--|-----              -----o---o-----
+             |  |  |  |                        o   o
+
+    The actual positions come from the retained source feature map for Center,
+    Edge or Corner. This helper only controls whether the source-owned mark and
+    hole patterns are cut.
+    """
     if reference_ticks:
         body = _cut_reference_ticks(body, p=p, profile_key=profile_key)
     if reference_holes:
@@ -273,7 +299,25 @@ def _apply_reference_pattern(
 
 
 def _cut_panel_pin_pass_through(body, p):
-    """Author the exact stepped shifted-axis revolve as one named cut feature."""
+    """Author the exact stepped shifted-axis revolve as one named cut feature.
+
+    The XY sketch is a radial half-section around a shifted Y axis. Revolving
+    this stepped profile produces a narrow core passage with short wider
+    reliefs at both ends:
+
+        radial distance from Axis.Y
+                ^
+     relief_r   |    +----+                 +----+
+                |    |    |                 |    |
+       core_r   |    |    +-----------------+    |
+                |    |       core passage        |
+        axis    +----+----------------------------+----> Y
+                    rear                      front
+
+    The whole revolve is one suppressible history feature so saved
+    configurations can switch this pass-through on/off without rebuilding the
+    surrounding coupler.
+    """
     axis_x = -p["mid_screw_x"] + 3.0
     axis_z = -p["edge_screw_in"] - 42.0
     relief_r = p["edge_pin_r"] + p["mid_screw_relief_r"]
@@ -394,7 +438,28 @@ def _rectangle_xy(*, center_x, width, y_rear, y_front):
 
 
 def _rail_xy(center_x):
-    """One source Z-slide rail profile translated to its local X datum."""
+    r"""One source Z-slide rail profile translated to its local X datum.
+
+    XY profile, schematic. The rail is narrow at the rear/neck and flares
+    toward the front; extrusion is upward in +Z.
+
+                         +Y (front)
+                          ^
+                          |
+                 +-----------------+
+                 |                 |
+                  \               /
+                   +-------------+
+                   |             |
+                   +-------------+
+                          |
+                          +------------> +X
+                       center_x
+
+                         rear (-Y)
+
+    The five top edges along the flared/front side are the later chamfer picks.
+    """
     return [
         (center_x - RAIL_HALF_TOP, RAIL_REAR_Y),
         (center_x + RAIL_HALF_TOP, RAIL_REAR_Y),
@@ -439,7 +504,31 @@ def _axis_x_cylinder(*, diameter, length, x, y, z):
 
 
 def _receiver_xy(center_x):
-    """Source feature #236 receiver profile translated to one clamp center."""
+    """Source feature #236 receiver profile translated to one clamp center.
+
+    Female receiver groove in XY, schematic:
+
+                         +Y (front)
+                          ^
+                          |
+                +-------------------+
+                |                   |
+                |    +---------+    |
+                +----+         +----+
+                     |         |
+                +----+         +----+
+                |                   |
+                +-------------------+
+                          |
+                          +------------> +X
+                       center_x
+
+                         rear (-Y)
+
+    The wider head regions retain the mating clamp while the narrower neck
+    provides the dovetail capture. _add_receiver_interface() first adds the
+    surrounding support foot, then subtracts this groove through it.
+    """
     h = RECEIVER_HEAD_HALF
     n = RECEIVER_NECK_HALF
     return [

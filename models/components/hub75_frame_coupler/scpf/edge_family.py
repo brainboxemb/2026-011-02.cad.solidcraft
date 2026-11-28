@@ -1,4 +1,47 @@
-"""Edge HUB75 frame-coupler implementation and tube variants."""
+"""Edge HUB75 frame-coupler implementation and tube variants.
+
+Functional XZ layout -- schematic, not to scale.
+
+The retained source starts from a rounded cross-like outline. Edge removes the
+outside (+Z) stem and keeps the transverse bar with the inward (-Z) stem:
+
+        retained source                 Edge body after clip
+
+              |                              xxxxx
+          ----+----                       ----+----
+              |                                |
+              |                                |
+              v -Z                             v -Z
+
+        xxxxx = region removed by _clip_edge_to_top_t()
+
+The two mounting positions are symmetric in X. Their support/locator axes are
+offset in Z from the mounting-bore axes:
+
+             x = -mid_screw_x        x = +mid_screw_x
+
+ mount_z             o----------------------o
+ support_z           L----------------------L
+
+ o = mounting bore / rear relief / tube-clearance axis
+ L = guide-clearance + locator pad/pin axis
+
+The exact vertical relation of mount_z and support_z remains parameter-owned;
+the diagram only shows the two functional rows.
+
+Tube variants use a paired XY interface at the same two rail centers:
+
+                    +Y (front)
+                     ^
+                     |
+              [ rail/receiver ]   [ rail/receiver ]
+                     |                   |
+        -------------+---------+---------+---------> +X
+                   -20        0        +20
+
+Foot/bow clearances surround those same two interface centers before the rail
+or female receiver is added.
+"""
 
 from dataclasses import dataclass
 
@@ -48,7 +91,28 @@ from models.components.hub75_frame_coupler.scpf.source_data import (
 
 
 def _edge_guide_end_profiles(p):
-    """Return the retained six Edge end cuts with exact symbolic arc centers."""
+    """Return six retained Edge end cuts with their two arc centers explained.
+
+    The source stores six small guide-end cutter loops. They occur as three
+    mirrored left/right pairs. This pairing diagram is *not* a spatial stack;
+    it only documents which loop mirrors which:
+
+        pair A:   loop 1  <------ X=0 ------>  loop 2
+        pair B:   loop 3  <------ X=0 ------>  loop 4
+        pair C:   loop 5  <------ X=0 ------>  loop 6
+
+    Every loop contains exactly two `arc_through` segments. The `centers`
+    table below therefore has the shape:
+
+        centers[loop_index] = (arc A center, arc B center)
+
+    The two arcs round the two ends of that cutter profile. Left/right mirrors
+    swap the winding direction, which is why each pair has complementary
+    `clockwise` values.
+
+    Exact positions remain parameter-owned; this function only replaces the
+    retained three-point arcs with stable symbolic center-point arcs.
+    """
     loops = _source_profile("edge", "guide_end", p)
 
     u = p["edge_end_u"]
@@ -60,20 +124,46 @@ def _edge_guide_end_profiles(p):
     rear_level = p["mid_fit"] - p["edge_end_rear"]
 
     centers = (
-        ((-u, -(inner_level - outer_offset)), (-(u + run), -(inner_level + g))),
-        ((u, -(inner_level - outer_offset)), ((u + run), -(inner_level + g))),
-        ((-(ix - outer_offset), -u), (-(ix + g), -(u + run))),
-        (((ix - outer_offset), -u), ((ix + g), -(u + run))),
-        ((-u, rear_level - outer_offset), (-(u + run), rear_level + g)),
-        ((u, rear_level - outer_offset), ((u + run), rear_level + g)),
+        # Pair A: horizontal inner-level end cuts.
+        (
+            (-u, -(inner_level - outer_offset)),          # loop 1, arc A
+            (-(u + run), -(inner_level + g)),             # loop 1, arc B
+        ),
+        (
+            (u, -(inner_level - outer_offset)),           # loop 2, arc A
+            ((u + run), -(inner_level + g)),              # loop 2, arc B
+        ),
+
+        # Pair B: orthogonal stem end cuts.
+        (
+            (-(ix - outer_offset), -u),                   # loop 3, arc A
+            (-(ix + g), -(u + run)),                      # loop 3, arc B
+        ),
+        (
+            ((ix - outer_offset), -u),                    # loop 4, arc A
+            ((ix + g), -(u + run)),                       # loop 4, arc B
+        ),
+
+        # Pair C: rear-level end cuts.
+        (
+            (-u, rear_level - outer_offset),              # loop 5, arc A
+            (-(u + run), rear_level + g),                 # loop 5, arc B
+        ),
+        (
+            (u, rear_level - outer_offset),               # loop 6, arc A
+            ((u + run), rear_level + g),                  # loop 6, arc B
+        ),
     )
+
+    # Mirroring a 2D arc reverses winding. Each right-hand loop therefore uses
+    # the complementary winding of its left-hand partner.
     clockwise = (
-        (False, True),
-        (True, False),
-        (True, False),
-        (False, True),
-        (True, False),
-        (False, True),
+        (False, True),   # loop 1
+        (True, False),   # loop 2 = mirror of loop 1
+        (True, False),   # loop 3
+        (False, True),   # loop 4 = mirror of loop 3
+        (True, False),   # loop 5
+        (False, True),   # loop 6 = mirror of loop 5
     )
 
     converted = []
@@ -176,12 +266,27 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
             z=support_z,
         )
 
-    # Remove the outside stem so the retained rounded profile becomes the
-    # intended straight Edge T-shape.
+    # Remove the outside (+Z) stem from the retained rounded cross:
+    #
+    #          source                 retained Edge
+    #             |                     xxxxx
+    #         ----+----              ----+----
+    #             |                     |
+    #
+    # The cutter is deliberately much larger than the stem so this is a
+    # topological "keep the inward T" operation, not a dimensioned trim.
     body = _clip_edge_to_top_t(body, p=p)
 
-    # Drill both mounting positions: screw bore, rear relief and deeper tube
-    # clearance are kept together so the mechanical intent stays visible.
+    # Drill both symmetric mounting positions. Each X position gets the same
+    # coaxial Y stack:
+    #
+    #   rear (-Y)                              panel datum
+    #       <---------------------------------------|
+    #     [relief]
+    #     [----------- screw bore ----------------]
+    #     [---------- tube clearance -------------]
+    #
+    # Exact diameters/depths remain parameter-owned.
     for x in screw_xs:
         body = body - _axis_y_cylinder(
             diameter=p["mid_screw_d"],
@@ -230,7 +335,13 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
             z=support_z,
         )
 
-    # Add the two locator bosses and pins on the panel side.
+    # Add the paired locator stacks on the panel side:
+    #
+    #      x=-screw_x                         x=+screw_x
+    #          |                                  |
+    #      [pad]-[pin]                        [pad]-[pin]    -> +Y
+    #
+    # Both use support_z, matching the guide-clearance axes above.
     for x in screw_xs:
         body = body + _axis_y_cylinder(
             diameter=2.0 * p["mid_pad_r"],

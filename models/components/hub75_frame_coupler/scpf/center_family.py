@@ -1,104 +1,378 @@
-"""Center HUB75 frame-coupler implementation."""
+r"""Center HUB75 frame-coupler implementation.
+
+Functional XZ layout -- schematic, not to scale.
+
+The Center coupler is symmetric about both sketch axes. The base and four guide
+regions are now authored explicitly in drawing order so the shape can be read
+from this file. Forge #678 is the later path to reduce the four repeated guide
+quadrants to one authored quadrant plus native mirrors.
+
+Base / guide regions:
+
+                    +Z
+                     ^
+                     |
+               [ guide ] [ guide ]
+                     \   /
+              ---------+---------> +X
+                     /   \
+               [ guide ] [ guide ]
+
+Important feature axes:
+
+                    +Z
+                     ^
+                     |
+          G/L  o     |                 o = mounting bore axis
+                     |                 G = guide-clearance axis
+       o-------------+-------------o   L = locator pad/pin axis
+                     |
+                     |     o  G/L
+                     +-----------------> +X
+
+The mounting bores lie on z=0 at +/-mid_screw_x. Guide clearances and locator
+bosses share the diagonal bushing positions:
+(-mid_screw_x, +mid_bushing_z) and
+(+mid_screw_x, -mid_bushing_z).
+
+Y is panel depth. Base material is extruded behind the panel datum (-Y);
+guide/locator geometry grows toward the panel/guide side (+Y).
+"""
 
 from dataclasses import dataclass
 
-from scpf import component
+from scpf import Sketch, component
 
 from models.components.hub75_frame_coupler.scpf.features import (
     _apply_reference_pattern,
     _axis_y_cylinder,
     _join_tapered_seam_guide,
-    _multi_profile_solid,
-    _profile_solid,
-    _replace_arc_through_with_centers,
 )
 from models.components.hub75_frame_coupler.scpf.parameters import (
     SOURCE_RED,
     _CONFIGURED_PARAMETERS,
     _ConfiguredCouplerRoot,
     _parameters,
-    _source_profile,
 )
 
 
-def _center_base_profiles(p):
-    inner_x = p["mid_ix"] + p["mid_wall"] + p["mid_inner_r"]
-    inner_z = p["mid_iz"] + p["mid_wall"] + p["mid_inner_r"]
-    centers = ((
-        (-p["mid_Ox"], p["mid_oe"]),
-        (p["mid_Ox"], p["mid_oe"]),
-        (inner_x, inner_z),
-        (p["mid_oe"], p["mid_Oz"]),
-        (p["mid_oe"], -p["mid_Oz"]),
-        (inner_x, -inner_z),
-        (p["mid_Ox"], -p["mid_oe"]),
-        (-p["mid_Ox"], -p["mid_oe"]),
-        (-inner_x, -inner_z),
-        (-p["mid_oe"], -p["mid_Oz"]),
-        (-p["mid_oe"], p["mid_Oz"]),
-        (-inner_x, inner_z),
-    ),)
-    clockwise = ((
-        True, True, False, True, True, False,
-        True, True, False, True, True, False,
-    ),)
-    return _replace_arc_through_with_centers(
-        _source_profile("center", "base", p),
-        centers,
-        clockwise,
-    )
+def _xz(x, z):
+    """Map physical local XZ coordinates to SolidCraft's native XZ sketch UV."""
+    return (x, -z)
 
 
-def _center_guide_profiles(p):
-    inner_x = p["mid_ix"] + p["mid_wall"] + p["mid_inner_r"]
-    inner_z = p["mid_iz"] + p["mid_wall"] + p["mid_inner_r"]
-    centers = (
-        (
-            (-p["mid_Cx"], -p["mid_Gz"]),
-            (-p["mid_oe"], -p["mid_Oz"]),
-            (-inner_x, -inner_z),
-            (-p["mid_Ox"], -p["mid_oe"]),
-            (-p["mid_Gx"], -p["mid_Cz"]),
-            (-p["mid_jx"], -p["mid_jz"]),
-        ),
-        (
-            (-p["mid_Cx"], p["mid_Gz"]),
-            (-p["mid_oe"], p["mid_Oz"]),
-            (-inner_x, inner_z),
-            (-p["mid_Ox"], p["mid_oe"]),
-            (-p["mid_Gx"], p["mid_Cz"]),
-            (-p["mid_jx"], p["mid_jz"]),
-        ),
-        (
-            (p["mid_Cx"], -p["mid_Gz"]),
-            (p["mid_oe"], -p["mid_Oz"]),
-            (inner_x, -inner_z),
-            (p["mid_Ox"], -p["mid_oe"]),
-            (p["mid_Gx"], -p["mid_Cz"]),
-            (p["mid_jx"], -p["mid_jz"]),
-        ),
-        (
-            (p["mid_Cx"], p["mid_Gz"]),
-            (p["mid_oe"], p["mid_Oz"]),
-            (inner_x, inner_z),
-            (p["mid_Ox"], p["mid_oe"]),
-            (p["mid_Gx"], p["mid_Cz"]),
-            (p["mid_jx"], p["mid_jz"]),
-        ),
+def _author_center_base(sketch, p):
+    """Draw the rounded-plus base as one connected contour in drawing order."""
+    half = p["mid_size"] / 2.0
+    x = p["mid_x"]
+    z = p["mid_z"]
+    outer_r = p["mid_outer_r"]
+    inner_r = p["mid_inner_r"]
+    inner_x = x + inner_r
+    inner_z = z + inner_r
+
+    # Start on the upper-left arm and walk clockwise around the complete plus.
+    start = _xz(-x, half - outer_r)
+    contour = sketch.profile(start=start)
+
+    # Top arm: outer corner -> straight top -> outer corner.
+    contour.arc_center_to(
+        _xz(-x + outer_r, half),
+        center=_xz(-p["mid_Ox"], p["mid_oe"]),
+        clockwise=False,
     )
-    clockwise = (
-        (False, False, True, False, False, False),
-        (True, True, False, True, True, True),
-        (True, True, False, True, True, True),
-        (False, False, True, False, False, False),
-    )
-    return _replace_arc_through_with_centers(
-        _source_profile("center", "guide", p),
-        centers,
-        clockwise,
+    contour.line_to(_xz(x - outer_r, half))
+    contour.arc_center_to(
+        _xz(x, half - outer_r),
+        center=_xz(p["mid_Ox"], p["mid_oe"]),
+        clockwise=False,
     )
 
+    # Upper-right re-entrant corner into the right arm.
+    contour.line_to(_xz(x, z + inner_r))
+    contour.arc_center_to(
+        _xz(x + inner_r, z),
+        center=_xz(inner_x, inner_z),
+        clockwise=True,
+    )
 
+    # Right arm: top shoulder -> outside end -> bottom shoulder.
+    contour.line_to(_xz(half - outer_r, z))
+    contour.arc_center_to(
+        _xz(half, z - outer_r),
+        center=_xz(p["mid_oe"], p["mid_Oz"]),
+        clockwise=False,
+    )
+    contour.line_to(_xz(half, -z + outer_r))
+    contour.arc_center_to(
+        _xz(half - outer_r, -z),
+        center=_xz(p["mid_oe"], -p["mid_Oz"]),
+        clockwise=False,
+    )
+
+    # Lower-right re-entrant corner into the bottom arm.
+    contour.line_to(_xz(x + inner_r, -z))
+    contour.arc_center_to(
+        _xz(x, -z - inner_r),
+        center=_xz(inner_x, -inner_z),
+        clockwise=True,
+    )
+
+    # Bottom arm.
+    contour.line_to(_xz(x, -half + outer_r))
+    contour.arc_center_to(
+        _xz(x - outer_r, -half),
+        center=_xz(p["mid_Ox"], -p["mid_oe"]),
+        clockwise=False,
+    )
+    contour.line_to(_xz(-x + outer_r, -half))
+    contour.arc_center_to(
+        _xz(-x, -half + outer_r),
+        center=_xz(-p["mid_Ox"], -p["mid_oe"]),
+        clockwise=False,
+    )
+
+    # Lower-left re-entrant corner into the left arm.
+    contour.line_to(_xz(-x, -z - inner_r))
+    contour.arc_center_to(
+        _xz(-x - inner_r, -z),
+        center=_xz(-inner_x, -inner_z),
+        clockwise=True,
+    )
+
+    # Left arm.
+    contour.line_to(_xz(-half + outer_r, -z))
+    contour.arc_center_to(
+        _xz(-half, -z + outer_r),
+        center=_xz(-p["mid_oe"], -p["mid_Oz"]),
+        clockwise=False,
+    )
+    contour.line_to(_xz(-half, z - outer_r))
+    contour.arc_center_to(
+        _xz(-half + outer_r, z),
+        center=_xz(-p["mid_oe"], p["mid_Oz"]),
+        clockwise=False,
+    )
+
+    # Upper-left re-entrant corner closes the walk back into the top arm.
+    contour.line_to(_xz(-x - inner_r, z))
+    contour.arc_center_to(
+        _xz(-x, z + inner_r),
+        center=_xz(-inner_x, inner_z),
+        clockwise=True,
+    )
+    contour.line_to(start)
+    contour.close()
+
+
+def _author_center_guides(sketch, p):
+    r"""Draw the four disconnected guide contours, quadrant by quadrant.
+
+    Read any one quadrant as the same contour walk. Using the +X/+Z guide as
+    the canonical example:
+
+                              +Z
+                               ^
+                               |
+                       J2 o----+----o S
+                           \       /
+                            o J   o T
+                            |      \
+                            o C     o O
+                             \     |
+                              o U   o I1
+                               \   /
+                                o P
+                                |
+                                o I2
+                               |
+                               +------------> +X
+
+      S  = start at (Cx, iz)
+      T  = first guide transition (Tx, Tz)
+      O  = outer arm contact at (oe, z)
+      I1 = straight approach to the inner elbow
+      I2 = end of the inner elbow
+      P  = straight shoulder point at (x, oe)
+      U  = outer-guide transition (Ux, Uz)
+      C  = second guide transition at (ix, Cz)
+      J  = straight junction approach at (ix, jz)
+      J2 = junction round end at (jx, iz)
+
+    Drawing order is therefore:
+
+        S --arc--> T --arc--> O --line--> I1 --arc--> I2
+          --line--> P --arc--> U --arc--> C --line--> J
+          --arc--> J2 --line--> S
+
+    The other three loops use the same path with X and/or Z signs reflected.
+    Their arc winding changes accordingly. This explicit duplication is
+    temporary until Forge #678 can mirror one authored quadrant natively.
+
+    Diagram and labels are schematic; the parameter expressions below remain
+    the dimensional source of truth.
+    """
+    x = p["mid_x"]
+    z = p["mid_z"]
+    inner_r = p["mid_inner_r"]
+    inner_x = x + inner_r
+    inner_z = z + inner_r
+
+    # Bottom-left guide (-X, -Z).
+    start = _xz(-p["mid_Cx"], -p["mid_iz"])
+    guide = sketch.profile(start=start)
+    guide.arc_center_to(
+        _xz(-p["mid_Tx"], -p["mid_Tz"]),
+        center=_xz(-p["mid_Cx"], -p["mid_Gz"]),
+        clockwise=True,
+    )
+    guide.arc_center_to(
+        _xz(-p["mid_oe"], -z),
+        center=_xz(-p["mid_oe"], -p["mid_Oz"]),
+        clockwise=True,
+    )
+    guide.line_to(_xz(-x - inner_r, -z))
+    guide.arc_center_to(
+        _xz(-x, -z - inner_r),
+        center=_xz(-inner_x, -inner_z),
+        clockwise=False,
+    )
+    guide.line_to(_xz(-x, -p["mid_oe"]))
+    guide.arc_center_to(
+        _xz(-p["mid_Ux"], -p["mid_Uz"]),
+        center=_xz(-p["mid_Ox"], -p["mid_oe"]),
+        clockwise=True,
+    )
+    guide.arc_center_to(
+        _xz(-p["mid_ix"], -p["mid_Cz"]),
+        center=_xz(-p["mid_Gx"], -p["mid_Cz"]),
+        clockwise=True,
+    )
+    guide.line_to(_xz(-p["mid_ix"], -p["mid_jz"]))
+    guide.arc_center_to(
+        _xz(-p["mid_jx"], -p["mid_iz"]),
+        center=_xz(-p["mid_jx"], -p["mid_jz"]),
+        clockwise=True,
+    )
+    guide.line_to(start)
+    guide.close()
+
+    # Top-left guide (-X, +Z).
+    start = _xz(-p["mid_Cx"], p["mid_iz"])
+    guide = sketch.profile(start=start)
+    guide.arc_center_to(
+        _xz(-p["mid_Tx"], p["mid_Tz"]),
+        center=_xz(-p["mid_Cx"], p["mid_Gz"]),
+        clockwise=False,
+    )
+    guide.arc_center_to(
+        _xz(-p["mid_oe"], z),
+        center=_xz(-p["mid_oe"], p["mid_Oz"]),
+        clockwise=False,
+    )
+    guide.line_to(_xz(-x - inner_r, z))
+    guide.arc_center_to(
+        _xz(-x, z + inner_r),
+        center=_xz(-inner_x, inner_z),
+        clockwise=True,
+    )
+    guide.line_to(_xz(-x, p["mid_oe"]))
+    guide.arc_center_to(
+        _xz(-p["mid_Ux"], p["mid_Uz"]),
+        center=_xz(-p["mid_Ox"], p["mid_oe"]),
+        clockwise=False,
+    )
+    guide.arc_center_to(
+        _xz(-p["mid_ix"], p["mid_Cz"]),
+        center=_xz(-p["mid_Gx"], p["mid_Cz"]),
+        clockwise=False,
+    )
+    guide.line_to(_xz(-p["mid_ix"], p["mid_jz"]))
+    guide.arc_center_to(
+        _xz(-p["mid_jx"], p["mid_iz"]),
+        center=_xz(-p["mid_jx"], p["mid_jz"]),
+        clockwise=False,
+    )
+    guide.line_to(start)
+    guide.close()
+
+    # Bottom-right guide (+X, -Z).
+    start = _xz(p["mid_Cx"], -p["mid_iz"])
+    guide = sketch.profile(start=start)
+    guide.arc_center_to(
+        _xz(p["mid_Tx"], -p["mid_Tz"]),
+        center=_xz(p["mid_Cx"], -p["mid_Gz"]),
+        clockwise=False,
+    )
+    guide.arc_center_to(
+        _xz(p["mid_oe"], -z),
+        center=_xz(p["mid_oe"], -p["mid_Oz"]),
+        clockwise=False,
+    )
+    guide.line_to(_xz(x + inner_r, -z))
+    guide.arc_center_to(
+        _xz(x, -z - inner_r),
+        center=_xz(inner_x, -inner_z),
+        clockwise=True,
+    )
+    guide.line_to(_xz(x, -p["mid_oe"]))
+    guide.arc_center_to(
+        _xz(p["mid_Ux"], -p["mid_Uz"]),
+        center=_xz(p["mid_Ox"], -p["mid_oe"]),
+        clockwise=False,
+    )
+    guide.arc_center_to(
+        _xz(p["mid_ix"], -p["mid_Cz"]),
+        center=_xz(p["mid_Gx"], -p["mid_Cz"]),
+        clockwise=False,
+    )
+    guide.line_to(_xz(p["mid_ix"], -p["mid_jz"]))
+    guide.arc_center_to(
+        _xz(p["mid_jx"], -p["mid_iz"]),
+        center=_xz(p["mid_jx"], -p["mid_jz"]),
+        clockwise=False,
+    )
+    guide.line_to(start)
+    guide.close()
+
+    # Top-right guide (+X, +Z).
+    start = _xz(p["mid_Cx"], p["mid_iz"])
+    guide = sketch.profile(start=start)
+    guide.arc_center_to(
+        _xz(p["mid_Tx"], p["mid_Tz"]),
+        center=_xz(p["mid_Cx"], p["mid_Gz"]),
+        clockwise=True,
+    )
+    guide.arc_center_to(
+        _xz(p["mid_oe"], z),
+        center=_xz(p["mid_oe"], p["mid_Oz"]),
+        clockwise=True,
+    )
+    guide.line_to(_xz(x + inner_r, z))
+    guide.arc_center_to(
+        _xz(x, z + inner_r),
+        center=_xz(inner_x, inner_z),
+        clockwise=False,
+    )
+    guide.line_to(_xz(x, p["mid_oe"]))
+    guide.arc_center_to(
+        _xz(p["mid_Ux"], p["mid_Uz"]),
+        center=_xz(p["mid_Ox"], p["mid_oe"]),
+        clockwise=True,
+    )
+    guide.arc_center_to(
+        _xz(p["mid_ix"], p["mid_Cz"]),
+        center=_xz(p["mid_Gx"], p["mid_Cz"]),
+        clockwise=True,
+    )
+    guide.line_to(_xz(p["mid_ix"], p["mid_jz"]))
+    guide.arc_center_to(
+        _xz(p["mid_jx"], p["mid_iz"]),
+        center=_xz(p["mid_jx"], p["mid_jz"]),
+        clockwise=True,
+    )
+    guide.line_to(start)
+    guide.close()
 
 
 @component(include=_CONFIGURED_PARAMETERS)
@@ -120,21 +394,20 @@ class Hub75FrameCouplerCenter:
         guide_depth = p["mid_guide"]
         screw_d = p["mid_screw_d"]
 
-        # Start with the accepted symmetric base contour and the four guide
-        # regions. A later change may author these from mirrored source geometry;
-        # this cleanup deliberately preserves the current history.
-        base = _profile_solid(
-            name="Center base profile",
-            loops=_center_base_profiles(p),
-            y=-datum,
-            distance=-base_depth,
-        )
-        guide = _multi_profile_solid(
+        # Author the rounded plus directly, in the same order you would draw it.
+        with Sketch(name="Center base profile", plane="XZ", offset=-datum) as sketch:
+            _author_center_base(sketch, p)
+        base = sketch.extrude(-base_depth)
+
+        # The four guide regions are intentionally explicit until Forge #678 can
+        # replace these repeated quadrants with one profile plus native mirrors.
+        with Sketch(
             name="Center guide profiles",
-            loops=_center_guide_profiles(p),
-            y=-datum - 0.05,
-            distance=guide_depth + 0.05,
-        )
+            plane="XZ",
+            offset=-datum - 0.05,
+        ) as sketch:
+            _author_center_guides(sketch, p)
+        guide = sketch.extrude(guide_depth + 0.05)
         body = base + guide
 
         # Open the guide around the two panel-bushing positions.
@@ -150,8 +423,16 @@ class Hub75FrameCouplerCenter:
                 z=z,
             )
 
-        # Drill the two mounting positions. Each position keeps the source
-        # bore, short rear relief and deeper tube clearance visible as one step.
+        # Drill the two mounting positions. The three coaxial cutters are:
+        #
+        #   rear / base side (-Y)                 panel datum
+        #          <-----------------------------------|
+        #       [rear relief]
+        #       [--------- screw bore ---------------]
+        #       [---------- tube clearance -----------]
+        #
+        # The drawing is schematic: exact depths remain parameter-owned.
+        # Keeping the three cuts together makes the mechanical stack obvious.
         for x in (-p["mid_screw_x"], p["mid_screw_x"]):
             body = body - _axis_y_cylinder(
                 diameter=screw_d,
@@ -175,7 +456,13 @@ class Hub75FrameCouplerCenter:
                 z=0.0,
             )
 
-        # Build the two locator bosses on the diagonal bushing positions.
+        # Build the locator stack on the two diagonal bushing positions:
+        #
+        #   panel datum                          +Y
+        #       |------------------------------->
+        #       |==== pad ====|--- pin --->
+        #
+        # pad_h and pin_h remain the dimensional source of truth.
         for x, z in (
             (-p["mid_screw_x"], p["mid_bushing_z"]),
             (p["mid_screw_x"], -p["mid_bushing_z"]),

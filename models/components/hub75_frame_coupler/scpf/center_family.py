@@ -181,7 +181,9 @@ def _author_center_guides(sketch, p):
                             o C     o O
                              \     |
                               o U   o I1
-                               \  /
+                               \   /
+                                o P
+                                |
                                 o I2
                                |
                                +------------> +X
@@ -191,6 +193,7 @@ def _author_center_guides(sketch, p):
       O  = outer arm contact at (oe, z)
       I1 = straight approach to the inner elbow
       I2 = end of the inner elbow
+      P  = straight shoulder point at (x, oe)
       U  = outer-guide transition (Ux, Uz)
       C  = second guide transition at (ix, Cz)
       J  = straight junction approach at (ix, jz)
@@ -199,7 +202,7 @@ def _author_center_guides(sketch, p):
     Drawing order is therefore:
 
         S --arc--> T --arc--> O --line--> I1 --arc--> I2
-          --line--> U --arc--> ... --arc--> C --line--> J
+          --line--> P --arc--> U --arc--> C --line--> J
           --arc--> J2 --line--> S
 
     The other three loops use the same path with X and/or Z signs reflected.

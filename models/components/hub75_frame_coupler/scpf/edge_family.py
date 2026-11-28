@@ -45,7 +45,7 @@ or female receiver is added.
 
 from dataclasses import dataclass
 
-from scpf import cadmath, component
+from scpf import Anchor, Axis, Cylinder, Sketch, cadmath, component
 
 from models.components.hub75_frame_coupler.scpf.features import (
     CLAMP_BOW_CLEARANCE_DEPTH,
@@ -59,22 +59,14 @@ from models.components.hub75_frame_coupler.scpf.features import (
     CLAMP_FOOT_CLEARANCE_Z,
     EDGE_CLAMP_FOOT_CLEARANCE_Y_FRONT,
     EDGE_RAIL_CENTERS,
-    RAIL_ENTRY_CHAMFER,
-    RAIL_ENTRY_CHAMFER_SECONDARY,
-    RAIL_HEIGHT,
-    RAIL_PLANE_Z,
+    _add_rail_interface,
     _add_receiver_interface,
     _apply_reference_pattern,
-    _axis_y_cylinder,
     _cut_panel_pin_pass_through,
     _cut_tapered_rail_relief,
     _join_tapered_seam_guide,
     _multi_profile_solid,
     _profile_solid,
-    _rail_entry_edges,
-    _rail_xy,
-    _rectangle_xy,
-    _xy_profile_solid,
 )
 from models.components.hub75_frame_coupler.scpf.parameters import (
     SOURCE_RED,
@@ -251,19 +243,27 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     )
     body = body + guide
     for x in screw_xs:
-        body = body + _axis_y_cylinder(
-            diameter=2.0 * support_r,
-            length=base_depth,
-            x=x,
-            y=-datum - base_depth / 2.0,
-            z=support_z,
+        body = body + Cylinder(
+            d=2.0 * support_r,
+            h=base_depth,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum - base_depth / 2.0,
+            support_z,
+            anchor=Anchor.CENTER,
         )
-        body = body + _axis_y_cylinder(
-            diameter=2.0 * support_r,
-            length=guide_depth,
-            x=x,
-            y=-datum + guide_depth / 2.0,
-            z=support_z,
+        body = body + Cylinder(
+            d=2.0 * support_r,
+            h=guide_depth,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum + guide_depth / 2.0,
+            support_z,
+            anchor=Anchor.CENTER,
         )
 
     # Remove the outside (+Z) stem from the retained rounded cross:
@@ -288,26 +288,38 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     #
     # Exact diameters/depths remain parameter-owned.
     for x in screw_xs:
-        body = body - _axis_y_cylinder(
-            diameter=p["mid_screw_d"],
-            length=base_depth + 0.2,
-            x=x,
-            y=-datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
-            z=mount_z,
+        body = body - Cylinder(
+            d=p["mid_screw_d"],
+            h=base_depth + 0.2,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
+            mount_z,
+            anchor=Anchor.CENTER,
         )
-        body = body - _axis_y_cylinder(
-            diameter=p["mid_screw_d"] + 0.8,
-            length=0.2,
-            x=x,
-            y=-datum - base_depth + 0.1,
-            z=mount_z,
+        body = body - Cylinder(
+            d=p["mid_screw_d"] + 0.8,
+            h=0.2,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum - base_depth + 0.1,
+            mount_z,
+            anchor=Anchor.CENTER,
         )
-        body = body - _axis_y_cylinder(
-            diameter=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
-            length=p["mid_tube_depth"],
-            x=x,
-            y=-datum - p["mid_tube_depth"] / 2.0,
-            z=mount_z,
+        body = body - Cylinder(
+            d=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
+            h=p["mid_tube_depth"],
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum - p["mid_tube_depth"] / 2.0,
+            mount_z,
+            anchor=Anchor.CENTER,
         )
 
     # Reference marks/holes are optional inspection aids on the rear base face.
@@ -327,12 +339,16 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     )
     body = _cut_edge_guide_end_rounding(body, p=p)
     for x in screw_xs:
-        body = body - _axis_y_cylinder(
-            diameter=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
-            length=guide_depth + 0.1,
-            x=x,
-            y=-datum + guide_depth / 2.0,
-            z=support_z,
+        body = body - Cylinder(
+            d=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
+            h=guide_depth + 0.1,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum + guide_depth / 2.0,
+            support_z,
+            anchor=Anchor.CENTER,
         )
 
     # Add the paired locator stacks on the panel side:
@@ -343,19 +359,27 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     #
     # Both use support_z, matching the guide-clearance axes above.
     for x in screw_xs:
-        body = body + _axis_y_cylinder(
-            diameter=2.0 * p["mid_pad_r"],
-            length=p["mid_pad_h"],
-            x=x,
-            y=-datum + p["mid_pad_h"] / 2.0,
-            z=support_z,
+        body = body + Cylinder(
+            d=2.0 * p["mid_pad_r"],
+            h=p["mid_pad_h"],
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum + p["mid_pad_h"] / 2.0,
+            support_z,
+            anchor=Anchor.CENTER,
         )
-        body = body + _axis_y_cylinder(
-            diameter=2.0 * p["mid_pin_r"],
-            length=p["mid_pin_h"],
-            x=x,
-            y=-datum + p["mid_pad_h"] + p["mid_pin_h"] / 2.0,
-            z=support_z,
+        body = body + Cylinder(
+            d=2.0 * p["mid_pin_r"],
+            h=p["mid_pin_h"],
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum + p["mid_pad_h"] + p["mid_pin_h"] / 2.0,
+            support_z,
+            anchor=Anchor.CENTER,
         )
 
     # The shallow seam key is the final shared Edge body feature.
@@ -391,41 +415,58 @@ class Hub75FrameCouplerEdge:
 
 
 def _cut_edge_tube_foot_clearance(body):
-    """Feature #189 shared by both Edge tube-interface families."""
-    foot_clearance = _xy_profile_solid(
+    """Cut the two rectangular clamp-foot insertion clearances.
+
+    XY sketch, schematic:
+
+                         +Y
+                          ^
+              +------+    |    +------+
+              |      |    |    |      |
+              +------+    |    +------+
+                 -20      0       +20      -> +X
+
+    Both rectangles live in one Sketch at CLAMP_FOOT_CLEARANCE_Z and are
+    extruded together through CLAMP_FOOT_CLEARANCE_DEPTH.
+    """
+    half = CLAMP_FOOT_CLEARANCE_WIDTH / 2.0
+    with Sketch(
         name="Vrijloop voor naar binnen geplaatste klemmen",
-        loops=[
-            _rectangle_xy(
-                center_x=center_x,
-                width=CLAMP_FOOT_CLEARANCE_WIDTH,
-                y_rear=CLAMP_FOOT_CLEARANCE_Y_REAR,
-                y_front=EDGE_CLAMP_FOOT_CLEARANCE_Y_FRONT,
-            )
-            for center_x in EDGE_RAIL_CENTERS
-        ],
-        z=CLAMP_FOOT_CLEARANCE_Z,
-        distance=CLAMP_FOOT_CLEARANCE_DEPTH,
-    )
-    return body - foot_clearance
+        plane="XY",
+        offset=CLAMP_FOOT_CLEARANCE_Z,
+    ) as sketch:
+        for center_x in EDGE_RAIL_CENTERS:
+            p0 = (center_x - half, CLAMP_FOOT_CLEARANCE_Y_REAR)
+            contour = sketch.profile(start=p0)
+            contour.line_to((center_x + half, CLAMP_FOOT_CLEARANCE_Y_REAR))
+            contour.line_to((center_x + half, EDGE_CLAMP_FOOT_CLEARANCE_Y_FRONT))
+            contour.line_to((center_x - half, EDGE_CLAMP_FOOT_CLEARANCE_Y_FRONT))
+            contour.line_to(p0)
+            contour.close()
+    return body - sketch.extrude(CLAMP_FOOT_CLEARANCE_DEPTH)
 
 
 def _cut_edge_tube_bow_clearance(body):
-    """Feature #195 shared by both Edge tube-interface families."""
-    bow_clearance = _xy_profile_solid(
+    """Cut the shallow paired clearances for the inside clamp bows.
+
+    The layout matches the foot-clearance pair above, but this Sketch sits
+    higher in Z and spans the much shallower bow-clearance depth.
+    """
+    half = CLAMP_BOW_CLEARANCE_WIDTH / 2.0
+    with Sketch(
         name="Vrijloop voor klemboog aan de binnenzijde",
-        loops=[
-            _rectangle_xy(
-                center_x=center_x,
-                width=CLAMP_BOW_CLEARANCE_WIDTH,
-                y_rear=CLAMP_BOW_CLEARANCE_Y_REAR,
-                y_front=CLAMP_BOW_CLEARANCE_Y_FRONT,
-            )
-            for center_x in EDGE_RAIL_CENTERS
-        ],
-        z=CLAMP_BOW_CLEARANCE_Z,
-        distance=CLAMP_BOW_CLEARANCE_DEPTH,
-    )
-    return body - bow_clearance
+        plane="XY",
+        offset=CLAMP_BOW_CLEARANCE_Z,
+    ) as sketch:
+        for center_x in EDGE_RAIL_CENTERS:
+            p0 = (center_x - half, CLAMP_BOW_CLEARANCE_Y_REAR)
+            contour = sketch.profile(start=p0)
+            contour.line_to((center_x + half, CLAMP_BOW_CLEARANCE_Y_REAR))
+            contour.line_to((center_x + half, CLAMP_BOW_CLEARANCE_Y_FRONT))
+            contour.line_to((center_x - half, CLAMP_BOW_CLEARANCE_Y_FRONT))
+            contour.line_to(p0)
+            contour.close()
+    return body - sketch.extrude(CLAMP_BOW_CLEARANCE_DEPTH)
 
 
 def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
@@ -466,21 +507,9 @@ def _add_edge_tube_interface(body, *, p, reference_ticks=False):
     """Existing active rail interface #189/#191/#195/#198 plus #226-230."""
     body = _cut_edge_tube_foot_clearance(body)
 
-    rails = _xy_profile_solid(
-        name="Z-schuifrails op 40 mm hartafstand",
-        loops=[_rail_xy(center_x) for center_x in EDGE_RAIL_CENTERS],
-        z=RAIL_PLANE_Z,
-        distance=RAIL_HEIGHT,
-    )
-    body = body + rails
+    body = _add_rail_interface(body, *EDGE_RAIL_CENTERS)
 
     body = _cut_edge_tube_bow_clearance(body)
-
-    body = body.chamfer(
-        RAIL_ENTRY_CHAMFER,
-        distance2=RAIL_ENTRY_CHAMFER_SECONDARY,
-        edges=_rail_entry_edges(*EDGE_RAIL_CENTERS),
-    )
     return _add_edge_tube_rear_support(
         body,
         p=p,

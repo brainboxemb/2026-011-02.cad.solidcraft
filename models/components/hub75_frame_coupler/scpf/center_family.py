@@ -209,7 +209,7 @@ def _author_center_guides(sketch, p):
           --line--> P --arc--> U --arc--> C --line--> J
           --arc--> J2 --line--> S
 
-    The other three loops use the same path with X and/or Z signs reflected.
+    The other three guide profiles use the same path with X and/or Z signs reflected.
     Their arc winding changes accordingly. This explicit duplication is
     temporary until Forge #678 can mirror one authored quadrant natively.
 

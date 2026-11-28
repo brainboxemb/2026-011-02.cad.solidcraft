@@ -17,16 +17,6 @@ from models.components.hub75_frame_coupler.scpf.parameters import (
     _source_profile,
 )
 
-def _edge_mount_z(p):
-    """Physical local Z of the Edge/Corner mounting-bore axes."""
-    return -p["edge_screw_in"]
-
-
-def _edge_support_z(p):
-    """Physical local Z of the bushing support / locator-pad axes."""
-    return _edge_mount_z(p) - p["mid_bushing_z"]
-
-
 def _native_xz_point(point):
     """Convert physical local (X, Z) to SolidCraft native XZ sketch (U, V)."""
     x, z = point
@@ -99,70 +89,6 @@ def _axis_y_cylinder(*, diameter, length, x, y, z):
         axis=Axis.Y,
         anchor=Anchor.CENTER,
     ).at(x, y, z, anchor=Anchor.CENTER)
-
-
-def _mounting_hole(body, *, p, x, z, total_depth):
-    """Source-derived Ø3.4 mount bore with rear relief and tube clearance."""
-    datum = p["mid_datum"]
-    base = p["mid_base"]
-    screw_d = p["mid_screw_d"]
-
-    body = body - _axis_y_cylinder(
-        diameter=screw_d,
-        length=total_depth + 0.2,
-        x=x,
-        y=-datum - base / 2.0 + (total_depth - base) / 2.0,
-        z=z,
-    )
-    body = body - _axis_y_cylinder(
-        diameter=screw_d + 0.8,
-        length=0.2,
-        x=x,
-        y=-datum - base + 0.1,
-        z=z,
-    )
-    body = body - _axis_y_cylinder(
-        diameter=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
-        length=p["mid_tube_depth"],
-        x=x,
-        y=-datum - p["mid_tube_depth"] / 2.0,
-        z=z,
-    )
-    return body
-
-
-def _locator_pad(body, *, p, x, z):
-    """Source pad + locating pin along the panel-depth Y axis."""
-    datum = p["mid_datum"]
-    pad_h = p["mid_pad_h"]
-    pin_h = p["mid_pin_h"]
-
-    body = body + _axis_y_cylinder(
-        diameter=2.0 * p["mid_pad_r"],
-        length=pad_h,
-        x=x,
-        y=-datum + pad_h / 2.0,
-        z=z,
-    )
-    body = body + _axis_y_cylinder(
-        diameter=2.0 * p["mid_pin_r"],
-        length=pin_h,
-        x=x,
-        y=-datum + pad_h + pin_h / 2.0,
-        z=z,
-    )
-    return body
-
-
-def _guide_clearance(body, *, p, x, z):
-    guide = p["mid_guide"]
-    return body - _axis_y_cylinder(
-        diameter=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
-        length=guide + 0.1,
-        x=x,
-        y=-p["mid_datum"] + guide / 2.0,
-        z=z,
-    )
 
 
 def _interpolate_loop(start, end, t):
@@ -346,74 +272,10 @@ def _apply_reference_pattern(
 
 
 
-def _edge_like_stock(*, p, profile_key, screw_xs):
-    """Create configured base + guide/support volumes before any cuts."""
-    profiles = _source_profile(profile_key, "base", p)
-    body = _profile_solid(
-        name=f"{profile_key} base profile",
-        loops=profiles,
-        y=-p["mid_datum"],
-        distance=-p["mid_base"],
-    )
-    guide = _profile_solid(
-        name=f"{profile_key} guide stock",
-        loops=profiles,
-        y=-p["mid_datum"],
-        distance=p["mid_guide"],
-    )
-    body = body + guide
-
-    support_r = p["mid_bushing_r"] + p["mid_bushing_gap"] + p["mid_wall"]
-    for x in screw_xs:
-        body = body + _axis_y_cylinder(
-            diameter=2.0 * support_r,
-            length=p["mid_base"],
-            x=x,
-            y=-p["mid_datum"] - p["mid_base"] / 2.0,
-            z=_edge_support_z(p),
-        )
-        body = body + _axis_y_cylinder(
-            diameter=2.0 * support_r,
-            length=p["mid_guide"],
-            x=x,
-            y=-p["mid_datum"] + p["mid_guide"] / 2.0,
-            z=_edge_support_z(p),
-        )
-    return body
-
-
-def _cut_edge_like_base(
-    body,
-    *,
-    p,
-    profile_key,
-    screw_xs,
-    reference_ticks=False,
-    reference_holes=False,
-):
-    """Apply mounting bores plus independently optional reference cuts."""
-    for x in screw_xs:
-        body = _mounting_hole(
-            body,
-            p=p,
-            x=x,
-            z=_edge_mount_z(p),
-            total_depth=p["mid_base"],
-        )
-    return _apply_reference_pattern(
-        body,
-        p=p,
-        profile_key=profile_key,
-        reference_ticks=reference_ticks,
-        reference_holes=reference_holes,
-    )
-
-
-
 def _cut_panel_pin_pass_through(body, p):
     """Author the exact stepped shifted-axis revolve as one named cut feature."""
     axis_x = -p["mid_screw_x"] + 3.0
-    axis_z = _edge_mount_z(p) - 42.0
+    axis_z = -p["edge_screw_in"] - 42.0
     relief_r = p["edge_pin_r"] + p["mid_screw_relief_r"]
     core_r = p["edge_pin_r"]
 

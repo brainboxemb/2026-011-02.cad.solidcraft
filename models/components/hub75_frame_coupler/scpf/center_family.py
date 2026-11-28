@@ -166,7 +166,49 @@ def _author_center_base(sketch, p):
 
 
 def _author_center_guides(sketch, p):
-    """Draw the four disconnected guide contours explicitly, quadrant by quadrant."""
+    r"""Draw the four disconnected guide contours, quadrant by quadrant.
+
+    Read any one quadrant as the same contour walk. Using the +X/+Z guide as
+    the canonical example:
+
+                              +Z
+                               ^
+                               |
+                       J2 o----+----o S
+                           \       /
+                            o J   o T
+                            |      \
+                            o C     o O
+                             \     |
+                              o U   o I1
+                               \  /
+                                o I2
+                               |
+                               +------------> +X
+
+      S  = start at (Cx, iz)
+      T  = first guide transition (Tx, Tz)
+      O  = outer arm contact at (oe, z)
+      I1 = straight approach to the inner elbow
+      I2 = end of the inner elbow
+      U  = outer-guide transition (Ux, Uz)
+      C  = second guide transition at (ix, Cz)
+      J  = straight junction approach at (ix, jz)
+      J2 = junction round end at (jx, iz)
+
+    Drawing order is therefore:
+
+        S --arc--> T --arc--> O --line--> I1 --arc--> I2
+          --line--> U --arc--> ... --arc--> C --line--> J
+          --arc--> J2 --line--> S
+
+    The other three loops use the same path with X and/or Z signs reflected.
+    Their arc winding changes accordingly. This explicit duplication is
+    temporary until Forge #678 can mirror one authored quadrant natively.
+
+    Diagram and labels are schematic; the parameter expressions below remain
+    the dimensional source of truth.
+    """
     x = p["mid_x"]
     z = p["mid_z"]
     inner_r = p["mid_inner_r"]

@@ -938,37 +938,21 @@
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "solid.pattern.rectangular",
       "params": {
-        "height": "mid_base",
-        "diameter": "(((mid_size - (mid_size) + 7 mm) + (mid_size - (mid_size) + 0.45 mm)) + (mid_wall)) * 2",
-        "base": [
-          "mid_size - (mid_size) + 8 mm",
-          "((-(mid_size - (mid_size) + 14.5 mm)) - (mid_base / 2)) + (-(mid_base / 2))",
-          "(-(mid_size - (mid_size) + 8 mm)) - (mid_size - (mid_size) + 11 mm)"
+        "features": [
+          "Cylinder1",
+          "Cylinder2"
         ],
-        "axis": "Y",
-        "operation": "join",
-        "targets": [
-          "Hub75FrameCouplerEdgeTubeReceiver"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "height": "mid_guide",
-        "diameter": "(((mid_size - (mid_size) + 7 mm) + (mid_size - (mid_size) + 0.45 mm)) + (mid_wall)) * 2",
-        "base": [
-          "mid_size - (mid_size) + 8 mm",
-          "((-(mid_size - (mid_size) + 14.5 mm)) + (mid_guide / 2)) + (-(mid_guide / 2))",
-          "(-(mid_size - (mid_size) + 8 mm)) - (mid_size - (mid_size) + 11 mm)"
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
         ],
-        "axis": "Y",
-        "operation": "join",
-        "targets": [
-          "Hub75FrameCouplerEdgeTubeReceiver"
-        ]
+        "count1": 2,
+        "spacing1": "(mid_size - (mid_size) + 8 mm) * 2",
+        "alignment": "right",
+        "reversed": false
       }
     },
     {
@@ -1065,7 +1049,7 @@
         "diameter": "mid_size - (mid_size) + 3.4 mm",
         "base": [
           "-(mid_size - (mid_size) + 8 mm)",
-          "(((-(mid_size - (mid_size) + 14.5 mm)) - (mid_base / 2)) + ((mid_base - (mid_base)) / 2)) + (-((mid_base + 0.2 mm) / 2))",
+          "((-(mid_size - (mid_size) + 14.5 mm)) - (mid_base / 2)) + (-((mid_base + 0.2 mm) / 2))",
           "-(mid_size - (mid_size) + 8 mm)"
         ],
         "axis": "Y",
@@ -1110,54 +1094,22 @@
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "solid.pattern.rectangular",
       "params": {
-        "height": "mid_base + 0.2 mm",
-        "diameter": "mid_size - (mid_size) + 3.4 mm",
-        "base": [
-          "mid_size - (mid_size) + 8 mm",
-          "(((-(mid_size - (mid_size) + 14.5 mm)) - (mid_base / 2)) + ((mid_base - (mid_base)) / 2)) + (-((mid_base + 0.2 mm) / 2))",
-          "-(mid_size - (mid_size) + 8 mm)"
+        "features": [
+          "Cylinder3",
+          "Cylinder4",
+          "Cylinder5"
         ],
-        "axis": "Y",
-        "operation": "cut",
-        "targets": [
-          "Hub75FrameCouplerEdgeTubeReceiver"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "height": 0.2,
-        "diameter": "mid_size - (mid_size) + 3.4 mm + 0.8 mm",
-        "base": [
-          "mid_size - (mid_size) + 8 mm",
-          "(-(mid_size - (mid_size) + 14.5 mm)) - (mid_base) + 0.1 mm + -0.1 mm",
-          "-(mid_size - (mid_size) + 8 mm)"
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
         ],
-        "axis": "Y",
-        "operation": "cut",
-        "targets": [
-          "Hub75FrameCouplerEdgeTubeReceiver"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "height": "mid_size - (mid_size) + 0.9 mm",
-        "diameter": "((mid_size - (mid_size) + 4.25 mm) + (mid_size - (mid_size) + 0.45 mm)) * 2",
-        "base": [
-          "mid_size - (mid_size) + 8 mm",
-          "((-(mid_size - (mid_size) + 14.5 mm)) - ((mid_size - (mid_size) + 0.9 mm) / 2)) + (-((mid_size - (mid_size) + 0.9 mm) / 2))",
-          "-(mid_size - (mid_size) + 8 mm)"
-        ],
-        "axis": "Y",
-        "operation": "cut",
-        "targets": [
-          "Hub75FrameCouplerEdgeTubeReceiver"
-        ]
+        "count1": 2,
+        "spacing1": "(mid_size - (mid_size) + 8 mm) * 2",
+        "alignment": "right",
+        "reversed": false
       }
     },
     {
@@ -3884,20 +3836,20 @@
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "solid.pattern.rectangular",
       "params": {
-        "height": "mid_guide + 0.1 mm",
-        "diameter": "((mid_size - (mid_size) + 7 mm) + (mid_size - (mid_size) + 0.45 mm)) * 2",
-        "base": [
-          "mid_size - (mid_size) + 8 mm",
-          "((-(mid_size - (mid_size) + 14.5 mm)) + (mid_guide / 2)) + (-((mid_guide + 0.1 mm) / 2))",
-          "(-(mid_size - (mid_size) + 8 mm)) - (mid_size - (mid_size) + 11 mm)"
+        "features": [
+          "Cylinder6"
         ],
-        "axis": "Y",
-        "operation": "cut",
-        "targets": [
-          "Hub75FrameCouplerEdgeTubeReceiver"
-        ]
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "count1": 2,
+        "spacing1": "(mid_size - (mid_size) + 8 mm) * 2",
+        "alignment": "right",
+        "reversed": false
       }
     },
     {
@@ -3935,37 +3887,21 @@
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "solid.pattern.rectangular",
       "params": {
-        "height": "mid_size - (mid_size) + 2.4 mm",
-        "diameter": "(mid_size - (mid_size) + 4.7 mm) * 2",
-        "base": [
-          "mid_size - (mid_size) + 8 mm",
-          "((-(mid_size - (mid_size) + 14.5 mm)) + ((mid_size - (mid_size) + 2.4 mm) / 2)) + (-((mid_size - (mid_size) + 2.4 mm) / 2))",
-          "(-(mid_size - (mid_size) + 8 mm)) - (mid_size - (mid_size) + 11 mm)"
+        "features": [
+          "Cylinder7",
+          "Cylinder8"
         ],
-        "axis": "Y",
-        "operation": "join",
-        "targets": [
-          "Hub75FrameCouplerEdgeTubeReceiver"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "height": "mid_size - (mid_size) + 2 mm",
-        "diameter": "(mid_size - (mid_size) + 1.05 mm) * 2",
-        "base": [
-          "mid_size - (mid_size) + 8 mm",
-          "(((-(mid_size - (mid_size) + 14.5 mm)) + (mid_size - (mid_size) + 2.4 mm)) + ((mid_size - (mid_size) + 2 mm) / 2)) + (-((mid_size - (mid_size) + 2 mm) / 2))",
-          "(-(mid_size - (mid_size) + 8 mm)) - (mid_size - (mid_size) + 11 mm)"
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
         ],
-        "axis": "Y",
-        "operation": "join",
-        "targets": [
-          "Hub75FrameCouplerEdgeTubeReceiver"
-        ]
+        "count1": 2,
+        "spacing1": "(mid_size - (mid_size) + 8 mm) * 2",
+        "alignment": "right",
+        "reversed": false
       }
     },
     {

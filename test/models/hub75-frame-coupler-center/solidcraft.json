@@ -1260,7 +1260,7 @@
         "diameter": "mid_size - (mid_size) + 3.4 mm",
         "base": [
           "-(mid_size - (mid_size) + 8 mm)",
-          "(((-(mid_size - (mid_size) + 14.5 mm)) - (mid_base / 2)) + ((mid_base - (mid_base)) / 2)) + (-((mid_base + 0.2 mm) / 2))",
+          "((-(mid_size - (mid_size) + 14.5 mm)) - (mid_base / 2)) + (-((mid_base + 0.2 mm) / 2))",
           0
         ],
         "axis": "Y",
@@ -1305,54 +1305,22 @@
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "solid.pattern.rectangular",
       "params": {
-        "height": "mid_base + 0.2 mm",
-        "diameter": "mid_size - (mid_size) + 3.4 mm",
-        "base": [
-          "mid_size - (mid_size) + 8 mm",
-          "(((-(mid_size - (mid_size) + 14.5 mm)) - (mid_base / 2)) + ((mid_base - (mid_base)) / 2)) + (-((mid_base + 0.2 mm) / 2))",
-          0
+        "features": [
+          "Cylinder3",
+          "Cylinder4",
+          "Cylinder5"
         ],
-        "axis": "Y",
-        "operation": "cut",
-        "targets": [
-          "Hub75FrameCouplerCenter"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "height": 0.2,
-        "diameter": "mid_size - (mid_size) + 3.4 mm + 0.8 mm",
-        "base": [
-          "mid_size - (mid_size) + 8 mm",
-          "(-(mid_size - (mid_size) + 14.5 mm)) - (mid_base) + 0.1 mm + -0.1 mm",
-          0
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
         ],
-        "axis": "Y",
-        "operation": "cut",
-        "targets": [
-          "Hub75FrameCouplerCenter"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "height": "mid_size - (mid_size) + 0.9 mm",
-        "diameter": "((mid_size - (mid_size) + 4.25 mm) + (mid_size - (mid_size) + 0.45 mm)) * 2",
-        "base": [
-          "mid_size - (mid_size) + 8 mm",
-          "((-(mid_size - (mid_size) + 14.5 mm)) - ((mid_size - (mid_size) + 0.9 mm) / 2)) + (-((mid_size - (mid_size) + 0.9 mm) / 2))",
-          0
-        ],
-        "axis": "Y",
-        "operation": "cut",
-        "targets": [
-          "Hub75FrameCouplerCenter"
-        ]
+        "count1": 2,
+        "spacing1": "(mid_size - (mid_size) + 8 mm) * 2",
+        "alignment": "right",
+        "reversed": false
       }
     },
     {

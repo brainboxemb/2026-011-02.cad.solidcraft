@@ -129,7 +129,7 @@ def _extrude_retained_xz_loops_separately(*, name, loops, y, distance):
     """Extrude retained source loops separately and join their solids.
 
     This preserves the accepted history shape for callers that require one
-    extrusion per retained loop. Use _multi_extrude_retained_xz_loops_separately when the accepted
+    extrusion per retained loop. Use _extrude_retained_xz_loops_together when the accepted
     authoring flow intentionally combines disconnected loops in one Sketch.
     """
     result = None
@@ -144,7 +144,7 @@ def _extrude_retained_xz_loops_separately(*, name, loops, y, distance):
     return result
 
 
-def _multi_extrude_retained_xz_loops_separately(*, name, loops, y, distance):
+def _extrude_retained_xz_loops_together(*, name, loops, y, distance):
     """Extrude several disconnected retained XZ loops in one Sketch feature.
 
     All loops share the same XZ sketch plane at physical Y=`y`:
@@ -454,7 +454,7 @@ def _draw_xy_polygon(sketch, points):
     contour.close()
 
 
-def _xy_extrude_retained_xz_loops_separately(*, name, loops, z, distance):
+def _extrude_xy_polygons(*, name, loops, z, distance):
     r"""Extrude one or more disconnected XY profiles together in one Sketch.
 
     This is the common lowering step used by the shared tube rail/receiver
@@ -578,7 +578,7 @@ def _add_rail_interface(body, *centers):
     Edge uses two centers; Corner uses one. Type files should call this semantic
     operation rather than importing the polygon or chamfer-pick helpers.
     """
-    rails = _xy_extrude_retained_xz_loops_separately(
+    rails = _extrude_xy_polygons(
         name=(
             "Z-schuifrails op 40 mm hartafstand"
             if len(centers) > 1
@@ -661,7 +661,7 @@ def _add_receiver_interface(body, *centers):
     function directly instead of assembling support rectangles and receiver
     polygons themselves.
     """
-    support = _xy_extrude_retained_xz_loops_separately(
+    support = _extrude_xy_polygons(
         name="Voeten voor ontvangende zwaluwstaarten",
         loops=[
             [
@@ -677,7 +677,7 @@ def _add_receiver_interface(body, *centers):
     )
     body = body + support
 
-    grooves = _xy_extrude_retained_xz_loops_separately(
+    grooves = _extrude_xy_polygons(
         name="Zwaluwstaartprofielen met speling",
         loops=[_receiver_groove_profile_xy(center_x) for center_x in centers],
         z=RECEIVER_GROOVE_Z,

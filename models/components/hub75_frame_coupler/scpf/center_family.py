@@ -2,9 +2,10 @@ r"""Center HUB75 frame-coupler implementation.
 
 Functional XZ layout -- schematic, not to scale.
 
-The Center coupler is symmetric about both sketch axes. The current retained
-source still supplies the complete profiles; Forge #678 is the later path to
-author one quadrant and mirror it natively.
+The Center coupler is symmetric about both sketch axes. The base and four guide
+regions are now authored explicitly in drawing order so the shape can be read
+from this file. Forge #678 is the later path to reduce the four repeated guide
+quadrants to one authored quadrant plus native mirrors.
 
 Base / guide regions:
 

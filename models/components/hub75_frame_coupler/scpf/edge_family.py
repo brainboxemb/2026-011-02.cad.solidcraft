@@ -471,7 +471,7 @@ def _cut_edge_tube_bow_clearance(body):
 
 def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
     """Final active Edge rear support/base/reference chain #226-230."""
-    rear_support = _multi_extrude_retained_xz_loops_separately(
+    rear_support = _extrude_retained_xz_loops_together(
         name="Symmetrische bulten met R5-overgangen",
         loops=TUBE_EDGE_REAR_SUPPORT_PROFILES,
         y=-17.5,
@@ -479,7 +479,7 @@ def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
     )
     body = body + rear_support
 
-    base_plate = _multi_extrude_retained_xz_loops_separately(
+    base_plate = _extrude_retained_xz_loops_together(
         name="Doorgetrokken basisplaat rondom de twee klemmen",
         loops=TUBE_EDGE_BASE_PLATE_PROFILES,
         y=-15.15,
@@ -492,7 +492,7 @@ def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
             _source_profile("edge", "marks", p)[index]
             for index in TUBE_EDGE_REAR_REFERENCE_MARK_INDICES
         ]
-        reference_cut = _multi_extrude_retained_xz_loops_separately(
+        reference_cut = _extrude_retained_xz_loops_together(
             name="Referentiepatroon op symmetrische rug",
             loops=rear_marks,
             y=-(p["mid_datum"] + p["mid_base"] + 0.05),

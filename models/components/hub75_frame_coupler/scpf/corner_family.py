@@ -40,25 +40,25 @@ from dataclasses import dataclass
 from scpf import Anchor, Axis, Cylinder, Sketch, component
 
 from models.components.hub75_frame_coupler.scpf.features import (
+    _add_rail_interface,
+    _add_receiver_interface,
+    _apply_reference_pattern,
+    _cut_panel_pin_pass_through,
+    _cut_tapered_rail_relief,
+    _extrude_retained_xz_loops_separately,
+)
+from models.components.hub75_frame_coupler.scpf.parameters import (
     CLAMP_FOOT_CLEARANCE_WIDTH,
     CLAMP_FOOT_CLEARANCE_Y_REAR,
     CLAMP_FOOT_CLEARANCE_Z,
     CORNER_CLAMP_FOOT_CLEARANCE_Y_FRONT,
     CORNER_LEFT_RAIL_CENTER,
     CORNER_RIGHT_RAIL_CENTER,
+    SOURCE_RED,
     TUBE_AXIS_Y,
     TUBE_AXIS_Z,
     TUBE_CLEARANCE_DIAMETER,
     TUBE_CLEARANCE_LENGTH,
-    _add_rail_interface,
-    _add_receiver_interface,
-    _apply_reference_pattern,
-    _cut_panel_pin_pass_through,
-    _cut_tapered_rail_relief,
-    _profile_solid,
-)
-from models.components.hub75_frame_coupler.scpf.parameters import (
-    SOURCE_RED,
     _CONFIGURED_PARAMETERS,
     _ConfiguredCouplerRoot,
     _parameters,
@@ -93,13 +93,13 @@ def _build_corner_body(
     #
     # The same sign is reused by the bore, guide clearance and locator stack.
     profiles = _source_profile(profile_key, "base", p)
-    body = _profile_solid(
+    body = _extrude_retained_xz_loops_separately(
         name=f"{profile_key} base profile",
         loops=profiles,
         y=-datum,
         distance=-base_depth,
     )
-    guide = _profile_solid(
+    guide = _extrude_retained_xz_loops_separately(
         name=f"{profile_key} guide stock",
         loops=profiles,
         y=-datum,

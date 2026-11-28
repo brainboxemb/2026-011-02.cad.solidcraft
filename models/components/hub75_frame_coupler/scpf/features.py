@@ -147,7 +147,7 @@ def _extrude_profiles(*, name, profiles, y, distance):
     """Extrude source profiles separately and join the resulting 3D bodies.
 
     This preserves the accepted history shape for callers that require one
-    extrusion per retained profile. Use _extrude_profiles_together when the accepted
+    extrusion per source profile. Use _extrude_profiles_together when the accepted
     authoring flow intentionally combines disconnected profiles in one Sketch.
     """
     result = None
@@ -179,7 +179,7 @@ def _extrude_profiles_together(*, name, profiles, y, distance):
 
     One `sketch.extrude(distance)` then produces all disconnected regions in
     the same SolidCraft history feature. Use `_extrude_profiles()` when accepted
-    history requires one Sketch/extrude per retained profile.
+    history requires one Sketch/extrude per source profile.
     """
     if not profiles:
         raise ValueError(f"{name}: source profile contains no closed profiles")
@@ -605,7 +605,7 @@ def _add_rail_interface(body, *centers):
             if len(centers) > 1
             else "Zwaluwstaartrail voor hoekschuifklem"
         ),
-        profiles=[_rail_profile_xy(center_x) for center_x in centers],
+        polygons=[_rail_profile_xy(center_x) for center_x in centers],
         z=RAIL_PLANE_Z,
         distance=RAIL_HEIGHT,
     )
@@ -684,7 +684,7 @@ def _add_receiver_interface(body, *centers):
     """
     support = _extrude_xy_polygons(
         name="Voeten voor ontvangende zwaluwstaarten",
-        profiles=[
+        polygons=[
             [
                 (center_x - RECEIVER_SUPPORT_WIDTH / 2.0, RECEIVER_SUPPORT_Y_REAR),
                 (center_x + RECEIVER_SUPPORT_WIDTH / 2.0, RECEIVER_SUPPORT_Y_REAR),
@@ -700,7 +700,7 @@ def _add_receiver_interface(body, *centers):
 
     grooves = _extrude_xy_polygons(
         name="Zwaluwstaartprofielen met speling",
-        profiles=[_receiver_groove_profile_xy(center_x) for center_x in centers],
+        polygons=[_receiver_groove_profile_xy(center_x) for center_x in centers],
         z=RECEIVER_GROOVE_Z,
         distance=RECEIVER_GROOVE_DEPTH,
     )

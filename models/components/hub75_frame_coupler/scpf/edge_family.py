@@ -48,6 +48,16 @@ from dataclasses import dataclass
 from scpf import Anchor, Axis, Cylinder, Sketch, cadmath, component
 
 from models.components.hub75_frame_coupler.scpf.features import (
+    _add_rail_interface,
+    _add_receiver_interface,
+    _apply_reference_pattern,
+    _cut_panel_pin_pass_through,
+    _cut_tapered_rail_relief,
+    _extrude_retained_xz_loops_separately,
+    _extrude_retained_xz_loops_together,
+    _join_tapered_seam_guide,
+)
+from models.components.hub75_frame_coupler.scpf.parameters import (
     CLAMP_BOW_CLEARANCE_DEPTH,
     CLAMP_BOW_CLEARANCE_WIDTH,
     CLAMP_BOW_CLEARANCE_Y_FRONT,
@@ -59,16 +69,6 @@ from models.components.hub75_frame_coupler.scpf.features import (
     CLAMP_FOOT_CLEARANCE_Z,
     EDGE_CLAMP_FOOT_CLEARANCE_Y_FRONT,
     EDGE_RAIL_CENTERS,
-    _add_rail_interface,
-    _add_receiver_interface,
-    _apply_reference_pattern,
-    _cut_panel_pin_pass_through,
-    _cut_tapered_rail_relief,
-    _join_tapered_seam_guide,
-    _multi_profile_solid,
-    _profile_solid,
-)
-from models.components.hub75_frame_coupler.scpf.parameters import (
     SOURCE_RED,
     _CONFIGURED_PARAMETERS,
     _ConfiguredCouplerRoot,
@@ -180,7 +180,7 @@ def _edge_guide_end_profiles(p):
 def _cut_edge_guide_end_rounding(body, *, p):
     """Apply native Edge guide-end rounding cut from features 137–138."""
     for index, loop in enumerate(_edge_guide_end_profiles(p), start=1):
-        cut = _profile_solid(
+        cut = _extrude_retained_xz_loops_separately(
             name=f"Edge guide-end rounding {index}",
             loops=[loop],
             y=-p["mid_datum"],
@@ -207,7 +207,7 @@ def _clip_edge_to_top_t(body, *, p):
             {"kind": "line", "end": [-half_width, clip_z]},
         ],
     }
-    cutter = _profile_solid(
+    cutter = _extrude_retained_xz_loops_separately(
         name="Edge outside-stem T clip",
         loops=[loop],
         y=-p["mid_datum"] - p["mid_base"] - 1.0,
@@ -229,13 +229,13 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     # Build the retained Edge outline in both base and guide depth, then add
     # the two circular supports around the panel-bushing positions.
     profiles = _source_profile("edge", "base", p)
-    body = _profile_solid(
+    body = _extrude_retained_xz_loops_separately(
         name="edge base profile",
         loops=profiles,
         y=-datum,
         distance=-base_depth,
     )
-    guide = _profile_solid(
+    guide = _extrude_retained_xz_loops_separately(
         name="edge guide stock",
         loops=profiles,
         y=-datum,
@@ -471,7 +471,7 @@ def _cut_edge_tube_bow_clearance(body):
 
 def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
     """Final active Edge rear support/base/reference chain #226-230."""
-    rear_support = _multi_profile_solid(
+    rear_support = _multi_extrude_retained_xz_loops_separately(
         name="Symmetrische bulten met R5-overgangen",
         loops=TUBE_EDGE_REAR_SUPPORT_PROFILES,
         y=-17.5,
@@ -479,7 +479,7 @@ def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
     )
     body = body + rear_support
 
-    base_plate = _multi_profile_solid(
+    base_plate = _multi_extrude_retained_xz_loops_separately(
         name="Doorgetrokken basisplaat rondom de twee klemmen",
         loops=TUBE_EDGE_BASE_PLATE_PROFILES,
         y=-15.15,
@@ -492,7 +492,7 @@ def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
             _source_profile("edge", "marks", p)[index]
             for index in TUBE_EDGE_REAR_REFERENCE_MARK_INDICES
         ]
-        reference_cut = _multi_profile_solid(
+        reference_cut = _multi_extrude_retained_xz_loops_separately(
             name="Referentiepatroon op symmetrische rug",
             loops=rear_marks,
             y=-(p["mid_datum"] + p["mid_base"] + 0.05),

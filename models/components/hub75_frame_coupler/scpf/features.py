@@ -166,7 +166,7 @@ def _extrude_retained_xz_profiles_together(*, name, profiles, y, distance):
     if not profiles:
         raise ValueError(f"{name}: source profile contains no closed profiles")
     with Sketch(name=name, plane="XZ", offset=y) as sketch:
-        for loop in loops:
+        for profile in profiles:
             _draw_retained_xz_profile(sketch, profile)
     return sketch.extrude(distance)
 

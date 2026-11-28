@@ -126,7 +126,7 @@ def _draw_retained_xz_profile(sketch, profile):
 
 
 def _extrude_retained_xz_profiles_separately(*, name, profiles, y, distance):
-    """Extrude retained source profiles separately and join their solids.
+    """Extrude retained source profiles separately and join the resulting 3D bodies.
 
     This preserves the accepted history shape for callers that require one
     extrusion per retained profile. Use _extrude_retained_xz_profiles_together when the accepted
@@ -183,7 +183,7 @@ def _interpolate_retained_xz_section(start, end, t):
 
     Segment kinds and arc winding are preserved. This helper creates only the
     intermediate 2D profile data used by the tapered relief/seam algorithms; it
-    does not create a Sketch or Solid itself.
+    does not create a Sketch or 3D body itself.
     """
     if len(start["segments"]) != len(end["segments"]):
         raise ValueError("source loft sections have different segment counts")
@@ -460,7 +460,7 @@ def _extrude_xy_polygons(*, name, polygons, z, distance):
     This is the common lowering step used by the shared tube rail/receiver
     concepts. Each item in `polygons` is one closed XY polygon. All polygons are
     authored in the *same* Sketch at local Z=`z`, then one extrusion creates
-    the 3D solid.
+    the resulting 3D body.
 
     Coordinate convention:
 
@@ -484,7 +484,7 @@ def _extrude_xy_polygons(*, name, polygons, z, distance):
     Example with two clamp rails:
     - `polygons` contains two translated rail polygons;
     - both are placed in one XY Sketch;
-    - `sketch.extrude(distance)` creates both disconnected solids in one
+    - `sketch.extrude(distance)` creates both disconnected 3D regions in one
       SolidCraft feature.
 
     This function does not define the profile shape itself. Rail, receiver and
@@ -572,7 +572,7 @@ def _add_rail_interface(body, *centers):
                           +------------> +X
 
     The profile is extruded from `RAIL_PLANE_Z` through `RAIL_HEIGHT`.
-    After joining the rail solids, the five source-owned top entry edges per
+    After joining the rail bodies, the five source-owned top entry edges per
     rail receive the same two-distance chamfer.
 
     Edge uses two centers; Corner uses one. Type files should call this semantic

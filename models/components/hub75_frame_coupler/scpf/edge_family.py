@@ -45,9 +45,20 @@ or female receiver is added.
 
 from dataclasses import dataclass
 
-from scpf import cadmath, component
+from scpf import Anchor, Axis, Cylinder, Sketch, cadmath, component
 
 from models.components.hub75_frame_coupler.scpf.features import (
+    _add_rail,
+    _chamfer_rail_entries,
+    _add_receiver_interface,
+    _apply_reference_pattern,
+    _cut_panel_pin_pass_through,
+    _cut_tapered_rail_relief,
+    _extrude_profiles,
+    _extrude_profiles_together,
+    _join_tapered_seam_guide,
+)
+from models.components.hub75_frame_coupler.scpf.parameters import (
     CLAMP_BOW_CLEARANCE_DEPTH,
     CLAMP_BOW_CLEARANCE_WIDTH,
     CLAMP_BOW_CLEARANCE_Y_FRONT,
@@ -59,24 +70,6 @@ from models.components.hub75_frame_coupler.scpf.features import (
     CLAMP_FOOT_CLEARANCE_Z,
     EDGE_CLAMP_FOOT_CLEARANCE_Y_FRONT,
     EDGE_RAIL_CENTERS,
-    RAIL_ENTRY_CHAMFER,
-    RAIL_ENTRY_CHAMFER_SECONDARY,
-    RAIL_HEIGHT,
-    RAIL_PLANE_Z,
-    _add_receiver_interface,
-    _apply_reference_pattern,
-    _axis_y_cylinder,
-    _cut_panel_pin_pass_through,
-    _cut_tapered_rail_relief,
-    _join_tapered_seam_guide,
-    _multi_profile_solid,
-    _profile_solid,
-    _rail_entry_edges,
-    _rail_xy,
-    _rectangle_xy,
-    _xy_profile_solid,
-)
-from models.components.hub75_frame_coupler.scpf.parameters import (
     SOURCE_RED,
     _CONFIGURED_PARAMETERS,
     _ConfiguredCouplerRoot,
@@ -93,18 +86,18 @@ from models.components.hub75_frame_coupler.scpf.source_data import (
 def _edge_guide_end_profiles(p):
     """Return six retained Edge end cuts with their two arc centers explained.
 
-    The source stores six small guide-end cutter loops. They occur as three
+    The source stores six small guide-end cutter profiles. They occur as three
     mirrored left/right pairs. This pairing diagram is *not* a spatial stack;
-    it only documents which loop mirrors which:
+    it only documents which profile mirrors which:
 
-        pair A:   loop 1  <------ X=0 ------>  loop 2
-        pair B:   loop 3  <------ X=0 ------>  loop 4
-        pair C:   loop 5  <------ X=0 ------>  loop 6
+        pair A:   profile 1  <------ X=0 ------>  profile 2
+        pair B:   profile 3  <------ X=0 ------>  profile 4
+        pair C:   profile 5  <------ X=0 ------>  profile 6
 
-    Every loop contains exactly two `arc_through` segments. The `centers`
+    Every profile contains exactly two `arc_through` segments. The `centers`
     table below therefore has the shape:
 
-        centers[loop_index] = (arc A center, arc B center)
+        centers[profile_index] = (arc A center, arc B center)
 
     The two arcs round the two ends of that cutter profile. Left/right mirrors
     swap the winding direction, which is why each pair has complementary
@@ -113,7 +106,7 @@ def _edge_guide_end_profiles(p):
     Exact positions remain parameter-owned; this function only replaces the
     retained three-point arcs with stable symbolic center-point arcs.
     """
-    loops = _source_profile("edge", "guide_end", p)
+    profiles = _source_profile("edge", "guide_end", p)
 
     u = p["edge_end_u"]
     run = p["edge_end_run"]
@@ -126,71 +119,71 @@ def _edge_guide_end_profiles(p):
     centers = (
         # Pair A: horizontal inner-level end cuts.
         (
-            (-u, -(inner_level - outer_offset)),          # loop 1, arc A
-            (-(u + run), -(inner_level + g)),             # loop 1, arc B
+            (-u, -(inner_level - outer_offset)),          # profile 1, arc A
+            (-(u + run), -(inner_level + g)),             # profile 1, arc B
         ),
         (
-            (u, -(inner_level - outer_offset)),           # loop 2, arc A
-            ((u + run), -(inner_level + g)),              # loop 2, arc B
+            (u, -(inner_level - outer_offset)),           # profile 2, arc A
+            ((u + run), -(inner_level + g)),              # profile 2, arc B
         ),
 
         # Pair B: orthogonal stem end cuts.
         (
-            (-(ix - outer_offset), -u),                   # loop 3, arc A
-            (-(ix + g), -(u + run)),                      # loop 3, arc B
+            (-(ix - outer_offset), -u),                   # profile 3, arc A
+            (-(ix + g), -(u + run)),                      # profile 3, arc B
         ),
         (
-            ((ix - outer_offset), -u),                    # loop 4, arc A
-            ((ix + g), -(u + run)),                       # loop 4, arc B
+            ((ix - outer_offset), -u),                    # profile 4, arc A
+            ((ix + g), -(u + run)),                       # profile 4, arc B
         ),
 
         # Pair C: rear-level end cuts.
         (
-            (-u, rear_level - outer_offset),              # loop 5, arc A
-            (-(u + run), rear_level + g),                 # loop 5, arc B
+            (-u, rear_level - outer_offset),              # profile 5, arc A
+            (-(u + run), rear_level + g),                 # profile 5, arc B
         ),
         (
-            (u, rear_level - outer_offset),               # loop 6, arc A
-            ((u + run), rear_level + g),                  # loop 6, arc B
+            (u, rear_level - outer_offset),               # profile 6, arc A
+            ((u + run), rear_level + g),                  # profile 6, arc B
         ),
     )
 
-    # Mirroring a 2D arc reverses winding. Each right-hand loop therefore uses
+    # Mirroring a 2D arc reverses winding. Each right-hand profile therefore uses
     # the complementary winding of its left-hand partner.
     clockwise = (
-        (False, True),   # loop 1
-        (True, False),   # loop 2 = mirror of loop 1
-        (True, False),   # loop 3
-        (False, True),   # loop 4 = mirror of loop 3
-        (True, False),   # loop 5
-        (False, True),   # loop 6 = mirror of loop 5
+        (False, True),   # profile 1
+        (True, False),   # profile 2 = mirror of profile 1
+        (True, False),   # profile 3
+        (False, True),   # profile 4 = mirror of profile 3
+        (True, False),   # profile 5
+        (False, True),   # profile 6 = mirror of profile 5
     )
 
     converted = []
-    for loop_index, loop in enumerate(loops):
+    for profile_index, profile in enumerate(profiles):
         arc_index = 0
         segments = []
-        for segment in loop["segments"]:
+        for segment in profile["segments"]:
             if segment["kind"] != "arc_through":
                 segments.append(segment)
                 continue
             row = dict(segment)
             row["kind"] = "arc"
             row.pop("through", None)
-            row["center"] = centers[loop_index][arc_index]
-            row["clockwise"] = clockwise[loop_index][arc_index]
+            row["center"] = centers[profile_index][arc_index]
+            row["clockwise"] = clockwise[profile_index][arc_index]
             arc_index += 1
             segments.append(row)
-        converted.append({"start": loop["start"], "segments": segments})
+        converted.append({"start": profile["start"], "segments": segments})
     return converted
 
 
 def _cut_edge_guide_end_rounding(body, *, p):
     """Apply native Edge guide-end rounding cut from features 137–138."""
-    for index, loop in enumerate(_edge_guide_end_profiles(p), start=1):
-        cut = _profile_solid(
+    for index, profile in enumerate(_edge_guide_end_profiles(p), start=1):
+        cut = _extrude_profiles(
             name=f"Edge guide-end rounding {index}",
-            loops=[loop],
+            profiles=[profile],
             y=-p["mid_datum"],
             distance=p["mid_guide"],
         )
@@ -206,7 +199,7 @@ def _clip_edge_to_top_t(body, *, p):
 
     half_width = p["mid_size"] / 2.0 + 10.0
     top = p["mid_size"] + 40.0
-    loop = {
+    profile = {
         "start": [-half_width, clip_z],
         "segments": [
             {"kind": "line", "end": [half_width, clip_z]},
@@ -215,17 +208,32 @@ def _clip_edge_to_top_t(body, *, p):
             {"kind": "line", "end": [-half_width, clip_z]},
         ],
     }
-    cutter = _profile_solid(
+    cutter = _extrude_profiles(
         name="Edge outside-stem T clip",
-        loops=[loop],
+        profiles=[profile],
         y=-p["mid_datum"] - p["mid_base"] - 1.0,
         distance=p["mid_base"] + p["mid_guide"] + 2.0,
     )
     return body - cutter
 
 
-def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
-    """Build the configured Edge body before optional tube-interface features."""
+def _build_edge_coupler(*, p, reference_ticks=False, reference_holes=False):
+    """Build the Edge coupler in physical construction order.
+
+    1. Extrude the base profile.
+    2. Extrude the guide stock from the same outline.
+    3. Add support around the two locator/bushing positions.
+    4. Remove the outside stem to obtain the Edge T shape.
+    5. Drill the two mounting-hole stacks.
+    6. Add optional reference marks/holes.
+    7. Shape the guide relief/end rounds and open bushing clearances.
+    8. Add the locator bosses and pins.
+    9. Add the tapered seam guide.
+
+    Unlike Center, the source does not provide separate Edge guide islands.
+    Edge starts from the same outline for base and guide stock; later relief
+    cuts turn that stock into the final guide geometry.
+    """
     datum = p["mid_datum"]
     base_depth = p["mid_base"]
     guide_depth = p["mid_guide"]
@@ -234,39 +242,48 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     support_r = p["mid_bushing_r"] + p["mid_bushing_gap"] + p["mid_wall"]
     screw_xs = (-p["mid_screw_x"], p["mid_screw_x"])
 
-    # Build the retained Edge outline in both base and guide depth, then add
-    # the two circular supports around the panel-bushing positions.
+    # 1. Base profile -> base extrusion.
+    # 2. The same profile -> guide stock extrusion.
+    # 3. Reinforce the two locator/bushing positions.
     profiles = _source_profile("edge", "base", p)
-    body = _profile_solid(
+    body = _extrude_profiles(
         name="edge base profile",
-        loops=profiles,
+        profiles=profiles,
         y=-datum,
         distance=-base_depth,
     )
-    guide = _profile_solid(
+    guide = _extrude_profiles(
         name="edge guide stock",
-        loops=profiles,
+        profiles=profiles,
         y=-datum,
         distance=guide_depth,
     )
     body = body + guide
     for x in screw_xs:
-        body = body + _axis_y_cylinder(
-            diameter=2.0 * support_r,
-            length=base_depth,
-            x=x,
-            y=-datum - base_depth / 2.0,
-            z=support_z,
+        body = body + Cylinder(
+            d=2.0 * support_r,
+            h=base_depth,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum - base_depth / 2.0,
+            support_z,
+            anchor=Anchor.CENTER,
         )
-        body = body + _axis_y_cylinder(
-            diameter=2.0 * support_r,
-            length=guide_depth,
-            x=x,
-            y=-datum + guide_depth / 2.0,
-            z=support_z,
+        body = body + Cylinder(
+            d=2.0 * support_r,
+            h=guide_depth,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum + guide_depth / 2.0,
+            support_z,
+            anchor=Anchor.CENTER,
         )
 
-    # Remove the outside (+Z) stem from the retained rounded cross:
+    # 4. Remove the outside (+Z) stem from the rounded cross:
     #
     #          source                 retained Edge
     #             |                     xxxxx
@@ -277,7 +294,7 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     # topological "keep the inward T" operation, not a dimensioned trim.
     body = _clip_edge_to_top_t(body, p=p)
 
-    # Drill both symmetric mounting positions. Each X position gets the same
+    # 5. Drill both symmetric mounting-hole stacks. Each X position gets the same
     # coaxial Y stack:
     #
     #   rear (-Y)                              panel datum
@@ -288,29 +305,41 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     #
     # Exact diameters/depths remain parameter-owned.
     for x in screw_xs:
-        body = body - _axis_y_cylinder(
-            diameter=p["mid_screw_d"],
-            length=base_depth + 0.2,
-            x=x,
-            y=-datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
-            z=mount_z,
+        body = body - Cylinder(
+            d=p["mid_screw_d"],
+            h=base_depth + 0.2,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
+            mount_z,
+            anchor=Anchor.CENTER,
         )
-        body = body - _axis_y_cylinder(
-            diameter=p["mid_screw_d"] + 0.8,
-            length=0.2,
-            x=x,
-            y=-datum - base_depth + 0.1,
-            z=mount_z,
+        body = body - Cylinder(
+            d=p["mid_screw_d"] + 0.8,
+            h=0.2,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum - base_depth + 0.1,
+            mount_z,
+            anchor=Anchor.CENTER,
         )
-        body = body - _axis_y_cylinder(
-            diameter=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
-            length=p["mid_tube_depth"],
-            x=x,
-            y=-datum - p["mid_tube_depth"] / 2.0,
-            z=mount_z,
+        body = body - Cylinder(
+            d=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
+            h=p["mid_tube_depth"],
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum - p["mid_tube_depth"] / 2.0,
+            mount_z,
+            anchor=Anchor.CENTER,
         )
 
-    # Reference marks/holes are optional inspection aids on the rear base face.
+    # 6. Optional reference marks/holes on the rear base face.
     body = _apply_reference_pattern(
         body,
         p=p,
@@ -319,7 +348,7 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
         reference_holes=reference_holes,
     )
 
-    # Shape the rail-side guide before opening the two bushing clearances.
+    # 7. Shape the guide: tapered relief, rounded ends, then bushing clearances.
     body = _cut_tapered_rail_relief(
         body,
         p=p,
@@ -327,15 +356,19 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     )
     body = _cut_edge_guide_end_rounding(body, p=p)
     for x in screw_xs:
-        body = body - _axis_y_cylinder(
-            diameter=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
-            length=guide_depth + 0.1,
-            x=x,
-            y=-datum + guide_depth / 2.0,
-            z=support_z,
+        body = body - Cylinder(
+            d=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
+            h=guide_depth + 0.1,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum + guide_depth / 2.0,
+            support_z,
+            anchor=Anchor.CENTER,
         )
 
-    # Add the paired locator stacks on the panel side:
+    # 8. Add the paired locator boss + pin stacks on the panel side:
     #
     #      x=-screw_x                         x=+screw_x
     #          |                                  |
@@ -343,22 +376,30 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     #
     # Both use support_z, matching the guide-clearance axes above.
     for x in screw_xs:
-        body = body + _axis_y_cylinder(
-            diameter=2.0 * p["mid_pad_r"],
-            length=p["mid_pad_h"],
-            x=x,
-            y=-datum + p["mid_pad_h"] / 2.0,
-            z=support_z,
+        body = body + Cylinder(
+            d=2.0 * p["mid_pad_r"],
+            h=p["mid_pad_h"],
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum + p["mid_pad_h"] / 2.0,
+            support_z,
+            anchor=Anchor.CENTER,
         )
-        body = body + _axis_y_cylinder(
-            diameter=2.0 * p["mid_pin_r"],
-            length=p["mid_pin_h"],
-            x=x,
-            y=-datum + p["mid_pad_h"] + p["mid_pin_h"] / 2.0,
-            z=support_z,
+        body = body + Cylinder(
+            d=2.0 * p["mid_pin_r"],
+            h=p["mid_pin_h"],
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            x,
+            -datum + p["mid_pad_h"] + p["mid_pin_h"] / 2.0,
+            support_z,
+            anchor=Anchor.CENTER,
         )
 
-    # The shallow seam key is the final shared Edge body feature.
+    # 9. Add the shallow tapered seam guide.
     return _join_tapered_seam_guide(
         body,
         p=p,
@@ -380,7 +421,7 @@ class Hub75FrameCouplerEdge:
 
     def build(self):
         p = _parameters(self)
-        body = _build_edge_body(
+        body = _build_edge_coupler(
             p=p,
             reference_ticks=self.reference_ticks,
             reference_holes=self.reference_holes,
@@ -390,57 +431,74 @@ class Hub75FrameCouplerEdge:
 
 
 
-def _cut_edge_tube_foot_clearance(body):
-    """Feature #189 shared by both Edge tube-interface families."""
-    foot_clearance = _xy_profile_solid(
+def _cut_edge_clamp_foot_clearances(body):
+    """Cut the two rectangular clamp-foot insertion clearances.
+
+    XY sketch, schematic:
+
+                         +Y
+                          ^
+              +------+    |    +------+
+              |      |    |    |      |
+              +------+    |    +------+
+                 -20      0       +20      -> +X
+
+    Both rectangles live in one Sketch at CLAMP_FOOT_CLEARANCE_Z and are
+    extruded together through CLAMP_FOOT_CLEARANCE_DEPTH.
+    """
+    half = CLAMP_FOOT_CLEARANCE_WIDTH / 2.0
+    with Sketch(
         name="Vrijloop voor naar binnen geplaatste klemmen",
-        loops=[
-            _rectangle_xy(
-                center_x=center_x,
-                width=CLAMP_FOOT_CLEARANCE_WIDTH,
-                y_rear=CLAMP_FOOT_CLEARANCE_Y_REAR,
-                y_front=EDGE_CLAMP_FOOT_CLEARANCE_Y_FRONT,
-            )
-            for center_x in EDGE_RAIL_CENTERS
-        ],
-        z=CLAMP_FOOT_CLEARANCE_Z,
-        distance=CLAMP_FOOT_CLEARANCE_DEPTH,
-    )
-    return body - foot_clearance
+        plane="XY",
+        offset=CLAMP_FOOT_CLEARANCE_Z,
+    ) as sketch:
+        for center_x in EDGE_RAIL_CENTERS:
+            p0 = (center_x - half, CLAMP_FOOT_CLEARANCE_Y_REAR)
+            contour = sketch.profile(start=p0)
+            contour.line_to((center_x + half, CLAMP_FOOT_CLEARANCE_Y_REAR))
+            contour.line_to((center_x + half, EDGE_CLAMP_FOOT_CLEARANCE_Y_FRONT))
+            contour.line_to((center_x - half, EDGE_CLAMP_FOOT_CLEARANCE_Y_FRONT))
+            contour.line_to(p0)
+            contour.close()
+    return body - sketch.extrude(CLAMP_FOOT_CLEARANCE_DEPTH)
 
 
-def _cut_edge_tube_bow_clearance(body):
-    """Feature #195 shared by both Edge tube-interface families."""
-    bow_clearance = _xy_profile_solid(
+def _cut_edge_clamp_bow_clearances(body):
+    """Cut the shallow paired clearances for the inside clamp bows.
+
+    The layout matches the foot-clearance pair above, but this Sketch sits
+    higher in Z and spans the much shallower bow-clearance depth.
+    """
+    half = CLAMP_BOW_CLEARANCE_WIDTH / 2.0
+    with Sketch(
         name="Vrijloop voor klemboog aan de binnenzijde",
-        loops=[
-            _rectangle_xy(
-                center_x=center_x,
-                width=CLAMP_BOW_CLEARANCE_WIDTH,
-                y_rear=CLAMP_BOW_CLEARANCE_Y_REAR,
-                y_front=CLAMP_BOW_CLEARANCE_Y_FRONT,
-            )
-            for center_x in EDGE_RAIL_CENTERS
-        ],
-        z=CLAMP_BOW_CLEARANCE_Z,
-        distance=CLAMP_BOW_CLEARANCE_DEPTH,
-    )
-    return body - bow_clearance
+        plane="XY",
+        offset=CLAMP_BOW_CLEARANCE_Z,
+    ) as sketch:
+        for center_x in EDGE_RAIL_CENTERS:
+            p0 = (center_x - half, CLAMP_BOW_CLEARANCE_Y_REAR)
+            contour = sketch.profile(start=p0)
+            contour.line_to((center_x + half, CLAMP_BOW_CLEARANCE_Y_REAR))
+            contour.line_to((center_x + half, CLAMP_BOW_CLEARANCE_Y_FRONT))
+            contour.line_to((center_x - half, CLAMP_BOW_CLEARANCE_Y_FRONT))
+            contour.line_to(p0)
+            contour.close()
+    return body - sketch.extrude(CLAMP_BOW_CLEARANCE_DEPTH)
 
 
 def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
     """Final active Edge rear support/base/reference chain #226-230."""
-    rear_support = _multi_profile_solid(
+    rear_support = _extrude_profiles_together(
         name="Symmetrische bulten met R5-overgangen",
-        loops=TUBE_EDGE_REAR_SUPPORT_PROFILES,
+        profiles=TUBE_EDGE_REAR_SUPPORT_PROFILES,
         y=-17.5,
         distance=2.45,
     )
     body = body + rear_support
 
-    base_plate = _multi_profile_solid(
+    base_plate = _extrude_profiles_together(
         name="Doorgetrokken basisplaat rondom de twee klemmen",
-        loops=TUBE_EDGE_BASE_PLATE_PROFILES,
+        profiles=TUBE_EDGE_BASE_PLATE_PROFILES,
         y=-15.15,
         distance=3.9,
     )
@@ -451,9 +509,9 @@ def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
             _source_profile("edge", "marks", p)[index]
             for index in TUBE_EDGE_REAR_REFERENCE_MARK_INDICES
         ]
-        reference_cut = _multi_profile_solid(
+        reference_cut = _extrude_profiles_together(
             name="Referentiepatroon op symmetrische rug",
-            loops=rear_marks,
+            profiles=rear_marks,
             y=-(p["mid_datum"] + p["mid_base"] + 0.05),
             distance=cadmath.min(p["ref_mark_depth"], p["mid_base"] - 0.2) + 0.05,
         )
@@ -462,25 +520,15 @@ def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
 
 
 
-def _add_edge_tube_interface(body, *, p, reference_ticks=False):
+def _add_edge_rail_interface(body, *, p, reference_ticks=False):
     """Existing active rail interface #189/#191/#195/#198 plus #226-230."""
-    body = _cut_edge_tube_foot_clearance(body)
+    body = _cut_edge_clamp_foot_clearances(body)
 
-    rails = _xy_profile_solid(
-        name="Z-schuifrails op 40 mm hartafstand",
-        loops=[_rail_xy(center_x) for center_x in EDGE_RAIL_CENTERS],
-        z=RAIL_PLANE_Z,
-        distance=RAIL_HEIGHT,
-    )
-    body = body + rails
+    body = _add_rail(body, *EDGE_RAIL_CENTERS)
 
-    body = _cut_edge_tube_bow_clearance(body)
+    body = _cut_edge_clamp_bow_clearances(body)
 
-    body = body.chamfer(
-        RAIL_ENTRY_CHAMFER,
-        distance2=RAIL_ENTRY_CHAMFER_SECONDARY,
-        edges=_rail_entry_edges(*EDGE_RAIL_CENTERS),
-    )
+    body = _chamfer_rail_entries(body, *EDGE_RAIL_CENTERS)
     return _add_edge_tube_rear_support(
         body,
         p=p,
@@ -488,10 +536,10 @@ def _add_edge_tube_interface(body, *, p, reference_ticks=False):
     )
 
 
-def _add_edge_tube_receiver_interface(body, *, p, reference_ticks=False):
+def _add_edge_receiver_interface(body, *, p, reference_ticks=False):
     """Alternate source interface with female receivers instead of rails."""
-    body = _cut_edge_tube_foot_clearance(body)
-    body = _cut_edge_tube_bow_clearance(body)
+    body = _cut_edge_clamp_foot_clearances(body)
+    body = _cut_edge_clamp_bow_clearances(body)
     body = _add_edge_tube_rear_support(
         body,
         p=p,
@@ -514,13 +562,13 @@ class Hub75FrameCouplerEdgeTube:
 
     def build(self):
         p = _parameters(self)
-        body = _build_edge_body(
+        body = _build_edge_coupler(
             p=p,
             reference_ticks=self.reference_ticks,
             reference_holes=self.reference_holes,
         )
         body = _cut_panel_pin_pass_through(body, p)
-        return _add_edge_tube_interface(
+        return _add_edge_rail_interface(
             body,
             p=p,
             reference_ticks=self.reference_ticks,
@@ -543,13 +591,13 @@ class Hub75FrameCouplerEdgeTubeReceiver:
 
     def build(self):
         p = _parameters(self)
-        body = _build_edge_body(
+        body = _build_edge_coupler(
             p=p,
             reference_ticks=self.reference_ticks,
             reference_holes=self.reference_holes,
         )
         body = _cut_panel_pin_pass_through(body, p)
-        return _add_edge_tube_receiver_interface(
+        return _add_edge_receiver_interface(
             body,
             p=p,
             reference_ticks=self.reference_ticks,

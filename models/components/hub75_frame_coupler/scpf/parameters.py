@@ -1,4 +1,8 @@
-"""Shared parameter/source configuration for HUB75 frame couplers."""
+"""Shared parameter values and retained-source configuration for HUB75 couplers.
+
+This module owns reusable values and source-feature mappings. It deliberately
+contains no CAD construction logic.
+"""
 
 from models.components.hub75_frame_coupler.scpf.parametric_source import (
     source_circle_centers,
@@ -7,6 +11,65 @@ from models.components.hub75_frame_coupler.scpf.parametric_source import (
 )
 
 SOURCE_RED = "#B80D0A"
+
+# Final active tube-interface geometry from the retained SolidCraft assembly.
+#
+# The source authors these features on the top Edge/Corner occurrences at
+# world Z=320. This owner is normalized around that datum, so the authored
+# sketch offsets 321.8 / 322 / 323.55 become local Z=1.8 / 2 / 3.55.
+TUBE_AXIS_Y = -6.0
+TUBE_AXIS_Z = 10.0
+TUBE_CLEARANCE_DIAMETER = 10.5
+TUBE_CLEARANCE_LENGTH = 364.0
+
+EDGE_RAIL_CENTERS = (-20.0, 20.0)
+CORNER_LEFT_RAIL_CENTER = 7.0
+CORNER_RIGHT_RAIL_CENTER = -7.0
+
+RAIL_REAR_Y = -16.0
+RAIL_NECK_Y = -14.75
+RAIL_FLANK_Y = -13.75
+RAIL_FRONT_Y = -13.35
+RAIL_HALF_TOP = 2.45
+RAIL_HALF_FLANK = 3.3
+
+RAIL_PLANE_Z = 2.0
+RAIL_HEIGHT = 14.75
+RAIL_ENTRY_CHAMFER = 0.18
+RAIL_ENTRY_CHAMFER_SECONDARY = 0.65
+
+CLAMP_FOOT_CLEARANCE_Z = 1.8
+CLAMP_FOOT_CLEARANCE_DEPTH = 3.0
+CLAMP_FOOT_CLEARANCE_WIDTH = 12.5
+CLAMP_FOOT_CLEARANCE_Y_REAR = -15.05
+EDGE_CLAMP_FOOT_CLEARANCE_Y_FRONT = -11.4
+CORNER_CLAMP_FOOT_CLEARANCE_Y_FRONT = -8.4
+
+CLAMP_BOW_CLEARANCE_Z = 3.55
+CLAMP_BOW_CLEARANCE_DEPTH = 0.45
+CLAMP_BOW_CLEARANCE_WIDTH = 12.4
+CLAMP_BOW_CLEARANCE_Y_REAR = -9.1
+CLAMP_BOW_CLEARANCE_Y_FRONT = -8.4
+
+# Alternate female receiver interface from the newly supplied total-model source.
+DOVE_FIT = 0.2
+RECEIVER_SUPPORT_Z = 1.2
+RECEIVER_SUPPORT_HEIGHT = 15.55
+RECEIVER_SUPPORT_WIDTH = 16.0
+RECEIVER_SUPPORT_Y_REAR = TUBE_AXIS_Y - 11.0
+RECEIVER_SUPPORT_Y_FRONT = TUBE_AXIS_Y - 6.95
+
+RECEIVER_GROOVE_Z = 1.8
+RECEIVER_GROOVE_DEPTH = 18.7
+RECEIVER_HEAD_HALF = 6.0 + DOVE_FIT
+RECEIVER_NECK_HALF = 5.4 + DOVE_FIT
+RECEIVER_REAR_Y = TUBE_AXIS_Y - 9.1
+RECEIVER_REAR_LAND_Y = TUBE_AXIS_Y - 8.05
+RECEIVER_FLANK_REAR_Y = TUBE_AXIS_Y - 7.45
+RECEIVER_FLANK_FRONT_Y = TUBE_AXIS_Y - 7.05
+RECEIVER_FRONT_LAND_Y = TUBE_AXIS_Y - 6.45
+RECEIVER_FRONT_Y = TUBE_AXIS_Y + 6.0
+
 
 _SOURCE_FEATURES = {
     "center": {

@@ -179,7 +179,12 @@ def _edge_guide_end_profiles(p):
 
 
 def _cut_edge_guide_end_rounding(body, *, p):
-    """Apply native Edge guide-end rounding cut from features 137–138."""
+    """Apply the three retained left/right guide-end mirror pairs.
+
+    These six cutters are mirror geometry, not an ordinary rectangular pattern.
+    Forge #678 tracks standalone connected-profile Sketch mirror support; until
+    that is available the retained source pairs stay explicit.
+    """
     for index, profile in enumerate(_edge_guide_end_profiles(p), start=1):
         cut = _extrude_profiles(
             name=f"Edge guide-end rounding {index}",
@@ -240,11 +245,13 @@ def _build_edge_coupler(*, p, reference_ticks=False, reference_holes=False):
     mount_z = -p["edge_screw_in"]
     support_z = mount_z - p["mid_bushing_z"]
     support_r = p["mid_bushing_r"] + p["mid_bushing_gap"] + p["mid_wall"]
-    screw_xs = (-p["mid_screw_x"], p["mid_screw_x"])
+    left_screw_x = -p["mid_screw_x"]
+    pair_spacing = 2.0 * p["mid_screw_x"]
 
     # 1. Base profile -> base extrusion.
     # 2. The same profile -> guide stock extrusion.
-    # 3. Reinforce the two locator/bushing positions.
+    # 3. Reinforce the two locator/bushing positions with one source stack
+    #    patterned to the symmetric X position.
     profiles = _source_profile("edge", "base", p)
     body = _extrude_profiles(
         name="edge base profile",
@@ -259,30 +266,38 @@ def _build_edge_coupler(*, p, reference_ticks=False, reference_holes=False):
         distance=guide_depth,
     )
     body = body + guide
-    for x in screw_xs:
-        body = body + Cylinder(
-            d=2.0 * support_r,
-            h=base_depth,
-            axis=Axis.Y,
-            anchor=Anchor.CENTER,
-        ).at(
-            x,
-            -datum - base_depth / 2.0,
-            support_z,
-            anchor=Anchor.CENTER,
-        )
-        body = body + Cylinder(
-            d=2.0 * support_r,
-            h=guide_depth,
-            axis=Axis.Y,
-            anchor=Anchor.CENTER,
-        ).at(
-            x,
-            -datum + guide_depth / 2.0,
-            support_z,
-            anchor=Anchor.CENTER,
-        )
 
+    support_base = Cylinder(
+        d=2.0 * support_r,
+        h=base_depth,
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        left_screw_x,
+        -datum - base_depth / 2.0,
+        support_z,
+        anchor=Anchor.CENTER,
+    )
+    body = body + support_base
+
+    support_guide = Cylinder(
+        d=2.0 * support_r,
+        h=guide_depth,
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        left_screw_x,
+        -datum + guide_depth / 2.0,
+        support_z,
+        anchor=Anchor.CENTER,
+    )
+    body = body + support_guide
+    body = body.rectangular_pattern(
+        (support_base, support_guide),
+        count=2,
+        spacing=pair_spacing,
+        direction=Axis.X,
+    )
     # 4. Remove the outside (+Z) stem from the rounded cross:
     #
     #          source                 retained Edge
@@ -304,40 +319,48 @@ def _build_edge_coupler(*, p, reference_ticks=False, reference_holes=False):
     #     [---------- tube clearance -------------]
     #
     # Exact diameters/depths remain parameter-owned.
-    for x in screw_xs:
-        body = body - Cylinder(
-            d=p["mid_screw_d"],
-            h=base_depth + 0.2,
-            axis=Axis.Y,
-            anchor=Anchor.CENTER,
-        ).at(
-            x,
-            -datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
-            mount_z,
-            anchor=Anchor.CENTER,
-        )
-        body = body - Cylinder(
-            d=p["mid_screw_d"] + 0.8,
-            h=0.2,
-            axis=Axis.Y,
-            anchor=Anchor.CENTER,
-        ).at(
-            x,
-            -datum - base_depth + 0.1,
-            mount_z,
-            anchor=Anchor.CENTER,
-        )
-        body = body - Cylinder(
-            d=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
-            h=p["mid_tube_depth"],
-            axis=Axis.Y,
-            anchor=Anchor.CENTER,
-        ).at(
-            x,
-            -datum - p["mid_tube_depth"] / 2.0,
-            mount_z,
-            anchor=Anchor.CENTER,
-        )
+    screw_bore = Cylinder(
+        d=p["mid_screw_d"],
+        h=base_depth + 0.2,
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        left_screw_x,
+        -datum - base_depth / 2.0,
+        mount_z,
+        anchor=Anchor.CENTER,
+    )
+    rear_relief = Cylinder(
+        d=p["mid_screw_d"] + 0.8,
+        h=0.2,
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        left_screw_x,
+        -datum - base_depth + 0.1,
+        mount_z,
+        anchor=Anchor.CENTER,
+    )
+    tube_clearance = Cylinder(
+        d=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
+        h=p["mid_tube_depth"],
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        left_screw_x,
+        -datum - p["mid_tube_depth"] / 2.0,
+        mount_z,
+        anchor=Anchor.CENTER,
+    )
+    body = body - screw_bore
+    body = body - rear_relief
+    body = body - tube_clearance
+    body = body.rectangular_pattern(
+        (screw_bore, rear_relief, tube_clearance),
+        count=2,
+        spacing=pair_spacing,
+        direction=Axis.X,
+    )
 
     # 6. Optional reference marks/holes on the rear base face.
     body = _apply_reference_pattern(
@@ -355,18 +378,24 @@ def _build_edge_coupler(*, p, reference_ticks=False, reference_holes=False):
         profile_key="edge",
     )
     body = _cut_edge_guide_end_rounding(body, p=p)
-    for x in screw_xs:
-        body = body - Cylinder(
-            d=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
-            h=guide_depth + 0.1,
-            axis=Axis.Y,
-            anchor=Anchor.CENTER,
-        ).at(
-            x,
-            -datum + guide_depth / 2.0,
-            support_z,
-            anchor=Anchor.CENTER,
-        )
+    bushing_clearance = Cylinder(
+        d=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
+        h=guide_depth + 0.1,
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        left_screw_x,
+        -datum + guide_depth / 2.0,
+        support_z,
+        anchor=Anchor.CENTER,
+    )
+    body = body - bushing_clearance
+    body = body.rectangular_pattern(
+        bushing_clearance,
+        count=2,
+        spacing=pair_spacing,
+        direction=Axis.X,
+    )
 
     # 8. Add the paired locator boss + pin stacks on the panel side:
     #
@@ -375,29 +404,37 @@ def _build_edge_coupler(*, p, reference_ticks=False, reference_holes=False):
     #      [pad]-[pin]                        [pad]-[pin]    -> +Y
     #
     # Both use support_z, matching the guide-clearance axes above.
-    for x in screw_xs:
-        body = body + Cylinder(
-            d=2.0 * p["mid_pad_r"],
-            h=p["mid_pad_h"],
-            axis=Axis.Y,
-            anchor=Anchor.CENTER,
-        ).at(
-            x,
-            -datum + p["mid_pad_h"] / 2.0,
-            support_z,
-            anchor=Anchor.CENTER,
-        )
-        body = body + Cylinder(
-            d=2.0 * p["mid_pin_r"],
-            h=p["mid_pin_h"],
-            axis=Axis.Y,
-            anchor=Anchor.CENTER,
-        ).at(
-            x,
-            -datum + p["mid_pad_h"] + p["mid_pin_h"] / 2.0,
-            support_z,
-            anchor=Anchor.CENTER,
-        )
+    locator_pad = Cylinder(
+        d=2.0 * p["mid_pad_r"],
+        h=p["mid_pad_h"],
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        left_screw_x,
+        -datum + p["mid_pad_h"] / 2.0,
+        support_z,
+        anchor=Anchor.CENTER,
+    )
+    body = body + locator_pad
+
+    locator_pin = Cylinder(
+        d=2.0 * p["mid_pin_r"],
+        h=p["mid_pin_h"],
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        left_screw_x,
+        -datum + p["mid_pad_h"] + p["mid_pin_h"] / 2.0,
+        support_z,
+        anchor=Anchor.CENTER,
+    )
+    body = body + locator_pin
+    body = body.rectangular_pattern(
+        (locator_pad, locator_pin),
+        count=2,
+        spacing=pair_spacing,
+        direction=Axis.X,
+    )
 
     # 9. Add the shallow tapered seam guide.
     return _join_tapered_seam_guide(
@@ -443,8 +480,9 @@ def _cut_edge_clamp_foot_clearances(body):
               +------+    |    +------+
                  -20      0       +20      -> +X
 
-    Both rectangles live in one Sketch at CLAMP_FOOT_CLEARANCE_Z and are
-    extruded together through CLAMP_FOOT_CLEARANCE_DEPTH.
+    This is a true fixed two-instance CAD pattern. Forge #698 tracks stable
+    pattern-source identity for standalone Sketch extrusions; until then both
+    profiles stay explicit in one extrusion.
     """
     half = CLAMP_FOOT_CLEARANCE_WIDTH / 2.0
     with Sketch(
@@ -467,7 +505,8 @@ def _cut_edge_clamp_bow_clearances(body):
     """Cut the shallow paired clearances for the inside clamp bows.
 
     The layout matches the foot-clearance pair above, but this Sketch sits
-    higher in Z and spans the much shallower bow-clearance depth.
+    higher in Z and spans the much shallower bow-clearance depth. It is also a
+    true fixed CAD pattern and remains expanded only because of Forge #698.
     """
     half = CLAMP_BOW_CLEARANCE_WIDTH / 2.0
     with Sketch(
@@ -505,6 +544,9 @@ def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
     body = body + base_plate
 
     if reference_ticks:
+        # These two retained loops are part of the same reference-mark pattern.
+        # Keep the source-owned expansion until derived pattern counts are
+        # supported by Forge #694.
         rear_marks = [
             _source_profile("edge", "marks", p)[index]
             for index in TUBE_EDGE_REAR_REFERENCE_MARK_INDICES

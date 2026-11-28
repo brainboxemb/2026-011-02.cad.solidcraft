@@ -302,7 +302,12 @@ def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
 
 
 def _cut_reference_ticks(body, *, p, profile_key):
-    """Cut the optional native reference tick/stripe pattern."""
+    """Cut the optional reference ticks pending native count expressions.
+
+    This is a true CAD pattern, but its active count is derived from mid_size.
+    Forge #694 tracks native pattern counts from dimensionless Expressions.
+    Until that is available, retain the source-owned profile expansion here.
+    """
     # Start 0.05 mm behind the rear base face so the cutter overlaps it.
     y_rear = -p["mid_datum"] - p["mid_base"] - 0.05
     for index, profile in enumerate(_source_profile(profile_key, "marks", p), start=1):
@@ -317,7 +322,12 @@ def _cut_reference_ticks(body, *, p, profile_key):
 
 
 def _cut_reference_holes(body, *, p, profile_key):
-    """Cut the optional blind tapered reference-hole pattern."""
+    """Cut the optional reference-hole pattern pending Forge #694.
+
+    The repeated hole stack is pattern geometry, but its active count follows
+    the configured mid_size. Keep the retained source positions until Forge can
+    express that derived count without duplicating a model parameter.
+    """
     # Start 0.05 mm behind the rear base face so the cutter overlaps it.
     y_rear = -p["mid_datum"] - p["mid_base"] - 0.05
     straight = p["ref_straight_h"] + 0.05
@@ -460,6 +470,11 @@ def _draw_xy_polygon(sketch, points):
 def _extrude_xy_polygons(*, name, polygons, z, distance):
     r"""Extrude one or more disconnected XY profiles together in one Sketch.
 
+    For Edge's repeated tube-interface features this is a temporary lowering
+    fallback: Forge #698 tracks native patterning of standalone Sketch
+    extrusion features. Do not treat the Python profile expansion as the
+    intended CAD pattern model.
+
     This is the common lowering step used by the shared tube rail/receiver
     concepts. Each item in `polygons` is one closed XY polygon. All polygons are
     authored in the *same* Sketch at local Z=`z`, then one extrusion creates
@@ -575,7 +590,9 @@ def _add_rail(body, *centers):
                           +------------> +X
 
     The profile is extruded from `RAIL_PLANE_Z` through `RAIL_HEIGHT`.
-    Chamfering is deliberately a separate step because Edge has a clamp-bow
+    Edge's two rails are a true fixed CAD pattern, but Forge #698 currently
+    cannot use this standalone Sketch extrusion as a native feature-pattern
+    source. Chamfering is deliberately separate because Edge has a clamp-bow
     clearance operation between rail creation and the entry chamfer.
     """
     rails = _extrude_xy_polygons(
@@ -661,7 +678,9 @@ def _add_receiver_interface(body, *centers):
     extruded together. A second XY Sketch contains the matching female groove
     polygons and cuts them through those supports.
 
-    Edge passes two centers; Corner passes one. Type files should call this
+    Edge passes two centers; Corner passes one. The Edge pair is a true fixed
+    CAD pattern, but its support/groove extrusions hit the same Forge #698
+    pattern-source boundary as the male rails. Type files should call this
     function directly instead of assembling support rectangles and receiver
     polygons themselves.
     """

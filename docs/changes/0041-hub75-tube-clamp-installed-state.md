@@ -108,6 +108,15 @@ Run 46184409085 proves that:
 - re-enabling it restores the later body;
 - that feature is a normal direct configuration suppression target.
 
+The same contract is now permanent in Forge:
+
+- PR #688 merged to `dev` as
+  `a0f012a97ca24c52c0c0fcdfe769446d954db365`;
+- exact-head full PR qualification run `46185493594` is green;
+- permanent `dev` qualification/build/publication run `46185984795` is
+  green;
+- the permanent `build.yml` lane is restored to `branch: dev`.
+
 Forge also has library coverage for the same public authoring pattern using:
 
 ~~~python

@@ -21,14 +21,11 @@ from models.components.hub75_frame_coupler.scpf.features import (
     RAIL_HEIGHT,
     RAIL_PLANE_Z,
     _add_receiver_interface,
-    _cut_edge_like_base,
+    _apply_reference_pattern,
+    _axis_y_cylinder,
     _cut_panel_pin_pass_through,
     _cut_tapered_rail_relief,
-    _edge_like_stock,
-    _edge_support_z,
-    _guide_clearance,
     _join_tapered_seam_guide,
-    _locator_pad,
     _multi_profile_solid,
     _profile_solid,
     _rail_entry_edges,
@@ -139,23 +136,85 @@ def _clip_edge_to_top_t(body, *, p):
 
 def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     """Build the configured Edge body before optional tube-interface features."""
+    datum = p["mid_datum"]
+    base_depth = p["mid_base"]
+    guide_depth = p["mid_guide"]
+    mount_z = -p["edge_screw_in"]
+    support_z = mount_z - p["mid_bushing_z"]
+    support_r = p["mid_bushing_r"] + p["mid_bushing_gap"] + p["mid_wall"]
     screw_xs = (-p["mid_screw_x"], p["mid_screw_x"])
 
-    body = _edge_like_stock(
-        p=p,
-        profile_key="edge",
-        screw_xs=screw_xs,
+    # Build the retained Edge outline in both base and guide depth, then add
+    # the two circular supports around the panel-bushing positions.
+    profiles = _source_profile("edge", "base", p)
+    body = _profile_solid(
+        name="edge base profile",
+        loops=profiles,
+        y=-datum,
+        distance=-base_depth,
     )
+    guide = _profile_solid(
+        name="edge guide stock",
+        loops=profiles,
+        y=-datum,
+        distance=guide_depth,
+    )
+    body = body + guide
+    for x in screw_xs:
+        body = body + _axis_y_cylinder(
+            diameter=2.0 * support_r,
+            length=base_depth,
+            x=x,
+            y=-datum - base_depth / 2.0,
+            z=support_z,
+        )
+        body = body + _axis_y_cylinder(
+            diameter=2.0 * support_r,
+            length=guide_depth,
+            x=x,
+            y=-datum + guide_depth / 2.0,
+            z=support_z,
+        )
+
+    # Remove the outside stem so the retained rounded profile becomes the
+    # intended straight Edge T-shape.
     body = _clip_edge_to_top_t(body, p=p)
-    body = _cut_edge_like_base(
+
+    # Drill both mounting positions: screw bore, rear relief and deeper tube
+    # clearance are kept together so the mechanical intent stays visible.
+    for x in screw_xs:
+        body = body - _axis_y_cylinder(
+            diameter=p["mid_screw_d"],
+            length=base_depth + 0.2,
+            x=x,
+            y=-datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
+            z=mount_z,
+        )
+        body = body - _axis_y_cylinder(
+            diameter=p["mid_screw_d"] + 0.8,
+            length=0.2,
+            x=x,
+            y=-datum - base_depth + 0.1,
+            z=mount_z,
+        )
+        body = body - _axis_y_cylinder(
+            diameter=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
+            length=p["mid_tube_depth"],
+            x=x,
+            y=-datum - p["mid_tube_depth"] / 2.0,
+            z=mount_z,
+        )
+
+    # Reference marks/holes are optional inspection aids on the rear base face.
+    body = _apply_reference_pattern(
         body,
         p=p,
         profile_key="edge",
-        screw_xs=screw_xs,
         reference_ticks=reference_ticks,
         reference_holes=reference_holes,
     )
 
+    # Shape the rail-side guide before opening the two bushing clearances.
     body = _cut_tapered_rail_relief(
         body,
         p=p,
@@ -163,11 +222,32 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     )
     body = _cut_edge_guide_end_rounding(body, p=p)
     for x in screw_xs:
-        body = _guide_clearance(body, p=p, x=x, z=_edge_support_z(p))
+        body = body - _axis_y_cylinder(
+            diameter=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
+            length=guide_depth + 0.1,
+            x=x,
+            y=-datum + guide_depth / 2.0,
+            z=support_z,
+        )
 
+    # Add the two locator bosses and pins on the panel side.
     for x in screw_xs:
-        body = _locator_pad(body, p=p, x=x, z=_edge_support_z(p))
+        body = body + _axis_y_cylinder(
+            diameter=2.0 * p["mid_pad_r"],
+            length=p["mid_pad_h"],
+            x=x,
+            y=-datum + p["mid_pad_h"] / 2.0,
+            z=support_z,
+        )
+        body = body + _axis_y_cylinder(
+            diameter=2.0 * p["mid_pin_r"],
+            length=p["mid_pin_h"],
+            x=x,
+            y=-datum + p["mid_pad_h"] + p["mid_pin_h"] / 2.0,
+            z=support_z,
+        )
 
+    # The shallow seam key is the final shared Edge body feature.
     return _join_tapered_seam_guide(
         body,
         p=p,

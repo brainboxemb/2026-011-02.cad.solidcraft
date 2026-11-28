@@ -66,7 +66,8 @@ from models.components.hub75_frame_coupler.scpf.parameters import (
 #   _join_tapered_seam_guide()      shared tapered seam add
 #   _apply_reference_pattern()      optional source-owned marks/holes
 #   _cut_panel_pin_pass_through()   suppressible stepped pin passage
-#   _add_rail_interface()           complete male rail interface
+#   _add_rail() /
+#   _chamfer_rail_entries()         male rail creation + entry finish
 #   _add_receiver_interface()       complete female receiver interface
 #
 # Other functions in this module are implementation details used to realize
@@ -555,8 +556,8 @@ def _rail_entry_chamfer_picks(*centers):
     return picks
 
 
-def _add_rail_interface(body, *centers):
-    r"""Add one or more shared male Z-slide rails and chamfer their entries.
+def _add_rail(body, *centers):
+    r"""Add one or more shared male Z-slide rails.
 
     Each `center` is the X location of one identical XY rail profile:
 
@@ -574,11 +575,8 @@ def _add_rail_interface(body, *centers):
                           +------------> +X
 
     The profile is extruded from `RAIL_PLANE_Z` through `RAIL_HEIGHT`.
-    After joining the rail bodies, the five source-owned top entry edges per
-    rail receive the same two-distance chamfer.
-
-    Edge uses two centers; Corner uses one. Type files should call this semantic
-    operation rather than importing the polygon or chamfer-pick helpers.
+    Chamfering is deliberately a separate step because Edge has a clamp-bow
+    clearance operation between rail creation and the entry chamfer.
     """
     rails = _extrude_xy_polygons(
         name=(
@@ -590,7 +588,11 @@ def _add_rail_interface(body, *centers):
         z=RAIL_PLANE_Z,
         distance=RAIL_HEIGHT,
     )
-    body = body + rails
+    return body + rails
+
+
+def _chamfer_rail_entries(body, *centers):
+    """Chamfer the source-owned top entry edges of the requested rail(s)."""
     return body.chamfer(
         RAIL_ENTRY_CHAMFER,
         distance2=RAIL_ENTRY_CHAMFER_SECONDARY,

@@ -136,7 +136,7 @@ def _interpolate_loop(start, end, t):
 
 
 def _cut_tapered_rail_relief(body, *, p, profile_key, steps=12):
-    """Approximate the native two-section cut loft without leaving phase-1 fins.
+    r"""Approximate the native two-section cut loft without leaving phase-1 fins.
 
     The retained source supplies a rear and front XZ section. Until Forge has a
     public solid loft, the shallow taper is sampled into overlapping slices:
@@ -181,7 +181,7 @@ def _cut_tapered_rail_relief(body, *, p, profile_key, steps=12):
 
 
 def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
-    """Approximate the native seam-guide loft using exact foot/tip sections.
+    r"""Approximate the native seam-guide loft using exact foot/tip sections.
 
     Side view along the shallow +Y taper, schematic:
 
@@ -464,7 +464,7 @@ def _rectangle_xy(*, center_x, width, y_rear, y_front):
 
 
 def _rail_xy(center_x):
-    """One source Z-slide rail profile translated to its local X datum.
+    r"""One source Z-slide rail profile translated to its local X datum.
 
     XY profile, schematic. The rail is narrow at the rear/neck and flares
     toward the front; extrusion is upward in +Z.

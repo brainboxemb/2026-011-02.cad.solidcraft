@@ -411,7 +411,24 @@ RECEIVER_FRONT_Y = TUBE_AXIS_Y + 6.0
 
 
 def _xy_loop(sketch, points):
-    """Add one fixed source XY loop to a Forge Sketch."""
+    """Draw one closed polygonal XY loop in the supplied Sketch.
+
+    `points` is already in physical local XY order. The first point is both
+    the contour start and the final close target:
+
+        p0 -------- p1
+        |            |
+        |            |
+        p3 -------- p2
+
+    Drawing order is therefore:
+
+        p0 -> p1 -> p2 -> ... -> pN -> p0
+
+    This helper deliberately does no offsetting, mirroring or dimension
+    calculation. It only lowers an already-defined XY polygon into Forge
+    sketch entities.
+    """
     contour = sketch.profile(start=points[0])
     for point in points[1:]:
         contour.line_to(point)
@@ -420,7 +437,42 @@ def _xy_loop(sketch, points):
 
 
 def _xy_profile_solid(*, name, loops, z, distance):
-    """Extrude one or more disconnected active source profiles in one Sketch."""
+    r"""Extrude one or more disconnected XY profiles together in one Sketch.
+
+    This is the common lowering step used by the shared tube rail/receiver
+    concepts. Each item in `loops` is one closed XY polygon. All polygons are
+    authored in the *same* Sketch at local Z=`z`, then one extrusion creates
+    the 3D solid.
+
+    Coordinate convention:
+
+                         +Y
+                          ^
+                          |
+                 loop A   |   loop B
+                +------+  |  +------+
+                |      |  |  |      |
+                +------+  |  +------+
+                          |
+          ----------------+----------------> +X
+
+                         sketch plane
+                           Z = z
+
+                              |
+                              | extrusion distance
+                              v / ^  along sketch normal (+Z for positive)
+
+    Example with two clamp rails:
+    - `loops` contains two translated rail polygons;
+    - both are placed in one XY Sketch;
+    - `sketch.extrude(distance)` creates both disconnected solids in one
+      SolidCraft feature.
+
+    This function does not define the profile shape itself. Rail, receiver and
+    clearance geometry must be defined by the owning semantic feature before
+    calling this lowering helper.
+    """
     with Sketch(name=name, plane="XY", offset=z) as sketch:
         for points in loops:
             _xy_loop(sketch, points)

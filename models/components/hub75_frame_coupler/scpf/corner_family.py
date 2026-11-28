@@ -45,7 +45,7 @@ from models.components.hub75_frame_coupler.scpf.features import (
     _apply_reference_pattern,
     _cut_panel_pin_pass_through,
     _cut_tapered_rail_relief,
-    _extrude_retained_xz_profiles_separately,
+    _extrude_profiles,
 )
 from models.components.hub75_frame_coupler.scpf.parameters import (
     CLAMP_FOOT_CLEARANCE_WIDTH,
@@ -93,13 +93,13 @@ def _build_corner_body(
     #
     # The same sign is reused by the bore, guide clearance and locator stack.
     profiles = _source_profile(profile_key, "base", p)
-    body = _extrude_retained_xz_profiles_separately(
+    body = _extrude_profiles(
         name=f"{profile_key} base profile",
         profiles=profiles,
         y=-datum,
         distance=-base_depth,
     )
-    guide = _extrude_retained_xz_profiles_separately(
+    guide = _extrude_profiles(
         name=f"{profile_key} guide stock",
         profiles=profiles,
         y=-datum,

@@ -74,8 +74,25 @@ from models.components.hub75_frame_coupler.scpf.parameters import (
     _source_profile,
 )
 
-def _physical_xz_to_sketch_uv(point):
-    """Map one physical local XZ point into SolidCraft's XZ sketch coordinates.
+
+# Type-facing shared operations
+# -----------------------------
+# The coupler type modules should use only this small semantic set:
+#
+#   _extrude_profiles()             source profile -> 3D extrusion
+#   _cut_tapered_rail_relief()      shared tapered guide cut
+#   _join_tapered_seam_guide()      shared tapered seam add
+#   _apply_reference_pattern()      optional source-owned marks/holes
+#   _cut_panel_pin_pass_through()   suppressible stepped pin passage
+#   _add_rail_interface()           complete male rail interface
+#   _add_receiver_interface()       complete female receiver interface
+#
+# Other functions in this module are implementation details used to realize
+# those concepts. They are not a second CAD API for Center/Edge/Corner.
+
+
+def _source_xz_to_sketch_point(point):
+    """Convert one stored physical XZ point to the point used in an XZ Sketch.
 
     The retained source stores geometry as ordinary physical `(X, Z)`.
     SolidCraft's native XZ sketch plane uses `U = X` but `V = -Z`.
@@ -95,7 +112,7 @@ def _physical_xz_to_sketch_uv(point):
     return (x, -z)
 
 
-def _draw_retained_xz_profile(sketch, profile):
+def _draw_source_profile(sketch, profile):
     """Lower retained physical local coordinates through the native XZ frame.
 
     source_data.py stores the production geometry in physical local (X, Z).
@@ -103,22 +120,22 @@ def _draw_retained_xz_profile(sketch, profile):
     points are reflected exactly once at this boundary. Primitive cylinders and
     pads remain authored directly in world XYZ.
     """
-    contour = sketch.profile(start=_physical_xz_to_sketch_uv(profile["start"]))
+    contour = sketch.profile(start=_source_xz_to_sketch_point(profile["start"]))
     for segment in profile["segments"]:
-        end = _physical_xz_to_sketch_uv(segment["end"])
+        end = _source_xz_to_sketch_point(segment["end"])
         if segment["kind"] == "line":
             contour.line_to(end)
         elif segment["kind"] == "arc":
             contour.arc_center_to(
                 end,
-                center=_physical_xz_to_sketch_uv(segment["center"]),
+                center=_source_xz_to_sketch_point(segment["center"]),
                 # Reflection reverses 2D winding.
                 clockwise=not segment["clockwise"],
             )
         elif segment["kind"] == "arc_through":
             contour.arc_through_to(
                 end,
-                through=_physical_xz_to_sketch_uv(segment["through"]),
+                through=_source_xz_to_sketch_point(segment["through"]),
             )
         else:
             raise ValueError(f"unsupported source segment {segment['kind']!r}")
@@ -136,7 +153,7 @@ def _extrude_profiles(*, name, profiles, y, distance):
     for index, profile in enumerate(profiles, start=1):
         sketch_name = name if len(profiles) == 1 else f"{name} {index}"
         with Sketch(name=sketch_name, plane="XZ", offset=y) as sketch:
-            _draw_retained_xz_profile(sketch, profile)
+            _draw_source_profile(sketch, profile)
         part = sketch.extrude(distance)
         result = part if result is None else result + part
     if result is None:
@@ -167,12 +184,15 @@ def _extrude_profiles_together(*, name, profiles, y, distance):
         raise ValueError(f"{name}: source profile contains no closed profiles")
     with Sketch(name=name, plane="XZ", offset=y) as sketch:
         for profile in profiles:
-            _draw_retained_xz_profile(sketch, profile)
+            _draw_source_profile(sketch, profile)
     return sketch.extrude(distance)
 
 
-def _interpolate_retained_xz_section(start, end, t):
-    """Interpolate one retained XZ profile between matching loft end sections.
+def _taper_profile_at_fraction(start, end, t):
+    """Return the XZ profile at one fraction along a shallow taper.
+
+    This helper is used only by the shared tapered-relief and seam-guide
+    features. It is not a general model interpolation API.
 
     `start` and `end` must have the same segment sequence. For each point,
     arc center or arc-through point, `t` selects the linear position between
@@ -247,7 +267,7 @@ def _cut_tapered_rail_relief(body, *, p, profile_key, steps=12):
         # slightly toward insertion depth; using the midpoint left a hairline
         # residual fin at the final face in Edge/Corner previews.
         t = (index + 1.0) / steps
-        profile = _interpolate_retained_xz_section(starts[0], ends[0], t)
+        profile = _taper_profile_at_fraction(starts[0], ends[0], t)
         relief = _extrude_profiles(
             name=f"{profile_key} rail relief slice {index + 1}",
             profiles=[profile],
@@ -287,7 +307,7 @@ def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
         # true taper very slightly and avoids the broad-foot fins created by
         # the former straight prism.
         t = (index + 1.0) / steps
-        profile = _interpolate_retained_xz_section(starts[0], ends[0], t)
+        profile = _taper_profile_at_fraction(starts[0], ends[0], t)
         part = _extrude_profiles(
             name=f"{profile_key} seam guide slice {index + 1}",
             profiles=[profile],

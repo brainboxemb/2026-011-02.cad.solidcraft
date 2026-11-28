@@ -60,25 +60,72 @@ from models.components.hub75_frame_coupler.scpf.parameters import (
 
 
 def _center_base_profiles(p):
+    """Replace the 12 retained base arcs with stable symbolic arc centers.
+
+    The base is one closed, four-way-symmetric contour. The retained source
+    walks that contour through twelve rounded transitions. The center list below
+    follows that exact contour order.
+
+    Schematic XZ walk (not to scale):
+
+                             +Z
+                              ^
+                     11   12 | 1    2
+                        \    |    /
+                          \  |  /
+                   10 -----\ | /----- 3
+              -------------- + --------------> +X
+                    9 -----/ | \----- 4
+                          /  |  \
+                        /    |    \
+                       8   7 | 6    5
+
+    Numbers are *arc-center order*, not dimensions. Opposite sectors are the
+    same geometric pattern reflected through the origin.
+
+    Parameter-pair legend for one +X/+Z sector:
+      1: (-Ox, +oe) in the source walk before crossing +X
+      2: (+Ox, +oe)
+      3: (+inner_x, +inner_z)
+
+    The remaining entries repeat those same outer/inner relationships around
+    the other three sectors. Exact dimensions remain parameter-owned.
+    """
     inner_x = p["mid_ix"] + p["mid_wall"] + p["mid_inner_r"]
     inner_z = p["mid_iz"] + p["mid_wall"] + p["mid_inner_r"]
+
+    # Arc centers in retained contour order. Group comments mark the four
+    # sectors of the symmetric base so the sign changes are visible.
     centers = ((
-        (-p["mid_Ox"], p["mid_oe"]),
-        (p["mid_Ox"], p["mid_oe"]),
-        (inner_x, inner_z),
-        (p["mid_oe"], p["mid_Oz"]),
-        (p["mid_oe"], -p["mid_Oz"]),
-        (inner_x, -inner_z),
-        (p["mid_Ox"], -p["mid_oe"]),
-        (-p["mid_Ox"], -p["mid_oe"]),
-        (-inner_x, -inner_z),
-        (-p["mid_oe"], -p["mid_Oz"]),
-        (-p["mid_oe"], p["mid_Oz"]),
-        (-inner_x, inner_z),
+        # top sector
+        (-p["mid_Ox"], p["mid_oe"]),       #  1
+        (p["mid_Ox"], p["mid_oe"]),        #  2
+        (inner_x, inner_z),                 #  3: inner elbow, +X/+Z
+
+        # right / lower-right sector
+        (p["mid_oe"], p["mid_Oz"]),        #  4
+        (p["mid_oe"], -p["mid_Oz"]),       #  5
+        (inner_x, -inner_z),                #  6: inner elbow, +X/-Z
+
+        # bottom sector
+        (p["mid_Ox"], -p["mid_oe"]),       #  7
+        (-p["mid_Ox"], -p["mid_oe"]),      #  8
+        (-inner_x, -inner_z),               #  9: inner elbow, -X/-Z
+
+        # left / upper-left sector
+        (-p["mid_oe"], -p["mid_Oz"]),      # 10
+        (-p["mid_oe"], p["mid_Oz"]),       # 11
+        (-inner_x, inner_z),                # 12: inner elbow, -X/+Z
     ),)
+
+    # False/True is SolidCraft arc winding for the retained XZ contour.
+    # Every sector repeats the same pattern: two outer rounds followed by one
+    # inner elbow with opposite winding.
     clockwise = ((
-        True, True, False, True, True, False,
-        True, True, False, True, True, False,
+        False, False, True,
+        False, False, True,
+        False, False, True,
+        False, False, True,
     ),)
     return _replace_arc_through_with_centers(
         _source_profile("center", "base", p),
@@ -88,73 +135,105 @@ def _center_base_profiles(p):
 
 
 def _center_guide_profiles(p):
-    """Return the four retained guide loops in a fixed quadrant order.
+    """Return four guide loops with explicit quadrant and arc-center mapping.
 
-    Physical XZ quadrant map:
+    Each guide island is the same six-arc pattern reflected into one XZ
+    quadrant. The retained source currently stores all four loops separately;
+    Forge #678 may later replace that duplication with native sketch mirrors.
 
-                         +Z
-                          ^
-                          |
-                 loop 2   |   loop 4
-                          |
-              ------------+------------> +X
-                          |
-                 loop 1   |   loop 3
-                          |
+    Quadrant order used by both `centers` and `clockwise`:
 
-    The tuple order below follows that map: (-X,-Z), (-X,+Z), (+X,-Z),
-    (+X,+Z). This is also the symmetry pattern that Forge #678 may later
-    replace with one authored quadrant plus native mirrors.
+                             +Z
+                              ^
+                              |
+                     Q-+      |      Q++
+                   loop 2     |     loop 4
+                              |
+              ----------------+----------------> +X
+                              |
+                     Q--      |      Q+-
+                   loop 1     |     loop 3
+                              |
+
+    Within *every* quadrant the six arc centers are listed in retained contour
+    order A -> B -> C -> D -> E -> F:
+
+      A = (Cx,      Gz)       guide transition
+      B = (oe,      Oz)       outer round on one leg
+      C = (inner_x, inner_z)  inner elbow
+      D = (Ox,      oe)       outer round on the orthogonal leg
+      E = (Gx,      Cz)       second guide transition
+      F = (jx,      jz)       junction-side round
+
+    The tuple signs below place A..F in the required quadrant. Reflection
+    reverses 2D winding once; reflecting both X and Z reverses it twice and
+    therefore restores the original winding pattern.
     """
     inner_x = p["mid_ix"] + p["mid_wall"] + p["mid_inner_r"]
     inner_z = p["mid_iz"] + p["mid_wall"] + p["mid_inner_r"]
+
     centers = (
+        # Q-- / loop 1: lower-left
         (
-            (-p["mid_Cx"], -p["mid_Gz"]),
-            (-p["mid_oe"], -p["mid_Oz"]),
-            (-inner_x, -inner_z),
-            (-p["mid_Ox"], -p["mid_oe"]),
-            (-p["mid_Gx"], -p["mid_Cz"]),
-            (-p["mid_jx"], -p["mid_jz"]),
+            (-p["mid_Cx"], -p["mid_Gz"]),   # A
+            (-p["mid_oe"], -p["mid_Oz"]),   # B
+            (-inner_x, -inner_z),            # C
+            (-p["mid_Ox"], -p["mid_oe"]),   # D
+            (-p["mid_Gx"], -p["mid_Cz"]),   # E
+            (-p["mid_jx"], -p["mid_jz"]),   # F
         ),
+
+        # Q-+ / loop 2: upper-left
         (
-            (-p["mid_Cx"], p["mid_Gz"]),
-            (-p["mid_oe"], p["mid_Oz"]),
-            (-inner_x, inner_z),
-            (-p["mid_Ox"], p["mid_oe"]),
-            (-p["mid_Gx"], p["mid_Cz"]),
-            (-p["mid_jx"], p["mid_jz"]),
+            (-p["mid_Cx"], p["mid_Gz"]),    # A
+            (-p["mid_oe"], p["mid_Oz"]),    # B
+            (-inner_x, inner_z),             # C
+            (-p["mid_Ox"], p["mid_oe"]),    # D
+            (-p["mid_Gx"], p["mid_Cz"]),    # E
+            (-p["mid_jx"], p["mid_jz"]),    # F
         ),
+
+        # Q+- / loop 3: lower-right
         (
-            (p["mid_Cx"], -p["mid_Gz"]),
-            (p["mid_oe"], -p["mid_Oz"]),
-            (inner_x, -inner_z),
-            (p["mid_Ox"], -p["mid_oe"]),
-            (p["mid_Gx"], -p["mid_Cz"]),
-            (p["mid_jx"], -p["mid_jz"]),
+            (p["mid_Cx"], -p["mid_Gz"]),    # A
+            (p["mid_oe"], -p["mid_Oz"]),    # B
+            (inner_x, -inner_z),             # C
+            (p["mid_Ox"], -p["mid_oe"]),    # D
+            (p["mid_Gx"], -p["mid_Cz"]),    # E
+            (p["mid_jx"], -p["mid_jz"]),    # F
         ),
+
+        # Q++ / loop 4: upper-right
         (
-            (p["mid_Cx"], p["mid_Gz"]),
-            (p["mid_oe"], p["mid_Oz"]),
-            (inner_x, inner_z),
-            (p["mid_Ox"], p["mid_oe"]),
-            (p["mid_Gx"], p["mid_Cz"]),
-            (p["mid_jx"], p["mid_jz"]),
+            (p["mid_Cx"], p["mid_Gz"]),     # A
+            (p["mid_oe"], p["mid_Oz"]),     # B
+            (inner_x, inner_z),              # C
+            (p["mid_Ox"], p["mid_oe"]),     # D
+            (p["mid_Gx"], p["mid_Cz"]),     # E
+            (p["mid_jx"], p["mid_jz"]),     # F
         ),
     )
+
+    # Q-- and Q++ are related to the canonical pattern by an even number of
+    # axis reflections. Q-+ and Q+- use one reflection, so every arc winding
+    # is inverted.
+    even_reflection_winding = (
+        False, False, True, False, False, False,
+    )
+    one_reflection_winding = (
+        True, True, False, True, True, True,
+    )
     clockwise = (
-        (False, False, True, False, False, False),
-        (True, True, False, True, True, True),
-        (True, True, False, True, True, True),
-        (False, False, True, False, False, False),
+        even_reflection_winding,  # Q--
+        one_reflection_winding,   # Q-+
+        one_reflection_winding,   # Q+-
+        even_reflection_winding,  # Q++
     )
     return _replace_arc_through_with_centers(
         _source_profile("center", "guide", p),
         centers,
         clockwise,
     )
-
-
 
 
 @component(include=_CONFIGURED_PARAMETERS)

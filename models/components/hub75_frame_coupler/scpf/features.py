@@ -74,7 +74,7 @@ from models.components.hub75_frame_coupler.scpf.parameters import (
     _source_profile,
 )
 
-def _native_xz_point(point):
+def _physical_xz_to_sketch_uv(point):
     """Map one physical local XZ point into SolidCraft's XZ sketch coordinates.
 
     The retained source stores geometry as ordinary physical `(X, Z)`.
@@ -95,7 +95,7 @@ def _native_xz_point(point):
     return (x, -z)
 
 
-def _add_loop(sketch, loop):
+def _draw_retained_xz_loop(sketch, loop):
     """Lower retained physical local coordinates through the native XZ frame.
 
     source_data.py stores the production geometry in physical local (X, Z).
@@ -103,40 +103,40 @@ def _add_loop(sketch, loop):
     points are reflected exactly once at this boundary. Primitive cylinders and
     pads remain authored directly in world XYZ.
     """
-    contour = sketch.profile(start=_native_xz_point(loop["start"]))
+    contour = sketch.profile(start=_physical_xz_to_sketch_uv(loop["start"]))
     for segment in loop["segments"]:
-        end = _native_xz_point(segment["end"])
+        end = _physical_xz_to_sketch_uv(segment["end"])
         if segment["kind"] == "line":
             contour.line_to(end)
         elif segment["kind"] == "arc":
             contour.arc_center_to(
                 end,
-                center=_native_xz_point(segment["center"]),
+                center=_physical_xz_to_sketch_uv(segment["center"]),
                 # Reflection reverses 2D winding.
                 clockwise=not segment["clockwise"],
             )
         elif segment["kind"] == "arc_through":
             contour.arc_through_to(
                 end,
-                through=_native_xz_point(segment["through"]),
+                through=_physical_xz_to_sketch_uv(segment["through"]),
             )
         else:
             raise ValueError(f"unsupported source segment {segment['kind']!r}")
     contour.close()
 
 
-def _profile_solid(*, name, loops, y, distance):
+def _extrude_retained_xz_loops_separately(*, name, loops, y, distance):
     """Extrude retained source loops separately and join their solids.
 
     This preserves the accepted history shape for callers that require one
-    extrusion per retained loop. Use _multi_profile_solid when the accepted
+    extrusion per retained loop. Use _multi_extrude_retained_xz_loops_separately when the accepted
     authoring flow intentionally combines disconnected loops in one Sketch.
     """
     result = None
     for index, loop in enumerate(loops, start=1):
         sketch_name = name if len(loops) == 1 else f"{name} {index}"
         with Sketch(name=sketch_name, plane="XZ", offset=y) as sketch:
-            _add_loop(sketch, loop)
+            _draw_retained_xz_loop(sketch, loop)
         part = sketch.extrude(distance)
         result = part if result is None else result + part
     if result is None:
@@ -144,7 +144,7 @@ def _profile_solid(*, name, loops, y, distance):
     return result
 
 
-def _multi_profile_solid(*, name, loops, y, distance):
+def _multi_extrude_retained_xz_loops_separately(*, name, loops, y, distance):
     """Extrude several disconnected retained XZ loops in one Sketch feature.
 
     All loops share the same XZ sketch plane at physical Y=`y`:
@@ -160,18 +160,18 @@ def _multi_profile_solid(*, name, loops, y, distance):
                        Y = y
 
     One `sketch.extrude(distance)` then produces all disconnected regions in
-    the same SolidCraft history feature. Use `_profile_solid()` when accepted
+    the same SolidCraft history feature. Use `_extrude_retained_xz_loops_separately()` when accepted
     history requires one Sketch/extrude per retained loop.
     """
     if not loops:
         raise ValueError(f"{name}: source profile contains no closed loops")
     with Sketch(name=name, plane="XZ", offset=y) as sketch:
         for loop in loops:
-            _add_loop(sketch, loop)
+            _draw_retained_xz_loop(sketch, loop)
     return sketch.extrude(distance)
 
 
-def _interpolate_loop(start, end, t):
+def _interpolate_retained_xz_section(start, end, t):
     """Interpolate one retained XZ profile between matching loft end sections.
 
     `start` and `end` must have the same segment sequence. For each point,
@@ -247,8 +247,8 @@ def _cut_tapered_rail_relief(body, *, p, profile_key, steps=12):
         # slightly toward insertion depth; using the midpoint left a hairline
         # residual fin at the final face in Edge/Corner previews.
         t = (index + 1.0) / steps
-        loop = _interpolate_loop(starts[0], ends[0], t)
-        relief = _profile_solid(
+        loop = _interpolate_retained_xz_section(starts[0], ends[0], t)
+        relief = _extrude_retained_xz_loops_separately(
             name=f"{profile_key} rail relief slice {index + 1}",
             loops=[loop],
             y=-p["mid_datum"] + index * slice_depth,
@@ -287,8 +287,8 @@ def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
         # true taper very slightly and avoids the broad-foot fins created by
         # the former straight prism.
         t = (index + 1.0) / steps
-        loop = _interpolate_loop(starts[0], ends[0], t)
-        part = _profile_solid(
+        loop = _interpolate_retained_xz_section(starts[0], ends[0], t)
+        part = _extrude_retained_xz_loops_separately(
             name=f"{profile_key} seam guide slice {index + 1}",
             loops=[loop],
             y=-p["mid_datum"] - 0.05 + index * slice_depth,
@@ -298,34 +298,12 @@ def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
     return body
 
 
-def _reference_pattern_y_rear(p):
-    """Return the common Y plane just behind the coupler base rear face.
-
-    Y section, schematic:
-
-        rear (-Y)                         panel side (+Y)
-            <----------------------------------------->
-                 ^ marks/holes start
-                 |
-             ----|========================|----
-                 |       base depth       |
-                 + 0.05 mm overlap
-
-    The small overlap ensures the reference cutters enter the rear face rather
-    than ending exactly coplanar with it.
-    """
-    return (
-        -p["mid_datum"]
-        - p["mid_base"]
-        - 0.05
-    )
-
-
 def _cut_reference_ticks(body, *, p, profile_key):
     """Cut the optional native reference tick/stripe pattern."""
-    y_rear = _reference_pattern_y_rear(p)
+    # Start 0.05 mm behind the rear base face so the cutter overlaps it.
+    y_rear = -p["mid_datum"] - p["mid_base"] - 0.05
     for index, loop in enumerate(_source_profile(profile_key, "marks", p), start=1):
-        mark = _profile_solid(
+        mark = _extrude_retained_xz_loops_separately(
             name=f"{profile_key} reference mark {index}",
             loops=[loop],
             y=y_rear,
@@ -337,7 +315,8 @@ def _cut_reference_ticks(body, *, p, profile_key):
 
 def _cut_reference_holes(body, *, p, profile_key):
     """Cut the optional blind tapered reference-hole pattern."""
-    y_rear = _reference_pattern_y_rear(p)
+    # Start 0.05 mm behind the rear base face so the cutter overlaps it.
+    y_rear = -p["mid_datum"] - p["mid_base"] - 0.05
     straight = p["ref_straight_h"] + 0.05
     tip = p["ref_tip_h"]
     for x, z in _source_centers(profile_key, p):
@@ -449,7 +428,7 @@ def _cut_panel_pin_pass_through(body, p):
         )
     return body
 
-def _xy_loop(sketch, points):
+def _draw_xy_polygon(sketch, points):
     """Draw one closed polygonal XY loop in the supplied Sketch.
 
     `points` is already in physical local XY order. The first point is both
@@ -475,7 +454,7 @@ def _xy_loop(sketch, points):
     contour.close()
 
 
-def _xy_profile_solid(*, name, loops, z, distance):
+def _xy_extrude_retained_xz_loops_separately(*, name, loops, z, distance):
     r"""Extrude one or more disconnected XY profiles together in one Sketch.
 
     This is the common lowering step used by the shared tube rail/receiver
@@ -514,36 +493,11 @@ def _xy_profile_solid(*, name, loops, z, distance):
     """
     with Sketch(name=name, plane="XY", offset=z) as sketch:
         for points in loops:
-            _xy_loop(sketch, points)
+            _draw_xy_polygon(sketch, points)
     return sketch.extrude(distance)
 
 
-def _rectangle_xy(*, center_x, width, y_rear, y_front):
-    """Return one axis-aligned XY rectangle around a supplied X center.
-
-                         +Y
-                          ^
-             y_front  +-------+
-                      |   |   |
-                      | center_x
-              y_rear  +-------+
-                          |
-                          +------------> +X
-                     <--- width --->
-
-    This is an internal polygon recipe used by semantic rail/receiver features;
-    callers outside `features.py` should author simple rectangles directly.
-    """
-    half = width / 2.0
-    return [
-        (center_x - half, y_rear),
-        (center_x + half, y_rear),
-        (center_x + half, y_front),
-        (center_x - half, y_front),
-    ]
-
-
-def _rail_xy(center_x):
+def _rail_profile_xy(center_x):
     r"""One source Z-slide rail profile translated to its local X datum.
 
     XY profile, schematic. The rail is narrow at the rear/neck and flares
@@ -578,12 +532,12 @@ def _rail_xy(center_x):
     ]
 
 
-def _rail_entry_edges(*centers):
+def _rail_entry_chamfer_picks(*centers):
     """Derive the five source chamfer picks per rail from its authored profile."""
     picks = []
     top_z = RAIL_PLANE_Z + RAIL_HEIGHT
     for center_x in centers:
-        points = _rail_xy(center_x)
+        points = _rail_profile_xy(center_x)
         # Native source features #198/#217/#218 select the top edges created by
         # profile segments l3..l7. Midpoints are stable authoring picks.
         for index in range(2, 7):
@@ -624,13 +578,13 @@ def _add_rail_interface(body, *centers):
     Edge uses two centers; Corner uses one. Type files should call this semantic
     operation rather than importing the polygon or chamfer-pick helpers.
     """
-    rails = _xy_profile_solid(
+    rails = _xy_extrude_retained_xz_loops_separately(
         name=(
             "Z-schuifrails op 40 mm hartafstand"
             if len(centers) > 1
             else "Zwaluwstaartrail voor hoekschuifklem"
         ),
-        loops=[_rail_xy(center_x) for center_x in centers],
+        loops=[_rail_profile_xy(center_x) for center_x in centers],
         z=RAIL_PLANE_Z,
         distance=RAIL_HEIGHT,
     )
@@ -638,11 +592,11 @@ def _add_rail_interface(body, *centers):
     return body.chamfer(
         RAIL_ENTRY_CHAMFER,
         distance2=RAIL_ENTRY_CHAMFER_SECONDARY,
-        edges=_rail_entry_edges(*centers),
+        edges=_rail_entry_chamfer_picks(*centers),
     )
 
 
-def _receiver_xy(center_x):
+def _receiver_groove_profile_xy(center_x):
     """Source feature #236 receiver profile translated to one clamp center.
 
     Female receiver groove in XY, schematic:
@@ -665,7 +619,7 @@ def _receiver_xy(center_x):
                          rear (-Y)
 
     The wider head regions retain the mating clamp while the narrower neck
-    provides the dovetail capture. _add_receiver_interface() first adds the
+    provides the dovetail capture. The receiver feature first adds the
     surrounding support foot, then subtracts this groove through it.
     """
     h = RECEIVER_HEAD_HALF
@@ -707,15 +661,15 @@ def _add_receiver_interface(body, *centers):
     function directly instead of assembling support rectangles and receiver
     polygons themselves.
     """
-    support = _xy_profile_solid(
+    support = _xy_extrude_retained_xz_loops_separately(
         name="Voeten voor ontvangende zwaluwstaarten",
         loops=[
-            _rectangle_xy(
-                center_x=center_x,
-                width=RECEIVER_SUPPORT_WIDTH,
-                y_rear=RECEIVER_SUPPORT_Y_REAR,
-                y_front=RECEIVER_SUPPORT_Y_FRONT,
-            )
+            [
+                (center_x - RECEIVER_SUPPORT_WIDTH / 2.0, RECEIVER_SUPPORT_Y_REAR),
+                (center_x + RECEIVER_SUPPORT_WIDTH / 2.0, RECEIVER_SUPPORT_Y_REAR),
+                (center_x + RECEIVER_SUPPORT_WIDTH / 2.0, RECEIVER_SUPPORT_Y_FRONT),
+                (center_x - RECEIVER_SUPPORT_WIDTH / 2.0, RECEIVER_SUPPORT_Y_FRONT),
+            ]
             for center_x in centers
         ],
         z=RECEIVER_SUPPORT_Z,
@@ -723,9 +677,9 @@ def _add_receiver_interface(body, *centers):
     )
     body = body + support
 
-    grooves = _xy_profile_solid(
+    grooves = _xy_extrude_retained_xz_loops_separately(
         name="Zwaluwstaartprofielen met speling",
-        loops=[_receiver_xy(center_x) for center_x in centers],
+        loops=[_receiver_groove_profile_xy(center_x) for center_x in centers],
         z=RECEIVER_GROOVE_Z,
         distance=RECEIVER_GROOVE_DEPTH,
     )

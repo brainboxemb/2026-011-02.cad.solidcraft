@@ -426,6 +426,10 @@ class Hub75FrameCouplerCenter:
         body = base + guide
 
         # 3. Cut the circular guide clearances around the locator/bushing axes.
+        # This is a true two-instance diagonal repeat, but both X and Z come
+        # from retained source expressions. Forge v0.27 accepts only a fixed
+        # numeric pattern direction, so keep the two positions explicit rather
+        # than freeze that source relation into duplicated constants.
         for x, z in (
             (-p["mid_screw_x"], p["mid_bushing_z"]),
             (p["mid_screw_x"], -p["mid_bushing_z"]),
@@ -453,40 +457,51 @@ class Hub75FrameCouplerCenter:
         #
         # The drawing is schematic: exact depths remain parameter-owned.
         # Keeping the three cuts together makes the mechanical stack obvious.
-        for x in (-p["mid_screw_x"], p["mid_screw_x"]):
-            body = body - Cylinder(
-                d=screw_d,
-                h=base_depth + 0.2,
-                axis=Axis.Y,
-                anchor=Anchor.CENTER,
-            ).at(
-                x,
-                -datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
-                0.0,
-                anchor=Anchor.CENTER,
-            )
-            body = body - Cylinder(
-                d=screw_d + 0.8,
-                h=0.2,
-                axis=Axis.Y,
-                anchor=Anchor.CENTER,
-            ).at(
-                x,
-                -datum - base_depth + 0.1,
-                0.0,
-                anchor=Anchor.CENTER,
-            )
-            body = body - Cylinder(
-                d=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
-                h=p["mid_tube_depth"],
-                axis=Axis.Y,
-                anchor=Anchor.CENTER,
-            ).at(
-                x,
-                -datum - p["mid_tube_depth"] / 2.0,
-                0.0,
-                anchor=Anchor.CENTER,
-            )
+        left_screw_x = -p["mid_screw_x"]
+        mount_spacing = 2.0 * p["mid_screw_x"]
+
+        screw_bore = Cylinder(
+            d=screw_d,
+            h=base_depth + 0.2,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            left_screw_x,
+            -datum - base_depth / 2.0,
+            0.0,
+            anchor=Anchor.CENTER,
+        )
+        rear_relief = Cylinder(
+            d=screw_d + 0.8,
+            h=0.2,
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            left_screw_x,
+            -datum - base_depth + 0.1,
+            0.0,
+            anchor=Anchor.CENTER,
+        )
+        tube_clearance = Cylinder(
+            d=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
+            h=p["mid_tube_depth"],
+            axis=Axis.Y,
+            anchor=Anchor.CENTER,
+        ).at(
+            left_screw_x,
+            -datum - p["mid_tube_depth"] / 2.0,
+            0.0,
+            anchor=Anchor.CENTER,
+        )
+        body = body - screw_bore
+        body = body - rear_relief
+        body = body - tube_clearance
+        body = body.rectangular_pattern(
+            (screw_bore, rear_relief, tube_clearance),
+            count=2,
+            spacing=mount_spacing,
+            direction=Axis.X,
+        )
 
         # 5. Add the locator boss + pin at both diagonal guide positions:
         #
@@ -495,6 +510,8 @@ class Hub75FrameCouplerCenter:
         #       |==== pad ====|--- pin --->
         #
         # pad_h and pin_h remain the dimensional source of truth.
+        # This uses the same source-derived diagonal pair as step 3 and stays
+        # explicit for the same pattern-direction reason.
         for x, z in (
             (-p["mid_screw_x"], p["mid_bushing_z"]),
             (p["mid_screw_x"], -p["mid_bushing_z"]),

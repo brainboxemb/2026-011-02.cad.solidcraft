@@ -10,7 +10,7 @@ Coordinate conventions used by the diagrams in this module:
               +----> +X                         +----> +X
 
 Diagrams are schematic and intentionally omit dimensions. Parameter values and
-retained source profiles remain the only dimensional source of truth.
+source profiles remain the only dimensional source of truth.
 """
 
 from scpf import (
@@ -125,11 +125,11 @@ def _draw_retained_xz_profile(sketch, profile):
     contour.close()
 
 
-def _extrude_retained_xz_profiles_separately(*, name, profiles, y, distance):
-    """Extrude retained source profiles separately and join the resulting 3D bodies.
+def _extrude_profiles(*, name, profiles, y, distance):
+    """Extrude source profiles separately and join the resulting 3D bodies.
 
     This preserves the accepted history shape for callers that require one
-    extrusion per retained profile. Use _extrude_retained_xz_profiles_together when the accepted
+    extrusion per retained profile. Use _extrude_profiles_together when the accepted
     authoring flow intentionally combines disconnected profiles in one Sketch.
     """
     result = None
@@ -144,8 +144,8 @@ def _extrude_retained_xz_profiles_separately(*, name, profiles, y, distance):
     return result
 
 
-def _extrude_retained_xz_profiles_together(*, name, profiles, y, distance):
-    """Extrude several disconnected retained XZ profiles in one Sketch feature.
+def _extrude_profiles_together(*, name, profiles, y, distance):
+    """Extrude several disconnected source profiles in one Sketch feature.
 
     All profiles share the same XZ sketch plane at physical Y=`y`:
 
@@ -160,7 +160,7 @@ def _extrude_retained_xz_profiles_together(*, name, profiles, y, distance):
                        Y = y
 
     One `sketch.extrude(distance)` then produces all disconnected regions in
-    the same SolidCraft history feature. Use `_extrude_retained_xz_profiles_separately()` when accepted
+    the same SolidCraft history feature. Use `_extrude_profiles()` when accepted
     history requires one Sketch/extrude per retained profile.
     """
     if not profiles:
@@ -248,7 +248,7 @@ def _cut_tapered_rail_relief(body, *, p, profile_key, steps=12):
         # residual fin at the final face in Edge/Corner previews.
         t = (index + 1.0) / steps
         profile = _interpolate_retained_xz_section(starts[0], ends[0], t)
-        relief = _extrude_retained_xz_profiles_separately(
+        relief = _extrude_profiles(
             name=f"{profile_key} rail relief slice {index + 1}",
             profiles=[profile],
             y=-p["mid_datum"] + index * slice_depth,
@@ -288,7 +288,7 @@ def _join_tapered_seam_guide(body, *, p, profile_key, steps=16):
         # the former straight prism.
         t = (index + 1.0) / steps
         profile = _interpolate_retained_xz_section(starts[0], ends[0], t)
-        part = _extrude_retained_xz_profiles_separately(
+        part = _extrude_profiles(
             name=f"{profile_key} seam guide slice {index + 1}",
             profiles=[profile],
             y=-p["mid_datum"] - 0.05 + index * slice_depth,
@@ -303,7 +303,7 @@ def _cut_reference_ticks(body, *, p, profile_key):
     # Start 0.05 mm behind the rear base face so the cutter overlaps it.
     y_rear = -p["mid_datum"] - p["mid_base"] - 0.05
     for index, profile in enumerate(_source_profile(profile_key, "marks", p), start=1):
-        mark = _extrude_retained_xz_profiles_separately(
+        mark = _extrude_profiles(
             name=f"{profile_key} reference mark {index}",
             profiles=[profile],
             y=y_rear,

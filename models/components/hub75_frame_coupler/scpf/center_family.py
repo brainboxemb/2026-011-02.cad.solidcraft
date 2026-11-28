@@ -55,8 +55,13 @@ from models.components.hub75_frame_coupler.scpf.parameters import (
 )
 
 
-def _xz(x, z):
-    """Map physical local XZ coordinates to SolidCraft's native XZ sketch UV."""
+def _physical_xz_to_sketch_point(x, z):
+    """Convert one physical (X, Z) point to the XZ Sketch point (X, -Z).
+
+    SolidCraft's XZ sketch plane flips physical Z into sketch V. Keeping that
+    conversion in one clearly named local helper prevents every contour point
+    from hiding the same sign convention.
+    """
     return (x, -z)
 
 
@@ -71,93 +76,93 @@ def _author_center_base(sketch, p):
     inner_z = z + inner_r
 
     # Start on the upper-left arm and walk clockwise around the complete plus.
-    start = _xz(-x, half - outer_r)
+    start = _physical_xz_to_sketch_point(-x, half - outer_r)
     contour = sketch.profile(start=start)
 
     # Top arm: outer corner -> straight top -> outer corner.
     contour.arc_center_to(
-        _xz(-x + outer_r, half),
-        center=_xz(-p["mid_Ox"], p["mid_oe"]),
+        _physical_xz_to_sketch_point(-x + outer_r, half),
+        center=_physical_xz_to_sketch_point(-p["mid_Ox"], p["mid_oe"]),
         clockwise=False,
     )
-    contour.line_to(_xz(x - outer_r, half))
+    contour.line_to(_physical_xz_to_sketch_point(x - outer_r, half))
     contour.arc_center_to(
-        _xz(x, half - outer_r),
-        center=_xz(p["mid_Ox"], p["mid_oe"]),
+        _physical_xz_to_sketch_point(x, half - outer_r),
+        center=_physical_xz_to_sketch_point(p["mid_Ox"], p["mid_oe"]),
         clockwise=False,
     )
 
     # Upper-right re-entrant corner into the right arm.
-    contour.line_to(_xz(x, z + inner_r))
+    contour.line_to(_physical_xz_to_sketch_point(x, z + inner_r))
     contour.arc_center_to(
-        _xz(x + inner_r, z),
-        center=_xz(inner_x, inner_z),
+        _physical_xz_to_sketch_point(x + inner_r, z),
+        center=_physical_xz_to_sketch_point(inner_x, inner_z),
         clockwise=True,
     )
 
     # Right arm: top shoulder -> outside end -> bottom shoulder.
-    contour.line_to(_xz(half - outer_r, z))
+    contour.line_to(_physical_xz_to_sketch_point(half - outer_r, z))
     contour.arc_center_to(
-        _xz(half, z - outer_r),
-        center=_xz(p["mid_oe"], p["mid_Oz"]),
+        _physical_xz_to_sketch_point(half, z - outer_r),
+        center=_physical_xz_to_sketch_point(p["mid_oe"], p["mid_Oz"]),
         clockwise=False,
     )
-    contour.line_to(_xz(half, -z + outer_r))
+    contour.line_to(_physical_xz_to_sketch_point(half, -z + outer_r))
     contour.arc_center_to(
-        _xz(half - outer_r, -z),
-        center=_xz(p["mid_oe"], -p["mid_Oz"]),
+        _physical_xz_to_sketch_point(half - outer_r, -z),
+        center=_physical_xz_to_sketch_point(p["mid_oe"], -p["mid_Oz"]),
         clockwise=False,
     )
 
     # Lower-right re-entrant corner into the bottom arm.
-    contour.line_to(_xz(x + inner_r, -z))
+    contour.line_to(_physical_xz_to_sketch_point(x + inner_r, -z))
     contour.arc_center_to(
-        _xz(x, -z - inner_r),
-        center=_xz(inner_x, -inner_z),
+        _physical_xz_to_sketch_point(x, -z - inner_r),
+        center=_physical_xz_to_sketch_point(inner_x, -inner_z),
         clockwise=True,
     )
 
     # Bottom arm.
-    contour.line_to(_xz(x, -half + outer_r))
+    contour.line_to(_physical_xz_to_sketch_point(x, -half + outer_r))
     contour.arc_center_to(
-        _xz(x - outer_r, -half),
-        center=_xz(p["mid_Ox"], -p["mid_oe"]),
+        _physical_xz_to_sketch_point(x - outer_r, -half),
+        center=_physical_xz_to_sketch_point(p["mid_Ox"], -p["mid_oe"]),
         clockwise=False,
     )
-    contour.line_to(_xz(-x + outer_r, -half))
+    contour.line_to(_physical_xz_to_sketch_point(-x + outer_r, -half))
     contour.arc_center_to(
-        _xz(-x, -half + outer_r),
-        center=_xz(-p["mid_Ox"], -p["mid_oe"]),
+        _physical_xz_to_sketch_point(-x, -half + outer_r),
+        center=_physical_xz_to_sketch_point(-p["mid_Ox"], -p["mid_oe"]),
         clockwise=False,
     )
 
     # Lower-left re-entrant corner into the left arm.
-    contour.line_to(_xz(-x, -z - inner_r))
+    contour.line_to(_physical_xz_to_sketch_point(-x, -z - inner_r))
     contour.arc_center_to(
-        _xz(-x - inner_r, -z),
-        center=_xz(-inner_x, -inner_z),
+        _physical_xz_to_sketch_point(-x - inner_r, -z),
+        center=_physical_xz_to_sketch_point(-inner_x, -inner_z),
         clockwise=True,
     )
 
     # Left arm.
-    contour.line_to(_xz(-half + outer_r, -z))
+    contour.line_to(_physical_xz_to_sketch_point(-half + outer_r, -z))
     contour.arc_center_to(
-        _xz(-half, -z + outer_r),
-        center=_xz(-p["mid_oe"], -p["mid_Oz"]),
+        _physical_xz_to_sketch_point(-half, -z + outer_r),
+        center=_physical_xz_to_sketch_point(-p["mid_oe"], -p["mid_Oz"]),
         clockwise=False,
     )
-    contour.line_to(_xz(-half, z - outer_r))
+    contour.line_to(_physical_xz_to_sketch_point(-half, z - outer_r))
     contour.arc_center_to(
-        _xz(-half + outer_r, z),
-        center=_xz(-p["mid_oe"], p["mid_Oz"]),
+        _physical_xz_to_sketch_point(-half + outer_r, z),
+        center=_physical_xz_to_sketch_point(-p["mid_oe"], p["mid_Oz"]),
         clockwise=False,
     )
 
     # Upper-left re-entrant corner closes the walk back into the top arm.
-    contour.line_to(_xz(-x - inner_r, z))
+    contour.line_to(_physical_xz_to_sketch_point(-x - inner_r, z))
     contour.arc_center_to(
-        _xz(-x, z + inner_r),
-        center=_xz(-inner_x, inner_z),
+        _physical_xz_to_sketch_point(-x, z + inner_r),
+        center=_physical_xz_to_sketch_point(-inner_x, inner_z),
         clockwise=True,
     )
     contour.line_to(start)
@@ -218,156 +223,156 @@ def _author_center_guides(sketch, p):
     inner_z = z + inner_r
 
     # Bottom-left guide (-X, -Z).
-    start = _xz(-p["mid_Cx"], -p["mid_iz"])
+    start = _physical_xz_to_sketch_point(-p["mid_Cx"], -p["mid_iz"])
     guide = sketch.profile(start=start)
     guide.arc_center_to(
-        _xz(-p["mid_Tx"], -p["mid_Tz"]),
-        center=_xz(-p["mid_Cx"], -p["mid_Gz"]),
+        _physical_xz_to_sketch_point(-p["mid_Tx"], -p["mid_Tz"]),
+        center=_physical_xz_to_sketch_point(-p["mid_Cx"], -p["mid_Gz"]),
         clockwise=True,
     )
     guide.arc_center_to(
-        _xz(-p["mid_oe"], -z),
-        center=_xz(-p["mid_oe"], -p["mid_Oz"]),
+        _physical_xz_to_sketch_point(-p["mid_oe"], -z),
+        center=_physical_xz_to_sketch_point(-p["mid_oe"], -p["mid_Oz"]),
         clockwise=True,
     )
-    guide.line_to(_xz(-x - inner_r, -z))
+    guide.line_to(_physical_xz_to_sketch_point(-x - inner_r, -z))
     guide.arc_center_to(
-        _xz(-x, -z - inner_r),
-        center=_xz(-inner_x, -inner_z),
+        _physical_xz_to_sketch_point(-x, -z - inner_r),
+        center=_physical_xz_to_sketch_point(-inner_x, -inner_z),
         clockwise=False,
     )
-    guide.line_to(_xz(-x, -p["mid_oe"]))
+    guide.line_to(_physical_xz_to_sketch_point(-x, -p["mid_oe"]))
     guide.arc_center_to(
-        _xz(-p["mid_Ux"], -p["mid_Uz"]),
-        center=_xz(-p["mid_Ox"], -p["mid_oe"]),
+        _physical_xz_to_sketch_point(-p["mid_Ux"], -p["mid_Uz"]),
+        center=_physical_xz_to_sketch_point(-p["mid_Ox"], -p["mid_oe"]),
         clockwise=True,
     )
     guide.arc_center_to(
-        _xz(-p["mid_ix"], -p["mid_Cz"]),
-        center=_xz(-p["mid_Gx"], -p["mid_Cz"]),
+        _physical_xz_to_sketch_point(-p["mid_ix"], -p["mid_Cz"]),
+        center=_physical_xz_to_sketch_point(-p["mid_Gx"], -p["mid_Cz"]),
         clockwise=True,
     )
-    guide.line_to(_xz(-p["mid_ix"], -p["mid_jz"]))
+    guide.line_to(_physical_xz_to_sketch_point(-p["mid_ix"], -p["mid_jz"]))
     guide.arc_center_to(
-        _xz(-p["mid_jx"], -p["mid_iz"]),
-        center=_xz(-p["mid_jx"], -p["mid_jz"]),
+        _physical_xz_to_sketch_point(-p["mid_jx"], -p["mid_iz"]),
+        center=_physical_xz_to_sketch_point(-p["mid_jx"], -p["mid_jz"]),
         clockwise=True,
     )
     guide.line_to(start)
     guide.close()
 
     # Top-left guide (-X, +Z).
-    start = _xz(-p["mid_Cx"], p["mid_iz"])
+    start = _physical_xz_to_sketch_point(-p["mid_Cx"], p["mid_iz"])
     guide = sketch.profile(start=start)
     guide.arc_center_to(
-        _xz(-p["mid_Tx"], p["mid_Tz"]),
-        center=_xz(-p["mid_Cx"], p["mid_Gz"]),
+        _physical_xz_to_sketch_point(-p["mid_Tx"], p["mid_Tz"]),
+        center=_physical_xz_to_sketch_point(-p["mid_Cx"], p["mid_Gz"]),
         clockwise=False,
     )
     guide.arc_center_to(
-        _xz(-p["mid_oe"], z),
-        center=_xz(-p["mid_oe"], p["mid_Oz"]),
+        _physical_xz_to_sketch_point(-p["mid_oe"], z),
+        center=_physical_xz_to_sketch_point(-p["mid_oe"], p["mid_Oz"]),
         clockwise=False,
     )
-    guide.line_to(_xz(-x - inner_r, z))
+    guide.line_to(_physical_xz_to_sketch_point(-x - inner_r, z))
     guide.arc_center_to(
-        _xz(-x, z + inner_r),
-        center=_xz(-inner_x, inner_z),
+        _physical_xz_to_sketch_point(-x, z + inner_r),
+        center=_physical_xz_to_sketch_point(-inner_x, inner_z),
         clockwise=True,
     )
-    guide.line_to(_xz(-x, p["mid_oe"]))
+    guide.line_to(_physical_xz_to_sketch_point(-x, p["mid_oe"]))
     guide.arc_center_to(
-        _xz(-p["mid_Ux"], p["mid_Uz"]),
-        center=_xz(-p["mid_Ox"], p["mid_oe"]),
+        _physical_xz_to_sketch_point(-p["mid_Ux"], p["mid_Uz"]),
+        center=_physical_xz_to_sketch_point(-p["mid_Ox"], p["mid_oe"]),
         clockwise=False,
     )
     guide.arc_center_to(
-        _xz(-p["mid_ix"], p["mid_Cz"]),
-        center=_xz(-p["mid_Gx"], p["mid_Cz"]),
+        _physical_xz_to_sketch_point(-p["mid_ix"], p["mid_Cz"]),
+        center=_physical_xz_to_sketch_point(-p["mid_Gx"], p["mid_Cz"]),
         clockwise=False,
     )
-    guide.line_to(_xz(-p["mid_ix"], p["mid_jz"]))
+    guide.line_to(_physical_xz_to_sketch_point(-p["mid_ix"], p["mid_jz"]))
     guide.arc_center_to(
-        _xz(-p["mid_jx"], p["mid_iz"]),
-        center=_xz(-p["mid_jx"], p["mid_jz"]),
+        _physical_xz_to_sketch_point(-p["mid_jx"], p["mid_iz"]),
+        center=_physical_xz_to_sketch_point(-p["mid_jx"], p["mid_jz"]),
         clockwise=False,
     )
     guide.line_to(start)
     guide.close()
 
     # Bottom-right guide (+X, -Z).
-    start = _xz(p["mid_Cx"], -p["mid_iz"])
+    start = _physical_xz_to_sketch_point(p["mid_Cx"], -p["mid_iz"])
     guide = sketch.profile(start=start)
     guide.arc_center_to(
-        _xz(p["mid_Tx"], -p["mid_Tz"]),
-        center=_xz(p["mid_Cx"], -p["mid_Gz"]),
+        _physical_xz_to_sketch_point(p["mid_Tx"], -p["mid_Tz"]),
+        center=_physical_xz_to_sketch_point(p["mid_Cx"], -p["mid_Gz"]),
         clockwise=False,
     )
     guide.arc_center_to(
-        _xz(p["mid_oe"], -z),
-        center=_xz(p["mid_oe"], -p["mid_Oz"]),
+        _physical_xz_to_sketch_point(p["mid_oe"], -z),
+        center=_physical_xz_to_sketch_point(p["mid_oe"], -p["mid_Oz"]),
         clockwise=False,
     )
-    guide.line_to(_xz(x + inner_r, -z))
+    guide.line_to(_physical_xz_to_sketch_point(x + inner_r, -z))
     guide.arc_center_to(
-        _xz(x, -z - inner_r),
-        center=_xz(inner_x, -inner_z),
+        _physical_xz_to_sketch_point(x, -z - inner_r),
+        center=_physical_xz_to_sketch_point(inner_x, -inner_z),
         clockwise=True,
     )
-    guide.line_to(_xz(x, -p["mid_oe"]))
+    guide.line_to(_physical_xz_to_sketch_point(x, -p["mid_oe"]))
     guide.arc_center_to(
-        _xz(p["mid_Ux"], -p["mid_Uz"]),
-        center=_xz(p["mid_Ox"], -p["mid_oe"]),
+        _physical_xz_to_sketch_point(p["mid_Ux"], -p["mid_Uz"]),
+        center=_physical_xz_to_sketch_point(p["mid_Ox"], -p["mid_oe"]),
         clockwise=False,
     )
     guide.arc_center_to(
-        _xz(p["mid_ix"], -p["mid_Cz"]),
-        center=_xz(p["mid_Gx"], -p["mid_Cz"]),
+        _physical_xz_to_sketch_point(p["mid_ix"], -p["mid_Cz"]),
+        center=_physical_xz_to_sketch_point(p["mid_Gx"], -p["mid_Cz"]),
         clockwise=False,
     )
-    guide.line_to(_xz(p["mid_ix"], -p["mid_jz"]))
+    guide.line_to(_physical_xz_to_sketch_point(p["mid_ix"], -p["mid_jz"]))
     guide.arc_center_to(
-        _xz(p["mid_jx"], -p["mid_iz"]),
-        center=_xz(p["mid_jx"], -p["mid_jz"]),
+        _physical_xz_to_sketch_point(p["mid_jx"], -p["mid_iz"]),
+        center=_physical_xz_to_sketch_point(p["mid_jx"], -p["mid_jz"]),
         clockwise=False,
     )
     guide.line_to(start)
     guide.close()
 
     # Top-right guide (+X, +Z).
-    start = _xz(p["mid_Cx"], p["mid_iz"])
+    start = _physical_xz_to_sketch_point(p["mid_Cx"], p["mid_iz"])
     guide = sketch.profile(start=start)
     guide.arc_center_to(
-        _xz(p["mid_Tx"], p["mid_Tz"]),
-        center=_xz(p["mid_Cx"], p["mid_Gz"]),
+        _physical_xz_to_sketch_point(p["mid_Tx"], p["mid_Tz"]),
+        center=_physical_xz_to_sketch_point(p["mid_Cx"], p["mid_Gz"]),
         clockwise=True,
     )
     guide.arc_center_to(
-        _xz(p["mid_oe"], z),
-        center=_xz(p["mid_oe"], p["mid_Oz"]),
+        _physical_xz_to_sketch_point(p["mid_oe"], z),
+        center=_physical_xz_to_sketch_point(p["mid_oe"], p["mid_Oz"]),
         clockwise=True,
     )
-    guide.line_to(_xz(x + inner_r, z))
+    guide.line_to(_physical_xz_to_sketch_point(x + inner_r, z))
     guide.arc_center_to(
-        _xz(x, z + inner_r),
-        center=_xz(inner_x, inner_z),
+        _physical_xz_to_sketch_point(x, z + inner_r),
+        center=_physical_xz_to_sketch_point(inner_x, inner_z),
         clockwise=False,
     )
-    guide.line_to(_xz(x, p["mid_oe"]))
+    guide.line_to(_physical_xz_to_sketch_point(x, p["mid_oe"]))
     guide.arc_center_to(
-        _xz(p["mid_Ux"], p["mid_Uz"]),
-        center=_xz(p["mid_Ox"], p["mid_oe"]),
+        _physical_xz_to_sketch_point(p["mid_Ux"], p["mid_Uz"]),
+        center=_physical_xz_to_sketch_point(p["mid_Ox"], p["mid_oe"]),
         clockwise=True,
     )
     guide.arc_center_to(
-        _xz(p["mid_ix"], p["mid_Cz"]),
-        center=_xz(p["mid_Gx"], p["mid_Cz"]),
+        _physical_xz_to_sketch_point(p["mid_ix"], p["mid_Cz"]),
+        center=_physical_xz_to_sketch_point(p["mid_Gx"], p["mid_Cz"]),
         clockwise=True,
     )
-    guide.line_to(_xz(p["mid_ix"], p["mid_jz"]))
+    guide.line_to(_physical_xz_to_sketch_point(p["mid_ix"], p["mid_jz"]))
     guide.arc_center_to(
-        _xz(p["mid_jx"], p["mid_iz"]),
-        center=_xz(p["mid_jx"], p["mid_jz"]),
+        _physical_xz_to_sketch_point(p["mid_jx"], p["mid_iz"]),
+        center=_physical_xz_to_sketch_point(p["mid_jx"], p["mid_jz"]),
         clockwise=True,
     )
     guide.line_to(start)

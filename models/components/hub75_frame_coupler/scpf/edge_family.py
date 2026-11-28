@@ -53,8 +53,8 @@ from models.components.hub75_frame_coupler.scpf.features import (
     _apply_reference_pattern,
     _cut_panel_pin_pass_through,
     _cut_tapered_rail_relief,
-    _extrude_retained_xz_profiles_separately,
-    _extrude_retained_xz_profiles_together,
+    _extrude_profiles,
+    _extrude_profiles_together,
     _join_tapered_seam_guide,
 )
 from models.components.hub75_frame_coupler.scpf.parameters import (
@@ -180,7 +180,7 @@ def _edge_guide_end_profiles(p):
 def _cut_edge_guide_end_rounding(body, *, p):
     """Apply native Edge guide-end rounding cut from features 137–138."""
     for index, profile in enumerate(_edge_guide_end_profiles(p), start=1):
-        cut = _extrude_retained_xz_profiles_separately(
+        cut = _extrude_profiles(
             name=f"Edge guide-end rounding {index}",
             profiles=[profile],
             y=-p["mid_datum"],
@@ -207,7 +207,7 @@ def _clip_edge_to_top_t(body, *, p):
             {"kind": "line", "end": [-half_width, clip_z]},
         ],
     }
-    cutter = _extrude_retained_xz_profiles_separately(
+    cutter = _extrude_profiles(
         name="Edge outside-stem T clip",
         profiles=[profile],
         y=-p["mid_datum"] - p["mid_base"] - 1.0,
@@ -229,13 +229,13 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
     # Build the retained Edge outline in both base and guide depth, then add
     # the two circular supports around the panel-bushing positions.
     profiles = _source_profile("edge", "base", p)
-    body = _extrude_retained_xz_profiles_separately(
+    body = _extrude_profiles(
         name="edge base profile",
         profiles=profiles,
         y=-datum,
         distance=-base_depth,
     )
-    guide = _extrude_retained_xz_profiles_separately(
+    guide = _extrude_profiles(
         name="edge guide stock",
         profiles=profiles,
         y=-datum,
@@ -471,7 +471,7 @@ def _cut_edge_tube_bow_clearance(body):
 
 def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
     """Final active Edge rear support/base/reference chain #226-230."""
-    rear_support = _extrude_retained_xz_profiles_together(
+    rear_support = _extrude_profiles_together(
         name="Symmetrische bulten met R5-overgangen",
         profiles=TUBE_EDGE_REAR_SUPPORT_PROFILES,
         y=-17.5,
@@ -479,7 +479,7 @@ def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
     )
     body = body + rear_support
 
-    base_plate = _extrude_retained_xz_profiles_together(
+    base_plate = _extrude_profiles_together(
         name="Doorgetrokken basisplaat rondom de twee klemmen",
         profiles=TUBE_EDGE_BASE_PLATE_PROFILES,
         y=-15.15,
@@ -492,7 +492,7 @@ def _add_edge_tube_rear_support(body, *, p, reference_ticks=False):
             _source_profile("edge", "marks", p)[index]
             for index in TUBE_EDGE_REAR_REFERENCE_MARK_INDICES
         ]
-        reference_cut = _extrude_retained_xz_profiles_together(
+        reference_cut = _extrude_profiles_together(
             name="Referentiepatroon op symmetrische rug",
             profiles=rear_marks,
             y=-(p["mid_datum"] + p["mid_base"] + 0.05),

@@ -1,4 +1,47 @@
-"""Edge HUB75 frame-coupler implementation and tube variants."""
+"""Edge HUB75 frame-coupler implementation and tube variants.
+
+Functional XZ layout -- schematic, not to scale.
+
+The retained source starts from a rounded cross-like outline. Edge removes the
+outside (+Z) stem and keeps the transverse bar with the inward (-Z) stem:
+
+        retained source                 Edge body after clip
+
+              |                              xxxxx
+          ----+----                       ----+----
+              |                                |
+              |                                |
+              v -Z                             v -Z
+
+        xxxxx = region removed by _clip_edge_to_top_t()
+
+The two mounting positions are symmetric in X. Their support/locator axes are
+offset in Z from the mounting-bore axes:
+
+             x = -mid_screw_x        x = +mid_screw_x
+
+ mount_z             o----------------------o
+ support_z           L----------------------L
+
+ o = mounting bore / rear relief / tube-clearance axis
+ L = guide-clearance + locator pad/pin axis
+
+The exact vertical relation of mount_z and support_z remains parameter-owned;
+the diagram only shows the two functional rows.
+
+Tube variants use a paired XY interface at the same two rail centers:
+
+                    +Y (front)
+                     ^
+                     |
+              [ rail/receiver ]   [ rail/receiver ]
+                     |                   |
+        -------------+---------+---------+---------> +X
+                   -20        0        +20
+
+Foot/bow clearances surround those same two interface centers before the rail
+or female receiver is added.
+"""
 
 from dataclasses import dataclass
 
@@ -176,12 +219,27 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
             z=support_z,
         )
 
-    # Remove the outside stem so the retained rounded profile becomes the
-    # intended straight Edge T-shape.
+    # Remove the outside (+Z) stem from the retained rounded cross:
+    #
+    #          source                 retained Edge
+    #             |                     xxxxx
+    #         ----+----              ----+----
+    #             |                     |
+    #
+    # The cutter is deliberately much larger than the stem so this is a
+    # topological "keep the inward T" operation, not a dimensioned trim.
     body = _clip_edge_to_top_t(body, p=p)
 
-    # Drill both mounting positions: screw bore, rear relief and deeper tube
-    # clearance are kept together so the mechanical intent stays visible.
+    # Drill both symmetric mounting positions. Each X position gets the same
+    # coaxial Y stack:
+    #
+    #   rear (-Y)                              panel datum
+    #       <---------------------------------------|
+    #     [relief]
+    #     [----------- screw bore ----------------]
+    #     [---------- tube clearance -------------]
+    #
+    # Exact diameters/depths remain parameter-owned.
     for x in screw_xs:
         body = body - _axis_y_cylinder(
             diameter=p["mid_screw_d"],
@@ -230,7 +288,13 @@ def _build_edge_body(*, p, reference_ticks=False, reference_holes=False):
             z=support_z,
         )
 
-    # Add the two locator bosses and pins on the panel side.
+    # Add the paired locator stacks on the panel side:
+    #
+    #      x=-screw_x                         x=+screw_x
+    #          |                                  |
+    #      [pad]-[pin]                        [pad]-[pin]    -> +Y
+    #
+    # Both use support_z, matching the guide-clearance axes above.
     for x in screw_xs:
         body = body + _axis_y_cylinder(
             diameter=2.0 * p["mid_pad_r"],

@@ -91,7 +91,28 @@ from models.components.hub75_frame_coupler.scpf.source_data import (
 
 
 def _edge_guide_end_profiles(p):
-    """Return the retained six Edge end cuts with exact symbolic arc centers."""
+    """Return six retained Edge end cuts with their two arc centers explained.
+
+    The source stores six small guide-end cutter loops. They occur as three
+    mirrored left/right pairs. This pairing diagram is *not* a spatial stack;
+    it only documents which loop mirrors which:
+
+        pair A:   loop 1  <------ X=0 ------>  loop 2
+        pair B:   loop 3  <------ X=0 ------>  loop 4
+        pair C:   loop 5  <------ X=0 ------>  loop 6
+
+    Every loop contains exactly two `arc_through` segments. The `centers`
+    table below therefore has the shape:
+
+        centers[loop_index] = (arc A center, arc B center)
+
+    The two arcs round the two ends of that cutter profile. Left/right mirrors
+    swap the winding direction, which is why each pair has complementary
+    `clockwise` values.
+
+    Exact positions remain parameter-owned; this function only replaces the
+    retained three-point arcs with stable symbolic center-point arcs.
+    """
     loops = _source_profile("edge", "guide_end", p)
 
     u = p["edge_end_u"]
@@ -103,20 +124,46 @@ def _edge_guide_end_profiles(p):
     rear_level = p["mid_fit"] - p["edge_end_rear"]
 
     centers = (
-        ((-u, -(inner_level - outer_offset)), (-(u + run), -(inner_level + g))),
-        ((u, -(inner_level - outer_offset)), ((u + run), -(inner_level + g))),
-        ((-(ix - outer_offset), -u), (-(ix + g), -(u + run))),
-        (((ix - outer_offset), -u), ((ix + g), -(u + run))),
-        ((-u, rear_level - outer_offset), (-(u + run), rear_level + g)),
-        ((u, rear_level - outer_offset), ((u + run), rear_level + g)),
+        # Pair A: horizontal inner-level end cuts.
+        (
+            (-u, -(inner_level - outer_offset)),          # loop 1, arc A
+            (-(u + run), -(inner_level + g)),             # loop 1, arc B
+        ),
+        (
+            (u, -(inner_level - outer_offset)),           # loop 2, arc A
+            ((u + run), -(inner_level + g)),              # loop 2, arc B
+        ),
+
+        # Pair B: orthogonal stem end cuts.
+        (
+            (-(ix - outer_offset), -u),                   # loop 3, arc A
+            (-(ix + g), -(u + run)),                      # loop 3, arc B
+        ),
+        (
+            ((ix - outer_offset), -u),                    # loop 4, arc A
+            ((ix + g), -(u + run)),                       # loop 4, arc B
+        ),
+
+        # Pair C: rear-level end cuts.
+        (
+            (-u, rear_level - outer_offset),              # loop 5, arc A
+            (-(u + run), rear_level + g),                 # loop 5, arc B
+        ),
+        (
+            (u, rear_level - outer_offset),               # loop 6, arc A
+            ((u + run), rear_level + g),                  # loop 6, arc B
+        ),
     )
+
+    # Mirroring a 2D arc reverses winding. Each right-hand loop therefore uses
+    # the complementary winding of its left-hand partner.
     clockwise = (
-        (False, True),
-        (True, False),
-        (True, False),
-        (False, True),
-        (True, False),
-        (False, True),
+        (False, True),   # loop 1
+        (True, False),   # loop 2 = mirror of loop 1
+        (True, False),   # loop 3
+        (False, True),   # loop 4 = mirror of loop 3
+        (True, False),   # loop 5
+        (False, True),   # loop 6 = mirror of loop 5
     )
 
     converted = []

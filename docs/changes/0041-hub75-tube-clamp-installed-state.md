@@ -1,11 +1,11 @@
-# 0041 — HUB75 tube-clamp Free / Installed history
+# 0041 — HUB75 tube-clamp Free / Installed state
 
-Status: Proposed — history qualified; target-profile body feature still required  
+Status: Proposed — one-parameter state qualified; Forge #693 pending  
 Issue: #281
 
-## Proposed model
+## Problem
 
-Free and Installed are two states of the same clamp.
+The clamp has two physical states of the same parametric part:
 
 ~~~text
 Free
@@ -19,241 +19,222 @@ Installed
   opening approximately 99 deg
 ~~~
 
-The CAD history must be:
+The current model changes only `clamp_bore`. That makes the bore larger but
+does not preserve the intended wall/opening geometry.
+
+The solution must not introduce a second clamp body, a deformation solver, an
+oversized bore cut or Cartesian Free / Installed rows.
+
+## Decision to review
+
+Use one dimensionless state parameter:
 
 ~~~text
-Free Sketch
--> Free Extrude
--> Installed Sketch
--> Installed feature     [suppressed in Free]
+installed = 0  -> Free
+installed = 1  -> Installed
 ~~~
 
-The Free Sketch is not edited after the Extrude.
+The existing clamp Sketch and Extrude remain the only geometry history.
+All state-dependent geometry is expressed from `installed`.
 
-The Installed Sketch is new helper/reference geometry authored later in history.
-The dependent Installed feature is the actual state-changing operation and is
-the suppression/configuration target.
+Conceptually:
 
-## Installed Sketch geometry
+~~~text
+one parametric Clamp Sketch
+-> one Extrude
 
-The clamp profile consists of four circular arcs.
+installed changes:
+  bore
+  opening
+  inner radius
+  outer radius
+  arc endpoints
+  lip arc centres
 
-For the current defaults:
+SolidCraft recomputes the same Sketch + Extrude
+~~~
+
+No second Installed Sketch and no reprofile/deformation feature are required.
+
+## Geometry
+
+Current defaults:
 
 ~~~text
 tube_d             = 10.0 mm
 clamp_interference = 0.4 mm
 clamp_wall         = 2.0 mm
-
-Free inner radius  = 4.8 mm
-Free outer radius  = 6.8 mm
-Free opening       = 90 deg
 ~~~
 
-Using the selected neutral-axis approximation:
+State expressions:
 
 ~~~text
-Free neutral radius       = 5.8 mm
-Free occupied sweep       = 270 deg
+bore    = 9.6 mm + installed * 0.4 mm
+opening = 90 deg  + installed * 9 deg
 
-Installed inner radius    = 5.0 mm
-Installed outer radius    = 7.0 mm
-Installed neutral radius  = 6.0 mm
-Installed occupied sweep  = 270 * 5.8 / 6.0 = 261 deg
-Installed opening         = 99 deg
+inner_r = bore / 2
+outer_r = inner_r + 2.0 mm
+mid_r   = (inner_r + outer_r) / 2
 ~~~
 
-The corresponding profile references are approximately:
+The four-arc profile derives its points from those values:
 
 ~~~text
+outer_x = outer_r * cos(opening / 2)
+outer_y = outer_r * sin(opening / 2)
+
+inner_x = inner_r * cos(opening / 2)
+inner_y = inner_r * sin(opening / 2)
+
+lip_x = mid_r * cos(opening / 2)
+lip_y = mid_r * sin(opening / 2)
+~~~
+
+This gives the already-reviewed target coordinates.
+
 Free:
-  outer endpoints = (4.8083, ±4.8083)
-  inner endpoints = (3.3941, ±3.3941)
-  lip arc centres = (4.1012, ±4.1012)
+
+~~~text
+outer endpoints = (4.8083, ±4.8083)
+inner endpoints = (3.3941, ±3.3941)
+lip arc centres = (4.1012, ±4.1012)
+~~~
 
 Installed:
-  outer endpoints = (4.5461, ±5.3228)
-  inner endpoints = (3.2472, ±3.8020)
-  lip arc centres = (3.8967, ±4.5624)
-~~~
-
-The Installed Sketch is drawn directly from the Installed coordinates.
-
-The earlier Forge point-move probe remains useful evidence that these target
-coordinates produce the expected Ø10.0 body, but editing the original Free
-Sketch is no longer the proposed history.
-
-## Forge / SolidCraft history qualification
-
-Forge #669 now proves the intended later-Sketch history on SolidCraft 0.50:
 
 ~~~text
-Base Sketch
--> Base Extrude
--> Installed Sketch
--> Installed dependent feature
+outer endpoints = (4.5461, ±5.3228)
+inner endpoints = (3.2472, ±3.8020)
+lip arc centres = (3.8967, ±4.5624)
 ~~~
 
-The correct suppression target is the dependent Installed feature, not the
-helper Sketch.
+The wall remains 2.0 mm because `outer_r = inner_r + wall`.
 
-Suppressing only the source Sketch while leaving its dependent feature active is
-an invalid dependency state.
+## Forge / SolidCraft qualification
 
-Run 46184409085 proves that:
+Forge #669 now owns the consumer-faithful native probe
+`configuration-installed-parameterized-clamp`.
 
-- Sketch 2 may be authored after the base Extrude;
-- a later feature may depend on Sketch 2;
-- suppressing that dependent feature restores the base body;
-- re-enabling it restores the later body;
-- that feature is a normal direct configuration suppression target.
+The probe builds the real four-arc clamp from one `installed` parameter and
+also builds independent numeric Free and Installed target bodies.
 
-The same contract is now permanent in Forge:
+SolidCraft 0.50 qualification run `46187509022` proves:
 
-- PR #688 merged to `dev` as
-  `a0f012a97ca24c52c0c0fcdfe769446d954db365`;
-- exact-head full PR qualification run `46185493594` is green;
-- permanent `dev` qualification/build/publication run `46185984795` is
-  green;
-- the permanent `build.yml` lane is restored to `branch: dev`.
+1. `installed = 0` evaluates the live Clamp at the Free Ø9.6 / 90° geometry;
+2. enabling the Installed drive and reapplying the active row sets
+   `installed = 1`;
+3. the same Clamp Sketch/Extrude recomputes to the Ø10.0 / 99° geometry;
+4. checked outer endpoint, inner endpoint and lip-centre coordinates have
+   maximum error `0.0` against the independent Installed target.
 
-Forge also has library coverage for the same public authoring pattern using:
-
-~~~python
-with Sketch(
-    name="InstalledSketch",
-    on=body,
-    parent=Anchor.TOP,
-) as installed_sketch:
-    ...
-
-with feature("installed", suppressed=True) as installed:
-    body = body.<feature_using>(installed_sketch)
-
-body.configure(
-    active="Normal",
-    columns=(installed,),
-    rows={"Normal": (True,)},
-)
-~~~
-
-No new configuration/state abstraction is required.
-
-## Positioning verification
-
-The second independent verification requested for #669 is also implemented.
-
-One later Shape.transform(...) feature can contain both translation and
-rotation. SolidCraft stores both changes in one native solid.move feature.
-
-Suppressing that one feature removes the complete positional change.
-
-This proves that one semantic later state may contain multiple related
-positioning changes while remaining one suppressible history feature.
+This removes the previously assumed need for a second Sketch or a generic
+reprofile/deformation feature.
 
 ## Configuration presentation
 
-The clamp uses one normal row and one direct feature-suppression checkbox:
+The ordinary row stores the base value:
 
 ~~~text
-Configuration     Suppress: Installed
-Normal                    [x]
+Configuration     installed
+Normal            0
 ~~~
 
-Meaning:
+Installed is one independent checkbox:
 
 ~~~text
-[x]  Installed feature suppressed -> Free
-[ ]  Installed feature active     -> Installed
+Installed [ ]  -> installed = 0 -> Free
+Installed [x]  -> installed = 1 -> Installed
 ~~~
 
-There is no:
+The proposed Forge authoring is:
 
-- Free / Installed row pair;
-- Configuration Rule;
-- drive mechanism;
-- Sketch suppression column;
-- feature group.
+~~~python
+model.configure(
+    active="Normal",
+    columns=(installed,),
+    rows={
+        "Normal": (0,),
+    },
+    drives={
+        "Installed": (installed, 1),
+    },
+)
+~~~
 
-## Remaining geometry feature
+The drive target is the same `installed` Parameter that appears in the row.
+When the checkbox is disabled, the active row therefore owns the restored value.
 
-The history/configuration problem is solved.
+SolidCraft lowers this internally through its native Configuration Rule /
+`drive_parameter` capability. CAD model code does not author raw rule objects.
 
-The remaining requirement is now purely geometric:
+## Forge status
 
-> Use the later Installed Sketch as the new cross-section of the already
-> extruded constant-section clamp, in one normal CAD history feature.
+Forge PR #693 implements the bounded public `drives={...}` form and retains
+the native clamp probe.
 
-The target cannot be represented by one plain Cut or one plain Join:
+The intended first slice is deliberately small:
 
-- the bore becomes larger, removing material;
-- the outer radius also becomes larger, adding material;
-- the opening becomes wider.
+- one named independent checkbox;
+- one existing Parameter target;
+- target Parameter must also be a configuration column;
+- one finite number or expression as the driven value;
+- disabled by default;
+- SolidCraft-qualified lowering;
+- unqualified backends fail closed.
 
-So the target is neither a subset nor a superset of the Free body.
+The CAD implementation must use a released/accepted Forge version containing
+this capability, not depend on an unreleased branch.
 
-SolidCraft 0.50 currently exposes no generic feature that replaces/reprofiles
-an existing straight extrusion from a later target Sketch in one history item.
+## Positioning case
 
-The required capability is therefore a generic Sketch-driven profile/body edit,
-conceptually:
+The separate generic positioning requirement remains independent:
 
 ~~~text
-existing constant-section body
-+ later target Sketch
--> same body with target cross-section
+normal body
+-> one later transform containing translation + rotation
+-> suppress the whole transform
 ~~~
 
-Its required behavior is:
+Forge `Shape.transform(...)` already qualifies that case as one native
+`solid.move` history feature.
 
-- target one existing body created by a straight Extrude;
-- use one later planar target Sketch normal to the same extrusion direction;
-- apply that target profile over the existing extrusion extent;
-- retain body identity;
-- create exactly one native history feature;
-- suppression restores the Free body;
-- editing the Installed Sketch recomputes the feature.
+That mechanism is not needed for the clamp geometry itself.
 
-This is not flex/FEA and does not infer elastic behavior. Sketch 2 is the
-authoritative Installed geometry.
+## Implementation plan after approval
 
-The exact backend/API name is not part of this CAD change. Replace Profile or
-reprofile is descriptive vocabulary only.
+After this change is approved and the Forge capability is available:
 
-## Implementation gate
+1. add one `installed` parameter with default `0`;
+2. derive bore/opening/radii/profile points from that parameter;
+3. keep one shared four-arc Sketch and one Extrude;
+4. configure `installed = 0` in the normal/base row;
+5. add one independent `Installed` drive to value `1`;
+6. keep Free as the manufacturing/STL state;
+7. use the same shared ring state mechanism for female and male variants;
+8. verify both saved states without rerunning Forge Python.
 
-The CAD model can be completed when SolidCraft provides that one generic
-Sketch-driven profile feature.
+## Non-solutions
 
-Then the implementation is:
+Do not use:
 
-1. keep the current Free Sketch and Free Extrude;
-2. add a new Installed Sketch using the qualified Ø10.0 coordinates;
-3. apply the Installed Sketch through the generic profile-change feature;
-4. name that dependent feature installed;
-5. keep it suppressed by default;
-6. configure only that feature through Suppress: Installed;
-7. keep Free as the standalone/STL state;
-8. use the same mechanism for female and male variants.
-
-Do not substitute:
-
-- an oversized bore cut;
-- body scaling;
-- parameter-driven clamp_bore;
-- two independent clamp bodies;
-- a flex/deformation solver;
-- hidden multiple history operations;
-- rules or drive-based state.
+- a second clamp body;
+- a second Installed Sketch;
+- a reprofile/deformation feature;
+- a larger cylindrical cutter;
+- whole-body scaling;
+- Python branching on Installed;
+- Free / Installed row pairs;
+- feature suppression to emulate a parameter-driven state.
 
 ## Approval gate
 
 Approval of this record means approval of:
 
-- the Free and Installed target geometry above;
-- a second Installed Sketch after the Free Extrude;
-- one dependent suppressible Installed feature;
-- direct feature suppression in one ordinary configuration row;
-- the generic target-profile body-edit requirement described above.
+- one `installed` state parameter with values 0 / 1;
+- the Free and Installed geometry expressions above;
+- one independent Installed checkbox that drives that Parameter to 1;
+- one shared Sketch + Extrude for both states;
+- Free as the default manufacturing/STL state;
+- the same mechanism for female and male clamp variants.
 
-It does not approve a geometric workaround in place of that feature.
+This record remains Proposed until explicitly approved.

@@ -157,7 +157,7 @@ class Hub75FrameCouplerCenter:
                 diameter=screw_d,
                 length=base_depth + 0.2,
                 x=x,
-                y=-datum - base_depth / 2.0,
+                y=-datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
                 z=0.0,
             )
             body = body - _axis_y_cylinder(

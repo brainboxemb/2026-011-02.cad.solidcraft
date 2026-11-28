@@ -66,7 +66,7 @@ from models.components.hub75_frame_coupler.scpf.parameters import (
 )
 
 
-def _build_corner_body(
+def _build_corner_coupler(
     *,
     p,
     profile_key,
@@ -75,7 +75,19 @@ def _build_corner_body(
     reference_ticks=False,
     reference_holes=False,
 ):
-    """Build one configured left/right Corner body."""
+    """Build one left/right Corner coupler in construction order.
+
+    1. Extrude the Corner base profile.
+    2. Extrude guide stock from the same outline.
+    3. Add support around the side-owned locator/bushing position.
+    4. Drill the mounting-hole stack.
+    5. Add optional reference marks/holes.
+    6. Shape the guide relief and open its bushing clearance.
+    7. Add the locator boss and pin.
+
+    Left and Right use the same sequence; `screw_x` selects which side owns
+    the mounting/guide/locator stack.
+    """
     datum = p["mid_datum"]
     base_depth = p["mid_base"]
     guide_depth = p["mid_guide"]
@@ -83,8 +95,9 @@ def _build_corner_body(
     support_z = mount_z - p["mid_bushing_z"]
     support_r = p["mid_bushing_r"] + p["mid_bushing_gap"] + p["mid_wall"]
 
-    # Extrude the retained Corner outline in both directions around the panel
-    # datum, then reinforce the single side-owned mounting/bushing position:
+    # 1. Base profile -> base extrusion.
+    # 2. The same outline -> guide stock extrusion.
+    # 3. Reinforce the single side-owned locator/bushing position:
     #
     #       Right                           Left
     #
@@ -129,7 +142,7 @@ def _build_corner_body(
         anchor=Anchor.CENTER,
     )
 
-    # Drill the one Corner mounting position as a coaxial Y stack:
+    # 4. Drill the one Corner mounting-hole stack along Y:
     #
     #   rear/base side (-Y)                  panel datum
     #          <----------------------------------|
@@ -172,7 +185,7 @@ def _build_corner_body(
         anchor=Anchor.CENTER,
     )
 
-    # Optional reference marks/holes belong to the rear face of the base.
+    # 5. Optional reference marks/holes on the rear face.
     body = _apply_reference_pattern(
         body,
         p=p,
@@ -181,7 +194,7 @@ def _build_corner_body(
         reference_holes=reference_holes,
     )
 
-    # Shape the rail-side guide before opening the bushing clearance.
+    # 6. Shape the guide relief, then open its bushing clearance.
     body = _cut_tapered_rail_relief(
         body,
         p=p,
@@ -199,7 +212,7 @@ def _build_corner_body(
         anchor=Anchor.CENTER,
     )
 
-    # Finish with the locating boss and pin on the panel side:
+    # 7. Add the locator boss + pin on the panel side:
     #
     #       panel datum                      +Y
     #           |----------------------------->
@@ -245,7 +258,7 @@ class Hub75FrameCouplerCornerLeft:
 
     def build(self):
         p = _parameters(self)
-        return _build_corner_body(
+        return _build_corner_coupler(
             p=p,
             profile_key="corner_left",
             relief_key="corner_left",
@@ -269,7 +282,7 @@ class Hub75FrameCouplerCornerRight:
 
     def build(self):
         p = _parameters(self)
-        body = _build_corner_body(
+        body = _build_corner_coupler(
             p=p,
             profile_key="corner_right",
             relief_key="corner_right",
@@ -281,7 +294,7 @@ class Hub75FrameCouplerCornerRight:
         return body.with_appearance(SOURCE_RED)
 
 
-def _corner_tube_base(body, *, side):
+def _cut_corner_tube_interface_clearances(body, *, side):
     """Shared Corner insertion/tube clearances before selecting an interface.
 
     XY placement, schematic:
@@ -351,16 +364,16 @@ def _corner_tube_base(body, *, side):
     return body - tube_clearance, interface_center
 
 
-def _add_corner_tube_interface(body, *, side):
+def _add_corner_rail_interface(body, *, side):
     """Existing active Corner rail interface #213/#214/#216/#217/#218."""
-    body, rail_center = _corner_tube_base(body, side=side)
+    body, rail_center = _cut_corner_tube_interface_clearances(body, side=side)
 
     return _add_rail_interface(body, rail_center)
 
 
-def _add_corner_tube_receiver_interface(body, *, side):
+def _add_corner_receiver_interface(body, *, side):
     """Alternate Corner interface #234-237 using one female receiver."""
-    body, center = _corner_tube_base(body, side=side)
+    body, center = _cut_corner_tube_interface_clearances(body, side=side)
     return _add_receiver_interface(body, center)
 
 
@@ -378,7 +391,7 @@ class Hub75FrameCouplerCornerLeftTube:
 
     def build(self):
         p = _parameters(self)
-        body = _build_corner_body(
+        body = _build_corner_coupler(
             p=p,
             profile_key="corner_left",
             relief_key="corner_left",
@@ -386,7 +399,7 @@ class Hub75FrameCouplerCornerLeftTube:
             reference_ticks=self.reference_ticks,
             reference_holes=self.reference_holes,
         )
-        return _add_corner_tube_interface(
+        return _add_corner_rail_interface(
             body,
             side="left",
         ).with_appearance(SOURCE_RED)
@@ -406,7 +419,7 @@ class Hub75FrameCouplerCornerRightTube:
 
     def build(self):
         p = _parameters(self)
-        body = _build_corner_body(
+        body = _build_corner_coupler(
             p=p,
             profile_key="corner_right",
             relief_key="corner_right",
@@ -415,7 +428,7 @@ class Hub75FrameCouplerCornerRightTube:
             reference_holes=self.reference_holes,
         )
         body = _cut_panel_pin_pass_through(body, p)
-        return _add_corner_tube_interface(
+        return _add_corner_rail_interface(
             body,
             side="right",
         ).with_appearance(SOURCE_RED)
@@ -436,7 +449,7 @@ class Hub75FrameCouplerCornerLeftTubeReceiver:
 
     def build(self):
         p = _parameters(self)
-        body = _build_corner_body(
+        body = _build_corner_coupler(
             p=p,
             profile_key="corner_left",
             relief_key="corner_left",
@@ -444,7 +457,7 @@ class Hub75FrameCouplerCornerLeftTubeReceiver:
             reference_ticks=self.reference_ticks,
             reference_holes=self.reference_holes,
         )
-        return _add_corner_tube_receiver_interface(
+        return _add_corner_receiver_interface(
             body,
             side="left",
         ).with_appearance(SOURCE_RED)
@@ -464,7 +477,7 @@ class Hub75FrameCouplerCornerRightTubeReceiver:
 
     def build(self):
         p = _parameters(self)
-        body = _build_corner_body(
+        body = _build_corner_coupler(
             p=p,
             profile_key="corner_right",
             relief_key="corner_right",
@@ -473,7 +486,7 @@ class Hub75FrameCouplerCornerRightTubeReceiver:
             reference_holes=self.reference_holes,
         )
         body = _cut_panel_pin_pass_through(body, p)
-        return _add_corner_tube_receiver_interface(
+        return _add_corner_receiver_interface(
             body,
             side="right",
         ).with_appearance(SOURCE_RED)

@@ -37,7 +37,7 @@ is authored in XY and extruded in Z; see features.py for those profile diagrams.
 
 from dataclasses import dataclass
 
-from scpf import component
+from scpf import Anchor, Axis, Cylinder, Sketch, component
 
 from models.components.hub75_frame_coupler.scpf.features import (
     CLAMP_FOOT_CLEARANCE_WIDTH,
@@ -46,25 +46,16 @@ from models.components.hub75_frame_coupler.scpf.features import (
     CORNER_CLAMP_FOOT_CLEARANCE_Y_FRONT,
     CORNER_LEFT_RAIL_CENTER,
     CORNER_RIGHT_RAIL_CENTER,
-    RAIL_ENTRY_CHAMFER,
-    RAIL_ENTRY_CHAMFER_SECONDARY,
-    RAIL_HEIGHT,
-    RAIL_PLANE_Z,
     TUBE_AXIS_Y,
     TUBE_AXIS_Z,
     TUBE_CLEARANCE_DIAMETER,
     TUBE_CLEARANCE_LENGTH,
+    _add_rail_interface,
     _add_receiver_interface,
     _apply_reference_pattern,
-    _axis_x_cylinder,
-    _axis_y_cylinder,
     _cut_panel_pin_pass_through,
     _cut_tapered_rail_relief,
     _profile_solid,
-    _rail_entry_edges,
-    _rail_xy,
-    _rectangle_xy,
-    _xy_profile_solid,
 )
 from models.components.hub75_frame_coupler.scpf.parameters import (
     SOURCE_RED,
@@ -115,19 +106,27 @@ def _build_corner_body(
         distance=guide_depth,
     )
     body = body + guide
-    body = body + _axis_y_cylinder(
-        diameter=2.0 * support_r,
-        length=base_depth,
-        x=screw_x,
-        y=-datum - base_depth / 2.0,
-        z=support_z,
+    body = body + Cylinder(
+        d=2.0 * support_r,
+        h=base_depth,
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        screw_x,
+        -datum - base_depth / 2.0,
+        support_z,
+        anchor=Anchor.CENTER,
     )
-    body = body + _axis_y_cylinder(
-        diameter=2.0 * support_r,
-        length=guide_depth,
-        x=screw_x,
-        y=-datum + guide_depth / 2.0,
-        z=support_z,
+    body = body + Cylinder(
+        d=2.0 * support_r,
+        h=guide_depth,
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        screw_x,
+        -datum + guide_depth / 2.0,
+        support_z,
+        anchor=Anchor.CENTER,
     )
 
     # Drill the one Corner mounting position as a coaxial Y stack:
@@ -139,26 +138,38 @@ def _build_corner_body(
     #       [---------- tube clearance ---------]
     #
     # The later locator stack is on support_z, not on this mount_z row.
-    body = body - _axis_y_cylinder(
-        diameter=p["mid_screw_d"],
-        length=base_depth + 0.2,
-        x=screw_x,
-        y=-datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
-        z=mount_z,
+    body = body - Cylinder(
+        d=p["mid_screw_d"],
+        h=base_depth + 0.2,
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        screw_x,
+        -datum - base_depth / 2.0 + (base_depth - base_depth) / 2.0,
+        mount_z,
+        anchor=Anchor.CENTER,
     )
-    body = body - _axis_y_cylinder(
-        diameter=p["mid_screw_d"] + 0.8,
-        length=0.2,
-        x=screw_x,
-        y=-datum - base_depth + 0.1,
-        z=mount_z,
+    body = body - Cylinder(
+        d=p["mid_screw_d"] + 0.8,
+        h=0.2,
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        screw_x,
+        -datum - base_depth + 0.1,
+        mount_z,
+        anchor=Anchor.CENTER,
     )
-    body = body - _axis_y_cylinder(
-        diameter=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
-        length=p["mid_tube_depth"],
-        x=screw_x,
-        y=-datum - p["mid_tube_depth"] / 2.0,
-        z=mount_z,
+    body = body - Cylinder(
+        d=2.0 * (p["mid_tube_r"] + p["mid_tube_gap"]),
+        h=p["mid_tube_depth"],
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        screw_x,
+        -datum - p["mid_tube_depth"] / 2.0,
+        mount_z,
+        anchor=Anchor.CENTER,
     )
 
     # Optional reference marks/holes belong to the rear face of the base.
@@ -176,12 +187,16 @@ def _build_corner_body(
         p=p,
         profile_key=relief_key,
     )
-    body = body - _axis_y_cylinder(
-        diameter=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
-        length=guide_depth + 0.1,
-        x=screw_x,
-        y=-datum + guide_depth / 2.0,
-        z=support_z,
+    body = body - Cylinder(
+        d=2.0 * (p["mid_bushing_r"] + p["mid_bushing_gap"]),
+        h=guide_depth + 0.1,
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        screw_x,
+        -datum + guide_depth / 2.0,
+        support_z,
+        anchor=Anchor.CENTER,
     )
 
     # Finish with the locating boss and pin on the panel side:
@@ -191,19 +206,27 @@ def _build_corner_body(
     #           |==== pad ====|--- pin --->
     #
     # This sits on the same support_z axis as the guide-clearance cutter.
-    body = body + _axis_y_cylinder(
-        diameter=2.0 * p["mid_pad_r"],
-        length=p["mid_pad_h"],
-        x=screw_x,
-        y=-datum + p["mid_pad_h"] / 2.0,
-        z=support_z,
+    body = body + Cylinder(
+        d=2.0 * p["mid_pad_r"],
+        h=p["mid_pad_h"],
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        screw_x,
+        -datum + p["mid_pad_h"] / 2.0,
+        support_z,
+        anchor=Anchor.CENTER,
     )
-    body = body + _axis_y_cylinder(
-        diameter=2.0 * p["mid_pin_r"],
-        length=p["mid_pin_h"],
-        x=screw_x,
-        y=-datum + p["mid_pad_h"] + p["mid_pin_h"] / 2.0,
-        z=support_z,
+    body = body + Cylinder(
+        d=2.0 * p["mid_pin_r"],
+        h=p["mid_pin_h"],
+        axis=Axis.Y,
+        anchor=Anchor.CENTER,
+    ).at(
+        screw_x,
+        -datum + p["mid_pad_h"] + p["mid_pin_h"] / 2.0,
+        support_z,
+        anchor=Anchor.CENTER,
     )
     return body
 
@@ -283,27 +306,47 @@ def _corner_tube_base(body, *, side):
     else:
         raise ValueError(f"unsupported corner side {side!r}")
 
-    insertion_clearance = _xy_profile_solid(
-        name="Inschuifuitsparing voor hoekschuifklem",
-        loops=[
-            _rectangle_xy(
-                center_x=interface_center,
-                width=CLAMP_FOOT_CLEARANCE_WIDTH,
-                y_rear=CLAMP_FOOT_CLEARANCE_Y_REAR,
-                y_front=CORNER_CLAMP_FOOT_CLEARANCE_Y_FRONT,
-            )
-        ],
-        z=CLAMP_FOOT_CLEARANCE_Z,
-        distance=18.2,
+    # Cut the rectangular insertion pocket directly in XY. There is only one
+    # active pocket for a Corner, centered on the selected left/right interface.
+    half = CLAMP_FOOT_CLEARANCE_WIDTH / 2.0
+    p0 = (
+        interface_center - half,
+        CLAMP_FOOT_CLEARANCE_Y_REAR,
     )
-    body = body - insertion_clearance
+    with Sketch(
+        name="Inschuifuitsparing voor hoekschuifklem",
+        plane="XY",
+        offset=CLAMP_FOOT_CLEARANCE_Z,
+    ) as sketch:
+        contour = sketch.profile(start=p0)
+        contour.line_to((
+            interface_center + half,
+            CLAMP_FOOT_CLEARANCE_Y_REAR,
+        ))
+        contour.line_to((
+            interface_center + half,
+            CORNER_CLAMP_FOOT_CLEARANCE_Y_FRONT,
+        ))
+        contour.line_to((
+            interface_center - half,
+            CORNER_CLAMP_FOOT_CLEARANCE_Y_FRONT,
+        ))
+        contour.line_to(p0)
+        contour.close()
+    body = body - sketch.extrude(18.2)
 
-    tube_clearance = _axis_x_cylinder(
-        diameter=TUBE_CLEARANCE_DIAMETER,
-        length=TUBE_CLEARANCE_LENGTH,
-        x=tube_cutter_center_x,
-        y=TUBE_AXIS_Y,
-        z=TUBE_AXIS_Z,
+    # The long tube bore runs along X. Its center is placed far outside the
+    # Corner so only the relevant half of the cutter intersects the body.
+    tube_clearance = Cylinder(
+        d=TUBE_CLEARANCE_DIAMETER,
+        h=TUBE_CLEARANCE_LENGTH,
+        axis=Axis.X,
+        anchor=Anchor.CENTER,
+    ).at(
+        tube_cutter_center_x,
+        TUBE_AXIS_Y,
+        TUBE_AXIS_Z,
+        anchor=Anchor.CENTER,
     )
     return body - tube_clearance, interface_center
 
@@ -312,19 +355,7 @@ def _add_corner_tube_interface(body, *, side):
     """Existing active Corner rail interface #213/#214/#216/#217/#218."""
     body, rail_center = _corner_tube_base(body, side=side)
 
-    rail = _xy_profile_solid(
-        name="Zwaluwstaartrail voor hoekschuifklem",
-        loops=[_rail_xy(rail_center)],
-        z=RAIL_PLANE_Z,
-        distance=RAIL_HEIGHT,
-    )
-    body = body + rail
-
-    return body.chamfer(
-        RAIL_ENTRY_CHAMFER,
-        distance2=RAIL_ENTRY_CHAMFER_SECONDARY,
-        edges=_rail_entry_edges(rail_center),
-    )
+    return _add_rail_interface(body, rail_center)
 
 
 def _add_corner_tube_receiver_interface(body, *, side):

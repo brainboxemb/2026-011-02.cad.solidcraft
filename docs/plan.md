@@ -8,7 +8,9 @@ This file contains unfinished work only.
 
 Pin Step0042 at d3e0525a58a53b5ee7dcc574f171c714f9c5d6b2
 with SolidCraft 0.53.0 / runtime v0.3.10. Start with Simple Box.
-Park every other model owner with process: false; retain sources and metadata.
+Park every model owner with process: false until qualified; retain sources and metadata.
+Simple Box is selected explicitly for work-branch qualification; native execution
+is blocked by Forge DEV #205 (symbolic dimensions with a BOTTOM anchor).
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

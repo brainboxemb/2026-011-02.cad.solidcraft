@@ -5,6 +5,7 @@ Native identifiers are observed during execution, not assumed replayable.
 from __future__ import annotations
 
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 
@@ -17,9 +18,17 @@ def execute_model(*, source: Path, saved: Path, commands: Path, workspace: Path)
     backend = SolidCraftBackend(workspace=workspace)
     engine.configure_backend(backend)
     model = engine.load_file_model(source)
-    with engine:
-        engine.execute(model)
-        engine.save(saved)
+    _write(commands.with_name("ir.json"), model.to_dict())
+    try:
+        with engine:
+            result = engine.execute(model)
+            if result.simulated:
+                raise RuntimeError("Native model execution must not be simulated")
+            measurements = engine.measure()
+            engine.save(saved)
+    finally:
+        _write(commands.with_name("session.json"), list(backend.trace))
+    _write(commands.with_name("measurements.json"), [asdict(body) for body in measurements])
     evidence = list(backend.trace)
     observed = [
         entry["request"]["params"]["arguments"]
@@ -32,8 +41,6 @@ def execute_model(*, source: Path, saved: Path, commands: Path, workspace: Path)
         "replayable": False,
         "commands": observed,
     })
-    _write(commands.with_name("ir.json"), model.to_dict())
-    _write(commands.with_name("session.json"), evidence)
 
 
 def _write(path: Path, value: object) -> None:

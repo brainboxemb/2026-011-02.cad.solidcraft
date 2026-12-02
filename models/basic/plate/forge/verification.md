@@ -15,5 +15,5 @@ Require one native box, fillet, hole and rectangular pattern command.
 The edits stay in memory; the default native artifact is unchanged.
 
 Unlike the previous source, spacing and fillet/hole sizes are independently
-editable; the default geometry is unchanged. The source remains parked
-until native acceptance passes.
+editable; the default geometry is unchanged. Independent S52 CI 46980091851 passed all geometry, parameter, command and
+reopen-edit checks. Enable the owner for permanent exp regression.

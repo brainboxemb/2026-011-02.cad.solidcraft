@@ -22,10 +22,13 @@ radius variables inline symbolic formulas, not native named parameters.
 Require native table and save/reopen edit regression in addition to geometry.
 S49 accepted in run 46962851232 and integrated into exp. Native user parameter
 and save/reopen edit checks passed. #333 Plate candidate uses a native fillet,
-face-relative through hole and 2x2 rectangular feature pattern. Keep parked
-until native geometry, hole positions and parameter/edit checks pass.
-S49 failed at composite face reference (#228). S52 closes #228/#229;
-use native + Hole, requalify all three models and check spacing edits.
+face-relative through hole and 2x2 rectangular feature pattern.
+S49 failed at composite face reference (#228). S52 closes #228/#229.
+S52 independent CI 46980091851 passed all three models and 99 module tests.
+Plate: one closed body, volume 57955.04440784614 mm³, exactly seven mm user
+parameters, one native box/fillet/hole/rectangular pattern each. Reopened
+thickness and both spacing edits passed with symmetric bore centers.
+Enable Plate; Bracket is next.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

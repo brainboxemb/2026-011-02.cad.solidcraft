@@ -17,7 +17,8 @@ its own directory, configuration and tests/verification.
 Before changing anything:
 
 1. read `docs/plan.md`;
-2. create/switch to a short-lived branch from `dev`;
+2. create/switch to a short-lived branch from `dev` for production work,
+   or from `exp` for the isolated Forge DEV migration;
 3. update root `build.yml.branch` to the exact branch name;
 4. select only the modules/models this branch changes;
 5. select only the required tasks;
@@ -32,6 +33,7 @@ into production. All unqualified model owners stay process-disabled.
 Required integration:
 
 - short-lived branch -> `dev`: squash;
+- Forge DEV migration branch -> `exp`: squash; never integrate into production;
 - `dev` -> `main`: merge commit when promoting accepted development;
 - `main` -> `dev`: merge commit only when `main` contains actual content
   that is not already present on `dev`, for example a stable-branch hotfix.

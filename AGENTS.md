@@ -25,7 +25,9 @@ Before changing anything:
 
 ## Branch model
 
-Permanent source branches are only `main` and `dev`.
+Permanent production source branches are `main` and `dev`. The isolated `exp`
+branch qualifies Forge DEV (#331); issue branches targeting exp never merge
+into production. All unqualified model owners stay process-disabled.
 
 Required integration:
 

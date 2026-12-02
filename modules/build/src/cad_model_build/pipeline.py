@@ -33,7 +33,9 @@ def execute(
             "lowercase commit SHA"
         )
     project = load_project(repo)
-    models = discover_models(repo, project)
+    if project.forge.snapshot and forge_ref is not None:
+        raise BuildConfigError("Forge DEV snapshot already pins an exact commit")
+    models = discover_models(repo, project, include_disabled=True)
     plan = resolve_plan(
         repo=repo,
         project=project,
@@ -55,24 +57,22 @@ def execute(
             Path(tmp),
             qualification_ref=forge_ref,
         )
-        qualified = tested_solidcraft_version(wheel)
-        if qualified != project.solidcraft.version:
-            raise RuntimeError(
-                f"Forge {forge_ref or project.forge.version} qualifies "
-                f"SolidCraft {qualified}, "
-                f"but ci.yml pins {project.solidcraft.version}"
+        if not project.forge.snapshot:
+            qualified = tested_solidcraft_version(wheel)
+            if qualified != project.solidcraft.version:
+                raise RuntimeError(
+                    f"Forge {forge_ref or project.forge.version} qualifies "
+                    f"SolidCraft {qualified}, "
+                    f"but ci.yml pins {project.solidcraft.version}"
+                )
+            compile_plan(
+                repo=repo,
+                output_root=output_root,
+                plan=plan,
+                wheel=wheel,
             )
-
-        compile_plan(
-            repo=repo,
-            output_root=output_root,
-            plan=plan,
-            wheel=wheel,
-        )
-        # Forge compilation can discover generated artifacts (for example
-        # native drawing PDFs). Persist the enriched plan before the runtime
-        # consumes and Pages later publishes it.
-        write_plan(output_root, plan)
+            write_plan(output_root, plan)
+        # DEV executes neutral intent natively inside the pinned runtime.
         run_native_batch(
             repo=repo,
             output_root=output_root,

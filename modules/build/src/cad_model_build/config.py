@@ -28,6 +28,7 @@ _DEFAULT_MODEL_PRIORITY = 1000
 class ForgePin:
     repository: str
     version: str
+    snapshot: str | None = None
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,7 @@ class ModelConfig:
     snapshot_camera: dict[str, object] | None = None
     priority: int = _DEFAULT_MODEL_PRIORITY
     dependencies: tuple[str, ...] = ()
+    process: bool = True
 
 
 @dataclass(frozen=True)
@@ -402,8 +404,18 @@ def load_project(repo: Path) -> ProjectConfig:
     version = forge.get("version")
     if not isinstance(repository, str) or not _REPOSITORY.fullmatch(repository):
         raise BuildConfigError(f"invalid Forge repository: {path}")
-    if not isinstance(version, str) or not _VERSION.fullmatch(version):
-        raise BuildConfigError(f"Forge version must be a v-prefixed release tag: {path}")
+    snapshot = forge.get("snapshot")
+    if snapshot is None:
+        if not isinstance(version, str) or not _VERSION.fullmatch(version):
+            raise BuildConfigError(f"Forge version must be a v-prefixed release tag: {path}")
+    elif (
+        repository != "brainboxemb/lib.py.cad.forge.DEV"
+        or not isinstance(snapshot, str)
+        or not re.fullmatch(r"step[0-9]{4}", snapshot)
+        or not isinstance(version, str)
+        or not re.fullmatch(r"[0-9a-f]{40}", version)
+    ):
+        raise BuildConfigError(f"Forge DEV requires an exact snapshot and commit SHA: {path}")
 
     image = solidcraft.get("image")
     solidcraft_version = solidcraft.get("version")
@@ -420,7 +432,7 @@ def load_project(repo: Path) -> ProjectConfig:
         development_branch=development,
         experimental_branch=experimental,
         build_branch=build_branch,
-        forge=ForgePin(repository, version),
+        forge=ForgePin(repository, version, snapshot),
         solidcraft=SolidCraftPin(image, solidcraft_version),
         models_root=_relative(roots.get("models"), "roots.models", path),
         output_root=_relative(roots.get("output"), "roots.output", path),
@@ -464,7 +476,9 @@ def _resolved_priority(
     return groups.get(models_root, _DEFAULT_MODEL_PRIORITY)
 
 
-def discover_models(repo: Path, project: ProjectConfig) -> tuple[ModelConfig, ...]:
+def discover_models(
+    repo: Path, project: ProjectConfig, *, include_disabled: bool = False
+) -> tuple[ModelConfig, ...]:
     root = repo / project.models_root
     groups = _group_priorities(root)
     result: list[ModelConfig] = []
@@ -480,9 +494,6 @@ def discover_models(repo: Path, project: ProjectConfig) -> tuple[ModelConfig, ..
         process = data.get("process", True)
         if type(process) is not bool:
             raise BuildConfigError(f"process must be boolean: {path}")
-        if not process:
-            continue
-
         owner_id = data.get("id")
         if not isinstance(owner_id, str) or not _ID.fullmatch(owner_id):
             raise BuildConfigError(f"invalid model id: {path}")
@@ -522,6 +533,7 @@ def discover_models(repo: Path, project: ProjectConfig) -> tuple[ModelConfig, ..
                     models_root=root,
                     groups=groups,
                 ),
+                process=process,
                 dependencies=_dependencies(
                     data,
                     owner_id=owner_id,
@@ -531,7 +543,10 @@ def discover_models(repo: Path, project: ProjectConfig) -> tuple[ModelConfig, ..
         )
 
     _validate_dependencies(result)
-    return tuple(sorted(result, key=lambda model: (model.priority, model.id)))
+    return tuple(sorted(
+        (model for model in result if include_disabled or model.process),
+        key=lambda model: (model.priority, model.id),
+    ))
 
 
 def active_variant_ids(models: tuple[ModelConfig, ...]) -> set[str]:

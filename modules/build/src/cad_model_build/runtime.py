@@ -388,6 +388,40 @@ def _build_one(output_root: Path, row: dict) -> None:
         )
 
 
+def _build_snapshot_one(output_root: Path, row: dict) -> None:
+    """Execute the new Forge engine, then reuse native artifact exporters."""
+    from .snapshot import execute_model
+
+    native = row["native"]
+    saved = output_root / native["sc"]
+    step = output_root / native["step"]
+    png = output_root / native["png"]
+    saved.parent.mkdir(parents=True, exist_ok=True)
+    execute_model(
+        source=Path("/workspace") / row["source"],
+        saved=saved,
+        commands=output_root / row["commands"],
+        workspace=output_root,
+    )
+    subprocess.run(
+        ["solidcraft-cli", "run", "--in", str(saved), "--out", str(step)],
+        check=True,
+    )
+    _snapshot(saved, png, row.get("snapshot", {}).get("camera"))
+    required = [saved, step, png]
+    if native.get("stl"):
+        stl = output_root / native["stl"]
+        _export_stl(saved=saved, target=stl, artifact_options=row.get("artifact_options", {}))
+        required.append(stl)
+    for extra in row.get("snapshots", []):
+        target = output_root / extra["path"]
+        _snapshot(saved, target, extra.get("camera"), extra.get("exploded_view"))
+        required.append(target)
+    for artifact in required:
+        if not artifact.is_file() or artifact.stat().st_size == 0:
+            raise RuntimeError(f"{row['id']}: missing native artifact {artifact}")
+
+
 def run(plan_path: Path) -> None:
     expected = os.environ.get("EXPECTED_SOLIDCRAFT_VERSION", "").strip()
     actual = _solidcraft_version()
@@ -404,7 +438,10 @@ def run(plan_path: Path) -> None:
 
     output_root = plan_path.parent
     for row in plan.get("models", []):
-        _build_one(output_root, row)
+        if plan.get("forge", {}).get("snapshot"):
+            _build_snapshot_one(output_root, row)
+        else:
+            _build_one(output_root, row)
 
 
 def main(argv=None) -> int:

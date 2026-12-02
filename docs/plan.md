@@ -13,7 +13,10 @@ Simple Box qualified independently on S45 in consumer CI run 46930503803:
 one closed body, bounds (-20,-15,0) to (20,15,10), volume 12000 mm³,
 SC/STEP/STL/PNG artifacts. Simple Box enabled. Requalify it on S46 alongside
 CSG Cube, whose original sphere radius and bore diameters are preserved.
-CSG Cube remains parked until independent native qualification succeeds.
+Both models qualified independently on S46 in CI run 46953393497.
+CSG Cube: one closed body, 50 × 50 × 50 mm bounds, measured volume
+36621.83545183249 mm³; independent expected 36621.8354519 mm³.
+Enable CSG Cube; Plate is next.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

@@ -1,0 +1,72 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "box",
+        "length": {
+          "type": "parameter",
+          "name": "length_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 40.0
+          }
+        },
+        "width": {
+          "type": "parameter",
+          "name": "width_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 30.0
+          }
+        },
+        "height": {
+          "type": "parameter",
+          "name": "height_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 10.0
+          }
+        }
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "anchor": "bottom"
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 40.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 30.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.0
+      }
+    }
+  ]
+}

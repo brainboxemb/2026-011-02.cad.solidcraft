@@ -1,0 +1,262 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "boolean",
+            "operation": "intersect",
+            "left": {
+              "geometry": {
+                "type": "sphere",
+                "radius": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "size_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 50.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 1.5
+                  }
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "name": "CsgCube"
+            },
+            "right": {
+              "geometry": {
+                "type": "box",
+                "length": {
+                  "type": "parameter",
+                  "name": "size_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 50.0
+                  }
+                },
+                "width": {
+                  "type": "parameter",
+                  "name": "size_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 50.0
+                  }
+                },
+                "height": {
+                  "type": "parameter",
+                  "name": "size_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 50.0
+                  }
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "CsgCube"
+        },
+        "right": {
+          "geometry": {
+            "type": "boolean",
+            "operation": "join",
+            "left": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "join",
+                "left": {
+                  "geometry": {
+                    "type": "cylinder",
+                    "diameter": {
+                      "type": "binary",
+                      "operator": "*",
+                      "left": {
+                        "type": "binary",
+                        "operator": "/",
+                        "left": {
+                          "type": "parameter",
+                          "name": "size_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 50.0
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 3.0
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    "height": {
+                      "type": "parameter",
+                      "name": "size_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 50.0
+                      }
+                    },
+                    "axis": "X"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "cylinder",
+                    "diameter": {
+                      "type": "binary",
+                      "operator": "*",
+                      "left": {
+                        "type": "binary",
+                        "operator": "/",
+                        "left": {
+                          "type": "parameter",
+                          "name": "size_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 50.0
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 3.0
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    "height": {
+                      "type": "parameter",
+                      "name": "size_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 50.0
+                      }
+                    },
+                    "axis": "Y"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "right": {
+              "geometry": {
+                "type": "cylinder",
+                "diameter": {
+                  "type": "binary",
+                  "operator": "*",
+                  "left": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "size_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 50.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 3.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                "height": {
+                  "type": "parameter",
+                  "name": "size_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 50.0
+                  }
+                },
+                "axis": "Z"
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "CsgCube"
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "size_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 50.0
+      }
+    }
+  ]
+}

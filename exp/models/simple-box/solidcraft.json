@@ -1,41 +1,44 @@
 {
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
   "commands": [
     {
       "command": "parameters.add",
       "params": {
-        "name": "length",
-        "expression": "40",
+        "name": "length_mm",
+        "expression": 40.0,
         "unit": "mm"
       }
     },
     {
       "command": "parameters.add",
       "params": {
-        "name": "width",
-        "expression": "30",
+        "name": "width_mm",
+        "expression": 30.0,
         "unit": "mm"
       }
     },
     {
       "command": "parameters.add",
       "params": {
-        "name": "height",
-        "expression": "10",
+        "name": "height_mm",
+        "expression": 10.0,
         "unit": "mm"
       }
     },
     {
       "command": "solid.box",
       "params": {
-        "length": "length",
-        "width": "width",
-        "height": "height",
-        "corner": [
-          "-length / 2",
-          "-width / 2",
-          0
+        "length": "length_mm",
+        "width": "width_mm",
+        "height": "height_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-(height_mm * 0.5)))"
         ],
-        "body_name": "SimpleBox"
+        "body_name": "Box"
       }
     }
   ]

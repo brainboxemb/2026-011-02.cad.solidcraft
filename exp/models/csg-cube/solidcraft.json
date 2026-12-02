@@ -1,21 +1,23 @@
 {
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
   "commands": [
     {
       "command": "parameters.add",
       "params": {
-        "name": "size",
-        "expression": "50",
+        "name": "size_mm",
+        "expression": 50.0,
         "unit": "mm"
       }
     },
     {
       "command": "solid.sphere",
       "params": {
-        "radius": "size / 1.5",
+        "radius": "(size_mm / 1.5)",
         "center": [
-          0,
-          0,
-          0
+          0.0,
+          0.0,
+          0.0
         ],
         "operation": "new",
         "body_name": "CsgCube"
@@ -24,15 +26,15 @@
     {
       "command": "solid.box",
       "params": {
-        "length": "size",
-        "width": "size",
-        "height": "size",
-        "center": [
-          0,
-          0,
-          0
-        ],
+        "length": "size_mm",
+        "width": "size_mm",
+        "height": "size_mm",
         "operation": "intersect",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
         "targets": [
           "CsgCube"
         ]
@@ -41,52 +43,61 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "height": "size",
-        "diameter": "size / 1.5",
+        "diameter": "((size_mm / 3) * 2)",
+        "height": "size_mm",
         "base": [
-          "-(size / 2)",
-          0,
-          0
+          "(0 mm - (size_mm) * 0.5)",
+          0.0,
+          0.0
         ],
         "axis": "X",
-        "operation": "cut",
-        "targets": [
-          "CsgCube"
-        ]
+        "operation": "new",
+        "body_name": "Cylinder3"
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "height": "size",
-        "diameter": "size / 1.5",
+        "diameter": "((size_mm / 3) * 2)",
+        "height": "size_mm",
         "base": [
-          0,
-          "-(size / 2)",
-          0
+          0.0,
+          "(0 mm - (size_mm) * 0.5)",
+          0.0
         ],
         "axis": "Y",
-        "operation": "cut",
+        "operation": "join",
         "targets": [
-          "CsgCube"
+          "Cylinder3"
         ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "height": "size",
-        "diameter": "size / 1.5",
+        "diameter": "((size_mm / 3) * 2)",
+        "height": "size_mm",
         "base": [
-          0,
-          0,
-          "-(size / 2)"
+          0.0,
+          0.0,
+          "(0 mm - (size_mm) * 0.5)"
         ],
         "axis": "Z",
-        "operation": "cut",
+        "operation": "join",
         "targets": [
-          "CsgCube"
+          "Cylinder3"
         ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "CsgCube",
+        "tools": [
+          "Cylinder3"
+        ],
+        "keep_tools": false
       }
     }
   ]

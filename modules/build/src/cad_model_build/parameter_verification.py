@@ -1,0 +1,81 @@
+"""Native parameter and saved-design regression checks for Forge snapshots."""
+from __future__ import annotations
+
+import json
+from dataclasses import asdict
+from math import isclose
+from pathlib import Path
+
+from .measurements import verify_measurements
+
+
+def verify_saved_parameters(*, saved: Path, workspace: Path, contract: dict,
+                            evidence: Path) -> None:
+    """Open the original native design in a fresh session; edit only in memory."""
+    from forge.backend.solidcraft import SolidCraftBackend
+    from forge.forge import Forge
+
+    backend = SolidCraftBackend(workspace=workspace)
+    engine = Forge()
+    engine.configure_backend(backend)
+    report = {}
+    try:
+        with engine:
+            _query(backend, "doc.open", {"path": str(saved.resolve())})
+            before = [asdict(body) for body in engine.measure()]
+            verify_measurements(before, contract)
+            report["before"] = _parameter_table(backend)
+            report["before_geometry"] = before
+            verify_table(report["before"], contract["parameters"],
+                         contract.get("forbidden_parameters", []))
+            if "edit" in contract:
+                edit = contract["edit"]
+                changed = _query(backend, "parameters.change",
+                                 {"name": edit["name"], "expression": edit["value"]})
+                report["change"] = changed
+                if changed["errors"] or changed["recomputed"] < 1:
+                    raise RuntimeError(f"Native parameter edit failed: {changed}")
+                report["after"] = _parameter_table(backend)
+                expected = {name: dict(row) for name, row in contract["parameters"].items()}
+                expected[edit["name"]]["value"] = edit["value"]
+                verify_table(report["after"], expected, contract.get("forbidden_parameters", []))
+                after = [asdict(body) for body in engine.measure()]
+                report["after_geometry"] = after
+                verify_measurements(after, {**contract, "bodies": edit["bodies"]})
+            report["status"] = "passed"
+    finally:
+        evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
+        evidence.with_name("reopen-session.json").write_text(
+            json.dumps(list(backend.trace), indent=2, default=str) + "\n", encoding="utf-8")
+    print(f"Native parameter verification: {json.dumps(report)}", flush=True)
+
+
+def verify_table(table: dict, expected: dict, forbidden: list[str]) -> None:
+    """Distinguish native user parameters from ordinary feature inputs."""
+    rows = table["user"]
+    if set(rows) != set(expected):
+        raise RuntimeError(f"Expected user parameters {sorted(expected)}, got {sorted(rows)}")
+    if set(forbidden) & set(table["all"]):
+        raise RuntimeError("Unexpected named derived parameters")
+    for name, wanted in expected.items():
+        row = rows[name]
+        if (row["unit"] != wanted["unit"] or row.get("error")
+                or not isclose(row["value"], wanted["value"], rel_tol=0, abs_tol=1e-8)):
+            raise RuntimeError(f"Incorrect native parameter {name}: {row}")
+
+
+def _parameter_table(backend) -> dict:
+    table = {}
+    for kind in ("user", "all"):
+        response = _query(backend, "parameters.list", {"filter": kind})
+        if response["cycles"]:
+            raise RuntimeError(f"Native parameter cycles: {response['cycles']}")
+        table[kind] = {row["name"]: row for row in response["parameters"]}
+    return table
+
+
+def _query(backend, command: str, params: dict) -> dict:
+    # S49's native backend has no public document-open/parameter-query API.
+    # Use the same native transport as its own save/reopen acceptance tests.
+    return backend._payload(backend._require_session().call(
+        "execute", {"command": command, "params": params}))

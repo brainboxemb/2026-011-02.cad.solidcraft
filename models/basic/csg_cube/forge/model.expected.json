@@ -16,5 +16,35 @@
       ],
       "volume_mm3": 36621.8354519
     }
-  ]
+  ],
+  "parameters": {
+    "size_mm": {
+      "unit": "mm",
+      "value": 50
+    }
+  },
+  "forbidden_parameters": [
+    "sphere_radius_mm",
+    "bore_radius_mm"
+  ],
+  "edit": {
+    "name": "size_mm",
+    "value": 60,
+    "bodies": [
+      {
+        "closed": true,
+        "minimum": [
+          -30,
+          -30,
+          -30
+        ],
+        "maximum": [
+          30,
+          30,
+          30
+        ],
+        "volume_mm3": 63282.531660883185
+      }
+    ]
+  }
 }

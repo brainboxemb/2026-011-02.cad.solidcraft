@@ -6,7 +6,7 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Pin Step0046 at 697bfd578ddf5025fde10724b57f8a020264b936
+Pin Step0049 at 0fc733202d383400181aee9d96ec6c083ec29b40
 with SolidCraft 0.53.0 / runtime v0.3.10. Start with Simple Box.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
@@ -20,8 +20,8 @@ Enable CSG Cube; Plate is next. Maintainer-approved authoring uses ordinary deri
 explicit mm suffixes. Exactly one native parameter (`size_mm`); derived
 radius variables inline symbolic formulas, not native named parameters.
 Require native table and save/reopen edit regression in addition to geometry.
-Hold exp integration pending qualification of the upcoming Forge parameter
-semantics update.
+Requalify unchanged model source on S49. Native user parameter table,
+absence of named radius aliases, saved-design edits and geometry are gates.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

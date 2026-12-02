@@ -9,6 +9,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .measurements import verify_measurements
+from .parameter_verification import verify_saved_parameters
 
 
 def execute_model(*, source: Path, saved: Path, commands: Path, workspace: Path) -> None:
@@ -37,6 +38,11 @@ def execute_model(*, source: Path, saved: Path, commands: Path, workspace: Path)
     if expectation.is_file():
         verify_measurements(measured, json.loads(expectation.read_text(encoding="utf-8")))
         print(f"Native geometry verified: {expectation}", flush=True)
+    if expectation.is_file():
+        contract = json.loads(expectation.read_text(encoding="utf-8"))
+        if "parameters" in contract:
+            verify_saved_parameters(saved=saved, workspace=workspace, contract=contract,
+                                    evidence=commands.with_name("parameter-verification.json"))
     evidence = list(backend.trace)
     observed = [
         entry["request"]["params"]["arguments"]

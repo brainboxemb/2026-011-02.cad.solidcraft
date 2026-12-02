@@ -50,6 +50,14 @@ def execute_model(*, source: Path, saved: Path, commands: Path, workspace: Path)
         if entry.get("request", {}).get("method") == "tools/call"
         and entry["request"]["params"].get("name") == "execute"
     ]
+    if expectation.is_file() and "native_commands" in contract:
+        from collections import Counter
+
+        counts = Counter(entry["command"] for entry in observed)
+        for name, count in contract["native_commands"].items():
+            if counts[name] != count:
+                raise RuntimeError(f"Expected {count} native {name}, got {counts[name]}")
+        print(f"Native command counts verified: {dict(counts)}", flush=True)
     _write(commands, {
         "format": "forge-dev-observed-native-commands",
         "replayable": False,

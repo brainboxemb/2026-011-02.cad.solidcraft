@@ -6,7 +6,7 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Pin Step0049 at 0fc733202d383400181aee9d96ec6c083ec29b40
+Pin Step0052 at 969fad0ca5f11cc829a127287d462d1941abb0d4
 with SolidCraft 0.53.0 / runtime v0.3.10. Start with Simple Box.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
@@ -20,8 +20,15 @@ Enable CSG Cube; Plate is next. Maintainer-approved authoring uses ordinary deri
 explicit mm suffixes. Exactly one native parameter (`size_mm`); derived
 radius variables inline symbolic formulas, not native named parameters.
 Require native table and save/reopen edit regression in addition to geometry.
-Requalify unchanged model source on S49. Native user parameter table,
-absence of named radius aliases, saved-design edits and geometry are gates.
+S49 accepted in run 46962851232 and integrated into exp. Native user parameter
+and save/reopen edit checks passed. #333 Plate candidate uses a native fillet,
+face-relative through hole and 2x2 rectangular feature pattern.
+S49 failed at composite face reference (#228). S52 closes #228/#229.
+S52 independent CI 46980091851 passed all three models and 99 module tests.
+Plate: one closed body, volume 57955.04440784614 mm³, exactly seven mm user
+parameters, one native box/fillet/hole/rectangular pattern each. Reopened
+thickness and both spacing edits passed with symmetric bore centers.
+Enable Plate; Bracket is next.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

@@ -3,8 +3,10 @@
 The existing production command document defines a centered cube of side
 50 mm, a sphere of radius 50/1.5 mm and three centered cylinders of diameter
 50/1.5 mm and length 50 mm on the principal axes. The new model retains
-the original single editable parameter `size` and explicitly distinguishes
-sphere radius (`r`) and bore diameter (`d`).
+the original single editable size parameter, now named `size_mm` to declare
+its unit explicitly. Both sphere and bore dimensions are authored as radii
+(`r`): `size_mm / 1.5` and `size_mm / 3`, respectively. The internal derived
+radii remain symbolic but are not independent editable parameters.
 
 The expected volume is obtained from the mathematical region, independently
 of either Forge implementation: by octant and permutation symmetry multiply

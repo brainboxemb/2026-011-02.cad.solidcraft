@@ -20,8 +20,10 @@ Enable CSG Cube; Plate is next. Maintainer-approved authoring uses ordinary deri
 explicit mm suffixes. Exactly one native parameter (`size_mm`); derived
 radius variables inline symbolic formulas, not native named parameters.
 Require native table and save/reopen edit regression in addition to geometry.
-Requalify unchanged model source on S49. Native user parameter table,
-absence of named radius aliases, saved-design edits and geometry are gates.
+S49 accepted in run 46962851232 and integrated into exp. Native user parameter
+and save/reopen edit checks passed. #333 Plate candidate uses a native fillet,
+face-relative through hole and 2x2 rectangular feature pattern. Keep parked
+until native geometry, hole positions and parameter/edit checks pass.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

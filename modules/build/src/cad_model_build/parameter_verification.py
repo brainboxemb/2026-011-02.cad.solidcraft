@@ -28,6 +28,9 @@ def verify_saved_parameters(*, saved: Path, workspace: Path, contract: dict,
             report["before_geometry"] = before
             verify_table(report["before"], contract["parameters"],
                          contract.get("forbidden_parameters", []))
+            if "holes" in contract:
+                report["before_holes"] = _verify_holes(backend, before, contract["holes"],
+                                                       contract["tolerance_mm"])
             if "edit" in contract:
                 edit = contract["edit"]
                 changed = _query(backend, "parameters.change",
@@ -42,6 +45,9 @@ def verify_saved_parameters(*, saved: Path, workspace: Path, contract: dict,
                 after = [asdict(body) for body in engine.measure()]
                 report["after_geometry"] = after
                 verify_measurements(after, {**contract, "bodies": edit["bodies"]})
+                if "holes" in edit:
+                    report["after_holes"] = _verify_holes(backend, after, edit["holes"],
+                                                          contract["tolerance_mm"])
             report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
@@ -79,3 +85,33 @@ def _query(backend, command: str, params: dict) -> dict:
     # Use the same native transport as its own save/reopen acceptance tests.
     return backend._payload(backend._require_session().call(
         "execute", {"command": command, "params": params}))
+
+
+def _verify_holes(backend, bodies: list[dict], expected: dict, tolerance: float) -> list:
+    """Check distinct cylindrical bore centers using actual native face geometry."""
+    if len(bodies) != 1:
+        raise RuntimeError("Hole position verification requires one body")
+    faces = _query(backend, "model.faces", {"body": bodies[0]["name"]})["faces"]
+    return verify_hole_centers(faces, expected, tolerance)
+
+
+def verify_hole_centers(faces: list[dict], expected: dict, tolerance: float) -> list:
+    """Match the cylindrical radius and XY axes to each expected hole center."""
+    centers = []
+    for face in faces:
+        cylinder = face.get("cylinder")
+        if cylinder and isclose(cylinder["radius"], expected["radius_mm"],
+                                rel_tol=0, abs_tol=tolerance):
+            xy = cylinder["origin"][:2]
+            if not any(all(isclose(a, b, rel_tol=0, abs_tol=tolerance)
+                           for a, b in zip(xy, existing, strict=True))
+                       for existing in centers):
+                centers.append(xy)
+    wanted = expected["centers"]
+    if len(centers) != len(wanted) or any(
+        not any(all(isclose(a, b, rel_tol=0, abs_tol=tolerance)
+                    for a, b in zip(point, actual, strict=True)) for actual in centers)
+        for point in wanted
+    ):
+        raise RuntimeError(f"Expected bore centers {wanted}, got {centers}")
+    return sorted(centers)

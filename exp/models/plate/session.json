@@ -1,0 +1,759 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.53.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "length_mm",
+            "expression": 100.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 100.0,\n  \"name\": \"length_mm\",\n  \"unit\": \"mm\",\n  \"value\": 100.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "width_mm",
+            "expression": 60.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 60.0,\n  \"name\": \"width_mm\",\n  \"unit\": \"mm\",\n  \"value\": 60.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "thickness_mm",
+            "expression": 10.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"name\": \"thickness_mm\",\n  \"unit\": \"mm\",\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "fillet_mm",
+            "expression": 2.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"name\": \"fillet_mm\",\n  \"unit\": \"mm\",\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "hole_diameter_mm",
+            "expression": 8.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 8.0,\n  \"name\": \"hole_diameter_mm\",\n  \"unit\": \"mm\",\n  \"value\": 8.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "hole_spacing_x_mm",
+            "expression": 70.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 70.0,\n  \"name\": \"hole_spacing_x_mm\",\n  \"unit\": \"mm\",\n  \"value\": 70.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "hole_spacing_y_mm",
+            "expression": 30.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 30.0,\n  \"name\": \"hole_spacing_y_mm\",\n  \"unit\": \"mm\",\n  \"value\": 30.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": "length_mm",
+            "width": "width_mm",
+            "height": "thickness_mm",
+            "operation": "new",
+            "center": [
+              0.0,
+              0.0,
+              "(-(-(thickness_mm * 0.5)))"
+            ],
+            "body_name": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 3.332306,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Box\",\n  \"edges\": [\n    {\n      \"end\": [\n        -50.0,\n        -30.0,\n        10.0\n      ],\n      \"index\": 0,\n      \"length\": 60.0,\n      \"mid\": [\n        -50.0,\n        0.0,\n        10.0\n      ],\n      \"name\": \"F1:+z|F1:-x\",\n      \"start\": [\n        -50.0,\n        30.0,\n        10.0\n      ]\n    },\n    {\n      \"end\": [\n        50.0,\n        -30.0,\n        10.0\n      ],\n      \"index\": 1,\n      \"length\": 100.0,\n      \"mid\": [\n        0.0,\n        -30.0,\n        10.0\n      ],\n      \"name\": \"F1:+z|F1:-y\",\n      \"start\": [\n        -50.0,\n        -30.0,\n        10.0\n      ]\n    },\n    {\n      \"end\": [\n        50.0,\n        30.0,\n        10.0\n      ],\n      \"index\": 2,\n      \"length\": 60.0,\n      \"mid\": [\n        50.0,\n        0.0,\n        10.0\n      ],\n      \"name\": \"F1:+x|F1:+z\",\n      \"start\": [\n        50.0,\n        -30.0,\n        10.0\n      ]\n    },\n    {\n      \"end\": [\n        -50.0,\n        30.0,\n        10.0\n      ],\n      \"index\": 3,\n      \"length\": 100.0,\n      \"mid\": [\n        0.0,\n        30.0,\n        10.0\n      ],\n      \"name\": \"F1:+y|F1:+z\",\n      \"start\": [\n        50.0,\n        30.0,\n        10.0\n      ]\n    },\n    {\n      \"end\": [\n        50.0,\n        30.0,\n        10.0\n      ],\n      \"index\": 4,\n      \"length\": 10.0,\n      \"mid\": [\n        50.0,\n        30.0,\n        5.0\n      ],\n      \"name\": \"F1:+x|F1:+y\",\n      \"start\": [\n        50.0,\n        30.0,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        -50.0,\n        30.0,\n        0.0\n      ],\n      \"index\": 5,\n      \"length\": 100.0,\n      \"mid\": [\n        0.0,\n        30.0,\n        0.0\n      ],\n      \"name\": \"F1:+y|F1:-z\",\n      \"start\": [\n        50.0,\n        30.0,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        -50.0,\n        30.0,\n        10.0\n      ],\n      \"index\": 6,\n      \"length\": 10.0,\n      \"mid\": [\n        -50.0,\n        30.0,\n        5.0\n      ],\n      \"name\": \"F1:+y|F1:-x\",\n      \"start\": [\n        -50.0,\n        30.0,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        -50.0,\n        -30.0,\n        0.0\n      ],\n      \"index\": 7,\n      \"length\": 60.0,\n      \"mid\": [\n        -50.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F1:-x|F1:-z\",\n      \"start\": [\n        -50.0,\n        30.0,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        -50.0,\n        -30.0,\n        10.0\n      ],\n      \"index\": 8,\n      \"length\": 10.0,\n      \"mid\": [\n        -50.0,\n        -30.0,\n        5.0\n      ],\n      \"name\": \"F1:-x|F1:-y\",\n      \"start\": [\n        -50.0,\n        -30.0,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        50.0,\n        -30.0,\n        0.0\n      ],\n      \"index\": 9,\n      \"length\": 100.0,\n      \"mid\": [\n        0.0,\n        -30.0,\n        0.0\n      ],\n      \"name\": \"F1:-y|F1:-z\",\n      \"start\": [\n        -50.0,\n        -30.0,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        50.0,\n        -30.0,\n        10.0\n      ],\n      \"index\": 10,\n      \"length\": 10.0,\n      \"mid\": [\n        50.0,\n        -30.0,\n        5.0\n      ],\n      \"name\": \"F1:+x|F1:-y\",\n      \"start\": [\n        50.0,\n        -30.0,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        50.0,\n        30.0,\n        0.0\n      ],\n      \"index\": 11,\n      \"length\": 60.0,\n      \"mid\": [\n        50.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F1:+x|F1:-z\",\n      \"start\": [\n        50.0,\n        -30.0,\n        0.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Box\",\n  \"faces\": [\n    {\n      \"area\": 6000.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        10.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        -28.309518948453007,\n        -8.309518948453006,\n        10.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1000.0,\n      \"centroid\": [\n        0.0,\n        30.0,\n        5.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        45.24937810560445,\n        30.0,\n        4.7506218943955485\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 600.0,\n      \"centroid\": [\n        -50.0,\n        0.0,\n        5.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -50.0,\n        25.4138126514911,\n        4.5861873485089015\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1000.0,\n      \"centroid\": [\n        0.0,\n        -30.0,\n        5.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        -45.24937810560445,\n        -30.0,\n        4.7506218943955485\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 600.0,\n      \"centroid\": [\n        50.0,\n        0.0,\n        5.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        50.0,\n        -25.4138126514911,\n        4.5861873485089015\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 6000.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        -28.309518948453007,\n        -8.309518948453006,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.fillet",
+          "params": {
+            "body": "Box",
+            "edges": [
+              {
+                "body": "Box",
+                "index": 4
+              },
+              {
+                "body": "Box",
+                "index": 6
+              },
+              {
+                "body": "Box",
+                "index": 8
+              },
+              {
+                "body": "Box",
+                "index": 10
+              }
+            ],
+            "tangent_chain": false,
+            "radius": "fillet_mm",
+            "fit": "exact"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 5.496179000000001,\n  \"name\": \"Fillet1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Box\",\n  \"faces\": [\n    {\n      \"area\": 5996.56637061436,\n      \"centroid\": [\n        1.9555198793720703e-16,\n        1.7836711626999792e-16,\n        10.000000000000002\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        -27.569775957799088,\n        7.569775957799515,\n        10.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 960.0000000000001,\n      \"centroid\": [\n        0.0,\n        30.0,\n        5.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        45.56506007486102,\n        30.0,\n        7.434939925138967\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 559.9999999999999,\n      \"centroid\": [\n        -50.0,\n        0.0,\n        4.999999999999999\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        -0.0\n      ],\n      \"point\": [\n        -50.0,\n        25.611385593741197,\n        7.388614406258806\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 960.0000000000001,\n      \"centroid\": [\n        0.0,\n        -30.0,\n        5.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        -45.56506007486102,\n        -30.0,\n        7.434939925138967\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 559.9999999999999,\n      \"centroid\": [\n        50.0,\n        0.0,\n        4.999999999999999\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        50.0,\n        -25.611385593741197,\n        7.388614406258806\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 5996.56637061436,\n      \"centroid\": [\n        1.9555198793720703e-16,\n        -1.7836711626999792e-16,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        27.5697759577991,\n        7.56977595779953,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 31.41592653589793,\n      \"centroid\": [\n        49.20710678118655,\n        29.207106781186546,\n        4.999999999999999\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          48.0,\n          28.0,\n          -5.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:blend(F1:+x|F1:+y)\",\n      \"plane_normal\": null,\n      \"point\": [\n        49.557716091538296,\n        29.25440048555581,\n        0.1975319291288402\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 31.415926535897928,\n      \"centroid\": [\n        -49.20710678118655,\n        29.207106781186543,\n        5.000000000000001\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -0.0,\n          1.0\n        ],\n        \"origin\": [\n          -48.0,\n          28.0,\n          -5.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:blend(F1:+y|F1:-x)\",\n      \"plane_normal\": null,\n      \"point\": [\n        -49.54697405845314,\n        29.267624259184487,\n        9.80246807087116\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 31.41592653589793,\n      \"centroid\": [\n        -49.20710678118655,\n        -29.207106781186546,\n        4.999999999999999\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          -48.0,\n          -28.0,\n          -5.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F2:blend(F1:-x|F1:-y)\",\n      \"plane_normal\": null,\n      \"point\": [\n        -49.557716091538296,\n        -29.25440048555581,\n        0.1975319291288402\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 31.415926535897928,\n      \"centroid\": [\n        49.20710678118655,\n        -29.207106781186543,\n        5.000000000000001\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          -0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          48.0,\n          -28.0,\n          -5.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F2:blend(F1:+x|F1:-y)\",\n      \"plane_normal\": null,\n      \"point\": [\n        49.54697405845314,\n        -29.267624259184487,\n        9.80246807087116\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "HolePoint3",
+            "plane": {
+              "face": [
+                -27.569775957799088,
+                7.569775957799515,
+                10.0
+              ],
+              "body": "Box",
+              "index": 0
+            },
+            "project_edges": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"exact_face\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"HolePoint3\",\n  \"projected\": null,\n  \"sketch\": 3,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.point",
+          "params": {
+            "point": [
+              "(-(hole_spacing_x_mm / 2))",
+              "(-(hole_spacing_y_mm / 2))"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\"\n    ]\n  },\n  \"point\": \"p1\",\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 0,\n  \"sketch\": 3\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.hole",
+          "params": {
+            "targets": [
+              "Box"
+            ],
+            "sketch": 3,
+            "points": [
+              "p1"
+            ],
+            "single": true,
+            "diameter": "hole_diameter_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 30.712010000000003,\n  \"name\": \"Hole1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"diameter\": \"hole_diameter_mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"type\": \"simple\"\n    },\n    \"participants\": [\n      \"Box\"\n    ],\n    \"points\": {\n      \"ids\": [\n        \"p1\"\n      ],\n      \"single\": true,\n      \"sketch\": 3\n    },\n    \"position\": [\n      -35.0,\n      -15.0,\n      10.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"hole_diameter_mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d5\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "alignment": "right",
+            "reversed": false,
+            "count1": 2,
+            "spacing1": "hole_spacing_x_mm",
+            "dir1": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "count2": 2,
+            "spacing2": "hole_spacing_y_mm",
+            "dir2": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "alignment2": "right",
+            "reversed2": false,
+            "features": [
+              "Hole1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 58.8452,\n  \"name\": \"RectangularPattern1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          50.0,\n          30.0,\n          10.0\n        ],\n        \"min\": [\n          -50.0,\n          -30.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 14,\n      \"name\": \"Box\",\n      \"volume_mm3\": 57955.04440784614\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 57955.04440784614\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/output/models/plate/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 61803,\n  \"name\": \"model\",\n  \"path\": \"/output/models/plate/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

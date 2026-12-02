@@ -1,0 +1,256 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "body_pattern",
+        "source": {
+          "geometry": {
+            "type": "hole",
+            "source": {
+              "geometry": {
+                "type": "edge_modifier",
+                "kind": "fillet",
+                "source": {
+                  "geometry": {
+                    "type": "box",
+                    "length": {
+                      "type": "parameter",
+                      "name": "length_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 100.0
+                      }
+                    },
+                    "width": {
+                      "type": "parameter",
+                      "name": "width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 60.0
+                      }
+                    },
+                    "height": {
+                      "type": "parameter",
+                      "name": "thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 10.0
+                      }
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "anchor": "bottom"
+                },
+                "size": {
+                  "type": "parameter",
+                  "name": "fillet_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                "edges": {
+                  "kind": "vertical",
+                  "faces": [],
+                  "points": []
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "diameter": {
+              "type": "parameter",
+              "name": "hole_diameter_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 8.0
+              }
+            },
+            "depth": "through_all",
+            "entry": [
+              {
+                "type": "negate",
+                "operand": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "hole_spacing_x_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 70.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              {
+                "type": "negate",
+                "operand": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "hole_spacing_y_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 30.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              0.0
+            ],
+            "direction": null,
+            "options": null,
+            "face": "top",
+            "face_frame": "local"
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "feature": "mounting_hole"
+        },
+        "kind": "rectangular",
+        "counts": [
+          2,
+          2
+        ],
+        "spacing": [
+          {
+            "type": "parameter",
+            "name": "hole_spacing_x_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 70.0
+            }
+          },
+          {
+            "type": "parameter",
+            "name": "hole_spacing_y_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 30.0
+            }
+          }
+        ],
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "direction2": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "angle": 360,
+        "alignment": [
+          "start",
+          "start"
+        ],
+        "reversed": [
+          false,
+          false
+        ],
+        "feature": "mounting_hole"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 100.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 60.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "fillet_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 2.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 8.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_spacing_x_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 70.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_spacing_y_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 30.0
+      }
+    }
+  ]
+}

@@ -1,14 +1,14 @@
 {
   "forge": {
     "repository": "brainboxemb/lib.py.cad.forge.DEV",
-    "snapshot": "step0049",
-    "version": "0fc733202d383400181aee9d96ec6c083ec29b40"
+    "snapshot": "step0052",
+    "version": "969fad0ca5f11cc829a127287d462d1941abb0d4"
   },
   "models": [
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "4378f378827a22e01b775f288fadb3acf7be2d06",
+      "built_source_sha": "b65ede5b05c11575ab80739082d236cf61b1de92",
       "commands": "models/csg-cube/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -30,10 +30,33 @@
     },
     {
       "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "b65ede5b05c11575ab80739082d236cf61b1de92",
+      "commands": "models/plate/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "plate",
+      "native": {
+        "png": "models/plate/model.png",
+        "sc": "models/plate/model.sc",
+        "step": "models/plate/model.step",
+        "stl": null
+      },
+      "owner": "plate",
+      "priority": 10,
+      "root": "models/basic/plate",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/basic/plate/forge/model.py"
+    },
+    {
+      "artifact_options": {},
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "4378f378827a22e01b775f288fadb3acf7be2d06",
+      "built_source_sha": "b65ede5b05c11575ab80739082d236cf61b1de92",
       "commands": "models/simple-box/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -77,5 +100,5 @@
     "version": "0.53.0"
   },
   "source_ref": "exp",
-  "source_sha": "4378f378827a22e01b775f288fadb3acf7be2d06"
+  "source_sha": "b65ede5b05c11575ab80739082d236cf61b1de92"
 }

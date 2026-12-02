@@ -9,8 +9,9 @@ This file contains unfinished work only.
 Pin Step0045 at 24400e45779f6b80c97305fc0114663a315a0bc2
 with SolidCraft 0.53.0 / runtime v0.3.10. Start with Simple Box.
 Park every model owner with process: false until qualified; retain sources and metadata.
-Simple Box is selected explicitly for work-branch qualification; native execution
-was blocked by Forge DEV #205; requalify the unchanged parametric source on S45.
+Simple Box qualified independently on S45 in consumer CI run 46930503803:
+one closed body, bounds (-20,-15,0) to (20,15,10), volume 12000 mm³,
+SC/STEP/STL/PNG artifacts. Enable Simple Box; migrate CSG Cube next.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

@@ -1,13 +1,9 @@
-"""Smallest template Forge model: one parameterized native Box."""
+"""Simple Box — first native Forge DEV catalog model."""
 
+from forge import BOTTOM, Box
 
-class SimpleBox:
-    length = 40.0
-    width = 30.0
-    height = 10.0
+length_mm = 40.0
+width_mm = 30.0
+height_mm = 10.0
 
-    def build(self):
-        return Box(self.length, self.width, self.height, anchor=Anchor.BOTTOM)
-
-
-SimpleBox()
+Box(length_mm, width_mm, height_mm, anchor=BOTTOM)

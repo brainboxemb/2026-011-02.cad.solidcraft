@@ -1,12 +1,16 @@
-class CsgCube:
-    size = 50
+from forge import Axis, Box, Cylinder, Sphere
 
-    def build(self):
-        body = Sphere(self.size / 1.5) & Box(self.size, self.size, self.size)
-        diameter = self.size / 1.5
+size_mm = 50
 
-        hole_x = Cylinder(d=diameter, h=self.size, axis=Axis.X).at(body)
-        hole_y = Cylinder(d=diameter, h=self.size, axis=Axis.Y).at(body)
-        hole_z = Cylinder(d=diameter, h=self.size, axis=Axis.Z).at(body)
+sphere_radius_mm = size_mm / 1.5
+bore_radius_mm = size_mm / 3
 
-        return body - (hole_x + hole_y + hole_z)
+body = Sphere(r=sphere_radius_mm, name="CsgCube") & Box(
+    size_mm, size_mm, size_mm
+)
+
+hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X)
+hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y)
+hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z)
+
+model = body - (hole_x + hole_y + hole_z)

@@ -5,8 +5,10 @@ The existing production command document defines a centered cube of side
 50/1.5 mm and length 50 mm on the principal axes. The new model retains
 the original single editable size parameter, now named `size_mm` to declare
 its unit explicitly. Both sphere and bore dimensions are authored as radii
-(`r`): `size_mm / 1.5` and `size_mm / 3`, respectively. The internal derived
-radii remain symbolic but are not independent editable parameters.
+(`r`): `size_mm / 1.5` and `size_mm / 3`, respectively. The public derived dimensions `sphere_radius_mm` and `bore_radius_mm`
+express their dependency on `size_mm` directly. They must retain their
+symbolic formulas rather than become independent numeric inputs. Qualify
+this authoring contract again after the upcoming Forge parameter update.
 
 The expected volume is obtained from the mathematical region, independently
 of either Forge implementation: by octant and permutation symmetry multiply

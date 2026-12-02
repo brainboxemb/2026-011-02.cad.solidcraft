@@ -31,15 +31,16 @@ def verify_saved_parameters(*, saved: Path, workspace: Path, contract: dict,
             if "holes" in contract:
                 report["before_holes"] = _verify_holes(backend, before, contract["holes"],
                                                        contract["tolerance_mm"])
-            if "edit" in contract:
-                edit = contract["edit"]
+            edits = contract.get("edits", [contract["edit"]] if "edit" in contract else [])
+            expected = {name: dict(row) for name, row in contract["parameters"].items()}
+            report["edits"] = []
+            for edit in edits:
                 changed = _query(backend, "parameters.change",
                                  {"name": edit["name"], "expression": edit["value"]})
                 report["change"] = changed
                 if changed["errors"] or changed["recomputed"] < 1:
                     raise RuntimeError(f"Native parameter edit failed: {changed}")
                 report["after"] = _parameter_table(backend)
-                expected = {name: dict(row) for name, row in contract["parameters"].items()}
                 expected[edit["name"]]["value"] = edit["value"]
                 verify_table(report["after"], expected, contract.get("forbidden_parameters", []))
                 after = [asdict(body) for body in engine.measure()]
@@ -48,6 +49,8 @@ def verify_saved_parameters(*, saved: Path, workspace: Path, contract: dict,
                 if "holes" in edit:
                     report["after_holes"] = _verify_holes(backend, after, edit["holes"],
                                                           contract["tolerance_mm"])
+                report["edits"].append({key: report[key] for key in
+                    ("change", "after", "after_geometry", "after_holes") if key in report})
             report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
@@ -81,7 +84,7 @@ def _parameter_table(backend) -> dict:
 
 
 def _query(backend, command: str, params: dict) -> dict:
-    # S49's native backend has no public document-open/parameter-query API.
+    # The native backend has no public document-open/parameter-query API.
     # Use the same native transport as its own save/reopen acceptance tests.
     return backend._payload(backend._require_session().call(
         "execute", {"command": command, "params": params}))

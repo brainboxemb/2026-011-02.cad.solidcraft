@@ -13,7 +13,7 @@ body = Box(length_mm, width_mm, thickness_mm, anchor=Anchor.BOTTOM)
 body = body.fillet(fillet_mm, edges=Edges.VERTICAL)
 
 with feature("mounting_hole") as mounting_hole:
-    body = body - Hole(d=hole_diameter_mm, depth=Depth.THROUGH_ALL).on(
+    body = body + Hole(d=hole_diameter_mm, depth=Depth.THROUGH_ALL).on(
         body.top, x=-half(hole_spacing_x_mm), y=-half(hole_spacing_y_mm)
     )
 

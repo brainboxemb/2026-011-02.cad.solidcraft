@@ -6,7 +6,7 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Pin Step0049 at 0fc733202d383400181aee9d96ec6c083ec29b40
+Pin Step0052 at 969fad0ca5f11cc829a127287d462d1941abb0d4
 with SolidCraft 0.53.0 / runtime v0.3.10. Start with Simple Box.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
@@ -24,6 +24,8 @@ S49 accepted in run 46962851232 and integrated into exp. Native user parameter
 and save/reopen edit checks passed. #333 Plate candidate uses a native fillet,
 face-relative through hole and 2x2 rectangular feature pattern. Keep parked
 until native geometry, hole positions and parameter/edit checks pass.
+S49 failed at composite face reference (#228). S52 closes #228/#229;
+use native + Hole, requalify all three models and check spacing edits.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

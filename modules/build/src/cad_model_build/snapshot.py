@@ -8,6 +8,8 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
+from .measurements import verify_measurements
+
 
 def execute_model(*, source: Path, saved: Path, commands: Path, workspace: Path) -> None:
     """Compile and execute once; persist neutral IR and observed wire evidence."""
@@ -28,7 +30,13 @@ def execute_model(*, source: Path, saved: Path, commands: Path, workspace: Path)
             engine.save(saved)
     finally:
         _write(commands.with_name("session.json"), list(backend.trace))
-    _write(commands.with_name("measurements.json"), [asdict(body) for body in measurements])
+    measured = [asdict(body) for body in measurements]
+    _write(commands.with_name("measurements.json"), measured)
+    print(f"Native measurements for {source}: {json.dumps(measured)}", flush=True)
+    expectation = source.with_suffix(".expected.json")
+    if expectation.is_file():
+        verify_measurements(measured, json.loads(expectation.read_text(encoding="utf-8")))
+        print(f"Native geometry verified: {expectation}", flush=True)
     evidence = list(backend.trace)
     observed = [
         entry["request"]["params"]["arguments"]

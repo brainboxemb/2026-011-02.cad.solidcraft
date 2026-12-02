@@ -11,8 +11,8 @@ import sys
 from .config import ForgePin
 
 
-def install_url(repository: str, version: str) -> str:
-    return f"git+https://github.com/{repository}.git@{version}#subdirectory=cadlib"
+def install_url(repository: str, version: str, subdirectory: str = "cadlib") -> str:
+    return f"git+https://github.com/{repository}.git@{version}#subdirectory={subdirectory}"
 
 
 def build_wheel(
@@ -33,11 +33,12 @@ def build_wheel(
             "--no-deps",
             "--wheel-dir",
             str(wheel_dir),
-            install_url(pin.repository, source_ref),
+            install_url(pin.repository, source_ref, pin.snapshot or "cadlib"),
         ],
         check=True,
     )
-    wheels = tuple(wheel_dir.glob("scpf-*.whl"))
+    distribution = f"forge_dev_{pin.snapshot}" if pin.snapshot else "scpf"
+    wheels = tuple(wheel_dir.glob(f"{distribution}-*.whl"))
     if len(wheels) != 1:
         raise RuntimeError(f"expected one Forge wheel, found {len(wheels)}")
     return wheels[0]

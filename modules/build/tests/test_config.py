@@ -413,6 +413,9 @@ snapshots:
                 encoding="utf-8",
             )
             self.assertEqual(discover_models(repo, load_project(repo)), ())
+            parked = discover_models(repo, load_project(repo), include_disabled=True)
+            self.assertEqual([model.id for model in parked], ["box"])
+            self.assertFalse(parked[0].process)
 
 
 if __name__ == "__main__":

@@ -48,6 +48,21 @@ class ForgeBuildTests(unittest.TestCase):
 
             self.assertEqual(wheel.name, "scpf-0.0.0-py3-none-any.whl")
 
+    @patch("cad_model_build.forge.subprocess.run")
+    def test_snapshot_wheel_uses_exact_commit_and_step_directory(self, run):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            ref = "a" * 40
+            def fake_run(command, **_kwargs):
+                self.assertTrue(command[-1].endswith(f"@{ref}#subdirectory=step0042"))
+                (directory / "forge_dev_step0042-0.1.0-py3-none-any.whl").touch()
+            run.side_effect = fake_run
+            wheel = build_wheel(
+                ForgePin("brainboxemb/lib.py.cad.forge.DEV", ref, "step0042"),
+                directory,
+            )
+            self.assertTrue(wheel.name.startswith("forge_dev_step0042-"))
+
     def test_drawing_artifact_accepts_legacy_and_additive_metadata(self):
         legacy = {
             "artifacts": {

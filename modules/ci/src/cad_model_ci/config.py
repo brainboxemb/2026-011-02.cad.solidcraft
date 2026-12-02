@@ -26,6 +26,7 @@ _COMMIT_SHA = re.compile(r"^[0-9a-f]{40}$")
 class ForgeDependency:
     repository: str
     version: str
+    snapshot: str | None = None
 
 
 @dataclass(frozen=True)
@@ -117,14 +118,24 @@ def load_project(repo: Path) -> ProjectConfig:
     version = forge.get("version")
     if not isinstance(repository, str) or not _REPOSITORY.fullmatch(repository):
         raise ConfigError(f"invalid Forge repository: {path}")
-    if not isinstance(version, str) or not _VERSION.fullmatch(version):
-        raise ConfigError(f"Forge version must be a v-prefixed release tag: {path}")
+    snapshot = forge.get("snapshot")
+    if snapshot is None:
+        if not isinstance(version, str) or not _VERSION.fullmatch(version):
+            raise ConfigError(f"Forge version must be a v-prefixed release tag: {path}")
+    elif (
+        repository != "brainboxemb/lib.py.cad.forge.DEV"
+        or not isinstance(snapshot, str)
+        or not re.fullmatch(r"step[0-9]{4}", snapshot)
+        or not isinstance(version, str)
+        or not re.fullmatch(r"[0-9a-f]{40}", version)
+    ):
+        raise ConfigError(f"Forge DEV requires an exact snapshot and commit SHA: {path}")
 
     return ProjectConfig(
         stable_branch=stable,
         development_branch=development,
         experimental_branch=experimental,
-        forge=ForgeDependency(repository, version),
+        forge=ForgeDependency(repository, version, snapshot),
         modules_root=_relative(roots.get("modules"), "roots.modules", path),
         models_root=_relative(roots.get("models"), "roots.models", path),
         output_root=_relative(roots.get("output"), "roots.output", path),

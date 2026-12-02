@@ -137,6 +137,7 @@ def resolve_plan(
         "forge": {
             "repository": project.forge.repository,
             "version": project.forge.version,
+            **({"snapshot": project.forge.snapshot} if project.forge.snapshot else {}),
             **(
                 {"qualification_ref": forge_ref}
                 if forge_ref is not None

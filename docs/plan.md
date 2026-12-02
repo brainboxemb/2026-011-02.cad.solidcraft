@@ -6,11 +6,11 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Pin Step0042 at d3e0525a58a53b5ee7dcc574f171c714f9c5d6b2
+Pin Step0045 at 24400e45779f6b80c97305fc0114663a315a0bc2
 with SolidCraft 0.53.0 / runtime v0.3.10. Start with Simple Box.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box is selected explicitly for work-branch qualification; native execution
-is blocked by Forge DEV #205 (symbolic dimensions with a BOTTOM anchor).
+was blocked by Forge DEV #205; requalify the unchanged parametric source on S45.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

@@ -5,10 +5,17 @@ The existing production command document defines a centered cube of side
 50/1.5 mm and length 50 mm on the principal axes. The new model retains
 the original single editable size parameter, now named `size_mm` to declare
 its unit explicitly. Both sphere and bore dimensions are authored as radii
-(`r`): `size_mm / 1.5` and `size_mm / 3`, respectively. The public derived dimensions `sphere_radius_mm` and `bore_radius_mm`
-express their dependency on `size_mm` directly. They must retain their
-symbolic formulas rather than become independent numeric inputs. Qualify
-this authoring contract again after the upcoming Forge parameter update.
+(`r`): `size_mm / 1.5` and `size_mm / 3`, respectively. The derived Python variables `sphere_radius_mm` and `bore_radius_mm`
+are symbolic expressions, not native named parameters. Exactly one entry
+must be visible in the SolidCraft parameter table: `size_mm` (50 mm).
+Both radius formulas must be lowered into geometry expressions referencing
+`size_mm`, without additional visible or hidden named radius parameters.
+After save/reopen, changing `size_mm` to 60 mm must update the sphere radius
+to 40 mm and bore radius to 20 mm, retain a single closed body, yield bounds
+[-30,-30,-30] to [30,30,30] and volume 36621.8354519 * (60/50)^3 mm³,
+and leave exactly one native parameter. These are acceptance requirements,
+not yet verified results. Qualify the exact source without underscores after
+the upcoming Forge parameter update.
 
 The expected volume is obtained from the mathematical region, independently
 of either Forge implementation: by octant and permutation symmetry multiply

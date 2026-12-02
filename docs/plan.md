@@ -4,6 +4,17 @@ This file contains unfinished work only.
 
 ## Now
 
+### #331 — Forge DEV catalog migration (exp only)
+
+Pin Step0042 at d3e0525a58a53b5ee7dcc574f171c714f9c5d6b2
+with SolidCraft 0.53.0 / runtime v0.3.10. Start with Simple Box.
+Park every other model owner with process: false; retain sources and metadata.
+Explicitly select parked owners in build.yml for qualification; enable only
+after native artifact and geometry parity checks. Order: CSG Cube, Plate,
+Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,
+components, subassemblies and assemblies. Keep main/dev unchanged.
+Open upstream API gaps rather than locally approximating geometry.
+
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline
 
 Adopt released Forge v0.26.0 and immutable runtime v0.3.8 / SolidCraft 0.50.0.

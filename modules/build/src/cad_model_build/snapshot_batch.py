@@ -16,6 +16,7 @@ class SnapshotBatch:
         self._sessions = {}
         self.starts = []
         self.models = []
+        self.snapshot_process_starts = []
 
     def __enter__(self):
         return self
@@ -43,6 +44,7 @@ class SnapshotBatch:
             started = perf_counter()
             self._stack.enter_context(engine)
             self.starts[-1]["startup_seconds"] = perf_counter() - started
+            self.starts[-1]["initialization"] = list(backend.trace)
             self._sessions[role] = (engine, backend)
         return self._sessions[role]
 
@@ -65,6 +67,18 @@ def reset_document(engine, backend):
     parameters = query(backend, "parameters.list", {"filter": "all"})
     if parameters["parameters"] or parameters["cycles"]:
         raise RuntimeError("New SolidCraft document contains parameters")
+    document = query(backend, "document.inspect", {"bodies": "names", "timeline": "summary"})
+    if any(document[key] for key in ("bodies", "params", "sketches", "selection", "timeline")):
+        raise RuntimeError("New SolidCraft document contains residual design state")
+    if document["active_sketch"] is not None or document["path"] is not None:
+        raise RuntimeError("New SolidCraft document has an active sketch or file")
+    components = query(backend, "component.list", {"compact": True})
+    roots = components["components"]
+    if (components["active"] != 0 or components["active_path"] or components["pending_moves"]
+            or len(roots) != 1 or roots[0]["id"] != 0
+            or any(roots[0][key] for key in
+                   ("bodies", "features", "sketches", "construction", "occurrences", "children"))):
+        raise RuntimeError("New SolidCraft document contains residual component state")
     return after
 
 

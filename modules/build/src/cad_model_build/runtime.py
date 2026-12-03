@@ -432,6 +432,13 @@ def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
     (output_root / row["commands"]).with_name("exports-session.json").write_text(
         json.dumps(list(backend.trace[export_start:]), indent=2, default=str) + "\n",
         encoding="utf-8")
+    # Exploratory PR only: retain accepted CLI outputs, compare native alternatives.
+    from .snapshot_probe import probe
+
+    probe(backend, png, row.get("snapshot", {}).get("camera"))
+    for extra in row.get("snapshots", []):
+        if not extra.get("exploded_view"):
+            probe(backend, output_root / extra["path"], extra.get("camera"))
     batch.models[-1]["elapsed_seconds"] = perf_counter() - started
 
 

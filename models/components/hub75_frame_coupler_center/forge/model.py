@@ -5,6 +5,7 @@ and the optional rear reference pattern are separate qualification work.
 """
 
 from forge import (
+    Anchor,
     ArcBy,
     ArcTo,
     Axis,
@@ -177,12 +178,12 @@ body = body + mount.copy().at(-screw_x_mm, 0, 0)
 body = body + mount.copy().at(screw_x_mm, 0, 0)
 
 # One stepped locator made from two cylinders, reused at the diagonal pair.
-pad = Cylinder(r=PAD_RADIUS_MM, h=PAD_HEIGHT_MM, axis=Axis.Y).at(
-    y=PAD_HEIGHT_MM / 2
+pad = Cylinder(
+    r=PAD_RADIUS_MM, h=PAD_HEIGHT_MM, axis=Axis.Y, anchor=Anchor.FRONT
 )
-pin = Cylinder(r=PIN_RADIUS_MM, h=PIN_HEIGHT_MM, axis=Axis.Y).at(
-    y=PAD_HEIGHT_MM + PIN_HEIGHT_MM / 2
-)
+pin = Cylinder(
+    r=PIN_RADIUS_MM, h=PIN_HEIGHT_MM, axis=Axis.Y, anchor=Anchor.FRONT
+).at(y=PAD_HEIGHT_MM)
 locator = pad + pin
 body = body + locator.copy().at(x=-screw_x_mm, z=BUSHING_Z_MM)
 body = body + locator.at(x=screw_x_mm, z=-BUSHING_Z_MM)

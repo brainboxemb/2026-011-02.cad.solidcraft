@@ -4,8 +4,8 @@ from enum import Enum
 from math import sqrt
 
 from forge import (
-    CountersinkHole, Direction, Edges, Faces, Hole, Plane,
-    Polygon2D, Sketch, Vector, component, half,
+    Close, CountersinkHole, Direction, Down, Edges, Faces, Hole, Left,
+    Path2D, Plane, Polygon2D, Right, Sketch, Start, Up, Vector, component, half,
 )
 
 DIAGONAL = 1 / sqrt(2)
@@ -49,15 +49,21 @@ class CornerBracket:
         vertical = self.vertical_arm_length_mm
         relief = self.elephant_foot_relief_mm
 
-        # Six-segment L outline; native features generate the bevels.
+        # XZ sketch: Up = +Z, Right = +X. Native features create the bevels.
+        # D <---------------- C
+        # |                    ^
+        # |        A --------> B
+        # |        ^
+        # E -----> F
         with Sketch("Profile", plane=Plane.XZ) as sketch:
-            Polygon2D([
-                ("inner_horizontal", (0, 0)),
-                ("horizontal_tip", (horizontal, 0)),
-                ("outer_horizontal", (horizontal, wall)),
-                ("outer_vertical", (-wall, wall)),
-                ("vertical_tip", (-wall, -vertical)),
-                ("inner_vertical", (0, -vertical)),
+            Path2D([
+                Start(0, 0),
+                Right(horizontal, name="inner_horizontal"),
+                Up(wall, name="horizontal_tip"),
+                Left(horizontal + wall, name="outer_horizontal"),
+                Down(wall + vertical, name="outer_vertical"),
+                Right(wall, name="vertical_tip"),
+                Close(name="inner_vertical"),
             ])
         body = sketch.extrude(
             self.arm_width_mm, dir=Direction.BOTH, name="CornerBracket"

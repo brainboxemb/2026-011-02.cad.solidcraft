@@ -1,0 +1,112 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.01,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        -12,
+        -12,
+        -60
+      ],
+      "maximum": [
+        60,
+        12,
+        12
+      ],
+      "volume_mm3": 35136.38448349045
+    }
+  ],
+  "parameters": {
+    "arm_width_mm": {
+      "unit": "mm",
+      "value": 24
+    },
+    "arm_height_mm": {
+      "unit": "mm",
+      "value": 12
+    },
+    "horizontal_arm_length_mm": {
+      "unit": "mm",
+      "value": 60
+    },
+    "vertical_arm_length_mm": {
+      "unit": "mm",
+      "value": 60
+    },
+    "outer_corner_chamfer_mm": {
+      "unit": "mm",
+      "value": 6
+    },
+    "arm_end_chamfer_mm": {
+      "unit": "mm",
+      "value": 3
+    },
+    "side_edge_chamfer_mm": {
+      "unit": "mm",
+      "value": 2
+    },
+    "elephant_foot_relief_mm": {
+      "unit": "mm",
+      "value": 0.6
+    },
+    "inner_corner_size_mm": {
+      "unit": "mm",
+      "value": 4
+    },
+    "material_thickness_mm": {
+      "unit": "mm",
+      "value": 12
+    },
+    "bolt_offset_mm": {
+      "unit": "mm",
+      "value": 12
+    },
+    "bolt_spacing_mm": {
+      "unit": "mm",
+      "value": 18
+    },
+    "bolt_y_offset_mm": {
+      "unit": "mm",
+      "value": 0
+    },
+    "bolt_diameter_mm": {
+      "unit": "mm",
+      "value": 5
+    },
+    "bolt_clearance_mm": {
+      "unit": "mm",
+      "value": 0.4
+    },
+    "head_diameter_mm": {
+      "unit": "mm",
+      "value": 10
+    },
+    "head_clearance_mm": {
+      "unit": "mm",
+      "value": 0.4
+    },
+    "head_recess_mm": {
+      "unit": "mm",
+      "value": 1
+    },
+    "bolt_hole_edge_relief_mm": {
+      "unit": "mm",
+      "value": 0.2
+    }
+  },
+  "native_commands": {
+    "solid.extrude": 5,
+    "solid.fillet": 1,
+    "solid.chamfer": 5,
+    "solid.hole": 16,
+    "solid.combine": 4
+  },
+  "reference_step": {
+    "file": "production-reference.step",
+    "git_blob": "cb81b2c38c4b41e1f157286b97285809602c8407",
+    "tolerance_mm": 0.05,
+    "volume_tolerance_mm3": 0.05,
+    "spacing_mm": 0.25
+  }
+}

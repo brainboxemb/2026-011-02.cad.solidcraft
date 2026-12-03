@@ -172,3 +172,5 @@ parameter, edit (12 + 11 + 12), command count and STEP tolerance unchanged.
 Do not merge until the upstream step is accepted and this branch has been
 repinned to the accepted revision and requalified against the active catalog.
 Focused native qualification subsequently passed on review pin 3201dcd0dcdb1749a877dfbff2c847bc4f11c4f3 (run 47193070988): FILLET 35136.38448349048 mm³, CHAMFER 35246.19666124542 mm³, SHARP 35053.32842228122 mm³. All 35 cumulative saved edits and 16 native holes per variant passed. Independent STEP maximum deviation 0.010313716250066083 mm (limit 0.05 mm). Shared geometry source shortened by 24 lines. Full active catalog candidate qualification uses latest test-corrected review pin; final acceptance still requires the accepted upstream revision.
+
+Forge DEV #341 full exact-head qualification 47194175247 passed and S78 merged to dev at e402dc8c7adfc4d0448b8d6194b174804d0603b2. This candidate pins that accepted snapshot and requalifies the complete active catalog before integration. Permanent upstream qualification and catalog acceptance remain separate checks.

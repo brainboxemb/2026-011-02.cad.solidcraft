@@ -35,3 +35,17 @@ extra_views:
       src: vertical-tip.png
       alt: CornerBracket vertical arm-tip wedge relief
       caption: Vertical arm tip
+
+variants:
+  corner-bracket:
+    title: CornerBracket — Fillet
+    tagline: Rounded inner corner (default)
+    parameters: R4 inner corner; 24 mm width, 12 mm wall, 60 mm arms
+  corner-bracket-sharp:
+    title: CornerBracket — Sharp
+    tagline: Sharp inner corner, without an inner fillet or chamfer
+    parameters: Sharp inner corner; 24 mm width, 12 mm wall, 60 mm arms
+  corner-bracket-chamfer:
+    title: CornerBracket — Chamfer
+    tagline: Beveled inner corner
+    parameters: 4 mm inner chamfer; 24 mm width, 12 mm wall, 60 mm arms

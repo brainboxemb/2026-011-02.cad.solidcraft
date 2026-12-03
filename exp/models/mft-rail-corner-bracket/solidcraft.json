@@ -183,7 +183,7 @@
         "sketch": 3,
         "direction": "positive",
         "operation": "new",
-        "distance": "(-(27 mm + foot_thickness_mm))"
+        "distance": "(27 mm + foot_thickness_mm)"
       }
     },
     {
@@ -223,7 +223,7 @@
         "sketch": 5,
         "direction": "positive",
         "operation": "new",
-        "distance": "(-top_gusset_thickness_mm)"
+        "distance": "top_gusset_thickness_mm"
       }
     },
     {
@@ -240,7 +240,7 @@
           "face": [
             16.109127034739885,
             16.109127034739885,
-            -5.0
+            0.0
           ],
           "body": "Body2",
           "index": 3
@@ -276,6 +276,19 @@
         "type": "countersink",
         "cs_diameter": "mft_screw_head_diameter_mm",
         "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body2"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          "((27 mm + foot_thickness_mm) - top_gusset_thickness_mm)"
+        ]
       }
     },
     {
@@ -323,7 +336,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 10,
+        "sketch": 11,
         "direction": "positive",
         "operation": "new",
         "distance": "bottom_gusset_thickness_mm"
@@ -338,7 +351,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "HolePoint6",
+        "name": "HolePoint7",
         "plane": {
           "face": [
             16.109127034739885,
@@ -370,7 +383,7 @@
         "targets": [
           "Body3"
         ],
-        "sketch": 12,
+        "sketch": 13,
         "points": [
           "p1"
         ],
@@ -387,7 +400,7 @@
         "translate": [
           0.0,
           0.0,
-          "(-27 mm)"
+          "foot_thickness_mm"
         ]
       }
     },
@@ -448,10 +461,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 16,
+        "sketch": 17,
         "direction": "positive",
         "operation": "new",
-        "distance": "(-foot_thickness_mm)"
+        "distance": "foot_thickness_mm"
       }
     },
     {
@@ -482,19 +495,6 @@
       }
     },
     {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body4"
-        ],
-        "translate": [
-          0.0,
-          0.0,
-          "(-27 mm)"
-        ]
-      }
-    },
-    {
       "command": "solid.combine",
       "params": {
         "operation": "join",
@@ -514,7 +514,7 @@
         "position": [
           "rail_hole_first_mm",
           "wall_thickness_mm",
-          "(-(27 mm / 2))"
+          "(foot_thickness_mm + (27 mm / 2))"
         ],
         "direction": [
           0.0,
@@ -557,7 +557,7 @@
         "position": [
           "wall_thickness_mm",
           "rail_hole_first_mm",
-          "(-(27 mm / 2))"
+          "(foot_thickness_mm + (27 mm / 2))"
         ],
         "direction": [
           -1.0,

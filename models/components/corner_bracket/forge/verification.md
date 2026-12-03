@@ -78,3 +78,31 @@ The sharp variant must publish 18 parameters (not the unused corner size);
 chamfer 19 and six chamfers, no fillet. Draft CI selects all three roots.
 Whether alternate roots should remain visible in the catalog is a separate
 maintainer decision. Default production STEP remains unchanged.
+
+## All three corner types qualified
+
+CI 47129066317 on 15c16d39 passed all three native roots on S70. Rounded
+35136.38448349047 mm³ (12 edits, 19 user parameters, 1 fillet/5 chamfers),
+sharp 35053.32842228121 mm³ (18 user parameters, 0 fillets/5 chamfers),
+chamfer 35246.196661245434 mm³ (19 user parameters, 0 fillets/6 chamfers).
+Chamfer setback 5 reopens and edits to 35354.407544362984 mm³. All measured
+volumes match the independently predicted values; each variant is one
+closed body and has four wedge cuts, 16 hole operations, 16 verified
+cylindrical seat faces and four conical seat faces. The default's exact
+historical STEP comparison remains green at 0.010313716250066083 mm.
+
+## Final regression candidate
+
+Expand the same cumulative hole-location, seat-dimension, arm-length and
+width edits to sharp and chamfer roots: 12 + 11 + 12 = 35 saved edits.
+Expectations use the accepted default geometry plus the independently
+integrated sharp/rounded/beveled corner volume difference for the current
+width and radius/setback. No fitted tolerances. Explicitly verify all four
+through-bore centerlines with native rays at every state; each axis is clear
+across the entire bracket. Requalify all nine enabled owners (11 build
+variants) and build module tests on the unchanged S70 pin. Face-relative
+recess/side-face selection is a separate nonblocking Forge DEV #302.
+No material assignment is invented: the production CornerBracket source
+has no declared material/density/color contract. The three variants are
+retained in the experimental owner to keep their regression coverage.
+The legacy production model and assembly imports remain untouched.

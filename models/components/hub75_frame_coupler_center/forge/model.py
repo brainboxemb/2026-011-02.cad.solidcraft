@@ -123,7 +123,7 @@ for _sign in (-1, 1):
             _reversed = (False, _sign < 0)
 
         # A tapered blind hole is one genuine radial section.
-        with Sketch("Reference hole", offset=_z) as sketch:
+        with Sketch(f"Reference hole {_axis.name} {_sign:+d}", offset=_z) as sketch:
             Polygon2D([
                 (0, -base_depth_mm),
                 (REF_D_MM / 2, -base_depth_mm),

@@ -17,3 +17,6 @@ The edits stay in memory; the default native artifact is unchanged.
 Unlike the previous source, spacing and fillet/hole sizes are independently
 editable; the default geometry is unchanged. Independent S52 CI 46980091851 passed all geometry, parameter, command and
 reopen-edit checks. Enable the owner for permanent exp regression.
+
+Step0058 uses the exact applied Hole as the pattern source without a named
+feature context. Requalify all existing expectations against S58.

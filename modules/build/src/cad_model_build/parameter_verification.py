@@ -31,6 +31,9 @@ def verify_saved_parameters(*, saved: Path, workspace: Path, contract: dict,
             if "holes" in contract:
                 report["before_holes"] = _verify_holes(backend, before, contract["holes"],
                                                        contract["tolerance_mm"])
+            if "planar_faces" in contract:
+                report["before_planar_faces"] = _verify_planar_faces(
+                    backend, before, contract["planar_faces"], contract["tolerance_mm"])
             edits = contract.get("edits", [contract["edit"]] if "edit" in contract else [])
             expected = {name: dict(row) for name, row in contract["parameters"].items()}
             report["edits"] = []
@@ -49,8 +52,11 @@ def verify_saved_parameters(*, saved: Path, workspace: Path, contract: dict,
                 if "holes" in edit:
                     report["after_holes"] = _verify_holes(backend, after, edit["holes"],
                                                           contract["tolerance_mm"])
+                if "planar_faces" in edit:
+                    report["after_planar_faces"] = _verify_planar_faces(
+                        backend, after, edit["planar_faces"], contract["tolerance_mm"])
                 report["edits"].append({key: report[key] for key in
-                    ("change", "after", "after_geometry", "after_holes") if key in report})
+                    ("change", "after", "after_geometry", "after_holes", "after_planar_faces") if key in report})
             report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
@@ -118,3 +124,43 @@ def verify_hole_centers(faces: list[dict], expected: dict, tolerance: float) -> 
     ):
         raise RuntimeError(f"Expected bore centers {wanted}, got {centers}")
     return sorted(centers)
+
+
+def _verify_planar_faces(backend, bodies: list[dict], expected: list[dict],
+                         tolerance: float) -> list:
+    """Check selected internal planar faces of the native solid."""
+    if len(bodies) != 1:
+        raise RuntimeError("Planar face verification requires one body")
+    faces = _query(backend, "model.faces", {"body": bodies[0]["name"]})["faces"]
+    return verify_planar_faces(faces, expected, tolerance)
+
+
+def verify_planar_faces(faces: list[dict], expected: list[dict], tolerance: float) -> list:
+    """Compare axis-normal face coordinates including multiplicity.
+
+    The explicit interval excludes exterior walls. The contract is useful
+    for repeated rectangular through openings whose volume alone cannot
+    distinguish their positions.
+    """
+    observed = []
+    for group in expected:
+        axis = {"x": 0, "y": 1, "z": 2}[group["axis"]]
+        low, high = group["interval_mm"]
+        coords = sorted(
+            face["point"][axis]
+            for face in faces
+            if face.get("plane_normal") is not None
+            and isclose(abs(face["plane_normal"][axis]), 1,
+                        rel_tol=0, abs_tol=tolerance)
+            and low + tolerance < face["point"][axis] < high - tolerance
+        )
+        wanted = sorted(group["coordinates_mm"])
+        if len(coords) != len(wanted) or any(
+            not isclose(a, b, rel_tol=0, abs_tol=tolerance)
+            for a, b in zip(coords, wanted)
+        ):
+            raise RuntimeError(
+                f"Expected internal {group['axis']} face coordinates {wanted}, got {coords}"
+            )
+        observed.append({"axis": group["axis"], "coordinates_mm": coords})
+    return observed

@@ -6,7 +6,7 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Pin Step0052 at 969fad0ca5f11cc829a127287d462d1941abb0d4
+Candidate Step0058 at bc1df500fa228d76d0a50fe6840fdbba9cfe78c8
 with SolidCraft 0.53.0 / runtime v0.3.10. Start with Simple Box.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
@@ -28,12 +28,32 @@ S52 independent CI 46980091851 passed all three models and 99 module tests.
 Plate: one closed body, volume 57955.04440784614 mm³, exactly seven mm user
 parameters, one native box/fillet/hole/rectangular pattern each. Reopened
 thickness and both spacing edits passed with symmetric bore centers.
-Enable Plate; Bracket is next.
+Enable Plate; Bracket is next (#335). S56 upstream permanent run 47054287284
+passed. Requalify all three accepted owners and Bracket on the pinned candidate.
+Use Path2D, Edges.between, and two native through_all holes with inferred
+absolute entry direction and symmetric symbolic positions. Keep Bracket parked
+until independent catalog CI passes. S56 catalog CI 47055814823 was green.
+S58 upstream dev CI 47066036902 passed; use the direct applied Hole and
+cut-tool pattern API (#242). Requalify Plate and Bracket and qualify Vent
+Plate with one sketch rectangle, through-all cut, and native solid feature
+pattern. S58 catalog CI 47067665303 passed all five models, including Vent Plate's
+12 user parameters, nine reopen edits and native command counts. Expanded native wall-position gate passed in 47068561456, including all
+nine edits; enable Bracket and Vent Plate. Integrate into exp via /merge.
+Bolted Flange is next after process reuse investigation.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,
 components, subassemblies and assemblies. Keep main/dev unchanged.
 Open upstream API gaps rather than locally approximating geometry.
+
+### #337 — reuse SolidCraft process in Forge DEV model batch
+
+One Docker container and one Forge wheel per batch are already implemented.
+The snapshot adapter still opens one native process per model, another for
+parameter verification, and separate CLI exports. Reuse an existing native
+session with explicit document isolation and native exports where possible;
+inspect the production Forge builder and coordinate with upstream DEV first.
+Measure process starts and phase durations, retain all qualification gates.
 
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline
 

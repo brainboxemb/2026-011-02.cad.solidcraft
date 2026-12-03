@@ -153,35 +153,61 @@ class CornerBracketGeometry:
                 x=rotation[0], y=rotation[1], z=rotation[2]
             ).move(*origin)
 
-        # Four seats, each with a flat recess, countersink and two edge flats.
-        first = self.material_thickness_mm + self.bolt_offset_mm
-        second = first + self.bolt_spacing_mm
-        y = self.bolt_y_offset_mm
-        through_d = self.bolt_diameter_mm + self.bolt_clearance_mm
-        head_d = self.head_diameter_mm + self.head_clearance_mm
-        recess = self.head_recess_mm
-        edge_relief = self.bolt_hole_edge_relief_mm
+        # Two identical fixing seats on each arm.
+        first_bolt_mm = self.material_thickness_mm + self.bolt_offset_mm
+        second_bolt_mm = first_bolt_mm + self.bolt_spacing_mm
+        bolt_y_mm = self.bolt_y_offset_mm
+        through_d_mm = self.bolt_diameter_mm + self.bolt_clearance_mm
+        head_d_mm = self.head_diameter_mm + self.head_clearance_mm
+        recess_mm = self.head_recess_mm
+        edge_relief_mm = self.bolt_hole_edge_relief_mm
 
-        for position in (first, second):
-            for outside, entry, inside, inward, outward in (
-                ((position, y, wall), (position, y, wall - recess),
-                 (position, y, 0), Vector(0, 0, -1), Vector(0, 0, 1)),
-                ((-wall, y, -position), (-wall + recess, y, -position),
-                 (0, y, -position), Vector(1, 0, 0), Vector(-1, 0, 0)),
-            ):
-                body = body + Hole(
-                    d=head_d, depth=recess, direction=inward,
-                ).at(*outside)
-                body = body + CountersinkHole(
-                    d=through_d, countersink_d=head_d, countersink_angle=90,
-                    depth=wall - recess, direction=inward,
-                ).at(*entry)
-                body = body + Hole(
-                    d=head_d + 2 * edge_relief, depth=edge_relief, direction=inward,
-                ).at(*outside)
-                body = body + Hole(
-                    d=through_d + 2 * edge_relief, depth=edge_relief, direction=outward,
-                ).at(*inside)
+        for bolt_position_mm in (first_bolt_mm, second_bolt_mm):
+            # Horizontal arm: screw enters from the top (Z = wall).
+            # Flat head recess.
+            body = body + Hole(
+                d=head_d_mm, depth=recess_mm, direction=Vector(0, 0, -1),
+            ).at(x=bolt_position_mm, y=bolt_y_mm, z=wall)
+
+            # Countersunk through bore, starting at the recess floor.
+            body = body + CountersinkHole(
+                d=through_d_mm, countersink_d=head_d_mm, countersink_angle=90,
+                depth=wall - recess_mm, direction=Vector(0, 0, -1),
+            ).at(x=bolt_position_mm, y=bolt_y_mm, z=wall - recess_mm)
+
+            # Small cylindrical reliefs on the outside and inside.
+            body = body + Hole(
+                d=head_d_mm + 2 * edge_relief_mm,
+                depth=edge_relief_mm, direction=Vector(0, 0, -1),
+            ).at(x=bolt_position_mm, y=bolt_y_mm, z=wall)
+
+            body = body + Hole(
+                d=through_d_mm + 2 * edge_relief_mm,
+                depth=edge_relief_mm, direction=Vector(0, 0, 1),
+            ).at(x=bolt_position_mm, y=bolt_y_mm, z=0)
+
+            # Vertical arm: screw enters from the left (X = -wall).
+            # Flat head recess.
+            body = body + Hole(
+                d=head_d_mm, depth=recess_mm, direction=Vector(1, 0, 0),
+            ).at(x=-wall, y=bolt_y_mm, z=-bolt_position_mm)
+
+            # Countersunk through bore, starting at the recess floor.
+            body = body + CountersinkHole(
+                d=through_d_mm, countersink_d=head_d_mm, countersink_angle=90,
+                depth=wall - recess_mm, direction=Vector(1, 0, 0),
+            ).at(x=-wall + recess_mm, y=bolt_y_mm, z=-bolt_position_mm)
+
+            # Small cylindrical reliefs on the outside and inside.
+            body = body + Hole(
+                d=head_d_mm + 2 * edge_relief_mm,
+                depth=edge_relief_mm, direction=Vector(1, 0, 0),
+            ).at(x=-wall, y=bolt_y_mm, z=-bolt_position_mm)
+
+            body = body + Hole(
+                d=through_d_mm + 2 * edge_relief_mm,
+                depth=edge_relief_mm, direction=Vector(-1, 0, 0),
+            ).at(x=0, y=bolt_y_mm, z=-bolt_position_mm)
 
         return body
 

@@ -111,3 +111,12 @@ class SnapshotBatchTests(unittest.TestCase):
             export_model(backend, target, format="stl", quality="fine")
             query.assert_called_once_with(backend, "file.export", {
                 "path": str(target.resolve()), "format": "stl", "quality": "fine"})
+
+    @patch("cad_model_build.snapshot_batch.subprocess.run")
+    def test_presentation_invocations_reported_separately(self, run):
+        batch = SnapshotBatch(Path("."))
+        command = ["solidcraft-cli", "snapshot", "model.sc"]
+        batch.run_snapshot_cli(command, check=True)
+        run.assert_called_once_with(command, check=True)
+        self.assertEqual(batch.snapshot_process_starts[0]["status"], "passed")
+        self.assertEqual(batch.starts, [])

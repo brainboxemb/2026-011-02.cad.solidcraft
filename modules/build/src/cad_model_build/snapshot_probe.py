@@ -12,9 +12,13 @@ from .snapshot_batch import query
 
 def probe(backend, baseline: Path, camera: dict | None) -> None:
     session = backend._require_session()
-    tools = session._request("tools/list", {})["tools"]
-    screenshot = next(item for item in tools if item["name"] == "screenshot")
-    schema = screenshot["inputSchema"]
+    response = session._request("tools/list", {})
+    tools = list(response["tools"])
+    while response.get("nextCursor"):
+        response = session._request("tools/list", {"cursor": response["nextCursor"]})
+        tools.extend(response["tools"])
+    screenshot = next((item for item in tools if item["name"] == "screenshot"), None)
+    schema = screenshot["inputSchema"] if screenshot is not None else {}
     properties = schema.get("properties", {})
     original = baseline.read_bytes()
     width, height = struct.unpack(">II", original[16:24])
@@ -29,6 +33,9 @@ def probe(backend, baseline: Path, camera: dict | None) -> None:
             cases.append(("explicit-camera", {**args, "camera": camera}, False))
         cases.append(("current-camera", {**args, "view": "current"}, True))
     report = {"baseline": str(baseline), "camera": camera, "schema": schema,
+              "tool_names": [item["name"] for item in tools],
+              "image_tools": [item for item in tools if any(word in item["name"]
+                              for word in ("snapshot", "screenshot", "render", "camera", "image", "view"))],
               "baseline_bytes": len(original), "cases": []}
     for label, params, set_camera in cases:
         row = {"case": label, "arguments": params}

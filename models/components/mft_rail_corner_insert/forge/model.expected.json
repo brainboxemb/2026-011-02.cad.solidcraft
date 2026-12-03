@@ -1,0 +1,861 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.01,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        -18.25,
+        -18.25,
+        -26.8
+      ],
+      "maximum": [
+        5.5,
+        5.5,
+        -0.1999999999999993
+      ],
+      "volume_mm3": 6544.030830062914
+    }
+  ],
+  "parameters": {
+    "outer_radius_mm": {
+      "unit": "mm",
+      "value": 18
+    },
+    "body_height_mm": {
+      "unit": "mm",
+      "value": 26.6
+    },
+    "notch_entry_mm": {
+      "unit": "mm",
+      "value": 3.2
+    },
+    "notch_length_mm": {
+      "unit": "mm",
+      "value": 10
+    },
+    "notch_radius_mm": {
+      "unit": "mm",
+      "value": 1.2
+    },
+    "lip_height_mm": {
+      "unit": "mm",
+      "value": 17.5
+    },
+    "lug_height_mm": {
+      "unit": "mm",
+      "value": 12
+    },
+    "lip_root_fillet_mm": {
+      "unit": "mm",
+      "value": 0.8
+    }
+  },
+  "edits": [
+    {
+      "name": "notch_length_mm",
+      "value": 9.5,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.1999999999999993
+          ],
+          "volume_mm3": 6575.950830062914
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18,
+          "axial_interval_mm": [
+            -26.8,
+            -0.1999999999999993
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -8.980256121069154,
+            -8.980256121069154
+          ],
+          "radius_mm": 1.2,
+          "axial_interval_mm": [
+            -26.8,
+            -0.1999999999999993
+          ],
+          "sweep_deg": 180,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0.8,
+            -12.5
+          ],
+          "radius_mm": 0.8,
+          "axial_interval_mm": [
+            -22.25,
+            -4.75
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -12.5,
+            0.8
+          ],
+          "radius_mm": 0.8,
+          "axial_interval_mm": [
+            -22.25,
+            -4.75
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notch_radius_mm",
+      "value": 1.1,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.1999999999999993
+          ],
+          "volume_mm3": 6636.100961990245
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18,
+          "axial_interval_mm": [
+            -26.8,
+            -0.1999999999999993
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -8.980256121069154,
+            -8.980256121069154
+          ],
+          "radius_mm": 1.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.1999999999999993
+          ],
+          "sweep_deg": 180,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0.8,
+            -12.5
+          ],
+          "radius_mm": 0.8,
+          "axial_interval_mm": [
+            -22.25,
+            -4.75
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -12.5,
+            0.8
+          ],
+          "radius_mm": 0.8,
+          "axial_interval_mm": [
+            -22.25,
+            -4.75
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        }
+      ]
+    },
+    {
+      "name": "body_height_mm",
+      "value": 26.4,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6591.815293713174
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -8.980256121069154,
+            -8.980256121069154
+          ],
+          "radius_mm": 1.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 180,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0.8,
+            -12.5
+          ],
+          "radius_mm": 0.8,
+          "axial_interval_mm": [
+            -22.25,
+            -4.75
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -12.5,
+            0.8
+          ],
+          "radius_mm": 0.8,
+          "axial_interval_mm": [
+            -22.25,
+            -4.75
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lip_height_mm",
+      "value": 18,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6609.052638888599
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -8.980256121069154,
+            -8.980256121069154
+          ],
+          "radius_mm": 1.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 180,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0.8,
+            -12.5
+          ],
+          "radius_mm": 0.8,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -12.5,
+            0.8
+          ],
+          "radius_mm": 0.8,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lug_height_mm",
+      "value": 12.5,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6615.002638888599
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -8.980256121069154,
+            -8.980256121069154
+          ],
+          "radius_mm": 1.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 180,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0.8,
+            -12.5
+          ],
+          "radius_mm": 0.8,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -12.5,
+            0.8
+          ],
+          "radius_mm": 0.8,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lip_root_fillet_mm",
+      "value": 0.7,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6613.843788970945
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -8.980256121069154,
+            -8.980256121069154
+          ],
+          "radius_mm": 1.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 180,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0.7,
+            -12.600000000000001
+          ],
+          "radius_mm": 0.7,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -12.600000000000001,
+            0.7
+          ],
+          "radius_mm": 0.7,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        }
+      ]
+    },
+    {
+      "name": "outer_radius_mm",
+      "value": 18.1,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6688.695375535377
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -8.980256121069154,
+            -8.980256121069154
+          ],
+          "radius_mm": 1.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 180,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0.7,
+            -12.600000000000001
+          ],
+          "radius_mm": 0.7,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -12.600000000000001,
+            0.7
+          ],
+          "radius_mm": 0.7,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notch_entry_mm",
+      "value": 3.3,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6671.535375535377
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -9.05096679918781,
+            -9.05096679918781
+          ],
+          "radius_mm": 1.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 180,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0.7,
+            -12.600000000000001
+          ],
+          "radius_mm": 0.7,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -12.600000000000001,
+            0.7
+          ],
+          "radius_mm": 0.7,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        }
+      ]
+    }
+  ],
+  "native_commands": {
+    "solid.extrude": 3,
+    "solid.fillet": 1,
+    "sketch.arc.three_point": 2,
+    "solid.mirror": 2,
+    "solid.combine": 4,
+    "solid.move": 7
+  },
+  "cylindrical_walls": [
+    {
+      "axis": "z",
+      "center_mm": [
+        0,
+        0
+      ],
+      "radius_mm": 18,
+      "axial_interval_mm": [
+        -26.8,
+        -0.1999999999999993
+      ],
+      "sweep_deg": 90,
+      "radial_direction": [
+        -0.7071067811865476,
+        -0.7071067811865476
+      ]
+    },
+    {
+      "axis": "z",
+      "center_mm": [
+        -9.333809511662427,
+        -9.333809511662427
+      ],
+      "radius_mm": 1.2,
+      "axial_interval_mm": [
+        -26.8,
+        -0.1999999999999993
+      ],
+      "sweep_deg": 180,
+      "radial_direction": [
+        -0.7071067811865476,
+        -0.7071067811865476
+      ]
+    },
+    {
+      "axis": "z",
+      "center_mm": [
+        0.8,
+        -12.5
+      ],
+      "radius_mm": 0.8,
+      "axial_interval_mm": [
+        -22.25,
+        -4.75
+      ],
+      "sweep_deg": 90,
+      "radial_direction": [
+        -0.7071067811865476,
+        -0.7071067811865476
+      ]
+    },
+    {
+      "axis": "z",
+      "center_mm": [
+        -12.5,
+        0.8
+      ],
+      "radius_mm": 0.8,
+      "axial_interval_mm": [
+        -22.25,
+        -4.75
+      ],
+      "sweep_deg": 90,
+      "radial_direction": [
+        -0.7071067811865476,
+        -0.7071067811865476
+      ]
+    }
+  ],
+  "reference_step": {
+    "file": "production-reference.step",
+    "git_blob": "60d3707736ea6243d167d3044b3b696f681ac056",
+    "tolerance_mm": 0.05,
+    "volume_tolerance_mm3": 0.05,
+    "spacing_mm": 0.25
+  }
+}

@@ -1,0 +1,517 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_radius_mm",
+        "expression": 18.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_entry_mm",
+        "expression": 3.2,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_radius_mm",
+        "expression": 1.2,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_length_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "body_height_mm",
+        "expression": 26.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lip_height_mm",
+        "expression": 17.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lug_height_mm",
+        "expression": 12.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lip_root_fillet_mm",
+        "expression": 0.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTRailCornerInsert",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Corner outline",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-outer_radius_mm)",
+            0
+          ],
+          [
+            "(((-notch_entry_mm) + (-notch_entry_mm)) * 0.7071067811865475)",
+            "(((-notch_entry_mm) - (-notch_entry_mm)) * 0.7071067811865475)"
+          ],
+          [
+            "(((-notch_entry_mm) + (-notch_radius_mm)) * 0.7071067811865475)",
+            "(((-notch_entry_mm) - (-notch_radius_mm)) * 0.7071067811865475)"
+          ],
+          [
+            "(((-(notch_entry_mm + notch_length_mm)) + (-notch_radius_mm)) * 0.7071067811865475)",
+            "(((-(notch_entry_mm + notch_length_mm)) - (-notch_radius_mm)) * 0.7071067811865475)"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(((-(notch_entry_mm + notch_length_mm)) + (-notch_radius_mm)) * 0.7071067811865475)",
+          "(((-(notch_entry_mm + notch_length_mm)) - (-notch_radius_mm)) * 0.7071067811865475)"
+        ],
+        "end": [
+          "(((-(notch_entry_mm + notch_length_mm)) + notch_radius_mm) * 0.7071067811865475)",
+          "(((-(notch_entry_mm + notch_length_mm)) - notch_radius_mm) * 0.7071067811865475)"
+        ],
+        "through": [
+          "(((-((notch_entry_mm + notch_length_mm) + notch_radius_mm)) + 0 mm) * 0.7071067811865475)",
+          "(((-((notch_entry_mm + notch_length_mm) + notch_radius_mm)) - 0 mm) * 0.7071067811865475)"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(((-(notch_entry_mm + notch_length_mm)) + notch_radius_mm) * 0.7071067811865475)",
+            "(((-(notch_entry_mm + notch_length_mm)) - notch_radius_mm) * 0.7071067811865475)"
+          ],
+          [
+            "(((-notch_entry_mm) + notch_radius_mm) * 0.7071067811865475)",
+            "(((-notch_entry_mm) - notch_radius_mm) * 0.7071067811865475)"
+          ],
+          [
+            "(((-notch_entry_mm) + notch_entry_mm) * 0.7071067811865475)",
+            "(((-notch_entry_mm) - notch_entry_mm) * 0.7071067811865475)"
+          ],
+          [
+            0,
+            "(-outer_radius_mm)"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          0,
+          "(-outer_radius_mm)"
+        ],
+        "end": [
+          "(-outer_radius_mm)",
+          0
+        ],
+        "through": [
+          "((-outer_radius_mm) * 0.7071067811865475)",
+          "((-outer_radius_mm) * 0.7071067811865475)"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "body_height_mm",
+        "body_name": "CornerInsert"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "CornerInsert"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          "-26.8 mm"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Retaining lip",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-1 mm)",
+            "-16.5 mm"
+          ],
+          [
+            "((-1 mm) + ((1 mm + 5.5 mm) - 1 mm))",
+            "-16.5 mm"
+          ],
+          [
+            "(((-1 mm) + ((1 mm + 5.5 mm) - 1 mm)) + 1 mm)",
+            "(-16.5 mm + 1 mm)"
+          ],
+          [
+            "(((-1 mm) + ((1 mm + 5.5 mm) - 1 mm)) + 1 mm)",
+            "((-16.5 mm + 1 mm) + ((-13.3 mm - -16.5 mm) - 1 mm))"
+          ],
+          [
+            "((((-1 mm) + ((1 mm + 5.5 mm) - 1 mm)) + 1 mm) + (-(1 mm + 5.5 mm)))",
+            "((-16.5 mm + 1 mm) + ((-13.3 mm - -16.5 mm) - 1 mm))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 6,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "lip_height_mm",
+        "body_name": "LipY"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "LipY"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          "-22.25 mm"
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "LipY"
+        ],
+        "copy": true,
+        "translate": [
+          0,
+          0,
+          0
+        ],
+        "body_name": "LipX"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "CornerInsert",
+        "tools": [
+          "LipY"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "LipX"
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "angle": 90.0,
+        "origin": [
+          0.0,
+          0.0,
+          "-22.25 mm"
+        ]
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "LipX",
+        "name": "__forge_mirror_7_LipX"
+      }
+    },
+    {
+      "command": "solid.mirror",
+      "params": {
+        "bodies": [
+          "__forge_mirror_7_LipX"
+        ],
+        "plane": "YZ",
+        "combine": false,
+        "body_name": "LipX"
+      }
+    },
+    {
+      "command": "solid.remove",
+      "params": {
+        "bodies": [
+          "__forge_mirror_7_LipX"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "CornerInsert",
+        "tools": [
+          "LipX"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Click lug",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "0.5 mm",
+            "-16 mm"
+          ],
+          [
+            "0.5 mm",
+            "(-16 mm + (-(-16 mm - -18.25 mm)))"
+          ],
+          [
+            "(0.5 mm + ((4.5 mm - 0.5 mm) - 1.2 mm))",
+            "(-16 mm + (-(-16 mm - -18.25 mm)))"
+          ],
+          [
+            "((0.5 mm + ((4.5 mm - 0.5 mm) - 1.2 mm)) + 1.2 mm)",
+            "((-16 mm + (-(-16 mm - -18.25 mm))) + 1.75 mm)"
+          ],
+          [
+            "((0.5 mm + ((4.5 mm - 0.5 mm) - 1.2 mm)) + 1.2 mm)",
+            "(((-16 mm + (-(-16 mm - -18.25 mm))) + 1.75 mm) + ((-16 mm - -18.25 mm) - 1.75 mm))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 15,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "lug_height_mm",
+        "body_name": "LugY"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "LugY"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          "-19.5 mm"
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "LugY"
+        ],
+        "copy": true,
+        "translate": [
+          0,
+          0,
+          0
+        ],
+        "body_name": "LugX"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "CornerInsert",
+        "tools": [
+          "LugY"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "LugX"
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "angle": 90.0,
+        "origin": [
+          0.0,
+          0.0,
+          "-19.5 mm"
+        ]
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "LugX",
+        "name": "__forge_mirror_16_LugX"
+      }
+    },
+    {
+      "command": "solid.mirror",
+      "params": {
+        "bodies": [
+          "__forge_mirror_16_LugX"
+        ],
+        "plane": "YZ",
+        "combine": false,
+        "body_name": "LugX"
+      }
+    },
+    {
+      "command": "solid.remove",
+      "params": {
+        "bodies": [
+          "__forge_mirror_16_LugX"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "CornerInsert",
+        "tools": [
+          "LugX"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "CornerInsert",
+        "edges": [
+          [
+            0,
+            -13.3,
+            -13.5
+          ],
+          [
+            -13.3,
+            0,
+            -13.5
+          ]
+        ],
+        "tangent_chain": false,
+        "radius": "lip_root_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}

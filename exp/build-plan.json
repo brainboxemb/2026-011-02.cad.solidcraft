@@ -129,6 +129,72 @@
     },
     {
       "artifact_options": {},
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "4792b0e04dcddf3de7bb1890a60101ef42fe739e",
+      "commands": "models/mft-rail-corner-insert/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "mft-rail-corner-insert",
+      "native": {
+        "png": "models/mft-rail-corner-insert/model.png",
+        "sc": "models/mft-rail-corner-insert/model.sc",
+        "step": "models/mft-rail-corner-insert/model.step",
+        "stl": "models/mft-rail-corner-insert/model.stl"
+      },
+      "owner": "mft-rail-corner-insert",
+      "priority": 20,
+      "root": "models/components/mft_rail_corner_insert",
+      "snapshot": {
+        "camera": {
+          "distance": 90,
+          "fov": 0,
+          "pitch": 0.4,
+          "target": [
+            -9,
+            -9,
+            -13.5
+          ],
+          "yaw": -0.78
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 85,
+            "fov": 0,
+            "pitch": 1.48,
+            "target": [
+              -9,
+              -9,
+              -13.5
+            ],
+            "yaw": 0
+          },
+          "name": "top.png",
+          "path": "models/mft-rail-corner-insert/top.png"
+        },
+        {
+          "camera": {
+            "distance": 90,
+            "fov": 0,
+            "pitch": -0.5,
+            "target": [
+              -9,
+              -9,
+              -17
+            ],
+            "yaw": -0.78
+          },
+          "name": "underside.png",
+          "path": "models/mft-rail-corner-insert/underside.png"
+        }
+      ],
+      "source": "models/components/mft_rail_corner_insert/forge/model.py"
+    },
+    {
+      "artifact_options": {},
       "artifacts": [],
       "built_source_sha": "c4e42dbfd42e37d28a7fd575fa7e6a71749f30b9",
       "commands": "models/plate/solidcraft.json",
@@ -222,5 +288,5 @@
     "version": "0.54.1"
   },
   "source_ref": "exp",
-  "source_sha": "c4e42dbfd42e37d28a7fd575fa7e6a71749f30b9"
+  "source_sha": "4792b0e04dcddf3de7bb1890a60101ef42fe739e"
 }

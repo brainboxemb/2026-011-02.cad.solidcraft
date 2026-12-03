@@ -1,0 +1,2599 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "MFTRailCornerInsert",
+      "objects": [
+        {
+          "geometry": {
+            "type": "edge_modifier",
+            "kind": "fillet",
+            "source": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "join",
+                "left": {
+                  "geometry": {
+                    "type": "boolean",
+                    "operation": "join",
+                    "left": {
+                      "geometry": {
+                        "type": "boolean",
+                        "operation": "join",
+                        "left": {
+                          "geometry": {
+                            "type": "boolean",
+                            "operation": "join",
+                            "left": {
+                              "geometry": {
+                                "type": "body_move",
+                                "source": {
+                                  "geometry": {
+                                    "type": "extrude",
+                                    "source": {
+                                      "type": "sketch",
+                                      "name": "Corner outline",
+                                      "plane": "XY",
+                                      "entities": [
+                                        {
+                                          "type": "contour",
+                                          "vertices": [
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "outer_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 18.0
+                                                    }
+                                                  }
+                                                },
+                                                0
+                                              ],
+                                              "name": "vertex1"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex2"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_radius_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 1.2
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_radius_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 1.2
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex3"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "notch_entry_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 3.2
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "parameter",
+                                                          "name": "notch_length_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 10.0
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_radius_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 1.2
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "notch_entry_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 3.2
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "parameter",
+                                                          "name": "notch_length_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 10.0
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_radius_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 1.2
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex4"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "notch_entry_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 3.2
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "parameter",
+                                                          "name": "notch_length_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 10.0
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_radius_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 1.2
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "notch_entry_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 3.2
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "parameter",
+                                                          "name": "notch_length_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 10.0
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_radius_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 1.2
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex5"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_radius_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 1.2
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_radius_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 1.2
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex6"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_entry_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 3.2
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_entry_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 3.2
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex7"
+                                            },
+                                            {
+                                              "point": [
+                                                0,
+                                                {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "outer_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 18.0
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex8"
+                                            }
+                                          ],
+                                          "segments": [
+                                            {
+                                              "type": "line",
+                                              "name": "line1"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line2"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line3"
+                                            },
+                                            {
+                                              "type": "arc_three_point",
+                                              "name": "arc1",
+                                              "through": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "notch_entry_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 3.2
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "notch_length_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 10.0
+                                                            }
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "parameter",
+                                                          "name": "notch_radius_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 1.2
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 0.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "notch_entry_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 3.2
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "notch_length_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 10.0
+                                                            }
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "parameter",
+                                                          "name": "notch_radius_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 1.2
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 0.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line4"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line5"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line6"
+                                            },
+                                            {
+                                              "type": "arc_three_point",
+                                              "name": "arc2",
+                                              "through": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "negate",
+                                                    "operand": {
+                                                      "type": "parameter",
+                                                      "name": "outer_radius_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 18.0
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "negate",
+                                                    "operand": {
+                                                      "type": "parameter",
+                                                      "name": "outer_radius_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 18.0
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7071067811865475
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "distance": {
+                                      "type": "parameter",
+                                      "name": "body_height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 26.6
+                                      }
+                                    },
+                                    "direction": null
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "name": "CornerInsert"
+                                },
+                                "offset": [
+                                  0.0,
+                                  0.0,
+                                  {
+                                    "type": "dimensioned_literal",
+                                    "value": -26.8,
+                                    "unit": "mm"
+                                  }
+                                ]
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "name": "CornerInsert"
+                            },
+                            "right": {
+                              "geometry": {
+                                "type": "body_move",
+                                "source": {
+                                  "geometry": {
+                                    "type": "extrude",
+                                    "source": {
+                                      "type": "sketch",
+                                      "name": "Retaining lip",
+                                      "plane": "XY",
+                                      "entities": [
+                                        {
+                                          "type": "contour",
+                                          "vertices": [
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
+                                                  }
+                                                },
+                                                {
+                                                  "type": "dimensioned_literal",
+                                                  "value": -16.5,
+                                                  "unit": "mm"
+                                                }
+                                              ],
+                                              "name": "vertex1"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "negate",
+                                                    "operand": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.0,
+                                                      "unit": "mm"
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 5.5,
+                                                        "unit": "mm"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.0,
+                                                      "unit": "mm"
+                                                    }
+                                                  }
+                                                },
+                                                {
+                                                  "type": "dimensioned_literal",
+                                                  "value": -16.5,
+                                                  "unit": "mm"
+                                                }
+                                              ],
+                                              "name": "vertex2"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": 1.0,
+                                                          "unit": "mm"
+                                                        },
+                                                        "right": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": 5.5,
+                                                          "unit": "mm"
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": -16.5,
+                                                    "unit": "mm"
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex3"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": 1.0,
+                                                          "unit": "mm"
+                                                        },
+                                                        "right": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": 5.5,
+                                                          "unit": "mm"
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": -16.5,
+                                                      "unit": "mm"
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.0,
+                                                      "unit": "mm"
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": -13.3,
+                                                        "unit": "mm"
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": -16.5,
+                                                        "unit": "mm"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.0,
+                                                      "unit": "mm"
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex4"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "negate",
+                                                        "operand": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": 1.0,
+                                                          "unit": "mm"
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": 1.0,
+                                                            "unit": "mm"
+                                                          },
+                                                          "right": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": 5.5,
+                                                            "unit": "mm"
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": 1.0,
+                                                          "unit": "mm"
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.0,
+                                                      "unit": "mm"
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "negate",
+                                                    "operand": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 5.5,
+                                                        "unit": "mm"
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": -16.5,
+                                                      "unit": "mm"
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.0,
+                                                      "unit": "mm"
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": -13.3,
+                                                        "unit": "mm"
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": -16.5,
+                                                        "unit": "mm"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.0,
+                                                      "unit": "mm"
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex5"
+                                            }
+                                          ],
+                                          "segments": [
+                                            {
+                                              "type": "line",
+                                              "name": "line1"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line2"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line3"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line4"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line5"
+                                            }
+                                          ],
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "distance": {
+                                      "type": "parameter",
+                                      "name": "lip_height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 17.5
+                                      }
+                                    },
+                                    "direction": null
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "name": "LipY"
+                                },
+                                "offset": [
+                                  0.0,
+                                  0.0,
+                                  {
+                                    "type": "dimensioned_literal",
+                                    "value": -22.25,
+                                    "unit": "mm"
+                                  }
+                                ]
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "name": "LipY"
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "name": "CornerInsert"
+                        },
+                        "right": {
+                          "geometry": {
+                            "type": "body_mirror",
+                            "source": {
+                              "geometry": {
+                                "type": "body_rotate",
+                                "source": {
+                                  "geometry": {
+                                    "type": "body_copy",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "body_move",
+                                        "source": {
+                                          "geometry": {
+                                            "type": "extrude",
+                                            "source": {
+                                              "type": "sketch",
+                                              "name": "Retaining lip",
+                                              "plane": "XY",
+                                              "entities": [
+                                                {
+                                                  "type": "contour",
+                                                  "vertices": [
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "negate",
+                                                          "operand": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": 1.0,
+                                                            "unit": "mm"
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "dimensioned_literal",
+                                                          "value": -16.5,
+                                                          "unit": "mm"
+                                                        }
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": 1.0,
+                                                              "unit": "mm"
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 1.0,
+                                                                "unit": "mm"
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 5.5,
+                                                                "unit": "mm"
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": 1.0,
+                                                              "unit": "mm"
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "dimensioned_literal",
+                                                          "value": -16.5,
+                                                          "unit": "mm"
+                                                        }
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "negate",
+                                                              "operand": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 1.0,
+                                                                "unit": "mm"
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "+",
+                                                                "left": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 1.0,
+                                                                  "unit": "mm"
+                                                                },
+                                                                "right": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 5.5,
+                                                                  "unit": "mm"
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 1.0,
+                                                                "unit": "mm"
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": 1.0,
+                                                            "unit": "mm"
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": -16.5,
+                                                            "unit": "mm"
+                                                          },
+                                                          "right": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": 1.0,
+                                                            "unit": "mm"
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex3"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "negate",
+                                                              "operand": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 1.0,
+                                                                "unit": "mm"
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "+",
+                                                                "left": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 1.0,
+                                                                  "unit": "mm"
+                                                                },
+                                                                "right": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 5.5,
+                                                                  "unit": "mm"
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 1.0,
+                                                                "unit": "mm"
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": 1.0,
+                                                            "unit": "mm"
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": -16.5,
+                                                              "unit": "mm"
+                                                            },
+                                                            "right": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": 1.0,
+                                                              "unit": "mm"
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": -13.3,
+                                                                "unit": "mm"
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": -16.5,
+                                                                "unit": "mm"
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": 1.0,
+                                                              "unit": "mm"
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex4"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "negate",
+                                                                "operand": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 1.0,
+                                                                  "unit": "mm"
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "+",
+                                                                  "left": {
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 1.0,
+                                                                    "unit": "mm"
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 5.5,
+                                                                    "unit": "mm"
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 1.0,
+                                                                  "unit": "mm"
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": 1.0,
+                                                              "unit": "mm"
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 1.0,
+                                                                "unit": "mm"
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 5.5,
+                                                                "unit": "mm"
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": -16.5,
+                                                              "unit": "mm"
+                                                            },
+                                                            "right": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": 1.0,
+                                                              "unit": "mm"
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": -13.3,
+                                                                "unit": "mm"
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": -16.5,
+                                                                "unit": "mm"
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": 1.0,
+                                                              "unit": "mm"
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex5"
+                                                    }
+                                                  ],
+                                                  "segments": [
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line1"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line2"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line3"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line4"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line5"
+                                                    }
+                                                  ],
+                                                  "position": [
+                                                    0,
+                                                    0
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "distance": {
+                                              "type": "parameter",
+                                              "name": "lip_height_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 17.5
+                                              }
+                                            },
+                                            "direction": null
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ],
+                                          "name": "LipY"
+                                        },
+                                        "offset": [
+                                          0.0,
+                                          0.0,
+                                          {
+                                            "type": "dimensioned_literal",
+                                            "value": -22.25,
+                                            "unit": "mm"
+                                          }
+                                        ]
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "name": "LipY"
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "name": "LipX"
+                                },
+                                "angles": [
+                                  0.0,
+                                  0.0,
+                                  90.0
+                                ]
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "name": "LipX"
+                            },
+                            "plane": "YZ"
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "name": "LipX"
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "name": "CornerInsert"
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "body_move",
+                        "source": {
+                          "geometry": {
+                            "type": "extrude",
+                            "source": {
+                              "type": "sketch",
+                              "name": "Click lug",
+                              "plane": "XY",
+                              "entities": [
+                                {
+                                  "type": "contour",
+                                  "vertices": [
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "dimensioned_literal",
+                                          "value": 0.5,
+                                          "unit": "mm"
+                                        },
+                                        {
+                                          "type": "dimensioned_literal",
+                                          "value": -16.0,
+                                          "unit": "mm"
+                                        }
+                                      ],
+                                      "name": "vertex1"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "dimensioned_literal",
+                                          "value": 0.5,
+                                          "unit": "mm"
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "dimensioned_literal",
+                                            "value": -16.0,
+                                            "unit": "mm"
+                                          },
+                                          "right": {
+                                            "type": "negate",
+                                            "operand": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "dimensioned_literal",
+                                                "value": -16.0,
+                                                "unit": "mm"
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": -18.25,
+                                                "unit": "mm"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex2"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "dimensioned_literal",
+                                            "value": 0.5,
+                                            "unit": "mm"
+                                          },
+                                          "right": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "dimensioned_literal",
+                                                "value": 4.5,
+                                                "unit": "mm"
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": 0.5,
+                                                "unit": "mm"
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "dimensioned_literal",
+                                              "value": 1.2,
+                                              "unit": "mm"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "dimensioned_literal",
+                                            "value": -16.0,
+                                            "unit": "mm"
+                                          },
+                                          "right": {
+                                            "type": "negate",
+                                            "operand": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "dimensioned_literal",
+                                                "value": -16.0,
+                                                "unit": "mm"
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": -18.25,
+                                                "unit": "mm"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex3"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "dimensioned_literal",
+                                              "value": 0.5,
+                                              "unit": "mm"
+                                            },
+                                            "right": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 4.5,
+                                                  "unit": "mm"
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.5,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": 1.2,
+                                                "unit": "mm"
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "dimensioned_literal",
+                                            "value": 1.2,
+                                            "unit": "mm"
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "dimensioned_literal",
+                                              "value": -16.0,
+                                              "unit": "mm"
+                                            },
+                                            "right": {
+                                              "type": "negate",
+                                              "operand": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": -16.0,
+                                                  "unit": "mm"
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": -18.25,
+                                                  "unit": "mm"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "dimensioned_literal",
+                                            "value": 1.75,
+                                            "unit": "mm"
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex4"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "dimensioned_literal",
+                                              "value": 0.5,
+                                              "unit": "mm"
+                                            },
+                                            "right": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 4.5,
+                                                  "unit": "mm"
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.5,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": 1.2,
+                                                "unit": "mm"
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "dimensioned_literal",
+                                            "value": 1.2,
+                                            "unit": "mm"
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "dimensioned_literal",
+                                                "value": -16.0,
+                                                "unit": "mm"
+                                              },
+                                              "right": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": -16.0,
+                                                    "unit": "mm"
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": -18.25,
+                                                    "unit": "mm"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "dimensioned_literal",
+                                              "value": 1.75,
+                                              "unit": "mm"
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "dimensioned_literal",
+                                                "value": -16.0,
+                                                "unit": "mm"
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": -18.25,
+                                                "unit": "mm"
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "dimensioned_literal",
+                                              "value": 1.75,
+                                              "unit": "mm"
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex5"
+                                    }
+                                  ],
+                                  "segments": [
+                                    {
+                                      "type": "line",
+                                      "name": "line1"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line2"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line3"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line4"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line5"
+                                    }
+                                  ],
+                                  "position": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              ]
+                            },
+                            "distance": {
+                              "type": "parameter",
+                              "name": "lug_height_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 12.0
+                              }
+                            },
+                            "direction": null
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "name": "LugY"
+                        },
+                        "offset": [
+                          0.0,
+                          0.0,
+                          {
+                            "type": "dimensioned_literal",
+                            "value": -19.5,
+                            "unit": "mm"
+                          }
+                        ]
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "name": "LugY"
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "CornerInsert"
+                },
+                "right": {
+                  "geometry": {
+                    "type": "body_mirror",
+                    "source": {
+                      "geometry": {
+                        "type": "body_rotate",
+                        "source": {
+                          "geometry": {
+                            "type": "body_copy",
+                            "source": {
+                              "geometry": {
+                                "type": "body_move",
+                                "source": {
+                                  "geometry": {
+                                    "type": "extrude",
+                                    "source": {
+                                      "type": "sketch",
+                                      "name": "Click lug",
+                                      "plane": "XY",
+                                      "entities": [
+                                        {
+                                          "type": "contour",
+                                          "vertices": [
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.5,
+                                                  "unit": "mm"
+                                                },
+                                                {
+                                                  "type": "dimensioned_literal",
+                                                  "value": -16.0,
+                                                  "unit": "mm"
+                                                }
+                                              ],
+                                              "name": "vertex1"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.5,
+                                                  "unit": "mm"
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": -16.0,
+                                                    "unit": "mm"
+                                                  },
+                                                  "right": {
+                                                    "type": "negate",
+                                                    "operand": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": -16.0,
+                                                        "unit": "mm"
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": -18.25,
+                                                        "unit": "mm"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex2"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.5,
+                                                    "unit": "mm"
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 4.5,
+                                                        "unit": "mm"
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.5,
+                                                        "unit": "mm"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.2,
+                                                      "unit": "mm"
+                                                    }
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": -16.0,
+                                                    "unit": "mm"
+                                                  },
+                                                  "right": {
+                                                    "type": "negate",
+                                                    "operand": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": -16.0,
+                                                        "unit": "mm"
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": -18.25,
+                                                        "unit": "mm"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex3"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.5,
+                                                      "unit": "mm"
+                                                    },
+                                                    "right": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": 4.5,
+                                                          "unit": "mm"
+                                                        },
+                                                        "right": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": 0.5,
+                                                          "unit": "mm"
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.2,
+                                                        "unit": "mm"
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.2,
+                                                    "unit": "mm"
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": -16.0,
+                                                      "unit": "mm"
+                                                    },
+                                                    "right": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": -16.0,
+                                                          "unit": "mm"
+                                                        },
+                                                        "right": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": -18.25,
+                                                          "unit": "mm"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.75,
+                                                    "unit": "mm"
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex4"
+                                            },
+                                            {
+                                              "point": [
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.5,
+                                                      "unit": "mm"
+                                                    },
+                                                    "right": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": 4.5,
+                                                          "unit": "mm"
+                                                        },
+                                                        "right": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": 0.5,
+                                                          "unit": "mm"
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.2,
+                                                        "unit": "mm"
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.2,
+                                                    "unit": "mm"
+                                                  }
+                                                },
+                                                {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": -16.0,
+                                                        "unit": "mm"
+                                                      },
+                                                      "right": {
+                                                        "type": "negate",
+                                                        "operand": {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": -16.0,
+                                                            "unit": "mm"
+                                                          },
+                                                          "right": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": -18.25,
+                                                            "unit": "mm"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.75,
+                                                      "unit": "mm"
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": -16.0,
+                                                        "unit": "mm"
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": -18.25,
+                                                        "unit": "mm"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.75,
+                                                      "unit": "mm"
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "name": "vertex5"
+                                            }
+                                          ],
+                                          "segments": [
+                                            {
+                                              "type": "line",
+                                              "name": "line1"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line2"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line3"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line4"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line5"
+                                            }
+                                          ],
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "distance": {
+                                      "type": "parameter",
+                                      "name": "lug_height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 12.0
+                                      }
+                                    },
+                                    "direction": null
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "name": "LugY"
+                                },
+                                "offset": [
+                                  0.0,
+                                  0.0,
+                                  {
+                                    "type": "dimensioned_literal",
+                                    "value": -19.5,
+                                    "unit": "mm"
+                                  }
+                                ]
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "name": "LugY"
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "name": "LugX"
+                        },
+                        "angles": [
+                          0.0,
+                          0.0,
+                          90.0
+                        ]
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "name": "LugX"
+                    },
+                    "plane": "YZ"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "LugX"
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "name": "CornerInsert"
+            },
+            "size": {
+              "type": "parameter",
+              "name": "lip_root_fillet_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 0.8
+              }
+            },
+            "edges": {
+              "kind": "points",
+              "faces": [],
+              "points": [
+                [
+                  0,
+                  -13.3,
+                  -13.5
+                ],
+                [
+                  -13.3,
+                  0,
+                  -13.5
+                ]
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "CornerInsert"
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "outer_radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 18.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "notch_entry_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 3.2
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "notch_radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 1.2
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "notch_length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "body_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 26.6
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "lip_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 17.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "lug_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "lip_root_fillet_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 0.8
+      }
+    }
+  ]
+}

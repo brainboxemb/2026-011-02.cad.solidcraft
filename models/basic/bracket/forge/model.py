@@ -23,5 +23,6 @@ with Sketch("Profile", plane=Plane.XZ) as sketch:
 
 body = sketch.extrude(-width_mm)
 body = body.fillet(fillet_mm, edges=Edges.between("outer", "shoulder"))
+
 body = body + Hole(d=hole_diameter_mm, through_all=True).at(hole_x_mm, -hole_offset_mm, 0)
-model = body + Hole(d=hole_diameter_mm, through_all=True).at(hole_x_mm, -width_mm + hole_offset_mm, 0)
+body = body + Hole(d=hole_diameter_mm, through_all=True).at(hole_x_mm, -width_mm + hole_offset_mm, 0)

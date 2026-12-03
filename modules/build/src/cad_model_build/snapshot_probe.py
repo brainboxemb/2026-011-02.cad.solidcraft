@@ -29,9 +29,8 @@ def probe(backend, baseline: Path, camera: dict | None) -> None:
             cases.append(("default", args, False))
         cases.append(("iso", {**args, "view": "iso"}, False))
     else:
-        if "camera" in properties:
-            cases.append(("explicit-camera", {**args, "camera": camera}, False))
-        cases.append(("current-camera", {**args, "view": "current"}, True))
+        cases.append(("explicit-camera", {**args, "camera": camera}, False))
+        cases.append(("applied-camera", args, True))
     report = {"baseline": str(baseline), "camera": camera, "schema": schema,
               "tool_names": [item["name"] for item in tools],
               "image_tools": [item for item in tools if any(word in item["name"]
@@ -41,7 +40,7 @@ def probe(backend, baseline: Path, camera: dict | None) -> None:
         row = {"case": label, "arguments": params}
         try:
             if set_camera:
-                query(backend, "render.camera.set", {"camera": camera})
+                query(backend, "view.apply", {"camera": camera})
             result = session.call("screenshot", params)
             images = [item["data"] for item in result.get("content", [])
                       if item.get("type") == "image" and item.get("mimeType") == "image/png"]

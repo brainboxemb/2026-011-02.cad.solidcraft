@@ -103,9 +103,10 @@ _gx_mm = _ix_mm + _g_mm
 _gz_mm = _iz_mm + _g_mm
 
 # Source mid_tip and the two tangent transitions at the arm ends.
+_tip_run_mm = _outer_r_mm - _g_mm
+_tip_rise_mm = _outer_r_mm - wall_mm + _g_mm
 _tip_mm = cadmath.sqrt(
-    (_outer_r_mm - _g_mm) ** 2
-    - (_outer_r_mm - wall_mm + _g_mm) ** 2
+    _tip_run_mm * _tip_run_mm - _tip_rise_mm * _tip_rise_mm
 )
 _end_mm = _edge_mm + _tip_mm
 _tx_mm = _edge_mm + _tip_mm * _outer_r_mm / (_outer_r_mm - _g_mm)

@@ -63,6 +63,19 @@ class SiteContractTests(unittest.TestCase):
         self.assertNotIn("simple-box", page)
         self.assertNotIn("simple-mft", page)
 
+    def test_supplementary_sources_are_metadata_driven(self):
+        adapter = (SITE / "content/models/_content.gotmpl").read_text(
+            encoding="utf-8"
+        )
+        page = (SITE / "layouts/models/single.html").read_text(encoding="utf-8")
+        self.assertIn('index $meta "source_files"', adapter)
+        self.assertIn('"sourceFiles" $sourceFiles', adapter)
+        self.assertIn('ne $file $sourcePath', adapter)
+        self.assertIn('missing supplementary source file', adapter)
+        self.assertIn('range $file := .Params.sourceFiles', page)
+        self.assertIn('data-cad-source-file="{{ $file }}"', page)
+        self.assertIn('"content" .Content "label" $file', page)
+
     def test_rich_text_links_are_visually_distinct(self):
         css = (SITE / "assets/css/custom.css").read_text(encoding="utf-8")
         self.assertIn(".cad-rich-text a {", css)

@@ -1,0 +1,511 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "arm_length_mm",
+        "expression": 75.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall_thickness_mm",
+        "expression": 5.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "foot_thickness_mm",
+        "expression": 6.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "top_gusset_leg_mm",
+        "expression": 55.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "top_gusset_thickness_mm",
+        "expression": 5.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bottom_gusset_leg_mm",
+        "expression": 55.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bottom_gusset_thickness_mm",
+        "expression": 5.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_bolt_diameter_mm",
+        "expression": 8.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_hole_first_mm",
+        "expression": 12.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_hole_second_mm",
+        "expression": 62.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mft_screw_diameter_mm",
+        "expression": 5.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mft_screw_x_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mft_screw_y_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mft_screw_head_diameter_mm",
+        "expression": 10.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTRailCornerBracket",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Walls",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "arm_length_mm",
+            0
+          ],
+          [
+            "arm_length_mm",
+            "wall_thickness_mm"
+          ],
+          [
+            "(arm_length_mm + (-(arm_length_mm - wall_thickness_mm)))",
+            "wall_thickness_mm"
+          ],
+          [
+            "(arm_length_mm + (-(arm_length_mm - wall_thickness_mm)))",
+            "(wall_thickness_mm + (arm_length_mm - wall_thickness_mm))"
+          ],
+          [
+            "((arm_length_mm + (-(arm_length_mm - wall_thickness_mm))) + (-wall_thickness_mm))",
+            "(wall_thickness_mm + (arm_length_mm - wall_thickness_mm))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(-(27 mm + foot_thickness_mm))"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Top gusset",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "top_gusset_leg_mm",
+            0
+          ],
+          [
+            0,
+            "top_gusset_leg_mm"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(-top_gusset_thickness_mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Bottom gusset",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "bottom_gusset_leg_mm",
+            0
+          ],
+          [
+            0,
+            "bottom_gusset_leg_mm"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 8,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "bottom_gusset_thickness_mm"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body3"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          "(-27 mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Support feet",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "arm_length_mm",
+            0
+          ],
+          [
+            "arm_length_mm",
+            "(-18 mm)"
+          ],
+          [
+            "(arm_length_mm + (-(arm_length_mm + 18 mm)))",
+            "(-18 mm)"
+          ],
+          [
+            "(arm_length_mm + (-(arm_length_mm + 18 mm)))",
+            "((-18 mm) + (arm_length_mm + 18 mm))"
+          ],
+          [
+            "((arm_length_mm + (-(arm_length_mm + 18 mm))) + 18 mm)",
+            "((-18 mm) + (arm_length_mm + 18 mm))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 12,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(-foot_thickness_mm)"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body4"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body4"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body4",
+        "edges": [
+          {
+            "body": "Body4",
+            "index": 6
+          }
+        ],
+        "tangent_chain": false,
+        "radius": "18 mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body4"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          "(-27 mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Body4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          "rail_hole_first_mm",
+          "wall_thickness_mm",
+          "(-(27 mm / 2))"
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "diameter": "rail_bolt_diameter_mm",
+        "depth": "wall_thickness_mm"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 17
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": "(rail_hole_second_mm - rail_hole_first_mm)",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "features": [
+          "Hole1"
+        ]
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          "wall_thickness_mm",
+          "rail_hole_first_mm",
+          "(-(27 mm / 2))"
+        ],
+        "direction": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "diameter": "rail_bolt_diameter_mm",
+        "depth": "wall_thickness_mm"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 19
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": "(rail_hole_second_mm - rail_hole_first_mm)",
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Hole2"
+        ]
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          "mft_screw_x_mm",
+          "mft_screw_y_mm",
+          "(-top_gusset_thickness_mm)"
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diameter": "mft_screw_diameter_mm",
+        "type": "countersink",
+        "cs_diameter": "mft_screw_head_diameter_mm",
+        "cs_angle": 90.0,
+        "depth": "top_gusset_thickness_mm"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}

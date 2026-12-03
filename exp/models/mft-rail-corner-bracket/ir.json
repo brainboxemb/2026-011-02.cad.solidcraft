@@ -1,0 +1,1387 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "MFTRailCornerBracket",
+      "objects": [
+        {
+          "geometry": {
+            "type": "hole",
+            "source": {
+              "geometry": {
+                "type": "body_pattern",
+                "source": {
+                  "geometry": {
+                    "type": "hole",
+                    "source": {
+                      "geometry": {
+                        "type": "body_pattern",
+                        "source": {
+                          "geometry": {
+                            "type": "hole",
+                            "source": {
+                              "geometry": {
+                                "type": "boolean",
+                                "operation": "join",
+                                "left": {
+                                  "geometry": {
+                                    "type": "boolean",
+                                    "operation": "join",
+                                    "left": {
+                                      "geometry": {
+                                        "type": "boolean",
+                                        "operation": "join",
+                                        "left": {
+                                          "geometry": {
+                                            "type": "extrude",
+                                            "source": {
+                                              "type": "sketch",
+                                              "name": "Walls",
+                                              "plane": "XY",
+                                              "entities": [
+                                                {
+                                                  "type": "contour",
+                                                  "vertices": [
+                                                    {
+                                                      "point": [
+                                                        0,
+                                                        0
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "arm_length_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 75.0
+                                                          }
+                                                        },
+                                                        0
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "arm_length_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 75.0
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "wall_thickness_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 5.0
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex3"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "arm_length_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 75.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "arm_length_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 75.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "parameter",
+                                                                "name": "wall_thickness_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 5.0
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "wall_thickness_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 5.0
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex4"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "arm_length_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 75.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "arm_length_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 75.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "parameter",
+                                                                "name": "wall_thickness_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 5.0
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "wall_thickness_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 5.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "arm_length_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 75.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "wall_thickness_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 5.0
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex5"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "arm_length_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 75.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "negate",
+                                                              "operand": {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "parameter",
+                                                                  "name": "arm_length_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 75.0
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "parameter",
+                                                                  "name": "wall_thickness_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 5.0
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "parameter",
+                                                              "name": "wall_thickness_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 5.0
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "wall_thickness_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 5.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "arm_length_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 75.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "wall_thickness_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 5.0
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex6"
+                                                    }
+                                                  ],
+                                                  "segments": [
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line1"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line2"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line3"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line4"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line5"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line6"
+                                                    }
+                                                  ],
+                                                  "position": [
+                                                    0,
+                                                    0
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "distance": {
+                                              "type": "negate",
+                                              "operand": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 27.0,
+                                                  "unit": "mm"
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "foot_thickness_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 6.0
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "direction": null
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
+                                        },
+                                        "right": {
+                                          "geometry": {
+                                            "type": "extrude",
+                                            "source": {
+                                              "type": "sketch",
+                                              "name": "Top gusset",
+                                              "plane": "XY",
+                                              "entities": [
+                                                {
+                                                  "type": "contour",
+                                                  "vertices": [
+                                                    {
+                                                      "point": [
+                                                        0,
+                                                        0
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "top_gusset_leg_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 55.0
+                                                          }
+                                                        },
+                                                        0
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        0,
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "top_gusset_leg_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 55.0
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex3"
+                                                    }
+                                                  ],
+                                                  "segments": [
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line1"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line2"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line3"
+                                                    }
+                                                  ],
+                                                  "position": [
+                                                    0,
+                                                    0
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "distance": {
+                                              "type": "negate",
+                                              "operand": {
+                                                "type": "parameter",
+                                                "name": "top_gusset_thickness_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 5.0
+                                                }
+                                              }
+                                            },
+                                            "direction": null
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "right": {
+                                      "geometry": {
+                                        "type": "body_move",
+                                        "source": {
+                                          "geometry": {
+                                            "type": "extrude",
+                                            "source": {
+                                              "type": "sketch",
+                                              "name": "Bottom gusset",
+                                              "plane": "XY",
+                                              "entities": [
+                                                {
+                                                  "type": "contour",
+                                                  "vertices": [
+                                                    {
+                                                      "point": [
+                                                        0,
+                                                        0
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "bottom_gusset_leg_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 55.0
+                                                          }
+                                                        },
+                                                        0
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        0,
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "bottom_gusset_leg_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 55.0
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex3"
+                                                    }
+                                                  ],
+                                                  "segments": [
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line1"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line2"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line3"
+                                                    }
+                                                  ],
+                                                  "position": [
+                                                    0,
+                                                    0
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "distance": {
+                                              "type": "parameter",
+                                              "name": "bottom_gusset_thickness_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 5.0
+                                              }
+                                            },
+                                            "direction": null
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
+                                        },
+                                        "offset": [
+                                          0.0,
+                                          0.0,
+                                          {
+                                            "type": "negate",
+                                            "operand": {
+                                              "type": "dimensioned_literal",
+                                              "value": 27.0,
+                                              "unit": "mm"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "right": {
+                                  "geometry": {
+                                    "type": "body_move",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "edge_modifier",
+                                        "kind": "fillet",
+                                        "source": {
+                                          "geometry": {
+                                            "type": "extrude",
+                                            "source": {
+                                              "type": "sketch",
+                                              "name": "Support feet",
+                                              "plane": "XY",
+                                              "entities": [
+                                                {
+                                                  "type": "contour",
+                                                  "vertices": [
+                                                    {
+                                                      "point": [
+                                                        0,
+                                                        0
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "arm_length_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 75.0
+                                                          }
+                                                        },
+                                                        0
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "arm_length_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 75.0
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "negate",
+                                                          "operand": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": 18.0,
+                                                            "unit": "mm"
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex3"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "arm_length_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 75.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "arm_length_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 75.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 18.0,
+                                                                "unit": "mm"
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "negate",
+                                                          "operand": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": 18.0,
+                                                            "unit": "mm"
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex4"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "arm_length_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 75.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "arm_length_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 75.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 18.0,
+                                                                "unit": "mm"
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": 18.0,
+                                                              "unit": "mm"
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "arm_length_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 75.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": 18.0,
+                                                              "unit": "mm"
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex5"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "arm_length_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 75.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "negate",
+                                                              "operand": {
+                                                                "type": "binary",
+                                                                "operator": "+",
+                                                                "left": {
+                                                                  "type": "parameter",
+                                                                  "name": "arm_length_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 75.0
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 18.0,
+                                                                  "unit": "mm"
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": 18.0,
+                                                            "unit": "mm"
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": 18.0,
+                                                              "unit": "mm"
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "arm_length_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 75.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "dimensioned_literal",
+                                                              "value": 18.0,
+                                                              "unit": "mm"
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex6"
+                                                    }
+                                                  ],
+                                                  "segments": [
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line1"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line2"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line3"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line4"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line5"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line6"
+                                                    }
+                                                  ],
+                                                  "position": [
+                                                    0,
+                                                    0
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "distance": {
+                                              "type": "negate",
+                                              "operand": {
+                                                "type": "parameter",
+                                                "name": "foot_thickness_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 6.0
+                                                }
+                                              }
+                                            },
+                                            "direction": null
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
+                                        },
+                                        "size": {
+                                          "type": "dimensioned_literal",
+                                          "value": 18.0,
+                                          "unit": "mm"
+                                        },
+                                        "edges": {
+                                          "kind": "pair",
+                                          "faces": [
+                                            "left",
+                                            "front"
+                                          ],
+                                          "points": []
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "offset": [
+                                      0.0,
+                                      0.0,
+                                      {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "dimensioned_literal",
+                                          "value": 27.0,
+                                          "unit": "mm"
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "diameter": {
+                              "type": "parameter",
+                              "name": "rail_bolt_diameter_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 8.5
+                              }
+                            },
+                            "depth": {
+                              "type": "parameter",
+                              "name": "wall_thickness_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 5.0
+                              }
+                            },
+                            "entry": [
+                              {
+                                "type": "parameter",
+                                "name": "rail_hole_first_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 12.5
+                                }
+                              },
+                              {
+                                "type": "parameter",
+                                "name": "wall_thickness_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 5.0
+                                }
+                              },
+                              {
+                                "type": "negate",
+                                "operand": {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": 27.0,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                }
+                              }
+                            ],
+                            "direction": [
+                              0.0,
+                              -1.0,
+                              0.0
+                            ],
+                            "options": null
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "kind": "linear",
+                        "counts": [
+                          2
+                        ],
+                        "spacing": [
+                          {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "parameter",
+                              "name": "rail_hole_second_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 62.5
+                              }
+                            },
+                            "right": {
+                              "type": "parameter",
+                              "name": "rail_hole_first_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 12.5
+                              }
+                            }
+                          }
+                        ],
+                        "direction": [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        "direction2": null,
+                        "angle": 360,
+                        "alignment": [
+                          "start"
+                        ],
+                        "reversed": [
+                          false
+                        ],
+                        "feature": null,
+                        "source_step": 0
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "diameter": {
+                      "type": "parameter",
+                      "name": "rail_bolt_diameter_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 8.5
+                      }
+                    },
+                    "depth": {
+                      "type": "parameter",
+                      "name": "wall_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 5.0
+                      }
+                    },
+                    "entry": [
+                      {
+                        "type": "parameter",
+                        "name": "wall_thickness_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 5.0
+                        }
+                      },
+                      {
+                        "type": "parameter",
+                        "name": "rail_hole_first_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 12.5
+                        }
+                      },
+                      {
+                        "type": "negate",
+                        "operand": {
+                          "type": "binary",
+                          "operator": "/",
+                          "left": {
+                            "type": "dimensioned_literal",
+                            "value": 27.0,
+                            "unit": "mm"
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 2.0
+                          }
+                        }
+                      }
+                    ],
+                    "direction": [
+                      -1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "options": null
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "kind": "linear",
+                "counts": [
+                  2
+                ],
+                "spacing": [
+                  {
+                    "type": "binary",
+                    "operator": "-",
+                    "left": {
+                      "type": "parameter",
+                      "name": "rail_hole_second_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 62.5
+                      }
+                    },
+                    "right": {
+                      "type": "parameter",
+                      "name": "rail_hole_first_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.5
+                      }
+                    }
+                  }
+                ],
+                "direction": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "direction2": null,
+                "angle": 360,
+                "alignment": [
+                  "start"
+                ],
+                "reversed": [
+                  false
+                ],
+                "feature": null,
+                "source_step": 0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "diameter": {
+              "type": "parameter",
+              "name": "mft_screw_diameter_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 5.5
+              }
+            },
+            "depth": {
+              "type": "parameter",
+              "name": "top_gusset_thickness_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 5.0
+              }
+            },
+            "entry": [
+              {
+                "type": "parameter",
+                "name": "mft_screw_x_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 20.0
+                }
+              },
+              {
+                "type": "parameter",
+                "name": "mft_screw_y_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 20.0
+                }
+              },
+              {
+                "type": "negate",
+                "operand": {
+                  "type": "parameter",
+                  "name": "top_gusset_thickness_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 5.0
+                  }
+                }
+              }
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "options": {
+              "type": "countersink",
+              "diameter": {
+                "type": "parameter",
+                "name": "mft_screw_head_diameter_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 10.5
+                }
+              },
+              "angle": 90.0
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "arm_length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 75.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "wall_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 5.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "foot_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 6.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "top_gusset_leg_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 55.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "top_gusset_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 5.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bottom_gusset_leg_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 55.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bottom_gusset_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 5.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rail_bolt_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 8.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rail_hole_first_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rail_hole_second_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 62.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "mft_screw_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 5.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "mft_screw_x_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "mft_screw_y_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "mft_screw_head_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.5
+      }
+    }
+  ]
+}

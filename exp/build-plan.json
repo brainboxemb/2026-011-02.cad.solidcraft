@@ -8,7 +8,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "4aa8ddf90f7c72105e0bbd131d24b4e72cbcbbb7",
+      "built_source_sha": "c4e42dbfd42e37d28a7fd575fa7e6a71749f30b9",
       "commands": "models/bolted-flange/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -31,7 +31,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "4aa8ddf90f7c72105e0bbd131d24b4e72cbcbbb7",
+      "built_source_sha": "c4e42dbfd42e37d28a7fd575fa7e6a71749f30b9",
       "commands": "models/bracket/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -54,7 +54,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "4aa8ddf90f7c72105e0bbd131d24b4e72cbcbbb7",
+      "built_source_sha": "c4e42dbfd42e37d28a7fd575fa7e6a71749f30b9",
       "commands": "models/csg-cube/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -76,8 +76,61 @@
     },
     {
       "artifact_options": {},
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "c4e42dbfd42e37d28a7fd575fa7e6a71749f30b9",
+      "commands": "models/mft-rail-corner-bracket/solidcraft.json",
+      "dependencies": [
+        "mounting-rail-m8"
+      ],
+      "drawings": [],
+      "id": "mft-rail-corner-bracket",
+      "native": {
+        "png": "models/mft-rail-corner-bracket/model.png",
+        "sc": "models/mft-rail-corner-bracket/model.sc",
+        "step": "models/mft-rail-corner-bracket/model.step",
+        "stl": "models/mft-rail-corner-bracket/model.stl"
+      },
+      "owner": "mft-rail-corner-bracket",
+      "priority": 20,
+      "root": "models/components/mft_rail_corner_bracket",
+      "snapshot": {
+        "camera": {
+          "distance": 165,
+          "fov": 0,
+          "pitch": 0.42,
+          "target": [
+            28,
+            28,
+            -13.5
+          ],
+          "yaw": -0.78
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 165,
+            "fov": 0,
+            "pitch": -0.55,
+            "target": [
+              25,
+              25,
+              -18
+            ],
+            "yaw": -0.78
+          },
+          "name": "underside.png",
+          "path": "models/mft-rail-corner-bracket/underside.png"
+        }
+      ],
+      "source": "models/components/mft_rail_corner_bracket/forge/model.py"
+    },
+    {
+      "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "4aa8ddf90f7c72105e0bbd131d24b4e72cbcbbb7",
+      "built_source_sha": "c4e42dbfd42e37d28a7fd575fa7e6a71749f30b9",
       "commands": "models/plate/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -102,7 +155,7 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "4aa8ddf90f7c72105e0bbd131d24b4e72cbcbbb7",
+      "built_source_sha": "c4e42dbfd42e37d28a7fd575fa7e6a71749f30b9",
       "commands": "models/simple-box/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -141,7 +194,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "4aa8ddf90f7c72105e0bbd131d24b4e72cbcbbb7",
+      "built_source_sha": "c4e42dbfd42e37d28a7fd575fa7e6a71749f30b9",
       "commands": "models/vent-plate/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -169,5 +222,5 @@
     "version": "0.54.1"
   },
   "source_ref": "exp",
-  "source_sha": "4aa8ddf90f7c72105e0bbd131d24b4e72cbcbbb7"
+  "source_sha": "c4e42dbfd42e37d28a7fd575fa7e6a71749f30b9"
 }

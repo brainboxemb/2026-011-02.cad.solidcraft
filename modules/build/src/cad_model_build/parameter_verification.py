@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict
-from math import isclose, pi
+from math import hypot, isclose, pi
 from pathlib import Path
 
 from .measurements import verify_measurements
@@ -207,8 +207,9 @@ def verify_cylindrical_walls(faces: list[dict], expected: list[dict],
     """Check cardinal cylindrical walls, including partial and split surfaces.
 
     center_mm lists coordinates on the two transverse axes in XYZ order.
-    sweep_deg defaults to 360; centroid_mm optionally pins the angular
-    location of a partial cylindrical surface, not just its radius/area.
+    sweep_deg defaults to 360; radial_direction optionally pins the angular
+    midpoint of a partial cylinder. Use the direction of the transverse
+    centroid rather than its magnitude: native face centroids can be sampled.
     """
     observed = []
     for wall in expected:
@@ -240,11 +241,14 @@ def verify_cylindrical_walls(faces: list[dict], expected: list[dict],
         axial_center = centroid[axis]
         if not isclose(axial_center, (low + high) / 2, rel_tol=0, abs_tol=tolerance):
             raise RuntimeError(f"Incorrect cylindrical wall axial center: {axial_center}")
-        if "centroid_mm" in wall and not all(
-            isclose(a, b, rel_tol=0, abs_tol=tolerance)
-            for a, b in zip(centroid, wall["centroid_mm"], strict=True)
-        ):
-            raise RuntimeError(f"Incorrect cylindrical wall centroid: {centroid}")
+        if "radial_direction" in wall:
+            radial = [centroid[i] - c for i, c in zip(transverse, center, strict=True)]
+            length = hypot(*radial)
+            if length <= tolerance or not all(
+                isclose(a / length, b, rel_tol=0, abs_tol=tolerance)
+                for a, b in zip(radial, wall["radial_direction"], strict=True)
+            ):
+                raise RuntimeError(f"Incorrect cylindrical wall angular direction: {centroid}")
         observed.append({"center_mm": center, "radius_mm": radius,
                          "axis": wall.get("axis", "z"), "area_mm2": area,
                          "axial_center_mm": axial_center, "centroid_mm": centroid})

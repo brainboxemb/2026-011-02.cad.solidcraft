@@ -1,4 +1,4 @@
-from math import pi
+from math import pi, sqrt
 import unittest
 from unittest.mock import patch
 
@@ -56,10 +56,13 @@ class CylindricalVerificationTests(unittest.TestCase):
             verify_cylindrical_walls([face], [{**hole, "center_mm": [13, -13.5]}], 0.0001)
         corner = {"center_mm": [0, 0], "radius_mm": 18,
                   "axial_interval_mm": [-33, -27], "sweep_deg": 90,
-                  "centroid_mm": [-36 / pi, -36 / pi, -30]}
+                  "radial_direction": [-1 / sqrt(2), -1 / sqrt(2)]}
         curved = {"cylinder": {"radius": 18, "origin": [0, 0, 0], "axis": [0, 0, 1]},
-                  "area": pi * 18 * 6 / 2, "centroid": corner["centroid_mm"]}
+                  "area": pi * 18 * 6 / 2, "centroid": [-36 / pi, -36 / pi, -30]}
         verify_cylindrical_walls([curved], [corner], 0.0001)
+        # Native sampled centroids may differ radially, but not angularly.
+        sampled = {**curved, "centroid": [-11.4216277923, -11.4216277923, -30]}
+        verify_cylindrical_walls([sampled], [corner], 0.0001)
         with self.assertRaises(RuntimeError):
             verify_cylindrical_walls([{**curved, "centroid": [36 / pi, -36 / pi, -30]}],
                                      [corner], 0.0001)

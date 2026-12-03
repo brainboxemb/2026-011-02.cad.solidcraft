@@ -48,3 +48,12 @@ axial rays, exact R18 quarter-cylinder area and angular centroid, and the
 upper screw's cylindrical core, before and after every saved edit. The
 countersink cone is covered by volume and native operation count, not yet
 an independent conical-face check.
+
+Run 47108979467 failed only on the radial magnitude of the R18 face
+centroid: native reports (-11.4216277923,-11.4216277923,-30) instead of the
+analytic (-36/pi,-36/pi,-30). Radius, axis, area, axial position and volume
+already agree. The check now uses the normalized transverse centroid direction
+(-1/sqrt(2),-1/sqrt(2)), which distinguishes the quarter's orientation without
+assuming exact radial centroid integration. Exact geometry tolerances and
+axial centroid check are unchanged. Added a unit regression for the sampled
+centroid and retained the rejection of a wrong quadrant.

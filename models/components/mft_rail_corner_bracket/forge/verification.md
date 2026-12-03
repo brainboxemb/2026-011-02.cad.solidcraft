@@ -78,3 +78,14 @@ Z=-13.5, radius 4.25. #1050: Z axis through (20,20), radius 2.75.
 at (20,20,-5), opens toward -Z, half-angle 45 degrees. These independently
 confirm the default native analytic contracts. This is a STEP entity
 inspection, not a full imported-solid surface-distance comparison.
+
+Run 47109773172 passed all seven owners, 73 build module tests and all
+34 saved-design edits. The bracket's six cylindrical walls, four clear
+through-bore ray pairs and countersink cone passed in every state. Cone
+area 88.85765876317063 mm²; exact measured default volume
+50452.76362585045 mm³. In addition to the earlier STEP entity inspection,
+retain the exact production STEP blob 00dd18caa0ea3618428e3ea01842f0663c6e9106
+(75785 bytes) and qualify native inspect.compare in a freshly reopened
+verification document. It inserts the reference without a link, never
+changes the exported candidate, and requires identical geometry at 0.05 mm
+surface and 0.05 mm³ volume tolerances. Comparison is pending CI.

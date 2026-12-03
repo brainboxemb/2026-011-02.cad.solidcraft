@@ -1,0 +1,159 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        -47.5,
+        -33,
+        0
+      ],
+      "maximum": [
+        47.5,
+        33,
+        24
+      ],
+      "volume_mm3": 24610.920246743102
+    }
+  ],
+  "parameters": {
+    "board_width_mm": {
+      "unit": "mm",
+      "value": 85
+    },
+    "board_depth_mm": {
+      "unit": "mm",
+      "value": 56
+    },
+    "height_mm": {
+      "unit": "mm",
+      "value": 24
+    },
+    "wall_mm": {
+      "unit": "mm",
+      "value": 2
+    },
+    "corner_radius_mm": {
+      "unit": "mm",
+      "value": 5
+    }
+  },
+  "native_commands": {
+    "solid.box": 1,
+    "solid.fillet": 1,
+    "solid.shell": 1,
+    "solid.extrude": 1,
+    "sketch.rectangle.center": 1,
+    "sketch.pattern.rectangular": 1,
+    "material.create": 1,
+    "material.assign": 1
+  },
+  "presentation": {
+    "material": "PETG",
+    "density_g_cm3": 1.27,
+    "color": "#2A8696"
+  },
+  "edits": [
+    {
+      "name": "board_width_mm",
+      "value": 87,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -48.5,
+            -33,
+            0
+          ],
+          "maximum": [
+            48.5,
+            33,
+            24
+          ],
+          "volume_mm3": 25050.920246743102
+        }
+      ]
+    },
+    {
+      "name": "board_depth_mm",
+      "value": 58,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -48.5,
+            -34,
+            0
+          ],
+          "maximum": [
+            48.5,
+            34,
+            24
+          ],
+          "volume_mm3": 25614.920246743102
+        }
+      ]
+    },
+    {
+      "name": "height_mm",
+      "value": 26,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -48.5,
+            -34,
+            0
+          ],
+          "maximum": [
+            48.5,
+            34,
+            26
+          ],
+          "volume_mm3": 26875.451211657986
+        }
+      ]
+    },
+    {
+      "name": "wall_mm",
+      "value": 2.2,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -48.5,
+            -34,
+            0
+          ],
+          "maximum": [
+            48.5,
+            34,
+            26
+          ],
+          "volume_mm3": 29391.43916841474
+        }
+      ]
+    },
+    {
+      "name": "corner_radius_mm",
+      "value": 6,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -48.5,
+            -34,
+            0
+          ],
+          "maximum": [
+            48.5,
+            34,
+            26
+          ],
+          "volume_mm3": 29280.77329331552
+        }
+      ]
+    }
+  ]
+}

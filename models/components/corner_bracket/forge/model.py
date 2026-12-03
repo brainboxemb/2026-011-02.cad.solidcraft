@@ -4,8 +4,8 @@ from enum import Enum
 from math import sqrt
 
 from forge import (
-    Axis, CountersinkHole, Direction, Edges, Faces, Hole, Plane,
-    Polygon2D, Sketch, component, half,
+    CountersinkHole, Direction, Edges, Faces, Hole, Plane,
+    Polygon2D, Sketch, Vector, component, half,
 )
 
 DIAGONAL = 1 / sqrt(2)
@@ -140,9 +140,9 @@ class CornerBracket:
         for position in (first, second):
             for outside, entry, inside, inward, outward in (
                 ((position, y, wall), (position, y, wall - recess),
-                 (position, y, 0), -Axis.Z, Axis.Z),
+                 (position, y, 0), Vector(0, 0, -1), Vector(0, 0, 1)),
                 ((-wall, y, -position), (-wall + recess, y, -position),
-                 (0, y, -position), Axis.X, -Axis.X),
+                 (0, y, -position), Vector(1, 0, 0), Vector(-1, 0, 0)),
             ):
                 body = body + Hole(
                     d=head_d, depth=recess, direction=inward,

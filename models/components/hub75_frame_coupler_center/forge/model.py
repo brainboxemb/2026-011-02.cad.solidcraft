@@ -104,10 +104,8 @@ _gz_mm = _iz_mm + _g_mm
 
 # Source mid_tip and the two tangent transitions at the arm ends.
 _tip_run_mm = _outer_r_mm - _g_mm
-_tip_rise_mm = _outer_r_mm - wall_mm + _g_mm
-_tip_mm = cadmath.sqrt(
-    _tip_run_mm * _tip_run_mm - _tip_rise_mm * _tip_rise_mm
-)
+_c = (_outer_r_mm - wall_mm + _g_mm) / _tip_run_mm
+_tip_mm = _tip_run_mm * cadmath.sqrt(1 - _c * _c)
 _end_mm = _edge_mm + _tip_mm
 _tx_mm = _edge_mm + _tip_mm * _outer_r_mm / (_outer_r_mm - _g_mm)
 _tz_mm = _oz_mm + (_gz_mm - _oz_mm) * _outer_r_mm / (_outer_r_mm - _g_mm)
@@ -115,7 +113,6 @@ _ux_mm = _ox_mm + (_gx_mm - _ox_mm) * _outer_r_mm / (_outer_r_mm - _g_mm)
 
 # ArcTo needs a point on each exact circle. These half-angle terms only
 # translate the retained center/end arcs into Step0080's three-point API.
-_c = (_outer_r_mm - wall_mm + _g_mm) / (_outer_r_mm - _g_mm)
 _hs = cadmath.sqrt((1 - _c) / 2)
 _hc = cadmath.sqrt((1 + _c) / 2)
 

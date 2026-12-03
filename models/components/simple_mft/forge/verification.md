@@ -41,3 +41,18 @@ S74 also fixes mirror handles to return copies only, so the existing three
 explicit mirrors give precisely four quadrants. No frozen coordinates.
 Requalify all previously enabled owners on the shared dependency pin before
 activation; leave underside holes deferred until measurements.
+
+## Native catalog evidence
+
+CI 47155033134 on 589003c passed all twelve build variants on S74, including
+all six saved MFT edits, 67 cylinder walls at each state and material/mass
+checks. Nominal volume 7397527.729135618 mm³, mass 5.178269410394932 kg,
+production STEP maximum deviation 3.4692298313008456e-9 mm and signed volume
+difference -3.725290298461914e-9 mm³ (unchanged 0.05 mm / mm³ limits).
+Exactly one native box, two native cuts, one chamfer, two rectangular
+patterns (grid and diagonal linear repeat), three native mirrors, one
+native diagonal slot drawing and six parameters. No underside holes added.
+The regression includes the previously accepted CornerBracket variants;
+its separate no-wedge redesign #375 remains blocked on Forge #317 and is
+not integrated by this dependency update. Enable the qualified worktop;
+rerun exact-head CI before merge.

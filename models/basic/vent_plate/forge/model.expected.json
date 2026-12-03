@@ -1,0 +1,260 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.01,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        0,
+        0,
+        0
+      ],
+      "maximum": [
+        120,
+        80,
+        4
+      ],
+      "volume_mm3": 32132.247719318984
+    }
+  ],
+  "parameters": {
+    "length_mm": {
+      "unit": "mm",
+      "value": 120
+    },
+    "width_mm": {
+      "unit": "mm",
+      "value": 80
+    },
+    "thickness_mm": {
+      "unit": "mm",
+      "value": 4
+    },
+    "fillet_mm": {
+      "unit": "mm",
+      "value": 8
+    },
+    "vent_length_mm": {
+      "unit": "mm",
+      "value": 6
+    },
+    "vent_width_mm": {
+      "unit": "mm",
+      "value": 14
+    },
+    "offset_x_mm": {
+      "unit": "mm",
+      "value": 21
+    },
+    "offset_y_mm": {
+      "unit": "mm",
+      "value": 19
+    },
+    "columns_count": {
+      "unit": "",
+      "value": 6
+    },
+    "rows_count": {
+      "unit": "",
+      "value": 3
+    },
+    "pitch_x_mm": {
+      "unit": "mm",
+      "value": 16
+    },
+    "pitch_y_mm": {
+      "unit": "mm",
+      "value": 22
+    }
+  },
+  "edits": [
+    {
+      "name": "columns_count",
+      "value": 5,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            0,
+            0
+          ],
+          "maximum": [
+            120,
+            80,
+            4
+          ],
+          "volume_mm3": 33140.247719318984
+        }
+      ]
+    },
+    {
+      "name": "pitch_x_mm",
+      "value": 18,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            0,
+            0
+          ],
+          "maximum": [
+            120,
+            80,
+            4
+          ],
+          "volume_mm3": 33140.247719318984
+        }
+      ]
+    },
+    {
+      "name": "rows_count",
+      "value": 2,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            0,
+            0
+          ],
+          "maximum": [
+            120,
+            80,
+            4
+          ],
+          "volume_mm3": 34820.247719318984
+        }
+      ]
+    },
+    {
+      "name": "thickness_mm",
+      "value": 6,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            0,
+            0
+          ],
+          "maximum": [
+            120,
+            80,
+            6
+          ],
+          "volume_mm3": 52230.37157897848
+        }
+      ]
+    },
+    {
+      "name": "vent_length_mm",
+      "value": 8,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            0,
+            0
+          ],
+          "maximum": [
+            120,
+            80,
+            6
+          ],
+          "volume_mm3": 50550.37157897848
+        }
+      ]
+    },
+    {
+      "name": "vent_width_mm",
+      "value": 12,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            0,
+            0
+          ],
+          "maximum": [
+            120,
+            80,
+            6
+          ],
+          "volume_mm3": 51510.37157897848
+        }
+      ]
+    },
+    {
+      "name": "offset_x_mm",
+      "value": 23,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            0,
+            0
+          ],
+          "maximum": [
+            120,
+            80,
+            6
+          ],
+          "volume_mm3": 51510.37157897848
+        }
+      ]
+    },
+    {
+      "name": "offset_y_mm",
+      "value": 21,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            0,
+            0
+          ],
+          "maximum": [
+            120,
+            80,
+            6
+          ],
+          "volume_mm3": 51510.37157897848
+        }
+      ]
+    },
+    {
+      "name": "pitch_y_mm",
+      "value": 24,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            0,
+            0
+          ],
+          "maximum": [
+            120,
+            80,
+            6
+          ],
+          "volume_mm3": 51510.37157897848
+        }
+      ]
+    }
+  ],
+  "native_commands": {
+    "solid.box": 1,
+    "solid.fillet": 1,
+    "sketch.create": 1,
+    "sketch.rectangle.center": 1,
+    "solid.extrude": 1,
+    "solid.pattern.rectangular": 1
+  }
+}

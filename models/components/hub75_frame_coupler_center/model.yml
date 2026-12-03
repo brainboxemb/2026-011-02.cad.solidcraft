@@ -1,0 +1,19 @@
+purpose: [example]
+section: components
+group: display-frame
+priority: 25
+title: HUB75 Frame Coupler — Center
+tagline: Native parametric seam coupler (Forge DEV baseline)
+description: >
+  Center member migrated independently from the parked Edge/Corner family.
+  The Medium default has an 80 mm envelope, 4 mm wall, 3 mm base and 6 mm
+  guide. Eight editable length inputs drive the native geometry; the Small,
+  Medium and Large dimensions have been checked through saved parameter edits
+  upstream. The native configuration table and optional reference marks and
+  tapered holes are not yet part of this baseline.
+parameters: 80 mm size; 4 mm wall; 3 mm base; 6 mm guide; Ø3.4 mounting bores
+stages:
+  - Extrude the rounded cross and four mirrored guide regions
+  - Cut circular bushing clearances with a native circular pattern
+  - Revolve and pattern the mounting bores and locator stacks
+  - Join the exact two-section rounded seam loft

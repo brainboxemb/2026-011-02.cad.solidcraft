@@ -7,7 +7,7 @@ stays process-disabled; material/appearance is pending Forge DEV #281.
 The maintainer approved the L wall and combined foot construction, with the
 R18 corner authored as a real native fillet. The new foot starts with the
 square corner (-18,-18), then rounds only the vertical edge between the
-named outside_x and outside_y segments before joining the other solids.
+unique left and front planar faces (Anchor.LEFT + Anchor.FRONT) before joining the other solids.
 The exact quarter circle is centered at (0,0) and tangent to both shoes.
 
 Independent default/edited volume:
@@ -33,3 +33,8 @@ document and both camera views must be retained. No rail owner activation.
 Local rail constants mirror MountingRailM8's existing 27/18 contract to
 avoid importing unported scpf code; keep dependency metadata. A shared
 rail dimension module can follow with the rail migration.
+
+Initial named-edge version independently passed S66 run 47106905089:
+50452.76362585045 mm³, one closed body, all 14 native parameters,
+six saved-design edits and exact command counts. Maintainer requested simpler
+cardinal edge selection; requalify unchanged contract on the new revision.

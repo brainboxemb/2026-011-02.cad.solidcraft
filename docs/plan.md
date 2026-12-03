@@ -57,7 +57,8 @@ other parked models.
 S66 all six independently passed 47100016011 (113 tests, 28 saved edits),
 merged #344 as 4aa8ddf9; exp CI passed. Maintainer now requests MFT Rail
 Corner Bracket (#351) then Corner Insert. Keep both parked during independent
-geometry qualification, with material/appearance separately tracked in Forge
+geometry qualification (Bracket first candidate 47106905089 green;
+cardinal fillet selector requalification pending), with material/appearance separately tracked in Forge
 DEV #281. Pause Wall Hook, CornerBracket and remaining migration work. Keep main/dev unchanged.
 Open upstream API gaps rather than locally approximating geometry.
 

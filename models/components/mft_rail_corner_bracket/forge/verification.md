@@ -134,3 +134,22 @@ appearance and mass (= measured volume × density / 1e6 kg) after reopening
 and after each saved parameter edit. Native material.create and material.assign
 must each occur once in the authoring trace. Preserve independent geometry
 contracts. Pending exact-head CI and upstream permanent S70 qualification.
+
+## Local bottom origin — #365
+
+Maintainer requested the same local-origin convention as the Corner Insert.
+The underside of the support foot is Z=0, all four extrusions are positive,
+and total height is RAIL_HEIGHT_MM + foot_thickness_mm. Machine the upper
+countersink and lower screwdriver access on their own local solids before
+moving them; the upper screw still enters from below towards +Z. Position
+top gusset at total height minus its thickness, lower gusset at foot thickness,
+and leave the foot at zero. Rail hole Z is foot thickness + half(rail height).
+At default dimensions the bounds become (-18,-18,0)..(75,75,33), rail-hole
+centers Z=19.5, upper gusset Z=28..33, lower gusset Z=6..11, foot Z=0..6.
+For each cumulative saved parameter edit, translate the prior independently
+qualified geometric expectations by that state's total height (33 or 34 mm).
+Volumes, XY coordinates, analytic radii/areas and tolerances, material and
+native feature counts are unchanged. Shift camera targets by 33 mm.
+The historical production STEP remains untouched (also predates access hole).
+Future Forge assembly placement must compensate by -total height; existing
+scpf assembly remains unchanged. Native CI required before exp merge.

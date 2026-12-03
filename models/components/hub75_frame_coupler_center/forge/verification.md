@@ -11,8 +11,8 @@ of the cross on the guide support plane (Y=0); assembly placement is separate.
   native edit and restore, independent geometry, one body, one extrusion.
 * One original guide contour plus three native mirrors; attach to the
   actual +Y face of the cross and extrude by guide depth, no axial overlap.
-* One cylindrical bushing clearance and a two-instance native feature
-  pattern. No sketch or offset workaround.
+* One circle on the local XZ datum, a finite native Extrude Cut in +Y,
+  and a two-instance native feature pattern. No offset or overlap.
 * Reusable three-operation native hole composition (tube recess, rear
   relief, bore), applied twice. No revolve.
 * Locator: two simple concentric cylinders; copy and position the compound
@@ -39,3 +39,8 @@ retain 0.7 mm floor. Use native size-dependent pattern counts, not source
 workaround that moves inactive geometry outside the part. Qualify separately
 with a patterned retained source oracle. Do not infer native configuration
 support from saved dimension edits.
+
+Run 47225728577 reached the bushing pattern after the face-attached guide
+join; native Cylinder subtraction was lowered to Combine, which SolidCraft
+cannot pattern. Replace it with a single direct circular extrusion from
+local Y=0, preserving exactly the finite clearance and circular pattern.

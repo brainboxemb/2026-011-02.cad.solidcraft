@@ -8,8 +8,10 @@ from forge import (
     ArcBy,
     ArcTo,
     Axis,
-    Cylinder,
+    Circle2D,
     Close,
+    Cylinder,
+    Direction,
     Faces,
     Hole,
     LineTo,
@@ -155,11 +157,11 @@ with Sketch("Guides", plane=body.face(Faces.BACK)) as sketch:
 body = body + sketch.extrude(guide_depth_mm)
 
 # Guide clearance, repeated around the local Y axis.
-clearance = Cylinder(
-    r=BUSHING_RADIUS_MM + BUSHING_GAP_MM,
-    h=guide_depth_mm,
-    axis=Axis.Y,
-).at(x=-screw_x_mm, y=guide_depth_mm / 2, z=BUSHING_Z_MM)
+with Sketch("Bushing clearance", plane=Plane.XZ) as sketch:
+    Circle2D(r=BUSHING_RADIUS_MM + BUSHING_GAP_MM).move(
+        x=-screw_x_mm, y=BUSHING_Z_MM
+    )
+clearance = sketch.extrude(guide_depth_mm, dir=Direction.NEGATIVE)
 body = (body - clearance).circular_pattern(clearance, count=2, axis=Axis.Y)
 
 # Three coaxial native holes form one reusable mounting seat.

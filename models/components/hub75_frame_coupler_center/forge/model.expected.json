@@ -11,10 +11,10 @@
       ],
       "maximum": [
         40,
-        6,
+        0,
         40
       ],
-      "volume_mm3": 17837.386443570107
+      "volume_mm3": 12124.449355770332
     }
   ],
   "parameters": {
@@ -30,34 +30,15 @@
       "unit": "mm",
       "value": 3
     },
-    "guide_depth_mm": {
-      "unit": "mm",
-      "value": 6
-    },
     "fit_mm": {
       "unit": "mm",
       "value": 0.25
-    },
-    "screw_d_mm": {
-      "unit": "mm",
-      "value": 3.4
-    },
-    "screw_x_mm": {
-      "unit": "mm",
-      "value": 8
-    },
-    "key_height_mm": {
-      "unit": "mm",
-      "value": 4
     }
   },
   "native_commands": {
-    "solid.extrude": 3,
-    "solid.revolve": 2,
-    "solid.loft": 1,
+    "sketch.create": 1,
     "sketch.mirror": 3,
-    "solid.pattern.circular": 2,
-    "solid.pattern.rectangular": 1,
+    "solid.extrude": 1,
     "solid.combine": 0
   },
   "edits": [
@@ -65,8 +46,7 @@
       "changes": {
         "size_mm": 60,
         "wall_mm": 2,
-        "base_depth_mm": 2,
-        "guide_depth_mm": 4
+        "base_depth_mm": 2
       },
       "bodies": [
         {
@@ -78,10 +58,10 @@
           ],
           "maximum": [
             30,
-            4.4,
+            0,
             30
           ],
-          "volume_mm3": 6803.942698422333
+          "volume_mm3": 5099.446237180223
         }
       ]
     },
@@ -89,8 +69,7 @@
       "changes": {
         "size_mm": 100,
         "wall_mm": 6,
-        "base_depth_mm": 4,
-        "guide_depth_mm": 10
+        "base_depth_mm": 4
       },
       "bodies": [
         {
@@ -102,10 +81,10 @@
           ],
           "maximum": [
             50,
-            10,
+            0,
             50
           ],
-          "volume_mm3": 41058.9480874617
+          "volume_mm3": 23284.97247436045
         }
       ]
     },
@@ -113,8 +92,7 @@
       "changes": {
         "size_mm": 80,
         "wall_mm": 4,
-        "base_depth_mm": 3,
-        "guide_depth_mm": 6
+        "base_depth_mm": 3
       },
       "bodies": [
         {
@@ -126,10 +104,10 @@
           ],
           "maximum": [
             40,
-            6,
+            0,
             40
           ],
-          "volume_mm3": 17837.386443570107
+          "volume_mm3": 12124.449355770332
         }
       ]
     }

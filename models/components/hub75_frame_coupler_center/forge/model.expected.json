@@ -14,7 +14,7 @@
         0,
         40
       ],
-      "volume_mm3": 12124.449355770332
+      "volume_mm3": 11888.769845531013
     }
   ],
   "parameters": {
@@ -36,9 +36,12 @@
     }
   },
   "native_commands": {
-    "sketch.create": 1,
     "sketch.mirror": 3,
-    "solid.extrude": 1,
+    "sketch.create": 2,
+    "solid.extrude": 2,
+    "solid.hole": 4,
+    "solid.pattern.rectangular": 8,
+    "solid.revolve": 0,
     "solid.combine": 0
   },
   "edits": [
@@ -61,7 +64,7 @@
             0,
             30
           ],
-          "volume_mm3": 5099.446237180223
+          "volume_mm3": 5016.006549495794
         }
       ]
     },
@@ -84,7 +87,7 @@
             0,
             50
           ],
-          "volume_mm3": 23284.97247436045
+          "volume_mm3": 22936.63720900147
         }
       ]
     },
@@ -107,7 +110,7 @@
             0,
             40
           ],
-          "volume_mm3": 12124.449355770332
+          "volume_mm3": 11888.769845531013
         }
       ]
     }

@@ -1,0 +1,281 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length_mm",
+        "expression": 40.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness_mm",
+        "expression": 6.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height_mm",
+        "expression": 30.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_mm",
+        "expression": 60.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fillet_mm",
+        "expression": 2.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_diameter_mm",
+        "expression": 8.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_x_mm",
+        "expression": 25.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_offset_mm",
+        "expression": 15.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile",
+        "plane": "XZ"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "length_mm",
+            0
+          ],
+          [
+            "length_mm",
+            "thickness_mm"
+          ],
+          [
+            "(length_mm + (-(length_mm - thickness_mm)))",
+            "thickness_mm"
+          ],
+          [
+            "(length_mm + (-(length_mm - thickness_mm)))",
+            "(thickness_mm + (height_mm - thickness_mm))"
+          ],
+          [
+            "((length_mm + (-(length_mm - thickness_mm))) + (-thickness_mm))",
+            "(thickness_mm + (height_mm - thickness_mm))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 1,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(-width_mm)"
+      }
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 1
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          {
+            "body": "Body1",
+            "index": 14
+          }
+        ],
+        "tangent_chain": false,
+        "radius": "fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "expr.evaluate",
+      "params": {
+        "expression": "hole_x_mm",
+        "kind": "length"
+      }
+    },
+    {
+      "command": "expr.evaluate",
+      "params": {
+        "expression": "(-hole_offset_mm)",
+        "kind": "length"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              25.0,
+              -15.0,
+              0.001
+            ],
+            "dir": [
+              -0.0,
+              -0.0,
+              -1.0
+            ]
+          }
+        ],
+        "bodies": [
+          "Body1"
+        ],
+        "clouds": false
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          "hole_x_mm",
+          "(-hole_offset_mm)",
+          0.0
+        ],
+        "diameter": "hole_diameter_mm"
+      }
+    },
+    {
+      "command": "expr.evaluate",
+      "params": {
+        "expression": "hole_x_mm",
+        "kind": "length"
+      }
+    },
+    {
+      "command": "expr.evaluate",
+      "params": {
+        "expression": "((-width_mm) + hole_offset_mm)",
+        "kind": "length"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              25.0,
+              -45.0,
+              0.001
+            ],
+            "dir": [
+              -0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        ],
+        "bodies": [
+          "Body1"
+        ],
+        "clouds": false
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          "hole_x_mm",
+          "((-width_mm) + hole_offset_mm)",
+          0.0
+        ],
+        "diameter": "hole_diameter_mm"
+      }
+    }
+  ]
+}

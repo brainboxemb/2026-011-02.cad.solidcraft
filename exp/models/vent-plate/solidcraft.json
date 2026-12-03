@@ -1,0 +1,245 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length_mm",
+        "expression": 120.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_mm",
+        "expression": 80.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness_mm",
+        "expression": 4.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fillet_mm",
+        "expression": 8.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "vent_length_mm",
+        "expression": 6.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "vent_width_mm",
+        "expression": 14.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "offset_x_mm",
+        "expression": 21.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "offset_y_mm",
+        "expression": 19.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "columns_count",
+        "expression": 6.0,
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rows_count",
+        "expression": 3.0,
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pitch_x_mm",
+        "expression": 16.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pitch_y_mm",
+        "expression": 22.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "length_mm",
+        "width": "width_mm",
+        "height": "thickness_mm",
+        "operation": "new",
+        "center": [
+          "(-(-(length_mm * 0.5)))",
+          "(-(-(width_mm * 0.5)))",
+          "(-(-(thickness_mm * 0.5)))"
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Box",
+        "edges": [
+          {
+            "body": "Box",
+            "index": 4
+          },
+          {
+            "body": "Box",
+            "index": 6
+          },
+          {
+            "body": "Box",
+            "index": 8
+          },
+          {
+            "body": "Box",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "radius": "fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Vent",
+        "plane": {
+          "face": [
+            30.942649910105064,
+            49.05735008989508,
+            4.0
+          ],
+          "body": "Box",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          "offset_x_mm",
+          "offset_y_mm"
+        ],
+        "corner": [
+          "(offset_x_mm + (vent_length_mm) / 2)",
+          "(offset_y_mm + (vent_width_mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 4
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": "columns_count",
+        "spacing1": "pitch_x_mm",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "count2": "rows_count",
+        "spacing2": "pitch_y_mm",
+        "dir2": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "features": [
+          "Extrude1"
+        ]
+      }
+    }
+  ]
+}

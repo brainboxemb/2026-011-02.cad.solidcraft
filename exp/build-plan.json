@@ -1,14 +1,37 @@
 {
   "forge": {
     "repository": "brainboxemb/lib.py.cad.forge.DEV",
-    "snapshot": "step0052",
-    "version": "969fad0ca5f11cc829a127287d462d1941abb0d4"
+    "snapshot": "step0058",
+    "version": "bc1df500fa228d76d0a50fe6840fdbba9cfe78c8"
   },
   "models": [
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "b65ede5b05c11575ab80739082d236cf61b1de92",
+      "built_source_sha": "5897a91d6d4e135fb58170a1e66eb65ff7b11cfc",
+      "commands": "models/bracket/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "bracket",
+      "native": {
+        "png": "models/bracket/model.png",
+        "sc": "models/bracket/model.sc",
+        "step": "models/bracket/model.step",
+        "stl": null
+      },
+      "owner": "bracket",
+      "priority": 10,
+      "root": "models/basic/bracket",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/basic/bracket/forge/model.py"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "5897a91d6d4e135fb58170a1e66eb65ff7b11cfc",
       "commands": "models/csg-cube/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -31,7 +54,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "b65ede5b05c11575ab80739082d236cf61b1de92",
+      "built_source_sha": "5897a91d6d4e135fb58170a1e66eb65ff7b11cfc",
       "commands": "models/plate/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -56,7 +79,7 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "b65ede5b05c11575ab80739082d236cf61b1de92",
+      "built_source_sha": "5897a91d6d4e135fb58170a1e66eb65ff7b11cfc",
       "commands": "models/simple-box/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -91,6 +114,29 @@
         }
       ],
       "source": "models/simple-box/forge/model.py"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "5897a91d6d4e135fb58170a1e66eb65ff7b11cfc",
+      "commands": "models/vent-plate/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "vent-plate",
+      "native": {
+        "png": "models/vent-plate/model.png",
+        "sc": "models/vent-plate/model.sc",
+        "step": "models/vent-plate/model.step",
+        "stl": null
+      },
+      "owner": "vent-plate",
+      "priority": 10,
+      "root": "models/basic/vent_plate",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/basic/vent_plate/forge/model.py"
     }
   ],
   "namespace": "exp",
@@ -100,5 +146,5 @@
     "version": "0.53.0"
   },
   "source_ref": "exp",
-  "source_sha": "b65ede5b05c11575ab80739082d236cf61b1de92"
+  "source_sha": "5897a91d6d4e135fb58170a1e66eb65ff7b11cfc"
 }

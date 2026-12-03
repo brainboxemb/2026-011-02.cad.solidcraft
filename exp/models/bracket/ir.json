@@ -1,0 +1,547 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "hole",
+        "source": {
+          "geometry": {
+            "type": "hole",
+            "source": {
+              "geometry": {
+                "type": "edge_modifier",
+                "kind": "fillet",
+                "source": {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Profile",
+                      "plane": "XZ",
+                      "entities": [
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                0,
+                                0
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "parameter",
+                                  "name": "length_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 40.0
+                                  }
+                                },
+                                0
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "parameter",
+                                  "name": "length_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 40.0
+                                  }
+                                },
+                                {
+                                  "type": "parameter",
+                                  "name": "thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 6.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex3"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "length_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 40.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "length_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 40.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "thickness_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "parameter",
+                                  "name": "thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 6.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex4"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "length_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 40.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "length_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 40.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "thickness_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "thickness_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 6.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 30.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "thickness_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 6.0
+                                      }
+                                    }
+                                  }
+                                }
+                              ],
+                              "name": "vertex5"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "length_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 40.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "negate",
+                                      "operand": {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "length_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 40.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "thickness_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 6.0
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "parameter",
+                                      "name": "thickness_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 6.0
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "thickness_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 6.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 30.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "thickness_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 6.0
+                                      }
+                                    }
+                                  }
+                                }
+                              ],
+                              "name": "vertex6"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "line",
+                              "name": "bottom"
+                            },
+                            {
+                              "type": "line",
+                              "name": "outer"
+                            },
+                            {
+                              "type": "line",
+                              "name": "shoulder"
+                            },
+                            {
+                              "type": "line",
+                              "name": "inner"
+                            },
+                            {
+                              "type": "line",
+                              "name": "top"
+                            },
+                            {
+                              "type": "line",
+                              "name": "back"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    "distance": {
+                      "type": "negate",
+                      "operand": {
+                        "type": "parameter",
+                        "name": "width_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 60.0
+                        }
+                      }
+                    },
+                    "direction": null
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "size": {
+                  "type": "parameter",
+                  "name": "fillet_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                "edges": {
+                  "kind": "between",
+                  "faces": [],
+                  "points": [],
+                  "names": [
+                    "outer",
+                    "shoulder"
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "diameter": {
+              "type": "parameter",
+              "name": "hole_diameter_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 8.0
+              }
+            },
+            "depth": "through_all",
+            "entry": [
+              {
+                "type": "parameter",
+                "name": "hole_x_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 25.0
+                }
+              },
+              {
+                "type": "negate",
+                "operand": {
+                  "type": "parameter",
+                  "name": "hole_offset_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 15.0
+                  }
+                }
+              },
+              0.0
+            ],
+            "direction": null,
+            "options": null
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "diameter": {
+          "type": "parameter",
+          "name": "hole_diameter_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 8.0
+          }
+        },
+        "depth": "through_all",
+        "entry": [
+          {
+            "type": "parameter",
+            "name": "hole_x_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 25.0
+            }
+          },
+          {
+            "type": "binary",
+            "operator": "+",
+            "left": {
+              "type": "negate",
+              "operand": {
+                "type": "parameter",
+                "name": "width_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 60.0
+                }
+              }
+            },
+            "right": {
+              "type": "parameter",
+              "name": "hole_offset_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 15.0
+              }
+            }
+          },
+          0.0
+        ],
+        "direction": null,
+        "options": null
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 40.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 6.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 30.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 60.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "fillet_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 2.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 8.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_x_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 25.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_offset_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 15.0
+      }
+    }
+  ]
+}

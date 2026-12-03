@@ -1,0 +1,1240 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.53.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/bracket/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/output/models/bracket/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          40.0,\n          0.0,\n          0.0\n        ],\n        \"min\": [\n          0.0,\n          -60.0,\n          -30.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 22385.309769726147\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 22385.309769726147\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 8,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 40.0,\n      \"error\": null,\n      \"expression\": \"40\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 40.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 60.0,\n      \"error\": null,\n      \"expression\": \"60\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 15.0,\n      \"error\": null,\n      \"expression\": \"15\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 15.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 12,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 40.0,\n      \"error\": null,\n      \"expression\": \"40\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 40.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 60.0,\n      \"error\": null,\n      \"expression\": \"60\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 15.0,\n      \"error\": null,\n      \"expression\": \"15\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 15.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -60.0,\n      \"error\": null,\n      \"expression\": \"(-width_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": -60.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"fillet_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"fillet_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 8.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 383.1415926535898,\n      \"centroid\": [\n        13.545902043020098,\n        0.0,\n        -8.634650973285117\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:start\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        6.979964185487217,\n        0.0,\n        -2.891195830507279\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 360.0,\n      \"centroid\": [\n        3.0,\n        -30.0,\n        -30.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        3.1496268633626707,\n        -57.14962686336267,\n        -30.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1800.0,\n      \"centroid\": [\n        0.0,\n        -30.0,\n        -15.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        -48.54101966249685,\n        -18.541019662496847\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2299.469035085127,\n      \"centroid\": [\n        19.78724391620241,\n        -30.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        9.466463664976878,\n        -19.391970304391105,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 240.0,\n      \"centroid\": [\n        40.0,\n        -30.000000000000004,\n        -1.9999999999999993\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        40.0,\n        -28.017620127133853,\n        -1.9911509561135012\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1819.4690350851265,\n      \"centroid\": [\n        21.838717242761117,\n        -30.00000000000001,\n        -6.000000000000005\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        13.16588721672375,\n        -18.346474363678887,\n        -6.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1440.0,\n      \"centroid\": [\n        6.0,\n        -30.0,\n        -18.0\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        6.0,\n        -50.31098884280702,\n        -15.689011157192976\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 383.1415926535898,\n      \"centroid\": [\n        13.545902043020098,\n        -59.99999999999999,\n        -8.634650973285117\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        6.9799641854872165,\n        -60.0,\n        -2.8911958305072787\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 188.4955592153876,\n      \"centroid\": [\n        39.20710678118657,\n        -30.000000000000014,\n        -5.20710678118655\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"origin\": [\n          38.0,\n          -60.0,\n          -4.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F3:blend(F2:side:l2|F2:side:l3)\",\n      \"plane_normal\": null,\n      \"point\": [\n        39.2692629520148,\n        -36.19542365505051,\n        -5.545629825877684\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 150.79644737230984,\n      \"centroid\": [\n        24.99999999999999,\n        -15.0,\n        -2.999999999999997\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          25.0,\n          -15.0,\n          -157.20499351813308\n        ],\n        \"radius\": 3.9999999999999996\n      },\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F4:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        28.99389635146792,\n        -15.220888962447697,\n        -3.3564550078968693\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 150.79644737230953,\n      \"centroid\": [\n        25.0,\n        -45.0,\n        -2.9999999999999987\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          24.999999999999993,\n          -45.0,\n          -157.20499351813308\n        ],\n        \"radius\": 4.0000000000000036\n      },\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F5:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        28.986171892435262,\n        -45.332315578869036,\n        -0.35645500789686935\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "length_mm",
+            "expression": 45
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 45.0,\n  \"errors\": [],\n  \"expression\": \"45\",\n  \"name\": \"length_mm\",\n  \"recomputed\": 5,\n  \"restored\": 0,\n  \"value\": 45.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 8,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 60.0,\n      \"error\": null,\n      \"expression\": \"60\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 15.0,\n      \"error\": null,\n      \"expression\": \"15\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 15.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 12,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 60.0,\n      \"error\": null,\n      \"expression\": \"60\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 15.0,\n      \"error\": null,\n      \"expression\": \"15\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 15.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -60.0,\n      \"error\": null,\n      \"expression\": \"(-width_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": -60.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"fillet_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"fillet_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 8.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          45.0,\n          0.0,\n          0.0\n        ],\n        \"min\": [\n          0.0,\n          -60.0,\n          -30.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 24185.309769726147\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 24185.309769726147\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 413.14159265359,\n      \"centroid\": [\n        15.635789796976594,\n        0.0,\n        -8.225184187347253\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:start\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        7.013221030170427,\n        0.0,\n        -2.9049712666168004\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 360.0,\n      \"centroid\": [\n        3.0,\n        -30.0,\n        -30.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        3.1496268633626707,\n        -57.14962686336267,\n        -30.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1800.0,\n      \"centroid\": [\n        0.0,\n        -30.0,\n        -15.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        -48.54101966249685,\n        -18.541019662496847\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2599.469035085127,\n      \"centroid\": [\n        22.405886700026322,\n        -29.999999999999993,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        9.466463664976878,\n        -19.391970304391105,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 240.0,\n      \"centroid\": [\n        45.0,\n        -30.000000000000004,\n        -1.9999999999999993\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        45.0,\n        -28.017620127133853,\n        -1.9911509561135012\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2119.469035085128,\n      \"centroid\": [\n        24.47691971302507,\n        -30.0,\n        -6.0000000000000036\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        13.16588721672375,\n        -18.346474363678887,\n        -6.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1440.0,\n      \"centroid\": [\n        6.0,\n        -30.0,\n        -18.0\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        6.0,\n        -50.31098884280702,\n        -15.689011157192976\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 413.1415926535899,\n      \"centroid\": [\n        15.63578979697659,\n        -59.99999999999999,\n        -8.225184187347253\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        7.013221030170425,\n        -60.0,\n        -2.9049712666168\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 188.4955592153876,\n      \"centroid\": [\n        44.207106781186546,\n        -30.000000000000014,\n        -5.20710678118655\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"origin\": [\n          43.0,\n          -60.0,\n          -4.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F3:blend(F2:side:l2|F2:side:l3)\",\n      \"plane_normal\": null,\n      \"point\": [\n        44.25274899265995,\n        -56.195423655050504,\n        -5.559044566838766\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 150.79644737230996,\n      \"centroid\": [\n        24.99999999999999,\n        -14.999999999999996,\n        -2.9999999999999964\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          25.0,\n          -15.0,\n          -162.55494421403512\n        ],\n        \"radius\": 3.9999999999999996\n      },\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F4:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        26.0345891063132,\n        -11.136112659367763,\n        -3.3564550078968693\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 150.7964473723098,\n      \"centroid\": [\n        25.0,\n        -45.00000000000001,\n        -2.999999999999999\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          24.999999999999993,\n          -45.0,\n          -162.55494421403512\n        ],\n        \"radius\": 4.0000000000000036\n      },\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F5:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        28.863887340632232,\n        -46.034589106313206,\n        -3.3564550078968693\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "width_mm",
+            "expression": 70
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 70.0,\n  \"errors\": [],\n  \"expression\": \"70\",\n  \"name\": \"width_mm\",\n  \"recomputed\": 4,\n  \"restored\": 0,\n  \"value\": 70.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 8,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 15.0,\n      \"error\": null,\n      \"expression\": \"15\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 15.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 12,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 15.0,\n      \"error\": null,\n      \"expression\": \"15\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 15.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -70.0,\n      \"error\": null,\n      \"expression\": \"(-width_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": -70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"fillet_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"fillet_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 8.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          45.0,\n          0.0,\n          0.0\n        ],\n        \"min\": [\n          0.0,\n          -70.0,\n          -30.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 28316.725696262045\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 28316.725696262045\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 413.14159265359,\n      \"centroid\": [\n        15.635789796976594,\n        0.0,\n        -8.225184187347253\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:start\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        7.013221030170427,\n        0.0,\n        -2.9049712666168004\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 420.0,\n      \"centroid\": [\n        3.0,\n        -35.0,\n        -30.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        3.1283361405005916,\n        -67.1283361405006,\n        -30.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2100.0,\n      \"centroid\": [\n        0.0,\n        -35.0,\n        -15.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        -58.078865529319536,\n        -18.078865529319543\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 3049.469035085127,\n      \"centroid\": [\n        22.41976296414964,\n        -35.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        9.797471896702435,\n        -49.71052776776222,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 280.0,\n      \"centroid\": [\n        45.0,\n        -35.0,\n        -1.9999999999999996\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        45.0,\n        -35.0,\n        -1.9935116916493998\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2489.4690350851274,\n      \"centroid\": [\n        24.48034649928906,\n        -34.99999999999998,\n        -6.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        13.258497463335724,\n        -18.583579897703377,\n        -6.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1680.0,\n      \"centroid\": [\n        6.0,\n        -35.0,\n        -18.0\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        6.0,\n        -60.0,\n        -16.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 413.1415926535899,\n      \"centroid\": [\n        15.63578979697659,\n        -70.0,\n        -8.225184187347253\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        7.013221030170425,\n        -70.0,\n        -2.9049712666168\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 219.91148575128557,\n      \"centroid\": [\n        44.20710678118657,\n        -35.0,\n        -5.207106781186547\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"origin\": [\n          43.0,\n          -70.0,\n          -4.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F3:blend(F2:side:l2|F2:side:l3)\",\n      \"plane_normal\": null,\n      \"point\": [\n        44.25345636793855,\n        -65.82132646362922,\n        -5.558475900896225\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 150.79644737231,\n      \"centroid\": [\n        24.999999999999986,\n        -14.999999999999995,\n        -2.999999999999997\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          25.0,\n          -15.0,\n          -177.91806012954132\n        ],\n        \"radius\": 3.9999999999999996\n      },\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F4:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        26.034589106313206,\n        -11.136112659367765,\n        -3.3564550078968693\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 150.7964473723101,\n      \"centroid\": [\n        24.999999999999986,\n        -55.0,\n        -2.9999999999999982\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          24.999999999999993,\n          -55.0,\n          -177.91806012954132\n        ],\n        \"radius\": 4.0000000000000036\n      },\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F5:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        28.863887340632232,\n        -56.034589106313206,\n        -3.3564550078968693\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "thickness_mm",
+            "expression": 8
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 8.0,\n  \"errors\": [],\n  \"expression\": \"8\",\n  \"name\": \"thickness_mm\",\n  \"recomputed\": 5,\n  \"restored\": 0,\n  \"value\": 8.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 8,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 15.0,\n      \"error\": null,\n      \"expression\": \"15\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 15.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 12,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 15.0,\n      \"error\": null,\n      \"expression\": \"15\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 15.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -70.0,\n      \"error\": null,\n      \"expression\": \"(-width_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": -70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"fillet_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"fillet_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 8.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          45.0,\n          0.0,\n          0.0\n        ],\n        \"min\": [\n          0.0,\n          -70.0,\n          -30.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 36655.6637664323\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 36655.6637664323\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 535.14159265359,\n      \"centroid\": [\n        16.36393666617437,\n        0.0,\n        -8.928558137411025\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:start\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        9.22936101874468,\n        0.0,\n        -3.8229265060016115\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 560.0,\n      \"centroid\": [\n        4.0,\n        -35.0,\n        -30.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        4.227829907617075,\n        -66.22782990761708,\n        -30.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2100.0,\n      \"centroid\": [\n        0.0,\n        -35.0,\n        -15.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        -58.078865529319536,\n        -18.078865529319543\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 3049.469035085127,\n      \"centroid\": [\n        22.41976296414964,\n        -35.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        9.797471896702435,\n        -49.71052776776222,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 420.0,\n      \"centroid\": [\n        45.0,\n        -35.0,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        45.0,\n        -35.00000000000001,\n        -2.9782772199215426\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2349.469035085127,\n      \"centroid\": [\n        25.520823329473927,\n        -35.00000000000001,\n        -8.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        14.392368078892282,\n        -18.191167489985286,\n        -8.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1540.0,\n      \"centroid\": [\n        8.0,\n        -35.0,\n        -19.000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        8.0,\n        -60.68787265568829,\n        -17.31212734431172\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 535.1415926535898,\n      \"centroid\": [\n        16.363936666174368,\n        -69.99999999999999,\n        -8.928558137411025\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        9.22936101874468,\n        -70.0,\n        -3.8229265060016115\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 219.91148575128557,\n      \"centroid\": [\n        44.20710678118656,\n        -34.999999999999986,\n        -7.20710678118655\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"origin\": [\n          43.0,\n          -70.0,\n          -6.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F3:blend(F2:side:l2|F2:side:l3)\",\n      \"plane_normal\": null,\n      \"point\": [\n        44.253456367938554,\n        -65.4286735363708,\n        -7.558475900896221\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 201.06192982974673,\n      \"centroid\": [\n        24.999999999999982,\n        -14.999999999999995,\n        -3.9999999999999987\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          25.0,\n          -15.0,\n          -177.91806012954132\n        ],\n        \"radius\": 3.9999999999999996\n      },\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F4:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        26.047747945619196,\n        -11.13966008718782,\n        -4.370013195940658\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 201.0619298297468,\n      \"centroid\": [\n        24.999999999999993,\n        -54.999999999999964,\n        -4.0\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          24.999999999999993,\n          -55.0,\n          -177.91806012954132\n        ],\n        \"radius\": 4.0000000000000036\n      },\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F5:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        28.993120567616728,\n        -55.23449548498051,\n        -4.370013195940658\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "hole_diameter_mm",
+            "expression": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"errors\": [],\n  \"expression\": \"10\",\n  \"name\": \"hole_diameter_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 8,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 15.0,\n      \"error\": null,\n      \"expression\": \"15\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 15.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 12,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 15.0,\n      \"error\": null,\n      \"expression\": \"15\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 15.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -70.0,\n      \"error\": null,\n      \"expression\": \"(-width_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": -70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"fillet_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"fillet_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 10.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          45.0,\n          0.0,\n          0.0\n        ],\n        \"min\": [\n          0.0,\n          -70.0,\n          -30.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 36203.27442431537\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 36203.27442431537\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 535.14159265359,\n      \"centroid\": [\n        16.36393666617437,\n        0.0,\n        -8.928558137411025\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:start\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        9.22936101874468,\n        0.0,\n        -3.8229265060016115\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 560.0,\n      \"centroid\": [\n        4.0,\n        -35.0,\n        -30.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        4.227829907617075,\n        -66.22782990761708,\n        -30.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2100.0,\n      \"centroid\": [\n        0.0,\n        -35.0,\n        -15.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        -58.078865529319536,\n        -18.078865529319543\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2992.92036732051,\n      \"centroid\": [\n        22.37232466615761,\n        -35.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        9.335228429424912,\n        -19.95987283591596,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 420.0,\n      \"centroid\": [\n        45.0,\n        -35.0,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        45.0,\n        -35.00000000000001,\n        -2.9782772199215426\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2292.92036732051,\n      \"centroid\": [\n        25.53331694319899,\n        -35.00000000000003,\n        -8.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        13.945289505544254,\n        -51.837540272017606,\n        -8.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1540.0,\n      \"centroid\": [\n        8.0,\n        -35.0,\n        -19.000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        8.0,\n        -60.68787265568829,\n        -17.31212734431172\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 535.1415926535898,\n      \"centroid\": [\n        16.363936666174368,\n        -69.99999999999999,\n        -8.928558137411025\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        9.22936101874468,\n        -70.0,\n        -3.8229265060016115\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 219.91148575128557,\n      \"centroid\": [\n        44.20710678118656,\n        -34.999999999999986,\n        -7.20710678118655\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"origin\": [\n          43.0,\n          -70.0,\n          -6.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F3:blend(F2:side:l2|F2:side:l3)\",\n      \"plane_normal\": null,\n      \"point\": [\n        44.253456367938554,\n        -65.4286735363708,\n        -7.558475900896221\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 251.32741228718348,\n      \"centroid\": [\n        25.00000000000001,\n        -14.999999999999998,\n        -3.9999999999999996\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          25.0,\n          -15.0,\n          -177.91806012954132\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F4:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        25.411188359484065,\n        -10.016936270423104,\n        -7.550232361707003\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 251.32741228718342,\n      \"centroid\": [\n        24.999999999999993,\n        -55.00000000000002,\n        -3.9999999999999982\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          25.0,\n          -55.0,\n          -177.91806012954132\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F5:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        25.41118835948407,\n        -50.0169362704231,\n        -0.4497676382929967\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "hole_offset_mm",
+            "expression": 20
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 20.0,\n  \"errors\": [],\n  \"expression\": \"20\",\n  \"name\": \"hole_offset_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 20.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 8,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 20.0,\n      \"error\": null,\n      \"expression\": \"20\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 20.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 12,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 25.0,\n      \"error\": null,\n      \"expression\": \"25\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 25.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 20.0,\n      \"error\": null,\n      \"expression\": \"20\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 20.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -70.0,\n      \"error\": null,\n      \"expression\": \"(-width_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": -70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"fillet_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"fillet_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 10.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          45.0,\n          0.0,\n          0.0\n        ],\n        \"min\": [\n          0.0,\n          -70.0,\n          -30.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 36203.27442431537\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 36203.27442431537\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 535.14159265359,\n      \"centroid\": [\n        16.36393666617437,\n        0.0,\n        -8.928558137411025\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:start\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        9.22936101874468,\n        0.0,\n        -3.8229265060016115\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 560.0,\n      \"centroid\": [\n        4.0,\n        -35.0,\n        -30.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        4.227829907617075,\n        -66.22782990761708,\n        -30.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2100.0,\n      \"centroid\": [\n        0.0,\n        -35.0,\n        -15.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        -58.078865529319536,\n        -18.078865529319543\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2992.92036732051,\n      \"centroid\": [\n        22.37232466615759,\n        -34.99999999999998,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        9.365268861352074,\n        -46.20777717462176,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 420.0,\n      \"centroid\": [\n        45.0,\n        -35.0,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        45.0,\n        -35.00000000000001,\n        -2.9782772199215426\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2292.92036732051,\n      \"centroid\": [\n        25.53331694319898,\n        -35.000000000000014,\n        -8.000000000000002\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        25.24934953638259,\n        -63.525543275435474,\n        -8.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1540.0,\n      \"centroid\": [\n        8.0,\n        -35.0,\n        -19.000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        8.0,\n        -60.68787265568829,\n        -17.31212734431172\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 535.1415926535898,\n      \"centroid\": [\n        16.363936666174368,\n        -69.99999999999999,\n        -8.928558137411025\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        9.22936101874468,\n        -70.0,\n        -3.8229265060016115\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 219.91148575128557,\n      \"centroid\": [\n        44.20710678118656,\n        -34.999999999999986,\n        -7.20710678118655\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"origin\": [\n          43.0,\n          -70.0,\n          -6.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F3:blend(F2:side:l2|F2:side:l3)\",\n      \"plane_normal\": null,\n      \"point\": [\n        44.253456367938554,\n        -65.4286735363708,\n        -7.558475900896221\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 251.32741228718342,\n      \"centroid\": [\n        24.999999999999993,\n        -20.00000000000001,\n        -3.9999999999999996\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          25.0,\n          -20.0,\n          -177.91806012954132\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F4:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        25.411188359484072,\n        -15.016936270423106,\n        -7.550232361707003\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 251.32741228718345,\n      \"centroid\": [\n        24.99999999999999,\n        -50.00000000000001,\n        -3.9999999999999982\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          25.0,\n          -50.0,\n          -177.91806012954132\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F5:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        25.41118835948407,\n        -45.0169362704231,\n        -7.550232361707003\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "hole_x_mm",
+            "expression": 28
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 28.0,\n  \"errors\": [],\n  \"expression\": \"28\",\n  \"name\": \"hole_x_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 28.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 8,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 28.0,\n      \"error\": null,\n      \"expression\": \"28\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 28.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 20.0,\n      \"error\": null,\n      \"expression\": \"20\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 20.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 12,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 28.0,\n      \"error\": null,\n      \"expression\": \"28\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 28.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 20.0,\n      \"error\": null,\n      \"expression\": \"20\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 20.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -70.0,\n      \"error\": null,\n      \"expression\": \"(-width_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": -70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"fillet_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"fillet_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 10.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          45.0,\n          0.0,\n          0.0\n        ],\n        \"min\": [\n          0.0,\n          -70.0,\n          -30.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 36203.274424315365\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 36203.274424315365\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 535.14159265359,\n      \"centroid\": [\n        16.36393666617437,\n        0.0,\n        -8.928558137411025\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:start\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        9.22936101874468,\n        0.0,\n        -3.8229265060016115\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 560.0,\n      \"centroid\": [\n        4.0,\n        -35.0,\n        -30.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        4.227829907617075,\n        -66.22782990761708,\n        -30.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2100.0,\n      \"centroid\": [\n        0.0,\n        -35.0,\n        -15.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        -58.078865529319536,\n        -18.078865529319543\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2992.92036732051,\n      \"centroid\": [\n        22.219114265546708,\n        -34.99999999999999,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        10.513421213102525,\n        -45.76734228263454,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 420.0,\n      \"centroid\": [\n        45.0,\n        -35.0,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        45.0,\n        -35.00000000000001,\n        -2.9782772199215426\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2292.92036732051,\n      \"centroid\": [\n        25.333415284005184,\n        -35.000000000000014,\n        -8.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        15.299478284562388,\n        -46.917718406397775,\n        -8.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1540.0,\n      \"centroid\": [\n        8.0,\n        -35.0,\n        -19.000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        8.0,\n        -60.68787265568829,\n        -17.31212734431172\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 535.1415926535898,\n      \"centroid\": [\n        16.363936666174368,\n        -69.99999999999999,\n        -8.928558137411025\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        9.22936101874468,\n        -70.0,\n        -3.8229265060016115\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 219.91148575128557,\n      \"centroid\": [\n        44.20710678118656,\n        -34.999999999999986,\n        -7.20710678118655\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"origin\": [\n          43.0,\n          -70.0,\n          -6.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F3:blend(F2:side:l2|F2:side:l3)\",\n      \"plane_normal\": null,\n      \"point\": [\n        44.253456367938554,\n        -65.4286735363708,\n        -7.558475900896221\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 251.32741228718345,\n      \"centroid\": [\n        28.000000000000007,\n        -20.000000000000004,\n        -4.000000000000001\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          28.0,\n          -20.0,\n          -177.91806012954132\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F4:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        28.41118835948407,\n        -15.016936270423104,\n        -7.550232361707003\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 251.32741228718342,\n      \"centroid\": [\n        28.000000000000018,\n        -50.00000000000002,\n        -3.999999999999999\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          28.0,\n          -50.0,\n          -177.91806012954132\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F5:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        28.41118835948407,\n        -45.0169362704231,\n        -7.550232361707003\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "fillet_mm",
+            "expression": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 3.0,\n  \"errors\": [],\n  \"expression\": \"3\",\n  \"name\": \"fillet_mm\",\n  \"recomputed\": 3,\n  \"restored\": 0,\n  \"value\": 3.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 38,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 8,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 28.0,\n      \"error\": null,\n      \"expression\": \"28\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 28.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 20.0,\n      \"error\": null,\n      \"expression\": \"20\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 20.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 39,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 12,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 45.0,\n      \"error\": null,\n      \"expression\": \"45\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 30.0,\n      \"error\": null,\n      \"expression\": \"30\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Profile\"\n      ],\n      \"uses\": [],\n      \"value\": 30.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 70.0,\n      \"error\": null,\n      \"expression\": \"70\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"name\": \"fillet_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"name\": \"hole_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\",\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 28.0,\n      \"error\": null,\n      \"expression\": \"28\",\n      \"favorite\": false,\n      \"name\": \"hole_x_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 28.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 20.0,\n      \"error\": null,\n      \"expression\": \"20\",\n      \"favorite\": false,\n      \"name\": \"hole_offset_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 20.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -70.0,\n      \"error\": null,\n      \"expression\": \"(-width_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": -70.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"fillet_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"fillet_mm\"\n      ],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"hole_diameter_mm\",\n      \"favorite\": false,\n      \"feature\": \"Hole2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"hole_diameter_mm\"\n      ],\n      \"value\": 10.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 40,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          45.0,\n          0.0,\n          0.0\n        ],\n        \"min\": [\n          0.0,\n          -70.0,\n          -30.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 36128.163781504474\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 36128.163781504474\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 41,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 41,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 534.0685834705772,\n      \"centroid\": [\n        16.315098735476113,\n        0.0,\n        -8.93182796187735\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:start\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        9.22936101874468,\n        0.0,\n        -3.8229265060016115\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 560.0,\n      \"centroid\": [\n        4.0,\n        -35.0,\n        -30.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        4.227829907617075,\n        -66.22782990761708,\n        -30.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2100.0,\n      \"centroid\": [\n        0.0,\n        -35.0,\n        -15.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        -58.078865529319536,\n        -18.078865529319543\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2992.92036732051,\n      \"centroid\": [\n        22.219114265546708,\n        -34.99999999999999,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        10.513421213102525,\n        -45.76734228263454,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 350.0,\n      \"centroid\": [\n        45.0,\n        -35.0,\n        -2.5000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        45.0,\n        -34.99999999999999,\n        -2.4873734152916334\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2222.92036732051,\n      \"centroid\": [\n        24.793814794313086,\n        -34.99999999999999,\n        -8.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        15.299478284562388,\n        -46.917718406397775,\n        -8.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1540.0,\n      \"centroid\": [\n        8.0,\n        -35.0,\n        -19.000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        8.0,\n        -60.68787265568829,\n        -17.31212734431172\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 534.0685834705771,\n      \"centroid\": [\n        16.315098735476106,\n        -70.0,\n        -8.931827961877346\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        9.22936101874468,\n        -70.0,\n        -3.8229265060016115\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 329.8672286269283,\n      \"centroid\": [\n        43.884888154213264,\n        -34.99999999999996,\n        -6.884888154213288\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"origin\": [\n          42.0,\n          -70.0,\n          -5.0\n        ],\n        \"radius\": 3.0\n      },\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F3:blend(F2:side:l2|F2:side:l3)\",\n      \"plane_normal\": null,\n      \"point\": [\n        43.87453923428833,\n        -65.33770972678893,\n        -7.342243082840404\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 251.32741228718345,\n      \"centroid\": [\n        28.000000000000007,\n        -20.000000000000004,\n        -4.000000000000001\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          28.0,\n          -20.0,\n          -177.91806012954132\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F4:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        28.41118835948407,\n        -15.016936270423104,\n        -7.550232361707003\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 251.32741228718342,\n      \"centroid\": [\n        28.000000000000018,\n        -50.00000000000002,\n        -3.999999999999999\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          28.0,\n          -50.0,\n          -177.91806012954132\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F5:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        28.41118835948407,\n        -45.0169362704231,\n        -7.550232361707003\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

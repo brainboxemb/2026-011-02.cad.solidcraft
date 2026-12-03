@@ -37,9 +37,9 @@ S58 upstream dev CI 47066036902 passed; use the direct applied Hole and
 cut-tool pattern API (#242). Requalify Plate and Bracket and qualify Vent
 Plate with one sketch rectangle, through-all cut, and native solid feature
 pattern. S58 catalog CI 47067665303 passed all five models, including Vent Plate's
-12 user parameters, nine reopen edits and native command counts. Keep
-Bracket and Vent Plate parked until the expanded native wall-position gate
-passes. Then enable both and integrate into exp via /merge.
+12 user parameters, nine reopen edits and native command counts. Expanded native wall-position gate passed in 47068561456, including all
+nine edits; enable Bracket and Vent Plate. Integrate into exp via /merge.
+Bolted Flange is next after process reuse investigation.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

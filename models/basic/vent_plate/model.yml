@@ -2,15 +2,14 @@ purpose: [example]
 section: basic
 priority: 20
 title: Vent Plate
-tagline: One source vent repeated by a native 6 × 3 feature pattern
+tagline: Eighteen openings from one native rectangular sketch pattern
 description: >
   Recreates the SolidCraft Vent Plate example with a rounded 120 × 80 × 4 mm
-  plate, one rectangular source cut and one native two-direction rectangular
-  pattern.
+  plate, a 6 × 3 sketch pattern and one through-all extrusion cut.
 parameters: 120 × 80 × 4 mm; R8; 6 × 3 vents; 16 × 22 mm pitch
 stages:
   - Create the 120 × 80 × 4 mm plate
   - Fillet the four vertical edges R8
-  - Create one 6 × 14 mm source vent
-  - Cut the source vent through the plate
-  - Repeat it as a native 6 × 3 rectangular pattern
+  - Create a 6 × 14 mm rectangle in a face-relative sketch
+  - Repeat it as a native 6 × 3 sketch pattern
+  - Cut all openings through the plate in one extrusion

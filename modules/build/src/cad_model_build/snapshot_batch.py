@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from contextlib import ExitStack
 from pathlib import Path
+import subprocess
 from time import perf_counter
 
 
@@ -47,6 +48,18 @@ class SnapshotBatch:
             self.starts[-1]["initialization"] = list(backend.trace)
             self._sessions[role] = (engine, backend)
         return self._sessions[role]
+
+    def run_snapshot_cli(self, command, **kwargs):
+        """Count CLI presentation process invocations separately from MCP starts."""
+        row = {"command": command, "status": "attempted"}
+        self.snapshot_process_starts.append(row)
+        started = perf_counter()
+        try:
+            result = subprocess.run(command, **kwargs)
+            row["status"] = "passed"
+            return result
+        finally:
+            row["elapsed_seconds"] = perf_counter() - started
 
 
 def query(backend, command: str, params: dict) -> dict:

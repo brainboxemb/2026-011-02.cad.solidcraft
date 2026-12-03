@@ -20,10 +20,9 @@ plate = plate.fillet(fillet_mm, edges=Edges.VERTICAL)
 with Sketch("Vent", plane=plate.face(Faces.TOP)) as sketch:
     Rectangle2D(vent_length_mm, vent_width_mm).move(x=offset_x_mm, y=offset_y_mm)
 
-vent_cut = sketch.extrude(through_all=True)
-plate = plate - vent_cut
+plate = plate - sketch.extrude(through_all=True)
 plate = plate.rectangular_pattern(
-    vent_cut,
+    plate,
     count=(columns_count, rows_count),
     spacing=(pitch_x_mm, pitch_y_mm),
 )

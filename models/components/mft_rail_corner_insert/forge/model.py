@@ -4,7 +4,7 @@ from math import sqrt
 
 from forge import (
     ArcTo, Close, Down, Left, LineBy, LineTo, Path2D, Plane,
-    Right, Sketch, Start, Up, component,
+    Right, Sketch, Start, Up, component, num,
 )
 
 # Fixed rail and clip interface datums from hoek_assembly_v2.
@@ -114,8 +114,8 @@ class MFTRailCornerInsert:
         body = body.fillet(
             self.lip_root_fillet_mm,
             edges=[
-                (0, LIP_INNER_Y_MM, -13.5),
-                (LIP_INNER_Y_MM, 0, -13.5),
+                (0, num(LIP_INNER_Y_MM), -13.5),
+                (num(LIP_INNER_Y_MM), 0, -13.5),
             ],
         )
 

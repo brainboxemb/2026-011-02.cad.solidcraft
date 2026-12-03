@@ -11,6 +11,7 @@ from pathlib import Path
 from .measurements import verify_measurements
 from .parameter_verification import verify_saved_parameters
 from .snapshot_batch import SnapshotBatch, reset_document
+from .reference_verification import verify_saved_reference
 
 
 def execute_model(*, source: Path, saved: Path, commands: Path,
@@ -43,6 +44,10 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
         if "parameters" in contract:
             verify_saved_parameters(saved=saved, batch=batch, contract=contract,
                                     evidence=commands.with_name("parameter-verification.json"))
+        if "reference_step" in contract:
+            verify_saved_reference(saved=saved, source=source, batch=batch,
+                                   contract=contract["reference_step"],
+                                   evidence=commands.with_name("reference-comparison.json"))
     evidence = list(backend.trace[authored_start:])
     observed = [
         entry["request"]["params"]["arguments"]

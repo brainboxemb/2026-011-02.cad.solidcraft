@@ -1,15 +1,11 @@
 """Class-based CornerBracket; preserve the production fixing geometry."""
 
 from enum import Enum
-from math import sqrt
 
 from forge import (
     Close, CountersinkHole, Direction, Down, Edges, Faces, Hole, Left,
-    Path2D, Plane, Polygon2D, Right, Sketch, Start, Up, Vector, half,
+    Path2D, Plane, Right, Sketch, Start, Up, Vector,
 )
-
-DIAGONAL = 1 / sqrt(2)
-SQRT_TWO = sqrt(2)
 
 
 class CornerType(Enum):
@@ -95,10 +91,7 @@ class CornerBracketGeometry:
             edges=Edges.at_end("horizontal_tip") + Edges.at_start("vertical_tip"),
             name="arm_ends",
         )
-        body = body.chamfer(
-            relief,
-            edges=Edges.at_start("horizontal_tip") + Edges.at_end("vertical_tip"),
-        )
+        # Apply the main structural bevels before the small print relief.
         body = body.chamfer(
             self.side_edge_chamfer_mm,
             edges=(
@@ -108,72 +101,28 @@ class CornerBracketGeometry:
                 + Edges.from_operation("outer_corner", faces=(Faces.FRONT, Faces.BACK))
                 + Edges.from_operation("arm_ends", faces=(Faces.FRONT, Faces.BACK))
             ),
+            name="side_bevel",
         )
-        # A rounded corner connects the inner rails tangentially. Sharp
-        # and beveled corners require explicit selection of both rails.
-        match self.inner_corner_type:
-            case CornerType.FILLET:
-                body = body.chamfer(
-                    relief,
-                    edges=Edges.from_profile("inner_horizontal"),
-                    tangent_chain=True,
-                )
-            case CornerType.SHARP:
-                body = body.chamfer(
-                    relief,
-                    edges=Edges.from_profile("inner_horizontal", "inner_vertical"),
-                )
-            case CornerType.CHAMFER:
-                body = body.chamfer(
-                    relief,
-                    edges=(
-                        Edges.from_profile("inner_horizontal", "inner_vertical")
-                        + Edges.from_operation(
-                            "inner_corner", faces=(Faces.FRONT, Faces.BACK)
-                        )
-                    ),
-                )
 
-        # Remove the small triangular lip where the side bevel and the
-        # print-face relief meet at each free arm tip.
-        # The cutter extends 1 mm outside the workpiece at its ends.
-        half_width_mm = half(self.arm_width_mm)
-        cut_length_mm = self.side_edge_chamfer_mm * SQRT_TWO + 2
-        triangle = [
-            (-relief - 1, -1),
-            (1, -1),
-            (1, relief + 1),
-        ]
-
-        # Horizontal arm: cut the +Y corner, then its mirror across XZ.
-        horizontal_relief = (
-            Polygon2D(triangle)
-            .extrude(cut_length_mm, name="HorizontalTipRelief")
-            .rotate(x=90, z=45)
-            .move(
-                x=horizontal - self.side_edge_chamfer_mm - DIAGONAL,
-                y=half_width_mm + DIAGONAL,
+        # Continuous relief along the exposed perimeter of the mounting
+        # faces, including the new edges created by the side bevel.
+        # Let the native chamfer operation resolve the intersecting corners.
+        print_edges = (
+            Edges.from_profile("inner_horizontal", "inner_vertical")
+            + Edges.at_start("horizontal_tip")
+            + Edges.at_end("vertical_tip")
+            + Edges.from_operation("side_bevel", faces=(Faces.BOTTOM, Faces.RIGHT))
+        )
+        if self.inner_corner_type == CornerType.CHAMFER:
+            print_edges = print_edges + Edges.from_operation(
+                "inner_corner", faces=(Faces.FRONT, Faces.BACK)
             )
+        body = body.chamfer(
+            relief,
+            edges=print_edges,
+            tangent_chain=self.inner_corner_type == CornerType.FILLET,
+            name="print_relief",
         )
-        horizontal_relief_mirror = horizontal_relief.copy(
-            name="HorizontalTipReliefMirror"
-        ).mirror(Plane.XZ)
-        body = body - horizontal_relief - horizontal_relief_mirror
-
-        # Vertical arm: same triangle on the perpendicular arm tip.
-        vertical_relief = (
-            Polygon2D(triangle)
-            .extrude(cut_length_mm, name="VerticalTipRelief")
-            .rotate(y=45, z=90)
-            .move(
-                y=half_width_mm - self.side_edge_chamfer_mm - DIAGONAL,
-                z=-vertical - DIAGONAL,
-            )
-        )
-        vertical_relief_mirror = vertical_relief.copy(
-            name="VerticalTipReliefMirror"
-        ).mirror(Plane.XZ)
-        body = body - vertical_relief - vertical_relief_mirror
 
         # Two identical fixing seats on each arm.
         first_bolt_mm = self.material_thickness_mm + self.bolt_offset_mm

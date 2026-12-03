@@ -127,3 +127,19 @@ beside model.py because the existing build adapter reads sibling contracts
 and a sibling pinned STEP. No duplicate geometry. S70 requires locally
 declared decorated roots to bind editable parameters, so the three tiny
 entry scripts are retained until that upstream contract changes.
+
+## Native design replacement — maintainer correction
+
+The maintainer explicitly rejects triangle/wedge repair, even though its mirrored
+implementation passed CI. That previous result is historical evidence only.
+Apply outside/arm-end bevels first, then the broad side bevel, then one native
+print-relief chamfer over the complete exposed mounting-face perimeter including
+the side-bevel-generated junction edges. No local cutter solids, mirrors, repair
+Booleans or overshoot offsets. The operation must resolve corner intersections
+natively. Preserve all fixing-seat operations. First attempt intentionally retains
+the old independent geometry contracts and pinned STEP to detect whether this
+native design is geometrically equivalent; command counts alone are changed.
+If geometry differs, investigate the intended edge setbacks and junction shape
+independently rather than fitting expected volumes or widening tolerances.
+An unsupported selector or kernel failure is a Forge issue, not permission
+to restore the repair wedges. Keep draft until design and native checks pass.

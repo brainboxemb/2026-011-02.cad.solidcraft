@@ -1,0 +1,33 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 118,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/vent-plate/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 118,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 145977,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/vent-plate/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

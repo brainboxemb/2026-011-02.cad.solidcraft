@@ -1,0 +1,64 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 132,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/simple-box/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 132,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 9709,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/simple-box/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 133,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/simple-box/model.stl",
+            "format": "stl"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 133,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 4284,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/simple-box/model.stl\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

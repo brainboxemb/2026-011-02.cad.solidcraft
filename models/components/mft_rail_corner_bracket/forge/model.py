@@ -177,4 +177,4 @@ PETG = {
     "color": "#30343B",
 }
 
-model = MFTRailCornerBracket(material=PETG)
+model = MFTRailCornerBracket()

@@ -134,4 +134,4 @@ PETG = {
     "color": "#30343B",
 }
 
-model = MFTRailCornerInsert(material=PETG)
+model = MFTRailCornerInsert(material=PETG, appearance="#B80D0A")

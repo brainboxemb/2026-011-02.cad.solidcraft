@@ -29,3 +29,15 @@ The initial probe is geometry only. Public yellow appearance (#FFD21A) and
 native A4 drawing are not available in S60. Keep process:false; do not treat
 a green artifact-only probe as full qualification. Preserve original STL
 and extra camera requirements.
+
+## First native probe
+
+S60 run 47081073158 passed 110 module tests and loaded the full model, then
+failed in the native edge selector for the FRONT/BACK chamfer after the Ø8
+access cut. The observed repeated adjacency name is
+`F5:side:l3|F7:blend(F5:side:l1|F5:side:l3)~1`; both base face names are
+present. The current Forge selector requires literal full-name decomposition,
+while the SolidCraft 0.53 and 0.54.1 model.edges contract permits numbered
+repeated names. Reported upstream Forge DEV #253 with production replay's
+existing face-boundary implementation as reference. No geometry workaround;
+final chamfer, countersinks, exact comparison and saved edits remain unproven.

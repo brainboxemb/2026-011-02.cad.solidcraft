@@ -1,0 +1,592 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "SimpleMFT",
+      "objects": [
+        {
+          "geometry": {
+            "type": "edge_modifier",
+            "kind": "chamfer",
+            "source": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "boolean",
+                    "operation": "cut",
+                    "left": {
+                      "geometry": {
+                        "type": "box",
+                        "length": {
+                          "type": "parameter",
+                          "name": "width_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 805.0
+                          }
+                        },
+                        "width": {
+                          "type": "parameter",
+                          "name": "depth_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 555.0
+                          }
+                        },
+                        "height": {
+                          "type": "parameter",
+                          "name": "thickness_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 18.0
+                          }
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "anchor": "bottom"
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "extrude",
+                        "source": {
+                          "type": "sketch",
+                          "name": "Dog holes",
+                          "plane": {
+                            "type": "face",
+                            "owner": {
+                              "geometry": {
+                                "type": "box",
+                                "length": {
+                                  "type": "parameter",
+                                  "name": "width_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 805.0
+                                  }
+                                },
+                                "width": {
+                                  "type": "parameter",
+                                  "name": "depth_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 555.0
+                                  }
+                                },
+                                "height": {
+                                  "type": "parameter",
+                                  "name": "thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 18.0
+                                  }
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "anchor": "bottom"
+                            },
+                            "selector": "top"
+                          },
+                          "entities": [
+                            {
+                              "type": "circle2d",
+                              "diameter": {
+                                "type": "parameter",
+                                "name": "hole_diameter_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 20.0
+                                }
+                              },
+                              "position": [
+                                0,
+                                0
+                              ]
+                            }
+                          ],
+                          "patterns": [
+                            {
+                              "type": "rectangular_pattern",
+                              "source": {
+                                "kind": "entity",
+                                "index": 0
+                              },
+                              "count": 9,
+                              "spacing": {
+                                "type": "parameter",
+                                "name": "hole_pitch_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 76.0
+                                }
+                              },
+                              "count2": 7,
+                              "spacing2": null,
+                              "direction": [
+                                1,
+                                0
+                              ],
+                              "direction2": null,
+                              "alignment": "center",
+                              "alignment2": "center",
+                              "reversed": false,
+                              "reversed2": false
+                            }
+                          ]
+                        },
+                        "distance": null,
+                        "direction": null,
+                        "through_all": true,
+                        "profiles": {
+                          "type": "pattern",
+                          "pattern": 0,
+                          "indices": [
+                            [
+                              2,
+                              1
+                            ],
+                            [
+                              2,
+                              5
+                            ],
+                            [
+                              6,
+                              1
+                            ],
+                            [
+                              6,
+                              5
+                            ]
+                          ],
+                          "exclude": true
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Clamp slots",
+                      "plane": {
+                        "type": "face",
+                        "owner": {
+                          "geometry": {
+                            "type": "boolean",
+                            "operation": "cut",
+                            "left": {
+                              "geometry": {
+                                "type": "box",
+                                "length": {
+                                  "type": "parameter",
+                                  "name": "width_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 805.0
+                                  }
+                                },
+                                "width": {
+                                  "type": "parameter",
+                                  "name": "depth_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 555.0
+                                  }
+                                },
+                                "height": {
+                                  "type": "parameter",
+                                  "name": "thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 18.0
+                                  }
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "anchor": "bottom"
+                            },
+                            "right": {
+                              "geometry": {
+                                "type": "extrude",
+                                "source": {
+                                  "type": "sketch",
+                                  "name": "Dog holes",
+                                  "plane": {
+                                    "type": "face",
+                                    "owner": {
+                                      "geometry": {
+                                        "type": "box",
+                                        "length": {
+                                          "type": "parameter",
+                                          "name": "width_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 805.0
+                                          }
+                                        },
+                                        "width": {
+                                          "type": "parameter",
+                                          "name": "depth_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 555.0
+                                          }
+                                        },
+                                        "height": {
+                                          "type": "parameter",
+                                          "name": "thickness_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 18.0
+                                          }
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "anchor": "bottom"
+                                    },
+                                    "selector": "top"
+                                  },
+                                  "entities": [
+                                    {
+                                      "type": "circle2d",
+                                      "diameter": {
+                                        "type": "parameter",
+                                        "name": "hole_diameter_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 20.0
+                                        }
+                                      },
+                                      "position": [
+                                        0,
+                                        0
+                                      ]
+                                    }
+                                  ],
+                                  "patterns": [
+                                    {
+                                      "type": "rectangular_pattern",
+                                      "source": {
+                                        "kind": "entity",
+                                        "index": 0
+                                      },
+                                      "count": 9,
+                                      "spacing": {
+                                        "type": "parameter",
+                                        "name": "hole_pitch_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 76.0
+                                        }
+                                      },
+                                      "count2": 7,
+                                      "spacing2": null,
+                                      "direction": [
+                                        1,
+                                        0
+                                      ],
+                                      "direction2": null,
+                                      "alignment": "center",
+                                      "alignment2": "center",
+                                      "reversed": false,
+                                      "reversed2": false
+                                    }
+                                  ]
+                                },
+                                "distance": null,
+                                "direction": null,
+                                "through_all": true,
+                                "profiles": {
+                                  "type": "pattern",
+                                  "pattern": 0,
+                                  "indices": [
+                                    [
+                                      2,
+                                      1
+                                    ],
+                                    [
+                                      2,
+                                      5
+                                    ],
+                                    [
+                                      6,
+                                      1
+                                    ],
+                                    [
+                                      6,
+                                      5
+                                    ]
+                                  ],
+                                  "exclude": true
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "selector": "top"
+                      },
+                      "entities": [
+                        {
+                          "type": "straight_slot2d",
+                          "construction": "center_to_center",
+                          "p0": [
+                            0,
+                            0
+                          ],
+                          "p1": [
+                            56.5685424949238,
+                            56.5685424949238
+                          ],
+                          "width": 24.0,
+                          "position": [
+                            {
+                              "type": "parameter",
+                              "name": "hole_pitch_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 76.0
+                              }
+                            },
+                            {
+                              "type": "parameter",
+                              "name": "hole_pitch_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 76.0
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "patterns": [
+                        {
+                          "type": "rectangular_pattern",
+                          "source": {
+                            "kind": "entity",
+                            "index": 0
+                          },
+                          "count": 2,
+                          "spacing": {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "binary",
+                              "operator": "*",
+                              "left": {
+                                "type": "literal",
+                                "value": 2.8284271247461903
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "hole_pitch_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 76.0
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 80.0
+                            }
+                          },
+                          "count2": 1,
+                          "spacing2": null,
+                          "direction": [
+                            0.7071067811865475,
+                            0.7071067811865475
+                          ],
+                          "direction2": null,
+                          "alignment": "start",
+                          "alignment2": "start",
+                          "reversed": false,
+                          "reversed2": false
+                        },
+                        {
+                          "type": "sketch_mirror",
+                          "source": {
+                            "kind": "pattern",
+                            "index": 0
+                          },
+                          "axis": "Y"
+                        },
+                        {
+                          "type": "sketch_mirror",
+                          "source": {
+                            "kind": "pattern",
+                            "index": 0
+                          },
+                          "axis": "X"
+                        },
+                        {
+                          "type": "sketch_mirror",
+                          "source": {
+                            "kind": "pattern",
+                            "index": 1
+                          },
+                          "axis": "X"
+                        }
+                      ]
+                    },
+                    "distance": null,
+                    "direction": null,
+                    "through_all": true
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "size": {
+              "type": "parameter",
+              "name": "corner_chamfer_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 20.0
+              }
+            },
+            "edges": {
+              "kind": "vertical",
+              "faces": [],
+              "points": []
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "material": {
+            "name": "MDF",
+            "density_g_cm3": 0.7,
+            "color": "#C8A46A"
+          }
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 805.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 555.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 18.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_pitch_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 76.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "corner_chamfer_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
+      }
+    }
+  ]
+}

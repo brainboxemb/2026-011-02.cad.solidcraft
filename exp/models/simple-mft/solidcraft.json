@@ -1,0 +1,824 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_mm",
+        "expression": 805.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "depth_mm",
+        "expression": 555.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness_mm",
+        "expression": 18.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_diameter_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_pitch_mm",
+        "expression": 76.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "corner_chamfer_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "SimpleMFT",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "width_mm",
+        "width": "depth_mm",
+        "height": "thickness_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-(thickness_mm * 0.5)))"
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Dog holes",
+        "plane": {
+          "face": [
+            -211.38904671714621,
+            -86.38904671714624,
+            18.0
+          ],
+          "body": "Box",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": "hole_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "count": 9,
+        "spacing": "hole_pitch_mm",
+        "count2": 7,
+        "dir": [
+          1,
+          0
+        ],
+        "alignment": "center",
+        "alignment2": "center",
+        "reversed": false,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 4
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 4,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Box"
+        ],
+        "profiles": [
+          {
+            "curves": [
+              "c63"
+            ]
+          },
+          {
+            "curves": [
+              "c61"
+            ]
+          },
+          {
+            "curves": [
+              "c59"
+            ]
+          },
+          {
+            "curves": [
+              "c57"
+            ]
+          },
+          {
+            "curves": [
+              "c58"
+            ]
+          },
+          {
+            "curves": [
+              "c60"
+            ]
+          },
+          {
+            "curves": [
+              "c62"
+            ]
+          },
+          {
+            "curves": [
+              "c49"
+            ]
+          },
+          {
+            "curves": [
+              "c47"
+            ]
+          },
+          {
+            "curves": [
+              "c45"
+            ]
+          },
+          {
+            "curves": [
+              "c43"
+            ]
+          },
+          {
+            "curves": [
+              "c44"
+            ]
+          },
+          {
+            "curves": [
+              "c46"
+            ]
+          },
+          {
+            "curves": [
+              "c48"
+            ]
+          },
+          {
+            "curves": [
+              "c35"
+            ]
+          },
+          {
+            "curves": [
+              "c31"
+            ]
+          },
+          {
+            "curves": [
+              "c29"
+            ]
+          },
+          {
+            "curves": [
+              "c30"
+            ]
+          },
+          {
+            "curves": [
+              "c34"
+            ]
+          },
+          {
+            "curves": [
+              "c21"
+            ]
+          },
+          {
+            "curves": [
+              "c19"
+            ]
+          },
+          {
+            "curves": [
+              "c17"
+            ]
+          },
+          {
+            "curves": [
+              "c15"
+            ]
+          },
+          {
+            "curves": [
+              "c16"
+            ]
+          },
+          {
+            "curves": [
+              "c18"
+            ]
+          },
+          {
+            "curves": [
+              "c20"
+            ]
+          },
+          {
+            "curves": [
+              "c7"
+            ]
+          },
+          {
+            "curves": [
+              "c5"
+            ]
+          },
+          {
+            "curves": [
+              "c3"
+            ]
+          },
+          {
+            "curves": [
+              "c1"
+            ]
+          },
+          {
+            "curves": [
+              "c2"
+            ]
+          },
+          {
+            "curves": [
+              "c4"
+            ]
+          },
+          {
+            "curves": [
+              "c6"
+            ]
+          },
+          {
+            "curves": [
+              "c14"
+            ]
+          },
+          {
+            "curves": [
+              "c12"
+            ]
+          },
+          {
+            "curves": [
+              "c10"
+            ]
+          },
+          {
+            "curves": [
+              "c8"
+            ]
+          },
+          {
+            "curves": [
+              "c9"
+            ]
+          },
+          {
+            "curves": [
+              "c11"
+            ]
+          },
+          {
+            "curves": [
+              "c13"
+            ]
+          },
+          {
+            "curves": [
+              "c28"
+            ]
+          },
+          {
+            "curves": [
+              "c24"
+            ]
+          },
+          {
+            "curves": [
+              "c22"
+            ]
+          },
+          {
+            "curves": [
+              "c23"
+            ]
+          },
+          {
+            "curves": [
+              "c27"
+            ]
+          },
+          {
+            "curves": [
+              "c42"
+            ]
+          },
+          {
+            "curves": [
+              "c40"
+            ]
+          },
+          {
+            "curves": [
+              "c38"
+            ]
+          },
+          {
+            "curves": [
+              "c36"
+            ]
+          },
+          {
+            "curves": [
+              "c37"
+            ]
+          },
+          {
+            "curves": [
+              "c39"
+            ]
+          },
+          {
+            "curves": [
+              "c41"
+            ]
+          },
+          {
+            "curves": [
+              "c56"
+            ]
+          },
+          {
+            "curves": [
+              "c54"
+            ]
+          },
+          {
+            "curves": [
+              "c52"
+            ]
+          },
+          {
+            "curves": [
+              "c50"
+            ]
+          },
+          {
+            "curves": [
+              "c51"
+            ]
+          },
+          {
+            "curves": [
+              "c53"
+            ]
+          },
+          {
+            "curves": [
+              "c55"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Clamp slots",
+        "plane": {
+          "face": [
+            -359.3213360061674,
+            5.974984480396167e-16,
+            18.0
+          ],
+          "body": "Box",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.draw.dimensioned",
+      "params": {
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            76.0,
+            76.0
+          ],
+          "p1": [
+            132.5685424949238,
+            132.5685424949238
+          ],
+          "width": 24.0,
+          "connect": false
+        },
+        "dimensions": {
+          "length": 80.0,
+          "width": 24.0
+        },
+        "locate": false
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l3",
+          "x"
+        ],
+        "type": "angle",
+        "value": 45.0,
+        "scale_sketch": false
+      }
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 6
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p5"
+        ],
+        "type": "horizontal",
+        "value": "abs((28.2842712474619 mm + hole_pitch_mm))",
+        "scale_sketch": false
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p5"
+        ],
+        "type": "vertical",
+        "value": "abs((28.2842712474619 mm + hole_pitch_mm))",
+        "scale_sketch": false
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l1",
+          "a1",
+          "l2",
+          "a2"
+        ],
+        "count": 2,
+        "spacing": "((2.8284271247461903 * hole_pitch_mm) - 80 mm)",
+        "count2": 1,
+        "dir": [
+          0.7071067811865475,
+          0.7071067811865475
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "l1",
+          "a1",
+          "l2",
+          "a2",
+          "l5",
+          "a3",
+          "l6",
+          "a4"
+        ],
+        "line": "y"
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "l1",
+          "a1",
+          "l2",
+          "a2",
+          "l5",
+          "a3",
+          "l6",
+          "a4"
+        ],
+        "line": "x"
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "l8",
+          "a5",
+          "l9",
+          "a6",
+          "l10",
+          "a7",
+          "l11",
+          "a8"
+        ],
+        "line": "x"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 6
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 6,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Box"
+        ],
+        "profiles": "all"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box",
+        "edges": [
+          {
+            "body": "Box",
+            "index": 87
+          },
+          {
+            "body": "Box",
+            "index": 89
+          },
+          {
+            "body": "Box",
+            "index": 91
+          },
+          {
+            "body": "Box",
+            "index": 93
+          },
+          {
+            "body": "Box",
+            "index": 229
+          },
+          {
+            "body": "Box",
+            "index": 230
+          },
+          {
+            "body": "Box",
+            "index": 231
+          },
+          {
+            "body": "Box",
+            "index": 232
+          },
+          {
+            "body": "Box",
+            "index": 233
+          },
+          {
+            "body": "Box",
+            "index": 234
+          },
+          {
+            "body": "Box",
+            "index": 235
+          },
+          {
+            "body": "Box",
+            "index": 236
+          },
+          {
+            "body": "Box",
+            "index": 237
+          },
+          {
+            "body": "Box",
+            "index": 238
+          },
+          {
+            "body": "Box",
+            "index": 239
+          },
+          {
+            "body": "Box",
+            "index": 240
+          },
+          {
+            "body": "Box",
+            "index": 241
+          },
+          {
+            "body": "Box",
+            "index": 242
+          },
+          {
+            "body": "Box",
+            "index": 243
+          },
+          {
+            "body": "Box",
+            "index": 244
+          },
+          {
+            "body": "Box",
+            "index": 245
+          },
+          {
+            "body": "Box",
+            "index": 246
+          },
+          {
+            "body": "Box",
+            "index": 247
+          },
+          {
+            "body": "Box",
+            "index": 248
+          },
+          {
+            "body": "Box",
+            "index": 249
+          },
+          {
+            "body": "Box",
+            "index": 250
+          },
+          {
+            "body": "Box",
+            "index": 251
+          },
+          {
+            "body": "Box",
+            "index": 252
+          },
+          {
+            "body": "Box",
+            "index": 253
+          },
+          {
+            "body": "Box",
+            "index": 254
+          },
+          {
+            "body": "Box",
+            "index": 255
+          },
+          {
+            "body": "Box",
+            "index": 256
+          },
+          {
+            "body": "Box",
+            "index": 257
+          },
+          {
+            "body": "Box",
+            "index": 258
+          },
+          {
+            "body": "Box",
+            "index": 259
+          },
+          {
+            "body": "Box",
+            "index": 260
+          }
+        ],
+        "tangent_chain": false,
+        "distance": "corner_chamfer_mm"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "MDF",
+        "density_g_cm3": 0.7,
+        "color": "#C8A46A"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "material": "MDF"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}

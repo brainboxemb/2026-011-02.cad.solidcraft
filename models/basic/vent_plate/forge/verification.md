@@ -13,8 +13,9 @@ Check bounds, closed body, native command counts, user parameters and
 sequential save/reopen edits. Volume alone does not distinguish translated
 openings or equal-volume pitch changes; the exact upstream S58 native
 direct-vent regression additionally checks all vent side-face coordinates,
-pattern feature binding and through-all cut flags. Catalog-specific
-side-face position checks remain a separate verification requirement.
+pattern feature binding and through-all cut flags. The catalog now independently checks native axis-normal internal wall
+positions and multiplicity, before and after each of nine parameter edits.
 
 Upstream S58 permanent dev CI 47066036902 passed. Independent catalog
-CI is pending.
+CI 47067665303 passed default volume, command counts, twelve user
+parameters and nine reopen edits. The expanded wall-position gate is pending.

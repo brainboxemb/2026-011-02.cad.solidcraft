@@ -2,7 +2,7 @@
 
 Candidate on the current accepted Step0066 / SolidCraft 0.54.1 baseline.
 Original scpf/model.py and native design reference are retained. The owner
-stays process-disabled; material/appearance is pending Forge DEV #281.
+is geometry-qualified and enabled on exp; material/appearance remains pending Forge DEV #281.
 
 The maintainer approved the L wall and combined foot construction, with the
 R18 corner authored as a real native fillet. The new foot starts with the
@@ -25,9 +25,8 @@ the candidate's measured output. Require one closed body, exact bounds,
 volume, fourteen native mm parameters, four native extrusions, one native
 fillet, three native holes and two native linear patterns. Six sequential
 saved-design edits cover dimensions, rail hole spacing and thickness.
-The current generic verifier checks volume/bounds but does not independently
-check non-Z bore axes; add explicit bore/fillet position checks and compare
-against retained production artifacts before activation. STL, native
+The generic verifier now checks volume/bounds, non-Z bore axes, the fillet
+and countersink geometry, and native comparison against the retained STEP. STL, native
 document and both camera views must be retained. No rail owner activation.
 
 Local rail constants mirror MountingRailM8's existing 27/18 contract to
@@ -88,4 +87,16 @@ retain the exact production STEP blob 00dd18caa0ea3618428e3ea01842f0663c6e9106
 (75785 bytes) and qualify native inspect.compare in a freshly reopened
 verification document. It inserts the reference without a link, never
 changes the exported candidate, and requires identical geometry at 0.05 mm
-surface and 0.05 mm³ volume tolerances. Comparison is pending CI.
+surface and 0.05 mm³ volume tolerances. Comparison passed in CI.
+
+Run 47110414253, exact head 5e766fc815ca3ca487a92c6c2516c9d323950f41:
+75 build-module tests, seven owners, 34 saved-design edits. Independent
+native STEP comparison identical at 0.05 mm: max 0.006179144562329204 mm,
+volume difference -1.4551915228366852e-11 mm³, zero unmatched regions,
+zero area beyond tolerance, no warnings. Both solids have 23 faces
+(16 plane, 6 cylinder, 1 cone), 63 edges, 42 vertices, 1 shell;
+area and center of mass agree to numerical precision. Candidate SC/STEP/STL
+and both views were generated. No geometry change in enabling this owner.
+Material and display color are intentionally deferred per maintainer;
+S69 #281 is now the next upstream step. Do not treat physical mass or
+presentation as qualified until that follow-up.

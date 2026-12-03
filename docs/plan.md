@@ -6,11 +6,11 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Step0062 candidate at 0b957540b305c4ccd0b278bf9af8e20b4372ca3c
-with SolidCraft 0.54.1 / runtime v0.3.11. Upstream PR #254 and dev run
-47087013451 passed. Consumer run 47090727571 passed all six models,
-113 module tests and 28 saved-design edits. Bolted Flange is enabled after
-native qualification; final readiness run includes readability updates.
+Step0066 at 04488fadffb2bac52b591dd6450ae9850ade4bb2 with SolidCraft
+0.54.1 / runtime v0.3.11 is the accepted exp baseline. Seven owners are
+geometry-qualified, including MFT Rail Corner Bracket in 47110414253:
+75 build-module tests, 34 saved-design edits. MFT material/appearance
+qualification is separate, pending Forge DEV S69 (#281).
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
 one closed body, bounds (-20,-15,0) to (20,15,10), volume 12000 mm³,
@@ -56,10 +56,16 @@ extrusion. Requalify all six owners on the shared pin; do not activate
 other parked models.
 S66 all six independently passed 47100016011 (113 tests, 28 saved edits),
 merged #344 as 4aa8ddf9; exp CI passed. Maintainer now requests MFT Rail
-Corner Bracket (#351) then Corner Insert. Keep both parked during independent
-geometry qualification (Bracket first candidate 47106905089 green;
-cardinal fillet selector requalification pending), with material/appearance separately tracked in Forge
-DEV #281. Pause Wall Hook, CornerBracket and remaining migration work. Keep main/dev unchanged.
+Corner Bracket (#351 / PR #352) and Corner Insert (#353). Bracket is
+geometry-qualified: native FRONT + LEFT on the extruded Path2D support foot,
+14 parameters, six saved edits, four exact extrusions, one R18 fillet,
+three hole operations and two native patterns; independently compared to
+pinned production STEP, max surface deviation 0.006179 mm, volume difference
+1.46e-11 mm³, identical within 0.05 mm. Enable Bracket on exp; keep Insert
+parked until its independent qualification. Material/appearance separately
+tracked in Forge DEV #281 (S69). S68 accepted upstream and permanent CI
+47109618903 green; CornerBracket can resume on a qualified newer pin after
+this isolated MFT work, no forced geometry approximation. Keep main/dev unchanged.
 Open upstream API gaps rather than locally approximating geometry.
 
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline

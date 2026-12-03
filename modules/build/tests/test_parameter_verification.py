@@ -1,6 +1,6 @@
 import unittest
 
-from cad_model_build.parameter_verification import _edit_request, verify_presentation, verify_table
+from cad_model_build.parameter_verification import _edit_request, _verify_edit_result, verify_presentation, verify_table
 
 
 class ParameterVerificationTests(unittest.TestCase):
@@ -73,3 +73,20 @@ class ParameterVerificationTests(unittest.TestCase):
         ):
             with self.subTest(edit=edit), self.assertRaises(RuntimeError):
                 _edit_request(edit, self.expected)
+
+
+    def test_native_cached_restore_is_valid_for_a_real_edit(self):
+        for result in (
+            {"errors": [], "recomputed": 1},
+            {"errors": [], "recomputed": 0, "restored": 2},
+        ):
+            _verify_edit_result(result, {"size_mm": 60}, self.expected)
+
+    def test_native_noop_or_error_is_rejected(self):
+        for result, value in (
+            ({"errors": [], "recomputed": 0}, 60),
+            ({"errors": [], "recomputed": 0, "restored": 2}, 50),
+            ({"errors": ["failure"], "recomputed": 1}, 60),
+        ):
+            with self.subTest(result=result), self.assertRaises(RuntimeError):
+                _verify_edit_result(result, {"size_mm": value}, self.expected)

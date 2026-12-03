@@ -26,6 +26,9 @@ LUG_BEVEL_Y_MM = 1.75
 
 @component
 class MFTRailCornerInsert:
+    material = None
+    appearance = None
+
     outer_radius_mm = 18
     body_height_mm = 26.6
 
@@ -117,11 +120,18 @@ class MFTRailCornerInsert:
             ],
         )
 
-        return body.with_material(
-            "PETG prototype",
-            density_g_cm3=1.27,
-            color="#30343B",
-        )
+        if self.material is not None:
+            body = body.with_material(**self.material)
+        if self.appearance is not None:
+            body = body.with_appearance(self.appearance)
+        return body
 
 
-model = MFTRailCornerInsert()
+# Material selection belongs to the standalone consumer, not the geometry.
+PETG = {
+    "name": "PETG prototype",
+    "density_g_cm3": 1.27,
+    "color": "#30343B",
+}
+
+model = MFTRailCornerInsert(material=PETG)

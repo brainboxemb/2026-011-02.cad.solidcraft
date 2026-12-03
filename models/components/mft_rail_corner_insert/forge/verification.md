@@ -101,3 +101,12 @@ surface deviation 4.33432265474349e-13 mm). Inline the diagonal notch XY
 projections and both copy/rotate/mirror chains at the maintainer's request.
 No change to the expected geometry, public parameters, operation counts,
 material or reference comparison. Requalify the simplified source.
+
+## Consumer-selected material — #371
+
+CI 47143425739 qualified the optional constructor material/appearance fields
+on S70 with the original geometry, parameter set, PETG material, color and
+mass preserved. Bracket: ten saved edits; insert: eight saved edits and
+historical STEP deviation 4.334e-13 mm. No geometry changes or extra native
+parameters. Generic application remains in build() until Forge DEV #314
+supports component-level assignment. Recheck on reconciled exp head.

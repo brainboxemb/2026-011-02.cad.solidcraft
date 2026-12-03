@@ -12,6 +12,9 @@ RAIL_DEPTH_MM = 18
 
 @component
 class MFTRailCornerBracket:
+    material = None
+    appearance = None
+
     arm_length_mm = 75
     wall_thickness_mm = 5
 
@@ -160,11 +163,18 @@ class MFTRailCornerBracket:
             hole, count=2, spacing=hole_spacing_mm, direction=Axis.Y
         )
 
-        return body.with_material(
-            "PETG prototype",
-            density_g_cm3=1.27,
-            color="#30343B",
-        )
+        if self.material is not None:
+            body = body.with_material(**self.material)
+        if self.appearance is not None:
+            body = body.with_appearance(self.appearance)
+        return body
 
 
-model = MFTRailCornerBracket()
+# Material selection belongs to the standalone consumer, not the geometry.
+PETG = {
+    "name": "PETG prototype",
+    "density_g_cm3": 1.27,
+    "color": "#30343B",
+}
+
+model = MFTRailCornerBracket(material=PETG)

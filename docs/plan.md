@@ -48,7 +48,12 @@ through bore, eight native parameters and eight save/reopen edits. Enable
 owner. Maintainer requested centered Vent Plate with edge-relative offsets
 and Bracket symmetric Y extrusion, symmetric holes and sketch-local ASCII.
 Centered versions passed all six owners in S62 run 47092775938;
-final comment-only clarification must pass before integration.
+comment-only clarification passed in 47093116624. Maintainer requested
+Step0066 at 04488fadffb2bac52b591dd6450ae9850ade4bb2 (Forge DEV #268/#270;
+upstream permanent run 47098206196 green). Standard XZ local Up now
+maps to +Z; migrate Bracket to Down to preserve geometry and retain BOTH
+extrusion. Requalify all six owners on the shared pin; do not activate
+other parked models.
 Pause Wall Hook, CornerBracket and remaining migration work at maintainer
 request; do not activate parked owners. Keep main/dev unchanged.
 Open upstream API gaps rather than locally approximating geometry.

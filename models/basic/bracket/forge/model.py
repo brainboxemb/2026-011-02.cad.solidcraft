@@ -1,6 +1,6 @@
 from forge import (
-    Close, Direction, Edges, Hole, Left, Path2D, Plane,
-    Right, Sketch, Start, Up, half,
+    Close, Direction, Down, Edges, Hole, Left, Path2D, Plane,
+    Right, Sketch, Start, half,
 )
 
 length_mm = 40
@@ -14,27 +14,27 @@ hole_x_mm = 25
 hole_offset_mm = 15
 hole_y_mm = half(width_mm) - hole_offset_mm
 
-# Profile in sketch-local coordinates (Plane.XZ: Up = world -Z).
+# Profile in sketch-local coordinates (Plane.XZ: Up = world +Z).
 #
-#       (5) Left
+# (0, 0)         (1) Right
+#    A -----------------------------> B
+#    ^                                |
+#    | (6) Close / Up                 v (2) Down
+#    |           D <----------------- C
+#    |           |     (3) Left
+#    |           | (4) Down
+#    |           v
 #    F <-------- E
-#    |           ^
-#    |           | (4) Up
-#    |           |
-#    |           D <---------------- C
-#    |                (3) Left       ^
-#    v (6) Close / Down              | (2) Up
-#    A ----------------------------> B
-# (0, 0)          (1) Right
+#       (5) Left
 #
 # Close draws the final line back to Start.
 with Sketch("Profile", plane=Plane.XZ) as sketch:
     Path2D([
         Start(0, 0),
         Right(length_mm, name="bottom"),
-        Up(thickness_mm, name="outer"),
+        Down(thickness_mm, name="outer"),
         Left(length_mm - thickness_mm, name="shoulder"),
-        Up(height_mm - thickness_mm, name="inner"),
+        Down(height_mm - thickness_mm, name="inner"),
         Left(thickness_mm, name="top"),
         Close(name="back"),
     ])

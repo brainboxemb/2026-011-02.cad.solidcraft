@@ -3,7 +3,10 @@
 Preserve the production default L-section and R2 outer edge fillet.
 At maintainer request, center the extrusion on world Y=0 instead of the
 historical negative-Y extent. Plane.XZ is right-handed: local sketch X
-maps to world +X, local Up to world -Z, and the normal to world +Y.
+maps to world +X, local Up to world +Z, and the normal to world -Y
+from Step0066 onward (Forge DEV #268). Replace both Up calls with Down
+to preserve the original negative-Z profile; symmetric extrusion and
+hole positions are unchanged.
 The ASCII profile follows the sketch-local drawing directions.
 Close draws the final line back to Start.
 
@@ -27,3 +30,6 @@ changes only by a Y translation of half the current width.
 Original asymmetric extent qualified in S58 run 47068561456 (seven edits)
 and S62 run 47090727571. Centered version qualified in S62 run 47092775938 against the translated
 bounds and hole coordinates at every edit.
+
+Step0066 candidate: independent native qualification pending; geometry
+and parameter expectations are unchanged from the centered S62 version.

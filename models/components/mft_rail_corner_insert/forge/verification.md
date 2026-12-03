@@ -67,4 +67,18 @@ imported reference by +26.8 mm in the isolated verification document and
 require the existing native comparison tolerance. The candidate artifact
 is never moved in verification. Legacy scpf source and assembly stay in
 the old frame; future Forge assembly must supply Z=-26.8 placement.
-Native qualification of this revision is pending.
+The fixed-offset local-origin revision passed CI 47119295203.
+
+## Height-dependent centering
+
+Maintainer requested removing the fixed local offsets too. Center both lip
+and lug independently over the body height: lower Z=(body height - feature
+height)/2, upper Z=(body height + feature height)/2. Keep the two native
+moves symbolic until offset sketch planes are available. The edge pick
+uses num(half(body height)) solely for the initial numeric native selector;
+no parametric geometry dimension is frozen. Default geometry, native
+parameter names and volumes are unchanged; edited lip cylinder axial
+intervals now follow both heights. Independently check all eight interior
+horizontal cap face positions (two lips and two lugs, both ends) after each
+saved edit, using the existing planar face verifier. New centered behavior
+requires native qualification.

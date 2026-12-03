@@ -72,7 +72,9 @@ tracked in Forge DEV #281 (S69). S68 accepted upstream and permanent CI
 47109618903 green; CornerBracket can resume on a qualified newer pin after
 this isolated MFT work, no forced geometry approximation. Keep main/dev unchanged.
 #358 — normalize Forge DEV Corner Insert to its own bottom-origin frame.
-Preserve all physical geometry, eight parameter edits and byte-pinned native
+Center retaining lips and click lugs by symbolic body/feature height,
+not fixed Z offsets. Check their actual cap positions after saved edits.
+Preserve default physical geometry, eight parameter edits and byte-pinned native
 reference comparison via explicit reference-only +26.8 mm translation.
 Legacy scpf and assembly stay unchanged; future Forge assembly supplies
 placement. Forge DEV #291 remains for positioned local lip/lug sketches.

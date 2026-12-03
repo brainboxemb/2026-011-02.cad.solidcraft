@@ -14,9 +14,11 @@ The base body is taken directly from the source:
 - exact R18 outer quarter arc;
 - inner diagonal relief with the source rounded notch;
 - Forge DEV component-local Z range: 0 to 26.6 mm;
-- two clip lips start 4.55 mm above the base and extrude 17.5 mm upward;
+- two 17.5 mm clip lips are centered vertically on the body (4.55 mm
+  above the base at default dimensions);
 - each clip lip has a 1 mm diagonal lead-in;
-- the two C-profile lugs start 7.3 mm above the base and extrude 12 mm.
+- the two 12 mm C-profile lugs are centered on the same body height
+  (7.3 mm above the base at default dimensions).
 
 The legacy scpf model remains in the historical assembly frame. A future
 Forge DEV assembly must place the local-origin insert at Z=-26.8 mm in that

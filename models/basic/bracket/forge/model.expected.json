@@ -1,0 +1,305 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.01,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        0,
+        -60,
+        -30
+      ],
+      "maximum": [
+        40,
+        0,
+        0
+      ],
+      "volume_mm3": 22385.309769726144
+    }
+  ],
+  "holes": {
+    "radius_mm": 4,
+    "centers": [
+      [
+        25,
+        -15
+      ],
+      [
+        25,
+        -45
+      ]
+    ]
+  },
+  "parameters": {
+    "length_mm": {
+      "unit": "mm",
+      "value": 40
+    },
+    "height_mm": {
+      "unit": "mm",
+      "value": 30
+    },
+    "width_mm": {
+      "unit": "mm",
+      "value": 60
+    },
+    "thickness_mm": {
+      "unit": "mm",
+      "value": 6
+    },
+    "fillet_mm": {
+      "unit": "mm",
+      "value": 2
+    },
+    "hole_diameter_mm": {
+      "unit": "mm",
+      "value": 8
+    },
+    "hole_x_mm": {
+      "unit": "mm",
+      "value": 25
+    },
+    "hole_offset_mm": {
+      "unit": "mm",
+      "value": 15
+    }
+  },
+  "edits": [
+    {
+      "name": "length_mm",
+      "value": 45,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -60,
+            -30
+          ],
+          "maximum": [
+            45,
+            0,
+            0
+          ],
+          "volume_mm3": 24185.309769726144
+        }
+      ],
+      "holes": {
+        "radius_mm": 4,
+        "centers": [
+          [
+            25,
+            -15
+          ],
+          [
+            25,
+            -45
+          ]
+        ]
+      }
+    },
+    {
+      "name": "width_mm",
+      "value": 70,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -70,
+            -30
+          ],
+          "maximum": [
+            45,
+            0,
+            0
+          ],
+          "volume_mm3": 28316.72569626204
+        }
+      ],
+      "holes": {
+        "radius_mm": 4,
+        "centers": [
+          [
+            25,
+            -15
+          ],
+          [
+            25,
+            -55
+          ]
+        ]
+      }
+    },
+    {
+      "name": "thickness_mm",
+      "value": 8,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -70,
+            -30
+          ],
+          "maximum": [
+            45,
+            0,
+            0
+          ],
+          "volume_mm3": 36655.6637664323
+        }
+      ],
+      "holes": {
+        "radius_mm": 4,
+        "centers": [
+          [
+            25,
+            -15
+          ],
+          [
+            25,
+            -55
+          ]
+        ]
+      }
+    },
+    {
+      "name": "hole_diameter_mm",
+      "value": 10,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -70,
+            -30
+          ],
+          "maximum": [
+            45,
+            0,
+            0
+          ],
+          "volume_mm3": 36203.274424315365
+        }
+      ],
+      "holes": {
+        "radius_mm": 5,
+        "centers": [
+          [
+            25,
+            -15
+          ],
+          [
+            25,
+            -55
+          ]
+        ]
+      }
+    },
+    {
+      "name": "hole_offset_mm",
+      "value": 20,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -70,
+            -30
+          ],
+          "maximum": [
+            45,
+            0,
+            0
+          ],
+          "volume_mm3": 36203.274424315365
+        }
+      ],
+      "holes": {
+        "radius_mm": 5,
+        "centers": [
+          [
+            25,
+            -20
+          ],
+          [
+            25,
+            -50
+          ]
+        ]
+      }
+    },
+    {
+      "name": "hole_x_mm",
+      "value": 28,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -70,
+            -30
+          ],
+          "maximum": [
+            45,
+            0,
+            0
+          ],
+          "volume_mm3": 36203.274424315365
+        }
+      ],
+      "holes": {
+        "radius_mm": 5,
+        "centers": [
+          [
+            28,
+            -20
+          ],
+          [
+            28,
+            -50
+          ]
+        ]
+      }
+    },
+    {
+      "name": "fillet_mm",
+      "value": 3,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -70,
+            -30
+          ],
+          "maximum": [
+            45,
+            0,
+            0
+          ],
+          "volume_mm3": 36128.16378150447
+        }
+      ],
+      "holes": {
+        "radius_mm": 5,
+        "centers": [
+          [
+            28,
+            -20
+          ],
+          [
+            28,
+            -50
+          ]
+        ]
+      }
+    }
+  ],
+  "native_commands": {
+    "solid.extrude": 1,
+    "solid.fillet": 1,
+    "solid.hole": 2
+  }
+}

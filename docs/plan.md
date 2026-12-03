@@ -6,7 +6,7 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Pin Step0052 at 969fad0ca5f11cc829a127287d462d1941abb0d4
+Candidate Step0056 at a19f64cadac20eaa687d1d0094aa9c4fb2308638
 with SolidCraft 0.53.0 / runtime v0.3.10. Start with Simple Box.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
@@ -28,7 +28,11 @@ S52 independent CI 46980091851 passed all three models and 99 module tests.
 Plate: one closed body, volume 57955.04440784614 mm³, exactly seven mm user
 parameters, one native box/fillet/hole/rectangular pattern each. Reopened
 thickness and both spacing edits passed with symmetric bore centers.
-Enable Plate; Bracket is next.
+Enable Plate; Bracket is next (#335). S56 upstream permanent run 47054287284
+passed. Requalify all three accepted owners and Bracket on the pinned candidate.
+Use Path2D, Edges.between, and two native through_all holes with inferred
+absolute entry direction and symmetric symbolic positions. Keep Bracket parked
+until independent catalog CI passes. Update Plate through_all syntax.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

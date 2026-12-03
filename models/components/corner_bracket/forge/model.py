@@ -79,6 +79,7 @@ class CornerBracket:
                 body = body.chamfer(
                     self.inner_corner_size_mm,
                     edges=Edges.at_start("inner_horizontal"),
+                    name="inner_corner",
                 )
             case CornerType.SHARP:
                 pass
@@ -109,11 +110,30 @@ class CornerBracket:
                 + Edges.from_operation("arm_ends", faces=(Faces.FRONT, Faces.BACK))
             ),
         )
-        body = body.chamfer(
-            relief,
-            edges=Edges.from_profile("inner_horizontal"),
-            tangent_chain=True,
-        )
+        # A rounded corner connects the inner rails tangentially. Sharp
+        # and beveled corners require explicit selection of both rails.
+        match self.inner_corner_type:
+            case CornerType.FILLET:
+                body = body.chamfer(
+                    relief,
+                    edges=Edges.from_profile("inner_horizontal"),
+                    tangent_chain=True,
+                )
+            case CornerType.SHARP:
+                body = body.chamfer(
+                    relief,
+                    edges=Edges.from_profile("inner_horizontal", "inner_vertical"),
+                )
+            case CornerType.CHAMFER:
+                body = body.chamfer(
+                    relief,
+                    edges=(
+                        Edges.from_profile("inner_horizontal", "inner_vertical")
+                        + Edges.from_operation(
+                            "inner_corner", faces=(Faces.FRONT, Faces.BACK)
+                        )
+                    ),
+                )
 
         # Exact local arm-tip wedge reliefs, retaining production dimensions.
         half_width = half(self.arm_width_mm)

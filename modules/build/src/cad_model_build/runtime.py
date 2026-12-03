@@ -38,6 +38,7 @@ def _render_snapshot(
     saved: Path,
     target: Path,
     camera: dict | None,
+    *, runner=None,
 ) -> None:
     command = [
         "solidcraft-cli",
@@ -49,7 +50,7 @@ def _render_snapshot(
         "--no-axes",
         *_camera_args(camera),
     ]
-    subprocess.run(command, check=True)
+    (runner or subprocess.run)(command, check=True)
     if not target.is_file() or target.stat().st_size == 0:
         raise RuntimeError(f"SolidCraft produced no snapshot: {target}")
 
@@ -59,9 +60,10 @@ def _snapshot(
     target: Path,
     camera: dict | None,
     exploded_view: str | None = None,
+    *, runner=None,
 ) -> None:
     if exploded_view is None:
-        _render_snapshot(saved, target, camera)
+        _render_snapshot(saved, target, camera, runner=runner)
         return
 
     if not isinstance(exploded_view, str) or not exploded_view.strip():
@@ -88,7 +90,7 @@ def _snapshot(
             encoding="utf-8",
         )
         try:
-            subprocess.run(
+            (runner or subprocess.run)(
                 [
                     "solidcraft-cli",
                     "run",
@@ -109,7 +111,7 @@ def _snapshot(
             raise RuntimeError(
                 f"SolidCraft produced no exploded snapshot checkpoint: {checkpoint}"
             )
-        _render_snapshot(checkpoint, target, camera)
+        _render_snapshot(checkpoint, target, camera, runner=runner)
 
 
 def _drawing_inspections(replay_results) -> dict[str, dict]:
@@ -408,8 +410,9 @@ def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
         batch=batch,
     )
     _, backend = batch.session("build")
+    export_start = len(backend.trace)
     export_model(backend, step, format="step")
-    _snapshot(saved, png, row.get("snapshot", {}).get("camera"))
+    _snapshot(saved, png, row.get("snapshot", {}).get("camera"), runner=batch.run_snapshot_cli)
     required = [saved, step, png]
     if native.get("stl"):
         stl = output_root / native["stl"]
@@ -420,11 +423,15 @@ def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
         required.append(stl)
     for extra in row.get("snapshots", []):
         target = output_root / extra["path"]
-        _snapshot(saved, target, extra.get("camera"), extra.get("exploded_view"))
+        _snapshot(saved, target, extra.get("camera"), extra.get("exploded_view"),
+                  runner=batch.run_snapshot_cli)
         required.append(target)
     for artifact in required:
         if not artifact.is_file() or artifact.stat().st_size == 0:
             raise RuntimeError(f"{row['id']}: missing native artifact {artifact}")
+    (output_root / row["commands"]).with_name("exports-session.json").write_text(
+        json.dumps(list(backend.trace[export_start:]), indent=2, default=str) + "\n",
+        encoding="utf-8")
     batch.models[-1]["elapsed_seconds"] = perf_counter() - started
 
 
@@ -448,12 +455,17 @@ def run(plan_path: Path) -> None:
 
         batch = SnapshotBatch(output_root)
         started = perf_counter()
+        completed = False
         try:
             with batch:
                 for row in plan.get("models", []):
                     _build_snapshot_one(output_root, row, batch)
+            completed = True
         finally:
-            report = {"process_starts": batch.starts, "models": batch.models,
+            report = {"status": "passed" if completed else "failed",
+                      "process_starts": batch.starts, "models": batch.models,
+                      "snapshot_cli_invocations": batch.snapshot_process_starts,
+                      "version_probe_invocations": 1,
                       "elapsed_seconds": perf_counter() - started}
             (output_root / "native-batch-sessions.json").write_text(
                 json.dumps(report, indent=2) + "\n", encoding="utf-8")

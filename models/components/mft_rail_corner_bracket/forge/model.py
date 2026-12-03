@@ -1,7 +1,7 @@
 """Printable MFT rail corner bracket; MFT underside at Z=0."""
 
 from forge import (
-    Anchor, Axis, Close, CountersinkHole, Down, Hole, Left, LineTo,
+    FRONT, LEFT, Axis, Close, CountersinkHole, Down, Hole, Left, LineTo,
     Path2D, Plane, Right, Sketch, Start, Up, Vector, component, half,
 )
 
@@ -107,7 +107,7 @@ class MFTRailCornerBracket:
         foot = sketch.extrude(-self.foot_thickness_mm)
         foot = foot.fillet(
             RAIL_DEPTH_MM,
-            edges=Anchor.LEFT + Anchor.FRONT,
+            edges=FRONT + LEFT,
         )
         body = body + foot.move(z=-RAIL_HEIGHT_MM)
 

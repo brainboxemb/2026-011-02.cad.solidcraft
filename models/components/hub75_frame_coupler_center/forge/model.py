@@ -1,7 +1,7 @@
 """Isolate the rear reference pattern on the qualified cross, Step0080."""
-from forge import (ArcBy, Axis, Close, Cone, Direction, Faces, Hole, LineTo,
+from forge import (ArcBy, Axis, AxisLine, Close, Direction, Faces, LineTo,
                    Path2D, Plane, Polygon2D, Rectangle2D, Sketch, Start,
-                   Vector, cadmath)
+                   cadmath)
 
 size_mm = 80
 wall_mm = 4
@@ -122,26 +122,18 @@ for _sign in (-1, 1):
             _spacing = (2 * _lane_mm, REF_PITCH_MM)
             _reversed = (False, _sign < 0)
 
-        bore = Hole(
-            d=REF_D_MM,
-            depth=_straight_depth_mm,
-            direction=Vector(0, 1, 0),
-        ).at(_x, -base_depth_mm, _z)
-        body = body + bore
+        # A tapered blind hole is one genuine radial section.
+        with Sketch("Reference hole", offset=_z) as sketch:
+            Polygon2D([
+                (0, -base_depth_mm),
+                (REF_D_MM / 2, -base_depth_mm),
+                (REF_D_MM / 2, -base_depth_mm + _straight_depth_mm),
+                (REF_TIP_D_MM / 2, -base_depth_mm + _cut_depth_mm),
+                (0, -base_depth_mm + _cut_depth_mm),
+            ]).move(x=_x)
+        bore = sketch.revolve(axis=AxisLine(Axis.Y, origin=(_x, 0, _z)))
+        body = body - bore
         body = body.rectangular_pattern(
             bore, count=_count, spacing=_spacing, plane=Plane.XZ,
-            reversed=_reversed,
-        )
-
-        tip = Cone(
-            d=REF_D_MM, top_d=REF_TIP_D_MM, h=_tip_height_mm, axis=Axis.Y
-        ).at(
-            x=_x,
-            y=-base_depth_mm + _straight_depth_mm + _tip_height_mm / 2,
-            z=_z,
-        )
-        body = body - tip
-        body = body.rectangular_pattern(
-            tip, count=_count, spacing=_spacing, plane=Plane.XZ,
             reversed=_reversed,
         )

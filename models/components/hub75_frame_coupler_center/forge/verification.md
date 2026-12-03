@@ -47,3 +47,9 @@ No volume tolerance relaxations. Test only, no integration before full model.
     "volume": 11888.769845531013
   }
 ]
+
+Run 47225085093: SolidCraft rejected pattern of a Combine feature (cone cutter).
+Replace the separate bore and cone with one exact radial section containing
+the actual tapered bottom, one native Revolve Cut and one pattern per arm.
+This is a genuine tapered hole, not a revolve for two plain locator cylinders.
+Same independent material-removal expectations. No source geometry changes.

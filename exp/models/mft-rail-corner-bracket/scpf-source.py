@@ -1,4 +1,4 @@
-"""Printable MFT rail corner bracket; MFT underside at Z=0."""
+"""Printable MFT rail corner bracket; support-foot underside at local Z=0."""
 
 from forge import (
     FRONT, LEFT, Axis, Close, CountersinkHole, Down, Hole, Left, LineTo,
@@ -37,7 +37,7 @@ class MFTRailCornerBracket:
         wall_mm = self.wall_thickness_mm
         arm_height_mm = RAIL_HEIGHT_MM + self.foot_thickness_mm
 
-        # Vertical walls, XY profile, extruded down from the worktop.
+        # Vertical walls, XY profile, extruded up from the support-foot underside.
         # F <--- E
         # |      ^
         # |      |
@@ -56,7 +56,7 @@ class MFTRailCornerBracket:
                 Close(),
             ])
 
-        walls = sketch.extrude(-arm_height_mm)
+        walls = sketch.extrude(arm_height_mm)
 
         # Top triangular gusset, flush with the worktop.
         # C
@@ -71,7 +71,7 @@ class MFTRailCornerBracket:
                 Close(),
             ])
 
-        top_gusset = sketch.extrude(-self.top_gusset_thickness_mm)
+        top_gusset = sketch.extrude(self.top_gusset_thickness_mm)
         # Screw enters from below toward +Z.
         top_gusset = top_gusset + CountersinkHole(
             d=self.mft_screw_diameter_mm,
@@ -84,7 +84,7 @@ class MFTRailCornerBracket:
             y=-self.mft_screw_y_mm,
         )
 
-        # Bottom triangular gusset, above the rail-bottom plane.
+        # Bottom triangular gusset, placed above the support foot.
         with Sketch("Bottom gusset", plane=Plane.XY) as sketch:
             Path2D([
                 Start(0, 0),
@@ -123,19 +123,21 @@ class MFTRailCornerBracket:
                 Close(),
             ])
 
-        foot = sketch.extrude(-self.foot_thickness_mm)
+        foot = sketch.extrude(self.foot_thickness_mm)
         foot = foot.fillet(
             RAIL_DEPTH_MM,
             edges=FRONT + LEFT,
         )
 
         # Join the finished shapes only after their local machining.
-        body = walls + top_gusset
-        body = body + bottom_gusset.move(z=-RAIL_HEIGHT_MM)
-        body = body + foot.move(z=-RAIL_HEIGHT_MM)
+        body = walls + top_gusset.move(
+            z=arm_height_mm - self.top_gusset_thickness_mm
+        )
+        body = body + bottom_gusset.move(z=self.foot_thickness_mm)
+        body = body + foot
 
         # Two holes per rail, repeated along the respective arm.
-        hole_z_mm = -half(RAIL_HEIGHT_MM)
+        hole_z_mm = self.foot_thickness_mm + half(RAIL_HEIGHT_MM)
         hole_spacing_mm = self.rail_hole_second_mm - self.rail_hole_first_mm
 
         hole = Hole(

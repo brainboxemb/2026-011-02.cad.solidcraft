@@ -32,3 +32,28 @@ source reconstruction and row-edit comparisons are separate evidence.
 Do not activate the owner or merge this PR before an accepted S81 pin,
 independent STEP reference integration and full active catalog qualification.
 Native configuration rows and optional reference details remain pending.
+
+## Independent catalog qualification and coupled size edits
+
+Consumer CI 47211089500 on 95175ad6 passed the exact S81 candidate on
+Medium: 17837.38644357018 mm³, one closed body, eight user parameters,
+three extrusions, two revolves, one loft, three native material patterns,
+three native sketch mirrors, zero solid.combine. No changes to the authored
+model are necessary. Exact S80 compatibility is tested separately in #381.
+
+The retained native source artifact 15775228118 was downloaded and inspected:
+retained-60.step Git blob 1cc82fa62ac6aa2b886880bbaa35b2b16d849313,
+retained-80.step f108663dd05ec72fe3b5aacb891e5fc9463b4400,
+retained-100.step 1221f6d936cac62edfd40c06debeee0b0d61d6af.
+Independent comparison files record one closed body per size, 78 faces,
+204 edges, 136 vertices and equal reference volumes within the original limits.
+Small Y maximum is 4.4 (locator tip), not guide depth 4.
+
+Add a generic atomic `changes` map alongside the existing single-parameter
+edit contract. The Center size rows must change size/wall/base/guide together
+as in the actual qualified upstream native request, not pass through arbitrary
+intermediate shapes. Verify Medium -> Small -> Large -> Medium in the
+independently reopened native document, with the original retained geometry
+expectations and all eight user parameters. This is a parameter edit regression,
+not native configuration table support. Exact reference STEP transfer into
+the Git-accessible consumer tree and accepted S81 qualification still pending.

@@ -59,5 +59,79 @@
     "solid.pattern.circular": 2,
     "solid.pattern.rectangular": 1,
     "solid.combine": 0
-  }
+  },
+  "edits": [
+    {
+      "changes": {
+        "size_mm": 60,
+        "wall_mm": 2,
+        "base_depth_mm": 2,
+        "guide_depth_mm": 4
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -30,
+            -2,
+            -30
+          ],
+          "maximum": [
+            30,
+            4.4,
+            30
+          ],
+          "volume_mm3": 6803.942698422333
+        }
+      ]
+    },
+    {
+      "changes": {
+        "size_mm": 100,
+        "wall_mm": 6,
+        "base_depth_mm": 4,
+        "guide_depth_mm": 10
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -50,
+            -4,
+            -50
+          ],
+          "maximum": [
+            50,
+            10,
+            50
+          ],
+          "volume_mm3": 41058.9480874617
+        }
+      ]
+    },
+    {
+      "changes": {
+        "size_mm": 80,
+        "wall_mm": 4,
+        "base_depth_mm": 3,
+        "guide_depth_mm": 6
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -40,
+            -3,
+            -40
+          ],
+          "maximum": [
+            40,
+            6,
+            40
+          ],
+          "volume_mm3": 17837.386443570107
+        }
+      ]
+    }
+  ]
 }

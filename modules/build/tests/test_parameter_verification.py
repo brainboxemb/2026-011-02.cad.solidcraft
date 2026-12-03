@@ -1,6 +1,6 @@
 import unittest
 
-from cad_model_build.parameter_verification import verify_presentation, verify_table
+from cad_model_build.parameter_verification import _edit_request, verify_presentation, verify_table
 
 
 class ParameterVerificationTests(unittest.TestCase):
@@ -46,3 +46,30 @@ class ParameterVerificationTests(unittest.TestCase):
         ):
             with self.assertRaisesRegex(RuntimeError, "Native material/mass/appearance"):
                 verify_presentation(body, actual, material, appearance, expected)
+
+
+    def test_single_edit_preserves_native_request(self):
+        request, values = _edit_request(
+            {"name": "size_mm", "value": 60}, self.expected
+        )
+        self.assertEqual(request, {"name": "size_mm", "expression": 60})
+        self.assertEqual(values, {"size_mm": 60})
+
+    def test_coupled_dimensions_use_one_atomic_native_request(self):
+        expected = {**self.expected, "wall_mm": {"unit": "mm", "value": 4}}
+        changes = {"size_mm": 60, "wall_mm": 2}
+        request, values = _edit_request({"changes": changes}, expected)
+        self.assertEqual(request, {"changes": changes})
+        self.assertEqual(values, changes)
+        self.assertIsNot(values, changes)
+        self.assertEqual(expected["wall_mm"]["value"], 4)
+
+    def test_invalid_atomic_parameter_edit_rejected(self):
+        for edit in (
+            {"changes": {}},
+            {"changes": ["size_mm"]},
+            {"changes": {"unknown_mm": 1}},
+            {"changes": {"size_mm": 60}, "name": "size_mm", "value": 50},
+        ):
+            with self.subTest(edit=edit), self.assertRaises(RuntimeError):
+                _edit_request(edit, self.expected)

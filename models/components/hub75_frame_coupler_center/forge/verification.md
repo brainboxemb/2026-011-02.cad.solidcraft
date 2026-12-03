@@ -57,3 +57,9 @@ analytically verified rear-pattern material removal. The baseline reference
 STEP excludes these rear patterns; do not compare a patterned solid directly
 against it. Full integrated qualification still required. Retained baseline
 STEP artifact is not yet a Git-accessible blob.
+
+Run 47226094127 confirmed S80 also lowers the standalone XZ extrusion to
+Combine, so it is not a patternable native feature. Retain one anchored
+Cylinder definition, place it on each of the two diagonal positions and
+subtract directly. Same finite cylinder geometry. No artificial overlap.
+The independently qualified rear reference feature patterns remain native.

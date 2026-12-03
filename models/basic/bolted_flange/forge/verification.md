@@ -18,3 +18,9 @@ AttachmentIR.effective_geometry -> orientation_frame -> Composite references
 are deferred. No native model commands executed; the subsequent highest top
 bore remains untested. Reported upstream Forge DEV #249, linked to #210.
 The approved model source is intentionally unchanged.
+
+Step0062 candidate 0b957540b305c4ccd0b278bf9af8e20b4372ca3c (Forge DEV #254,
+permanent dev run 47087013451 passed) addresses composite TOP and associative
+join. Independent consumer requalification pending on SolidCraft 0.54.1 /
+runtime v0.3.11. All five existing enabled owners are included because the
+Forge dependency is shared. Keep this owner parked until the native gate passes.

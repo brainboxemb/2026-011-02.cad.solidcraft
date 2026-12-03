@@ -46,14 +46,6 @@ Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,
 components, subassemblies and assemblies. Keep main/dev unchanged.
 Open upstream API gaps rather than locally approximating geometry.
 
-### #339 — native snapshot camera parity
-
-The two-process model build and independent verification lifecycle and native
-STEP/STL exports are accepted (#337 / PR #338). See modules/build/process-reuse.md.
-Qualify session-native PNG rendering against the existing CLI default and
-custom camera contract before eliminating the remaining presentation processes.
-Keep CLI output for unsupported cases; do not change visual defaults silently.
-
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline
 
 Adopt released Forge v0.26.0 and immutable runtime v0.3.8 / SolidCraft 0.50.0.

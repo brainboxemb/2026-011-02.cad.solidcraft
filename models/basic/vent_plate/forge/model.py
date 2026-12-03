@@ -1,4 +1,4 @@
-from forge import Anchor, Box, Edges, Faces, Rectangle2D, Sketch
+from forge import Anchor, Box, Edges, Faces, Rectangle2D, Sketch, half
 
 length_mm = 120
 width_mm = 80
@@ -14,11 +14,15 @@ rows_count = 3
 pitch_x_mm = 16
 pitch_y_mm = 22
 
-plate = Box(length_mm, width_mm, thickness_mm, anchor=Anchor.BOTTOM + Anchor.LEFT + Anchor.FRONT)
+plate = Box(length_mm, width_mm, thickness_mm, anchor=Anchor.BOTTOM)
 plate = plate.fillet(fillet_mm, edges=Edges.VERTICAL)
 
 with Sketch("Vent", plane=plate.face(Faces.TOP)) as sketch:
-    Rectangle2D(vent_length_mm, vent_width_mm).move(x=offset_x_mm, y=offset_y_mm)
+    # Offsets are measured from the left/front edges of the centered plate.
+    Rectangle2D(vent_length_mm, vent_width_mm).move(
+        x=offset_x_mm - half(length_mm),
+        y=offset_y_mm - half(width_mm),
+    )
 
 plate = plate - sketch.extrude(through_all=True)
 plate = plate.rectangular_pattern(

@@ -28,6 +28,7 @@ class MFTRailCornerBracket:
 
     mft_screw_diameter_mm = 5.5
     mft_screw_head_diameter_mm = 10.5
+    screwdriver_clearance_diameter_mm = 14
     mft_screw_x_mm = 20
     mft_screw_y_mm = 20
 
@@ -55,7 +56,7 @@ class MFTRailCornerBracket:
                 Close(),
             ])
 
-        body = sketch.extrude(-arm_height_mm)
+        walls = sketch.extrude(-arm_height_mm)
 
         # Top triangular gusset, flush with the worktop.
         # C
@@ -70,7 +71,7 @@ class MFTRailCornerBracket:
                 Close(),
             ])
 
-        body = body + sketch.extrude(-self.top_gusset_thickness_mm)
+        top_gusset = sketch.extrude(-self.top_gusset_thickness_mm)
 
         # Bottom triangular gusset, above the rail-bottom plane.
         with Sketch("Bottom gusset", plane=Plane.XY) as sketch:
@@ -81,9 +82,7 @@ class MFTRailCornerBracket:
                 Close(),
             ])
 
-        body = body + sketch.extrude(
-            self.bottom_gusset_thickness_mm
-        ).move(z=-RAIL_HEIGHT_MM)
+        bottom_gusset = sketch.extrude(self.bottom_gusset_thickness_mm)
 
         # Continuous support foot; round only the outside corner D.
         # E -----> F
@@ -109,6 +108,31 @@ class MFTRailCornerBracket:
             RAIL_DEPTH_MM,
             edges=FRONT + LEFT,
         )
+        # Machining: refer back to the individual gussets after building
+        # all four shapes. The screw enters from below toward +Z.
+        top_gusset = top_gusset + CountersinkHole(
+            d=self.mft_screw_diameter_mm,
+            countersink_d=self.mft_screw_head_diameter_mm,
+            countersink_angle=90,
+            through_all=True,
+        ).on(
+            top_gusset.bottom,
+            x=self.mft_screw_x_mm,
+            y=-self.mft_screw_y_mm,
+        )
+
+        bottom_gusset = bottom_gusset + Hole(
+            d=self.screwdriver_clearance_diameter_mm,
+            through_all=True,
+        ).on(
+            bottom_gusset.top,
+            x=self.mft_screw_x_mm,
+            y=self.mft_screw_y_mm,
+        )
+
+        # Join the finished shapes only after their local machining.
+        body = walls + top_gusset
+        body = body + bottom_gusset.move(z=-RAIL_HEIGHT_MM)
         body = body + foot.move(z=-RAIL_HEIGHT_MM)
 
         # Two holes per rail, repeated along the respective arm.
@@ -133,19 +157,6 @@ class MFTRailCornerBracket:
         body = body + hole
         body = body.linear_pattern(
             hole, count=2, spacing=hole_spacing_mm, direction=Axis.Y
-        )
-
-        # Countersink opens at the underside of the top gusset.
-        body = body + CountersinkHole(
-            d=self.mft_screw_diameter_mm,
-            countersink_d=self.mft_screw_head_diameter_mm,
-            countersink_angle=90,
-            depth=self.top_gusset_thickness_mm,
-            direction=Axis.Z,
-        ).at(
-            self.mft_screw_x_mm,
-            self.mft_screw_y_mm,
-            -self.top_gusset_thickness_mm,
         )
 
         # Material assignment remains pending Forge DEV #281.

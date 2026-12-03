@@ -10,8 +10,8 @@ Step0066 at 04488fadffb2bac52b591dd6450ae9850ade4bb2 with SolidCraft
 0.54.1 / runtime v0.3.11 is the accepted exp baseline. Seven owners are
 geometry-qualified and published, including MFT Rail Corner Bracket in
 47110886466 (75 build-module tests, 34 saved edits; merged #352 as c4e42dbf).
-The eighth candidate MFT Rail Corner Insert passed initial geometry and
-reference qualification; final eight-edit readiness gate pending. MFT material/appearance
+The eighth owner MFT Rail Corner Insert passed all eight edits and native
+STEP comparison in 47112094231 and merged #354 as 4792b0e0. MFT material/appearance
 qualification is separate, pending Forge DEV S69 (#281).
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
@@ -71,6 +71,11 @@ fillet; add remaining two parameter edits to the final readiness gate. Material/
 tracked in Forge DEV #281 (S69). S68 accepted upstream and permanent CI
 47109618903 green; CornerBracket can resume on a qualified newer pin after
 this isolated MFT work, no forced geometry approximation. Keep main/dev unchanged.
+#356 — intentional MFT bracket design correction: add concentric Ø14
+lower gusset screwdriver access and retain the upward screw orientation.
+Test delayed face-relative machining of separate shapes before union;
+retain historical STEP, use new independent analytic volume/surface/ray
+contract for changed geometry. No Forge pin change. Material #355 pending.
 Open upstream API gaps rather than locally approximating geometry.
 
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline

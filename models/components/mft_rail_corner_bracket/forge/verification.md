@@ -100,3 +100,22 @@ and both views were generated. No geometry change in enabling this owner.
 Material and display color are intentionally deferred per maintainer;
 S69 #281 is now the next upstream step. Do not treat physical mass or
 presentation as qualified until that follow-up.
+
+## Intentional design revision — #356
+
+Maintainer requested driver access through the lower gusset and delayed
+machining on individual authored shape handles. Proposed Ø14 mm access
+hole shares upper screw X/Y parameters; subtract pi*(14/2)^2*5 from the
+previous default volume, leaving 49683.07342572093 mm³.
+Keep upper countersink entry at Z=-top thickness (opens downward; drill
++Z). Build all shapes first, then drill top_gusset.bottom and
+bottom_gusset.top before union, with inferred inward direction. Verify
+actual face-local orientation and saved history, not just emitted commands.
+The old STEP stays byte-pinned as the historical pre-access reference;
+identical STEP comparison is intentionally no longer applied to this
+modified design. All existing analytic checks stay, plus exact access
+cylinder and unobstructed axial ray through both holes. Ten sequential
+edits include clearance diameter, screw X/Y and lower thickness. The
+full access circle is inside the lower triangular gusset in every tested
+state; default minimum ligament toward diagonal is 15/sqrt(2)-7 mm.
+Candidate not yet native-qualified. Material remains tracked in #355.

@@ -134,24 +134,46 @@ class CornerBracketGeometry:
                     ),
                 )
 
-        # Exact local arm-tip wedge reliefs, retaining production dimensions.
-        half_width = half(self.arm_width_mm)
-        cut_length = self.side_edge_chamfer_mm * SQRT_TWO + 2
-        horizontal_x = horizontal - self.side_edge_chamfer_mm - DIAGONAL
-        vertical_y = half_width - self.side_edge_chamfer_mm - DIAGONAL
-        wedge_frames = (
-            ((horizontal_x, half_width + DIAGONAL, 0), (90, 0, 45), cut_length),
-            ((horizontal_x, -half_width - DIAGONAL, 0), (90, 0, -45), -cut_length),
-            ((0, vertical_y, -vertical - DIAGONAL), (0, 45, 90), cut_length),
-            ((0, -vertical_y, -vertical - DIAGONAL), (180, 45, -90), -cut_length),
+        # Remove the small triangular lip where the side bevel and the
+        # print-face relief meet at each free arm tip.
+        # The cutter extends 1 mm outside the workpiece at its ends.
+        half_width_mm = half(self.arm_width_mm)
+        cut_length_mm = self.side_edge_chamfer_mm * SQRT_TWO + 2
+        triangle = [
+            (-relief - 1, -1),
+            (1, -1),
+            (1, relief + 1),
+        ]
+
+        # Horizontal arm: cut the +Y corner, then its mirror across XZ.
+        horizontal_relief = (
+            Polygon2D(triangle)
+            .extrude(cut_length_mm, name="HorizontalTipRelief")
+            .rotate(x=90, z=45)
+            .move(
+                x=horizontal - self.side_edge_chamfer_mm - DIAGONAL,
+                y=half_width_mm + DIAGONAL,
+            )
         )
-        for origin, rotation, distance in wedge_frames:
-            wedge = Polygon2D([
-                (-relief - 1, -1), (1, -1), (1, relief + 1),
-            ]).extrude(distance)
-            body = body - wedge.rotate(
-                x=rotation[0], y=rotation[1], z=rotation[2]
-            ).move(*origin)
+        horizontal_relief_mirror = horizontal_relief.copy(
+            name="HorizontalTipReliefMirror"
+        ).mirror(Plane.XZ)
+        body = body - horizontal_relief - horizontal_relief_mirror
+
+        # Vertical arm: same triangle on the perpendicular arm tip.
+        vertical_relief = (
+            Polygon2D(triangle)
+            .extrude(cut_length_mm, name="VerticalTipRelief")
+            .rotate(y=45, z=90)
+            .move(
+                y=half_width_mm - self.side_edge_chamfer_mm - DIAGONAL,
+                z=-vertical - DIAGONAL,
+            )
+        )
+        vertical_relief_mirror = vertical_relief.copy(
+            name="VerticalTipReliefMirror"
+        ).mirror(Plane.XZ)
+        body = body - vertical_relief - vertical_relief_mirror
 
         # Two identical fixing seats on each arm.
         first_bolt_mm = self.material_thickness_mm + self.bolt_offset_mm

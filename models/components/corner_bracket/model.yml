@@ -4,7 +4,7 @@ group: display-case
 priority: 10
 title: CornerBracket
 source_files:
-  - forge/geometry.py
+  - forge/corner_bracket.py
 tagline: 24 mm plywood corner bracket with four exact recessed M5 fixing seats
 description: >
   The CornerBracket is designed for standalone use and wooden HUB75 assemblies.
@@ -20,7 +20,7 @@ stages:
   - Extrude — symmetric 24 mm body
   - Inner corner — rounded R4 by default; sharp or chamfered alternatives
   - Chamfer — native arm-end bevels, outside broad-face edges and inside print-face relief
-  - Arm-tip wedges — subtract four locally rotated triangular-prism relief cutters
+  - Arm-tip wedges — subtract a triangular-prism cutter and its mirror on each arm
   - Bolt seats — four Ø5.4 through bores with Ø10.4 × 1 mm flat head recesses
   - Edge relief — separate 0.2 mm outside and inside hole-edge flats
 extra_views:

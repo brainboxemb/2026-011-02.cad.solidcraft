@@ -106,3 +106,24 @@ No material assignment is invented: the production CornerBracket source
 has no declared material/density/color contract. The three variants are
 retained in the experimental owner to keep their regression coverage.
 The legacy production model and assembly imports remain untouched.
+
+## Readable seat and arm-tip authoring — #374
+
+No geometry change. The seat operations are explicit per arm and repeat
+only over two bolt positions. Replace four independently transformed wedge
+extrusions with one positive-side cutter for each arm and an exact XZ
+reflection of each cutter. Reflection is equivalent to the prior negative-Y
+rotations and signed distances; native copy/mirror must preserve the symbolic
+cut length, arm length and half-width dependencies. Expect three extrusions,
+two native mirrors and four Boolean cuts in every variant. Keep all existing
+volume, bounds, bore, cone, ray and STEP tolerances unchanged. Native CI
+must prove the new history and 35 saved edits before acceptance.
+
+Model source organization: corner_bracket.py holds the reusable geometry;
+model.py is the default fillet entry; variants/sharp.py and variants/chamfer.py
+are alternate construction choices, each with its own adjacent independent
+expected JSON. The default expected JSON and production-reference.step stay
+beside model.py because the existing build adapter reads sibling contracts
+and a sibling pinned STEP. No duplicate geometry. S70 requires locally
+declared decorated roots to bind editable parameters, so the three tiny
+entry scripts are retained until that upstream contract changes.

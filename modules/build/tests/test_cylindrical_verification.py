@@ -44,3 +44,22 @@ class CylindricalVerificationTests(unittest.TestCase):
             query.side_effect = [{"faces": [self.face()]}, result]
             with self.assertRaisesRegex(RuntimeError, "open through bore"):
                 _verify_cylindrical_walls(None, body, [self.wall], 0.0001)
+
+    def test_horizontal_bore_and_partial_corner(self):
+        hole = {"axis": "y", "center_mm": [12.5, -13.5],
+                "radius_mm": 4.25, "axial_interval_mm": [0, 5]}
+        face = {"cylinder": {"radius": 4.25, "origin": [12.5, 0, -13.5],
+                             "axis": [0, -1, 0]},
+                "area": 2 * pi * 4.25 * 5, "centroid": [12.5, 2.5, -13.5]}
+        verify_cylindrical_walls([face], [hole], 0.0001)
+        with self.assertRaises(RuntimeError):
+            verify_cylindrical_walls([face], [{**hole, "center_mm": [13, -13.5]}], 0.0001)
+        corner = {"center_mm": [0, 0], "radius_mm": 18,
+                  "axial_interval_mm": [-33, -27], "sweep_deg": 90,
+                  "centroid_mm": [-36 / pi, -36 / pi, -30]}
+        curved = {"cylinder": {"radius": 18, "origin": [0, 0, 0], "axis": [0, 0, 1]},
+                  "area": pi * 18 * 6 / 2, "centroid": corner["centroid_mm"]}
+        verify_cylindrical_walls([curved], [corner], 0.0001)
+        with self.assertRaises(RuntimeError):
+            verify_cylindrical_walls([{**curved, "centroid": [36 / pi, -36 / pi, -30]}],
+                                     [corner], 0.0001)

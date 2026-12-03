@@ -41,3 +41,10 @@ cardinal edge selection; requalify unchanged contract on the new revision.
 
 Cardinal edge variant passed run 47107694508. Use the documented public
 FRONT + LEFT aliases instead of qualified Anchor members; same selector.
+
+Documented FRONT + LEFT passed run 47108065448 with all six edits. Extended
+cylindrical-wall contract now checks both horizontal bore axes, unobstructed
+axial rays, exact R18 quarter-cylinder area and angular centroid, and the
+upper screw's cylindrical core, before and after every saved edit. The
+countersink cone is covered by volume and native operation count, not yet
+an independent conical-face check.

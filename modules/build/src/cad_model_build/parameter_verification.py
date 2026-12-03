@@ -162,63 +162,90 @@ def verify_planar_faces(faces: list[dict], expected: list[dict], tolerance: floa
     return observed
 
 
+def _wall_frame(wall: dict) -> tuple[int, list[int], list[float]]:
+    """Accept the original Z contract and explicit cardinal cylinder axes."""
+    axis = {"x": 0, "y": 1, "z": 2}[wall.get("axis", "z")]
+    transverse = [i for i in range(3) if i != axis]
+    interval = wall.get("axial_interval_mm", wall.get("z_interval_mm"))
+    return axis, transverse, interval
+
+
 def _verify_cylindrical_walls(backend, bodies: list[dict], expected: list[dict],
                               tolerance: float) -> list:
-    """Check full cylindrical surface area and axial clearance on a single body."""
+    """Check cylindrical surface geometry and axial clearance on one body."""
     if len(bodies) != 1:
         raise RuntimeError("Cylindrical wall verification requires one body")
     body = bodies[0]["name"]
     faces = _query(backend, "model.faces", {"body": body})["faces"]
     observed = verify_cylindrical_walls(faces, expected, tolerance)
     for wall in expected:
-        x, y = wall["center_mm"]
-        low, high = wall["z_interval_mm"]
         if not wall.get("through", False):
             continue
-        rays = [
-            {"origin": [x, y, high + 1], "dir": [0, 0, -1]},
-            {"origin": [x, y, low - 1], "dir": [0, 0, 1]},
-        ]
+        axis, transverse, (low, high) = _wall_frame(wall)
+        # Rays are unbounded: use only for holes whose axis is clear across
+        # the entire body, not for a local bore obstructed by another arm.
+        origin = [0, 0, 0]
+        for i, coord in zip(transverse, wall["center_mm"], strict=True):
+            origin[i] = coord
+        rays = []
+        for axial, sign in ((high + 1, -1), (low - 1, 1)):
+            point = list(origin)
+            point[axis] = axial
+            direction = [0, 0, 0]
+            direction[axis] = sign
+            rays.append({"origin": point, "dir": direction})
         hits = _query(backend, "view.pick", {"rays": rays, "bodies": [body],
                                             "clouds": False})
         if (hits.get("frame") != "rays" or hits.get("warnings")
                 or hits.get("hits") != [None, None]):
-            raise RuntimeError(f"Expected open through bore at {(x, y)}, got {hits}")
+            raise RuntimeError(f"Expected open through bore at {wall['center_mm']}, got {hits}")
     return observed
 
 
 def verify_cylindrical_walls(faces: list[dict], expected: list[dict],
                              tolerance: float) -> list:
-    """Check coaxial vertical cylinder walls, including split surface patches."""
+    """Check cardinal cylindrical walls, including partial and split surfaces.
+
+    center_mm lists coordinates on the two transverse axes in XYZ order.
+    sweep_deg defaults to 360; centroid_mm optionally pins the angular
+    location of a partial cylindrical surface, not just its radius/area.
+    """
     observed = []
     for wall in expected:
         radius = wall["radius_mm"]
         center = wall["center_mm"]
-        low, high = wall["z_interval_mm"]
+        axis, transverse, (low, high) = _wall_frame(wall)
+        direction = [int(i == axis) for i in range(3)]
         matches = []
         for face in faces:
             cylinder = face.get("cylinder")
             if not cylinder:
                 continue
             if (isclose(cylinder["radius"], radius, rel_tol=0, abs_tol=tolerance)
-                    and all(isclose(a, b, rel_tol=0, abs_tol=tolerance)
-                            for a, b in zip(cylinder["origin"][:2], center, strict=True))
+                    and all(isclose(cylinder["origin"][i], b, rel_tol=0, abs_tol=tolerance)
+                            for i, b in zip(transverse, center, strict=True))
                     and all(isclose(a, b, rel_tol=0, abs_tol=tolerance)
                             for a, b in zip(map(abs, cylinder["axis"]),
-                                            (0, 0, 1), strict=True))):
+                                            direction, strict=True))):
                 matches.append(face)
         area = sum(face["area"] for face in matches)
-        wanted_area = 2 * pi * radius * (high - low)
+        wanted_area = 2 * pi * radius * (high - low) * wall.get("sweep_deg", 360) / 360
         if not matches or not isclose(area, wanted_area, rel_tol=1e-7, abs_tol=0.01):
             raise RuntimeError(
                 f"Expected cylindrical wall at {center}, radius {radius}, "
                 f"area {wanted_area}, got {area}"
             )
-        # An area-weighted axial centroid checks height/location without
-        # assuming that a kernel cylinder's axis origin lies on its boundary.
-        z_center = sum(face["area"] * face["centroid"][2] for face in matches) / area
-        if not isclose(z_center, (low + high) / 2, rel_tol=0, abs_tol=tolerance):
-            raise RuntimeError(f"Incorrect cylindrical wall axial center: {z_center}")
+        centroid = [sum(face["area"] * face["centroid"][i] for face in matches) / area
+                    for i in range(3)]
+        axial_center = centroid[axis]
+        if not isclose(axial_center, (low + high) / 2, rel_tol=0, abs_tol=tolerance):
+            raise RuntimeError(f"Incorrect cylindrical wall axial center: {axial_center}")
+        if "centroid_mm" in wall and not all(
+            isclose(a, b, rel_tol=0, abs_tol=tolerance)
+            for a, b in zip(centroid, wall["centroid_mm"], strict=True)
+        ):
+            raise RuntimeError(f"Incorrect cylindrical wall centroid: {centroid}")
         observed.append({"center_mm": center, "radius_mm": radius,
-                         "area_mm2": area, "axial_center_mm": z_center})
+                         "axis": wall.get("axis", "z"), "area_mm2": area,
+                         "axial_center_mm": axial_center, "centroid_mm": centroid})
     return observed

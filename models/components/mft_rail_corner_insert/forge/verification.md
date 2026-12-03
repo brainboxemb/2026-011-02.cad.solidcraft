@@ -92,3 +92,12 @@ appearance and mass (= measured volume × density / 1e6 kg) after reopening
 and after each saved parameter edit. Native material.create and material.assign
 must each occur once in the authoring trace. Preserve independent geometry
 contracts. Pending exact-head CI and upstream permanent S70 qualification.
+
+## Source simplification — #362
+
+S70 integration passed consumer CI 47123180200 with all eight parameter
+edits, PETG material and translated production STEP comparison (maximum
+surface deviation 4.33432265474349e-13 mm). Inline the diagonal notch XY
+projections and both copy/rotate/mirror chains at the maintainer's request.
+No change to the expected geometry, public parameters, operation counts,
+material or reference comparison. Requalify the simplified source.

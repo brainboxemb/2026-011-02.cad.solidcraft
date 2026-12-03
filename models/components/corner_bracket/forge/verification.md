@@ -7,3 +7,44 @@ The byte-pinned production STEP (blob cb81b2c38c4b41e1f157286b97285809602c8407) 
 Candidate retains six named outline segments, native corner fillet, five chamfers (including generated edge selectors), four exact local wedge cutters, and 16 native hole operations. Use symbolic class fields including material_thickness_mm in place of plywood_thickness; keep plain Enum for create-time corner type. Wedge offsets, lengths and seat coordinates now use those dimensions rather than the upstream fixture's nominal constants. Signed directions use Vector because S70 Axis has no unary negation. Polygon2D is intentionally retained for initial parity with the upstream fixture; Path2D and face-relative hole readability can be reviewed after parity. Do not silently replace exact features or freeze editable dimensions.
 
 Initial candidate CI checks reference geometry, expected native parameter table and command counts, plus existing tip snapshots. process:true is isolated to the draft branch to run the selected owner; exp remains parked until qualification. Pending: native saved/reopen edits for geometry and hole/wedge placement, independent alternate inner-corner variant tests, model metadata review, full catalog gate. No merge or readiness claim until these pass.
+
+## Native consumer evidence
+
+CI 47126241261 on b2a21f40 verified the first class-based source: reference
+volume and bounds, 19 native user parameters, 5 extrusions, 1 fillet,
+5 chamfers, 4 Boolean cuts, 16 hole operations, and 3 saved snapshots.
+The closed body has 66 faces, 144 edges, 88 vertices; reference maximum
+surface deviation 0.010313716250066083 mm, volume difference 1.4552e-11 mm³.
+
+CI 47127022416 on a8bc8a95 additionally qualified nine cumulative saved-design
+edits, inspecting 16 cylindrical walls and 4 conical faces at every state.
+The four hole position edits leave the volume invariant; all diameter/recess
+edit deltas use analytic volumes of the four concentric cylindrical sections
+and one conical frustum per seat. For the R4→R5 inner corner the independent
+upstream S68 reopen trace provides the +46.50851002851 mm³ regression delta.
+No expectations are fitted to this candidate. Initial verification CI
+47126632981 rejected a sampled axial centroid (4.356025498 vs 4.35 mm).
+Use a separate 0.02 mm sampled-centroid allowance (still verify exact radius,
+centerline and area, plus cone geometry and overall volume); the 0.05 mm STEP
+comparison tolerance and all analytic dimensions remain unchanged.
+
+## Readable Path2D and dimensional edit candidate
+
+The six named XZ profile segments are authored with Right/Up/Left/Down/Close
+instead of explicit coordinate vertices. The geometry and all named selectors
+are intended to be identical; verify again against the byte-pinned STEP.
+Three further cumulative edits cover horizontal length 62, vertical length 63
+and symmetric width 26. Extending an arm changes volume by the added length
+times the constant arm cross-section 24*12 - 2² - 0.6² = 283.64 mm², with the
+end bevels and local wedge cuts translating intact. Increasing the extrusion
+width by 2 adds 2 times the after-corner-modifier planar profile area:
+(62+63+12)*12 - 6²/2 - 3² - 0.6² + (1-pi/4)*5². The side bevels and tip wedge
+cuts are local to the moving broad faces; screw seats remain internal.
+These are predictions to be checked by the next native CI, not observations.
+
+The full alternate corner-type variants are still unqualified. In particular,
+tangent propagation around a fillet is not equivalent to explicit selection
+of both inner rails (and generated chamfer rails if applicable) for SHARP or
+CHAMFER. S70 face-relative holes are qualified for bounded support faces,
+not automatically for this XZ profile's compound/recessed surfaces. Retain
+exact absolute native entry positions until the new face references are proven.

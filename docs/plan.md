@@ -81,6 +81,21 @@ both existing PRs intact until exact-head and upstream qualification pass;
 no main/dev changes. #291 and #294 remain non-blocking improvements.
 Open upstream API gaps rather than locally approximating geometry.
 
+### #350 — CornerBracket on Forge DEV (exp)
+
+PR #364: class-based CornerBracket with shared named XZ Path2D, independent
+production STEP, named chamfer edges, four exact local wedge cutters and
+four recessed fixing seats (16 native holes). S70 permanent run 47122340318
+and consumer run 47129066317 green. All three inner corner types are native
+qualified; default FILLET retains the original geometry (max 0.010313716 mm
+at 0.05 mm tolerance). SHARP publishes 18 parameters; FILLET and CHAMFER 19.
+Final gate: 35 cumulative saved edits across the three variants, four open
+bore axes checked per state, all nine active owners / 11 variants and build
+module tests. Enable on exp only after exact-head CI. Forge DEV #302 tracks
+future face-relative recessed hole selection; material is unspecified in
+production source, so no arbitrary physical assignment. Keep main/dev and
+legacy assembly consumers unchanged. #362 / PR #363 remains separate.
+
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline
 
 Adopt released Forge v0.26.0 and immutable runtime v0.3.8 / SolidCraft 0.50.0.

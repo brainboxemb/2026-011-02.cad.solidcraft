@@ -18,4 +18,4 @@ positions and multiplicity, before and after each of nine parameter edits.
 
 Upstream S58 permanent dev CI 47066036902 passed. Independent catalog
 CI 47067665303 passed default volume, command counts, twelve user
-parameters and nine reopen edits. The expanded wall-position gate is pending.
+parameters and nine reopen edits. Expanded wall-position gate passed in 47068561456: 36 X-normal and 36 Y-normal internal faces at default; all nine edit states passed.

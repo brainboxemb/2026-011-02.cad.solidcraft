@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict
-from math import isclose
+from math import isclose, pi
 from pathlib import Path
 
 from .measurements import verify_measurements
@@ -28,6 +28,9 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
         if "holes" in contract:
             report["before_holes"] = _verify_holes(backend, before, contract["holes"],
                                                    contract["tolerance_mm"])
+        if "cylindrical_walls" in contract:
+            report["before_cylindrical_walls"] = _verify_cylindrical_walls(
+                backend, before, contract["cylindrical_walls"], contract["tolerance_mm"])
         if "planar_faces" in contract:
             report["before_planar_faces"] = _verify_planar_faces(
                 backend, before, contract["planar_faces"], contract["tolerance_mm"])
@@ -49,11 +52,14 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
             if "holes" in edit:
                 report["after_holes"] = _verify_holes(backend, after, edit["holes"],
                                                       contract["tolerance_mm"])
+            if "cylindrical_walls" in edit:
+                report["after_cylindrical_walls"] = _verify_cylindrical_walls(
+                    backend, after, edit["cylindrical_walls"], contract["tolerance_mm"])
             if "planar_faces" in edit:
                 report["after_planar_faces"] = _verify_planar_faces(
                     backend, after, edit["planar_faces"], contract["tolerance_mm"])
             report["edits"].append({key: report[key] for key in
-                ("change", "after", "after_geometry", "after_holes", "after_planar_faces") if key in report})
+                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls") if key in report})
         report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
@@ -153,4 +159,66 @@ def verify_planar_faces(faces: list[dict], expected: list[dict], tolerance: floa
                 f"Expected internal {group['axis']} face coordinates {wanted}, got {coords}"
             )
         observed.append({"axis": group["axis"], "coordinates_mm": coords})
+    return observed
+
+
+def _verify_cylindrical_walls(backend, bodies: list[dict], expected: list[dict],
+                              tolerance: float) -> list:
+    """Check full cylindrical surface area and axial clearance on a single body."""
+    if len(bodies) != 1:
+        raise RuntimeError("Cylindrical wall verification requires one body")
+    body = bodies[0]["name"]
+    faces = _query(backend, "model.faces", {"body": body})["faces"]
+    observed = verify_cylindrical_walls(faces, expected, tolerance)
+    for wall in expected:
+        x, y = wall["center_mm"]
+        low, high = wall["z_interval_mm"]
+        if not wall.get("through", False):
+            continue
+        rays = [
+            {"origin": [x, y, high + 1], "dir": [0, 0, -1]},
+            {"origin": [x, y, low - 1], "dir": [0, 0, 1]},
+        ]
+        hits = _query(backend, "view.pick", {"rays": rays, "bodies": [body],
+                                            "clouds": False})
+        if (hits.get("frame") != "rays" or hits.get("warnings")
+                or hits.get("hits") != [None, None]):
+            raise RuntimeError(f"Expected open through bore at {(x, y)}, got {hits}")
+    return observed
+
+
+def verify_cylindrical_walls(faces: list[dict], expected: list[dict],
+                             tolerance: float) -> list:
+    """Check coaxial vertical cylinder walls, including split surface patches."""
+    observed = []
+    for wall in expected:
+        radius = wall["radius_mm"]
+        center = wall["center_mm"]
+        low, high = wall["z_interval_mm"]
+        matches = []
+        for face in faces:
+            cylinder = face.get("cylinder")
+            if not cylinder:
+                continue
+            if (isclose(cylinder["radius"], radius, rel_tol=0, abs_tol=tolerance)
+                    and all(isclose(a, b, rel_tol=0, abs_tol=tolerance)
+                            for a, b in zip(cylinder["origin"][:2], center, strict=True))
+                    and all(isclose(a, b, rel_tol=0, abs_tol=tolerance)
+                            for a, b in zip(map(abs, cylinder["axis"]),
+                                            (0, 0, 1), strict=True))):
+                matches.append(face)
+        area = sum(face["area"] for face in matches)
+        wanted_area = 2 * pi * radius * (high - low)
+        if not matches or not isclose(area, wanted_area, rel_tol=1e-7, abs_tol=0.01):
+            raise RuntimeError(
+                f"Expected cylindrical wall at {center}, radius {radius}, "
+                f"area {wanted_area}, got {area}"
+            )
+        # An area-weighted axial centroid checks height/location without
+        # assuming that a kernel cylinder's axis origin lies on its boundary.
+        z_center = sum(face["area"] * face["centroid"][2] for face in matches) / area
+        if not isclose(z_center, (low + high) / 2, rel_tol=0, abs_tol=tolerance):
+            raise RuntimeError(f"Incorrect cylindrical wall axial center: {z_center}")
+        observed.append({"center_mm": center, "radius_mm": radius,
+                         "area_mm2": area, "axial_center_mm": z_center})
     return observed

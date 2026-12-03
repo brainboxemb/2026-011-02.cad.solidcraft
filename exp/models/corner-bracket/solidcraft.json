@@ -563,7 +563,7 @@
         "position": [
           "(material_thickness_mm + bolt_offset_mm)",
           "bolt_y_offset_mm",
-          "(arm_height_mm - head_recess_mm)"
+          "(arm_height_mm + (-head_recess_mm))"
         ],
         "direction": [
           0.0,
@@ -606,7 +606,7 @@
         "position": [
           "(material_thickness_mm + bolt_offset_mm)",
           "bolt_y_offset_mm",
-          0.0
+          "(arm_height_mm + (-arm_height_mm))"
         ],
         "direction": [
           0.0,
@@ -644,7 +644,7 @@
           "CornerBracket"
         ],
         "position": [
-          "((-arm_height_mm) + head_recess_mm)",
+          "((-arm_height_mm) + (-(-head_recess_mm)))",
           "bolt_y_offset_mm",
           "(-(material_thickness_mm + bolt_offset_mm))"
         ],
@@ -687,7 +687,7 @@
           "CornerBracket"
         ],
         "position": [
-          0.0,
+          "((-arm_height_mm) + (-(-arm_height_mm)))",
           "bolt_y_offset_mm",
           "(-(material_thickness_mm + bolt_offset_mm))"
         ],
@@ -729,7 +729,7 @@
         "position": [
           "((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm)",
           "bolt_y_offset_mm",
-          "(arm_height_mm - head_recess_mm)"
+          "(arm_height_mm + (-head_recess_mm))"
         ],
         "direction": [
           0.0,
@@ -772,7 +772,7 @@
         "position": [
           "((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm)",
           "bolt_y_offset_mm",
-          0.0
+          "(arm_height_mm + (-arm_height_mm))"
         ],
         "direction": [
           0.0,
@@ -810,7 +810,7 @@
           "CornerBracket"
         ],
         "position": [
-          "((-arm_height_mm) + head_recess_mm)",
+          "((-arm_height_mm) + (-(-head_recess_mm)))",
           "bolt_y_offset_mm",
           "(-((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm))"
         ],
@@ -853,7 +853,7 @@
           "CornerBracket"
         ],
         "position": [
-          0.0,
+          "((-arm_height_mm) + (-(-arm_height_mm)))",
           "bolt_y_offset_mm",
           "(-((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm))"
         ],

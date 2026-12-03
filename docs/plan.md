@@ -54,8 +54,11 @@ upstream permanent run 47098206196 green). Standard XZ local Up now
 maps to +Z; migrate Bracket to Down to preserve geometry and retain BOTH
 extrusion. Requalify all six owners on the shared pin; do not activate
 other parked models.
-Pause Wall Hook, CornerBracket and remaining migration work at maintainer
-request; do not activate parked owners. Keep main/dev unchanged.
+S66 all six independently passed 47100016011 (113 tests, 28 saved edits),
+merged #344 as 4aa8ddf9; exp CI passed. Maintainer now requests MFT Rail
+Corner Bracket (#351) then Corner Insert. Keep both parked during independent
+geometry qualification, with material/appearance separately tracked in Forge
+DEV #281. Pause Wall Hook, CornerBracket and remaining migration work. Keep main/dev unchanged.
 Open upstream API gaps rather than locally approximating geometry.
 
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline

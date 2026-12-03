@@ -1,0 +1,155 @@
+"""Printable MFT rail corner bracket; MFT underside at Z=0."""
+
+from forge import (
+    Axis, Close, CountersinkHole, Down, Edges, Hole, Left, LineTo,
+    Path2D, Plane, Right, Sketch, Start, Up, Vector, component, half,
+)
+
+# MountingRailM8 profile dimensions; keep aligned with the rail contract.
+RAIL_HEIGHT_MM = 27
+RAIL_DEPTH_MM = 18
+
+
+@component
+class MFTRailCornerBracket:
+    arm_length_mm = 75
+    wall_thickness_mm = 5
+
+    top_gusset_leg_mm = 55
+    top_gusset_thickness_mm = 5
+    bottom_gusset_leg_mm = 55
+    bottom_gusset_thickness_mm = 5
+
+    foot_thickness_mm = 6
+
+    rail_bolt_diameter_mm = 8.5
+    rail_hole_first_mm = 12.5
+    rail_hole_second_mm = 62.5
+
+    mft_screw_diameter_mm = 5.5
+    mft_screw_head_diameter_mm = 10.5
+    mft_screw_x_mm = 20
+    mft_screw_y_mm = 20
+
+    def build(self):
+        arm_length_mm = self.arm_length_mm
+        wall_mm = self.wall_thickness_mm
+        arm_height_mm = RAIL_HEIGHT_MM + self.foot_thickness_mm
+
+        # Vertical walls, XY profile, extruded down from the worktop.
+        # F <--- E
+        # |      ^
+        # |      |
+        # |      D <---------------- C
+        # |                          ^
+        # A -----------------------> B
+        # (0,0)
+        with Sketch("Walls", plane=Plane.XY) as sketch:
+            Path2D([
+                Start(0, 0),
+                Right(arm_length_mm),
+                Up(wall_mm),
+                Left(arm_length_mm - wall_mm),
+                Up(arm_length_mm - wall_mm),
+                Left(wall_mm),
+                Close(),
+            ])
+
+        body = sketch.extrude(-arm_height_mm)
+
+        # Top triangular gusset, flush with the worktop.
+        # C
+        # |\
+        # | \
+        # A--B
+        with Sketch("Top gusset", plane=Plane.XY) as sketch:
+            Path2D([
+                Start(0, 0),
+                Right(self.top_gusset_leg_mm),
+                LineTo(0, self.top_gusset_leg_mm),
+                Close(),
+            ])
+
+        body = body + sketch.extrude(-self.top_gusset_thickness_mm)
+
+        # Bottom triangular gusset, above the rail-bottom plane.
+        with Sketch("Bottom gusset", plane=Plane.XY) as sketch:
+            Path2D([
+                Start(0, 0),
+                Right(self.bottom_gusset_leg_mm),
+                LineTo(0, self.bottom_gusset_leg_mm),
+                Close(),
+            ])
+
+        body = body + sketch.extrude(
+            self.bottom_gusset_thickness_mm
+        ).move(z=-RAIL_HEIGHT_MM)
+
+        # Continuous support foot; round only the outside corner D.
+        # E -----> F
+        # ^        |
+        # |        |
+        # |        A ---------------------> B
+        # |      (0,0)                       |
+        # D <------------------------------ C
+        # R18 at D, tangent to both outer edges.
+        with Sketch("Support feet", plane=Plane.XY) as sketch:
+            Path2D([
+                Start(0, 0),
+                Right(arm_length_mm),
+                Down(RAIL_DEPTH_MM),
+                Left(arm_length_mm + RAIL_DEPTH_MM, name="outside_x"),
+                Up(arm_length_mm + RAIL_DEPTH_MM, name="outside_y"),
+                Right(RAIL_DEPTH_MM),
+                Close(),
+            ])
+
+        foot = sketch.extrude(-self.foot_thickness_mm)
+        foot = foot.fillet(
+            RAIL_DEPTH_MM,
+            edges=Edges.between("outside_x", "outside_y"),
+        )
+        body = body + foot.move(z=-RAIL_HEIGHT_MM)
+
+        # Two holes per rail, repeated along the respective arm.
+        hole_z_mm = -half(RAIL_HEIGHT_MM)
+        hole_spacing_mm = self.rail_hole_second_mm - self.rail_hole_first_mm
+
+        hole = Hole(
+            d=self.rail_bolt_diameter_mm,
+            depth=wall_mm,
+            direction=Vector(0, -1, 0),
+        ).at(self.rail_hole_first_mm, wall_mm, hole_z_mm)
+        body = body + hole
+        body = body.linear_pattern(
+            hole, count=2, spacing=hole_spacing_mm, direction=Axis.X
+        )
+
+        hole = Hole(
+            d=self.rail_bolt_diameter_mm,
+            depth=wall_mm,
+            direction=Vector(-1, 0, 0),
+        ).at(wall_mm, self.rail_hole_first_mm, hole_z_mm)
+        body = body + hole
+        body = body.linear_pattern(
+            hole, count=2, spacing=hole_spacing_mm, direction=Axis.Y
+        )
+
+        # Countersink opens at the underside of the top gusset.
+        body = body + CountersinkHole(
+            d=self.mft_screw_diameter_mm,
+            countersink_d=self.mft_screw_head_diameter_mm,
+            countersink_angle=90,
+            depth=self.top_gusset_thickness_mm,
+            direction=Axis.Z,
+        ).at(
+            self.mft_screw_x_mm,
+            self.mft_screw_y_mm,
+            -self.top_gusset_thickness_mm,
+        )
+
+        # Material assignment remains pending Forge DEV #281.
+        return body
+
+
+model = MFTRailCornerBracket()

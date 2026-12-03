@@ -1,0 +1,35 @@
+# MFT Rail Corner Bracket qualification
+
+Candidate on the current accepted Step0066 / SolidCraft 0.54.1 baseline.
+Original scpf/model.py and native design reference are retained. The owner
+stays process-disabled; material/appearance is pending Forge DEV #281.
+
+The maintainer approved the L wall and combined foot construction, with the
+R18 corner authored as a real native fillet. The new foot starts with the
+square corner (-18,-18), then rounds only the vertical edge between the
+named outside_x and outside_y segments before joining the other solids.
+The exact quarter circle is centered at (0,0) and tangent to both shoes.
+
+Independent default/edited volume:
+- L wall area = 2*arm_length*wall - wall^2, height = 27+foot.
+- Each triangular gusset adds (leg-2*wall)^2/2 times its thickness, outside
+  the overlapping walls.
+- Foot area = 2*arm_length*18 + pi*18^2/4, thickness = foot.
+- Subtract four cylindrical rail holes, each pi*(d/2)^2*wall.
+- Subtract upper screw cylinder pi*r^2*t and the excess countersink
+  frustum pi*(R-r)*(R^2+R*r-2*r^2)/3 (90 degree included angle).
+- Default bounds (-18,-18,-33) to (75,75,0).
+
+The JSON contract is calculated from this independent formula, not from
+the candidate's measured output. Require one closed body, exact bounds,
+volume, fourteen native mm parameters, four native extrusions, one native
+fillet, three native holes and two native linear patterns. Six sequential
+saved-design edits cover dimensions, rail hole spacing and thickness.
+The current generic verifier checks volume/bounds but does not independently
+check non-Z bore axes; add explicit bore/fillet position checks and compare
+against retained production artifacts before activation. STL, native
+document and both camera views must be retained. No rail owner activation.
+
+Local rail constants mirror MountingRailM8's existing 27/18 contract to
+avoid importing unported scpf code; keep dependency metadata. A shared
+rail dimension module can follow with the rail migration.

@@ -1,5 +1,5 @@
 schema: 1
-branch: docs/337-native-process-evidence
+branch: issue/339-native-snapshot
 modules: [ci, build]
-models: []
-tasks: [test]
+models: [simple-box, csg-cube, plate, bracket, vent-plate]
+tasks: [test, build]

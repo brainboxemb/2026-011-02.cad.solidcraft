@@ -3,6 +3,10 @@
   "replayable": false,
   "commands": [
     {
+      "command": "material.list",
+      "params": {}
+    },
+    {
       "command": "parameters.add",
       "params": {
         "name": "arm_length_mm",
@@ -45,46 +49,6 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "bottom_gusset_leg_mm",
-        "expression": 55.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "bottom_gusset_thickness_mm",
-        "expression": 5.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "rail_bolt_diameter_mm",
-        "expression": 8.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "rail_hole_first_mm",
-        "expression": 12.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "rail_hole_second_mm",
-        "expression": 62.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
         "name": "mft_screw_diameter_mm",
         "expression": 5.5,
         "unit": "mm"
@@ -111,6 +75,54 @@
       "params": {
         "name": "mft_screw_head_diameter_mm",
         "expression": 10.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bottom_gusset_leg_mm",
+        "expression": 55.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bottom_gusset_thickness_mm",
+        "expression": 5.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screwdriver_clearance_diameter_mm",
+        "expression": 14.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_bolt_diameter_mm",
+        "expression": 8.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_hole_first_mm",
+        "expression": 12.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_hole_second_mm",
+        "expression": 62.5,
         "unit": "mm"
       }
     },
@@ -215,6 +227,58 @@
       }
     },
     {
+      "command": "model.faces",
+      "params": {
+        "body": "Body2"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "HolePoint3",
+        "plane": {
+          "face": [
+            16.109127034739885,
+            16.109127034739885,
+            -5.0
+          ],
+          "body": "Body2",
+          "index": 3
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "mft_screw_x_mm",
+          "(-mft_screw_y_mm)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body2"
+        ],
+        "sketch": 7,
+        "points": [
+          "p1"
+        ],
+        "single": true,
+        "diameter": "mft_screw_diameter_mm",
+        "type": "countersink",
+        "cs_diameter": "mft_screw_head_diameter_mm",
+        "cs_angle": 90.0
+      }
+    },
+    {
       "command": "solid.combine",
       "params": {
         "operation": "join",
@@ -259,10 +323,59 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 8,
+        "sketch": 10,
         "direction": "positive",
         "operation": "new",
         "distance": "bottom_gusset_thickness_mm"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body3"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "HolePoint6",
+        "plane": {
+          "face": [
+            16.109127034739885,
+            16.10912703473989,
+            5.0
+          ],
+          "body": "Body3",
+          "index": 1
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "mft_screw_x_mm",
+          "mft_screw_y_mm"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body3"
+        ],
+        "sketch": 12,
+        "points": [
+          "p1"
+        ],
+        "single": true,
+        "diameter": "screwdriver_clearance_diameter_mm"
       }
     },
     {
@@ -335,7 +448,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 12,
+        "sketch": 16,
         "direction": "positive",
         "operation": "new",
         "distance": "(-foot_thickness_mm)"
@@ -415,7 +528,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 17
+        "feature": 21
       }
     },
     {
@@ -431,7 +544,7 @@
           0.0
         ],
         "features": [
-          "Hole1"
+          "Hole3"
         ]
       }
     },
@@ -458,7 +571,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 19
+        "feature": 23
       }
     },
     {
@@ -474,31 +587,29 @@
           0.0
         ],
         "features": [
-          "Hole2"
+          "Hole4"
         ]
       }
     },
     {
-      "command": "solid.hole",
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
       "params": {
-        "targets": [
+        "name": "PETG prototype",
+        "density_g_cm3": 1.27,
+        "color": "#30343B"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
           "Body1"
         ],
-        "position": [
-          "mft_screw_x_mm",
-          "mft_screw_y_mm",
-          "(-top_gusset_thickness_mm)"
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          1.0
-        ],
-        "diameter": "mft_screw_diameter_mm",
-        "type": "countersink",
-        "cs_diameter": "mft_screw_head_diameter_mm",
-        "cs_angle": 90.0,
-        "depth": "top_gusset_thickness_mm"
+        "material": "PETG prototype"
       }
     },
     {

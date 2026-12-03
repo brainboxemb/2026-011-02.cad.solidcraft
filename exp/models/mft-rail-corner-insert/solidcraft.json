@@ -3,6 +3,10 @@
   "replayable": false,
   "commands": [
     {
+      "command": "material.list",
+      "params": {}
+    },
+    {
       "command": "parameters.add",
       "params": {
         "name": "outer_radius_mm",
@@ -186,19 +190,6 @@
       }
     },
     {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "CornerInsert"
-        ],
-        "translate": [
-          0.0,
-          0.0,
-          "-26.8 mm"
-        ]
-      }
-    },
-    {
       "command": "sketch.create",
       "params": {
         "name": "Retaining lip",
@@ -240,7 +231,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 6,
+        "sketch": 5,
         "direction": "positive",
         "operation": "new",
         "distance": "lip_height_mm",
@@ -256,7 +247,7 @@
         "translate": [
           0.0,
           0.0,
-          "-22.25 mm"
+          "((body_height_mm - lip_height_mm) / 2)"
         ]
       }
     },
@@ -301,7 +292,7 @@
         "origin": [
           0.0,
           0.0,
-          "-22.25 mm"
+          "((body_height_mm - lip_height_mm) / 2)"
         ]
       }
     },
@@ -309,14 +300,14 @@
       "command": "body.rename",
       "params": {
         "body": "LipX",
-        "name": "__forge_mirror_7_LipX"
+        "name": "__forge_mirror_6_LipX"
       }
     },
     {
       "command": "solid.mirror",
       "params": {
         "bodies": [
-          "__forge_mirror_7_LipX"
+          "__forge_mirror_6_LipX"
         ],
         "plane": "YZ",
         "combine": false,
@@ -327,7 +318,7 @@
       "command": "solid.remove",
       "params": {
         "bodies": [
-          "__forge_mirror_7_LipX"
+          "__forge_mirror_6_LipX"
         ]
       }
     },
@@ -384,7 +375,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 15,
+        "sketch": 14,
         "direction": "positive",
         "operation": "new",
         "distance": "lug_height_mm",
@@ -400,7 +391,7 @@
         "translate": [
           0.0,
           0.0,
-          "-19.5 mm"
+          "((body_height_mm - lug_height_mm) / 2)"
         ]
       }
     },
@@ -445,7 +436,7 @@
         "origin": [
           0.0,
           0.0,
-          "-19.5 mm"
+          "((body_height_mm - lug_height_mm) / 2)"
         ]
       }
     },
@@ -453,14 +444,14 @@
       "command": "body.rename",
       "params": {
         "body": "LugX",
-        "name": "__forge_mirror_16_LugX"
+        "name": "__forge_mirror_15_LugX"
       }
     },
     {
       "command": "solid.mirror",
       "params": {
         "bodies": [
-          "__forge_mirror_16_LugX"
+          "__forge_mirror_15_LugX"
         ],
         "plane": "YZ",
         "combine": false,
@@ -471,7 +462,7 @@
       "command": "solid.remove",
       "params": {
         "bodies": [
-          "__forge_mirror_16_LugX"
+          "__forge_mirror_15_LugX"
         ]
       }
     },
@@ -494,17 +485,38 @@
           [
             0,
             -13.3,
-            -13.5
+            13.3
           ],
           [
             -13.3,
             0,
-            -13.5
+            13.3
           ]
         ],
         "tangent_chain": false,
         "radius": "lip_root_fillet_mm",
         "fit": "exact"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "PETG prototype",
+        "density_g_cm3": 1.27,
+        "color": "#30343B"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "CornerInsert"
+        ],
+        "material": "PETG prototype"
       }
     },
     {

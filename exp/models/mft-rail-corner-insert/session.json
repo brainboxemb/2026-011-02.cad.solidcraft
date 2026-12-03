@@ -2,7 +2,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 2,
+      "id": 235,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -15,12 +15,12 @@
   },
   {
     "response": {
-      "id": 2,
+      "id": 235,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"f9d34008080c54c66140592700340baf-1\",\n  \"revision\": 4486542548183802\n}",
+            "text": "{\n  \"document_id\": \"5a198703a12388b620b4e81359b457dc-7\",\n  \"revision\": 3505410520369000\n}",
             "type": "text"
           }
         ]
@@ -30,7 +30,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 3,
+      "id": 236,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -43,7 +43,7 @@
   },
   {
     "response": {
-      "id": 3,
+      "id": 236,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -58,7 +58,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 4,
+      "id": 237,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -77,12 +77,12 @@
   },
   {
     "response": {
-      "id": 4,
+      "id": 237,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"f9d34008080c54c66140592700340baf-2\",\n  \"revision\": 4486542548183804\n}",
+            "text": "{\n  \"document_id\": \"5a198703a12388b620b4e81359b457dc-8\",\n  \"revision\": 3505410520369002\n}",
             "type": "text"
           }
         ]
@@ -92,7 +92,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 5,
+      "id": 238,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -104,7 +104,7 @@
   },
   {
     "response": {
-      "id": 5,
+      "id": 238,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -119,7 +119,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 6,
+      "id": 239,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -134,7 +134,7 @@
   },
   {
     "response": {
-      "id": 6,
+      "id": 239,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -149,7 +149,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 7,
+      "id": 240,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -165,7 +165,7 @@
   },
   {
     "response": {
-      "id": 7,
+      "id": 240,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -180,7 +180,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 8,
+      "id": 241,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -195,7 +195,7 @@
   },
   {
     "response": {
-      "id": 8,
+      "id": 241,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -210,7 +210,35 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 9,
+      "id": 242,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 242,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"materials\": [\n    {\n      \"density_g_cm3\": 1.29,\n      \"name\": \"Default\"\n    },\n    {\n      \"density_g_cm3\": 7.85,\n      \"name\": \"Steel\"\n    },\n    {\n      \"density_g_cm3\": 8.0,\n      \"name\": \"Stainless Steel\"\n    },\n    {\n      \"density_g_cm3\": 2.7,\n      \"name\": \"Aluminum\"\n    },\n    {\n      \"density_g_cm3\": 8.5,\n      \"name\": \"Brass\"\n    },\n    {\n      \"density_g_cm3\": 8.96,\n      \"name\": \"Copper\"\n    },\n    {\n      \"density_g_cm3\": 4.43,\n      \"name\": \"Titanium\"\n    },\n    {\n      \"density_g_cm3\": 7.2,\n      \"name\": \"Cast Iron\"\n    },\n    {\n      \"density_g_cm3\": 1.06,\n      \"name\": \"ABS Plastic\"\n    },\n    {\n      \"density_g_cm3\": 1.24,\n      \"name\": \"PLA\"\n    },\n    {\n      \"density_g_cm3\": 1.14,\n      \"name\": \"Nylon\"\n    },\n    {\n      \"density_g_cm3\": 1.2,\n      \"name\": \"Polycarbonate\"\n    },\n    {\n      \"density_g_cm3\": 0.75,\n      \"name\": \"Oak\"\n    },\n    {\n      \"density_g_cm3\": 2.5,\n      \"name\": \"Glass\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 243,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -227,7 +255,7 @@
   },
   {
     "response": {
-      "id": 9,
+      "id": 243,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -242,7 +270,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 10,
+      "id": 244,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -259,7 +287,7 @@
   },
   {
     "response": {
-      "id": 10,
+      "id": 244,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -274,7 +302,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 11,
+      "id": 245,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -291,7 +319,7 @@
   },
   {
     "response": {
-      "id": 11,
+      "id": 245,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -306,7 +334,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 12,
+      "id": 246,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -323,7 +351,7 @@
   },
   {
     "response": {
-      "id": 12,
+      "id": 246,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -338,7 +366,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 13,
+      "id": 247,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -355,7 +383,7 @@
   },
   {
     "response": {
-      "id": 13,
+      "id": 247,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -370,7 +398,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 14,
+      "id": 248,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -387,7 +415,7 @@
   },
   {
     "response": {
-      "id": 14,
+      "id": 248,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -402,7 +430,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 15,
+      "id": 249,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -419,7 +447,7 @@
   },
   {
     "response": {
-      "id": 15,
+      "id": 249,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -434,7 +462,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 16,
+      "id": 250,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -451,7 +479,7 @@
   },
   {
     "response": {
-      "id": 16,
+      "id": 250,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -466,7 +494,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 17,
+      "id": 251,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -483,7 +511,7 @@
   },
   {
     "response": {
-      "id": 17,
+      "id": 251,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -498,7 +526,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 18,
+      "id": 252,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -514,7 +542,7 @@
   },
   {
     "response": {
-      "id": 18,
+      "id": 252,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -529,7 +557,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 19,
+      "id": 253,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -568,7 +596,7 @@
   },
   {
     "response": {
-      "id": 19,
+      "id": 253,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -583,7 +611,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 20,
+      "id": 254,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -610,7 +638,7 @@
   },
   {
     "response": {
-      "id": 20,
+      "id": 254,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -625,7 +653,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 21,
+      "id": 255,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -658,7 +686,7 @@
   },
   {
     "response": {
-      "id": 21,
+      "id": 255,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -673,7 +701,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 22,
+      "id": 256,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -700,7 +728,7 @@
   },
   {
     "response": {
-      "id": 22,
+      "id": 256,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -715,7 +743,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 23,
+      "id": 257,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -728,7 +756,7 @@
   },
   {
     "response": {
-      "id": 23,
+      "id": 257,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -743,7 +771,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 24,
+      "id": 258,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -758,7 +786,7 @@
   },
   {
     "response": {
-      "id": 24,
+      "id": 258,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -773,7 +801,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 25,
+      "id": 259,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -792,12 +820,12 @@
   },
   {
     "response": {
-      "id": 25,
+      "id": 259,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"feature\": 4,\n  \"ms\": 22.488726,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"feature\": 4,\n  \"ms\": 21.919561,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -807,50 +835,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 26,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "solid.move",
-          "params": {
-            "bodies": [
-              "CornerInsert"
-            ],
-            "translate": [
-              0.0,
-              0.0,
-              "-26.8 mm"
-            ]
-          }
-        }
-      }
-    }
-  },
-  {
-    "notification": {
-      "jsonrpc": "2.0",
-      "method": "notifications/resources/list_changed"
-    }
-  },
-  {
-    "response": {
-      "id": 26,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\"\n  ],\n  \"changed_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 0.07839700000000001,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 27,
+      "id": 260,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -872,12 +857,12 @@
   },
   {
     "response": {
-      "id": 27,
+      "id": 260,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Retaining lip\",\n  \"projected\": null,\n  \"sketch\": 6,\n  \"sketching_view\": 1\n}",
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Retaining lip\",\n  \"projected\": null,\n  \"sketch\": 5,\n  \"sketching_view\": 1\n}",
             "type": "text"
           }
         ]
@@ -887,7 +872,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 28,
+      "id": 261,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -930,7 +915,7 @@
   },
   {
     "response": {
-      "id": 28,
+      "id": 261,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -945,7 +930,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 29,
+      "id": 262,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -958,12 +943,12 @@
   },
   {
     "response": {
-      "id": 29,
+      "id": 262,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 6\n}",
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 5\n}",
             "type": "text"
           }
         ]
@@ -973,14 +958,14 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 30,
+      "id": 263,
       "method": "tools/call",
       "params": {
         "name": "execute",
         "arguments": {
           "command": "solid.extrude",
           "params": {
-            "sketch": 6,
+            "sketch": 5,
             "direction": "positive",
             "operation": "new",
             "distance": "lip_height_mm",
@@ -992,12 +977,12 @@
   },
   {
     "response": {
-      "id": 30,
+      "id": 263,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipY\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LipY\"\n  ],\n  \"feature\": 7,\n  \"ms\": 2.883155,\n  \"name\": \"Extrude2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipY\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LipY\"\n  ],\n  \"feature\": 6,\n  \"ms\": 3.331922,\n  \"name\": \"Extrude2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1007,7 +992,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 31,
+      "id": 264,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1020,7 +1005,7 @@
             "translate": [
               0.0,
               0.0,
-              "-22.25 mm"
+              "((body_height_mm - lip_height_mm) / 2)"
             ]
           }
         }
@@ -1035,12 +1020,12 @@
   },
   {
     "response": {
-      "id": 31,
+      "id": 264,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipY\"\n  ],\n  \"changed_bodies\": [\n    \"LipY\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 0.043853,\n  \"name\": \"Move2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipY\"\n  ],\n  \"changed_bodies\": [\n    \"LipY\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 0.076333,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1050,7 +1035,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 32,
+      "id": 265,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1080,12 +1065,12 @@
   },
   {
     "response": {
-      "id": 32,
+      "id": 265,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipY\",\n    \"LipX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LipX\"\n  ],\n  \"feature\": 9,\n  \"ms\": 0.055584999999999996,\n  \"name\": \"Move3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipY\",\n    \"LipX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LipX\"\n  ],\n  \"feature\": 8,\n  \"ms\": 0.035095,\n  \"name\": \"Move2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1095,7 +1080,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 33,
+      "id": 266,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1121,12 +1106,12 @@
   },
   {
     "response": {
-      "id": 33,
+      "id": 266,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipX\"\n  ],\n  \"changed_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 6.9871680000000005,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"LipY\"\n  ],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipX\"\n  ],\n  \"changed_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 9,\n  \"ms\": 6.079364,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"LipY\"\n  ],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1136,7 +1121,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 34,
+      "id": 267,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1155,7 +1140,7 @@
             "origin": [
               0.0,
               0.0,
-              "-22.25 mm"
+              "((body_height_mm - lip_height_mm) / 2)"
             ]
           }
         }
@@ -1170,12 +1155,12 @@
   },
   {
     "response": {
-      "id": 34,
+      "id": 267,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipX\"\n  ],\n  \"changed_bodies\": [\n    \"LipX\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 11,\n  \"ms\": 0.035607,\n  \"name\": \"Move4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipX\"\n  ],\n  \"changed_bodies\": [\n    \"LipX\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 0.077766,\n  \"name\": \"Move3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1185,7 +1170,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 35,
+      "id": 268,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1193,7 +1178,7 @@
           "command": "body.rename",
           "params": {
             "body": "LipX",
-            "name": "__forge_mirror_7_LipX"
+            "name": "__forge_mirror_6_LipX"
           }
         }
       }
@@ -1207,12 +1192,12 @@
   },
   {
     "response": {
-      "id": 35,
+      "id": 268,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"body\": \"LipX\",\n  \"name\": \"__forge_mirror_7_LipX\"\n}",
+            "text": "{\n  \"body\": \"LipX\",\n  \"name\": \"__forge_mirror_6_LipX\"\n}",
             "type": "text"
           }
         ]
@@ -1222,7 +1207,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 36,
+      "id": 269,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1230,7 +1215,7 @@
           "command": "solid.mirror",
           "params": {
             "bodies": [
-              "__forge_mirror_7_LipX"
+              "__forge_mirror_6_LipX"
             ],
             "plane": "YZ",
             "combine": false,
@@ -1248,12 +1233,12 @@
   },
   {
     "response": {
-      "id": 36,
+      "id": 269,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"__forge_mirror_7_LipX\",\n    \"LipX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LipX\"\n  ],\n  \"feature\": 12,\n  \"ms\": 2.3544,\n  \"name\": \"Mirror1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"__forge_mirror_6_LipX\",\n    \"LipX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LipX\"\n  ],\n  \"feature\": 11,\n  \"ms\": 2.711906,\n  \"name\": \"Mirror1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1263,7 +1248,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 37,
+      "id": 270,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1271,7 +1256,7 @@
           "command": "solid.remove",
           "params": {
             "bodies": [
-              "__forge_mirror_7_LipX"
+              "__forge_mirror_6_LipX"
             ]
           }
         }
@@ -1286,12 +1271,12 @@
   },
   {
     "response": {
-      "id": 37,
+      "id": 270,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 13,\n  \"ms\": 0.013264999999999999,\n  \"name\": \"Remove1\",\n  \"removed_bodies\": [\n    \"__forge_mirror_7_LipX\"\n  ],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LipX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 12,\n  \"ms\": 0.012343,\n  \"name\": \"Remove1\",\n  \"removed_bodies\": [\n    \"__forge_mirror_6_LipX\"\n  ],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1301,7 +1286,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 38,
+      "id": 271,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1327,12 +1312,12 @@
   },
   {
     "response": {
-      "id": 38,
+      "id": 271,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\"\n  ],\n  \"changed_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 14,\n  \"ms\": 6.261502,\n  \"name\": \"Combine2\",\n  \"removed_bodies\": [\n    \"LipX\"\n  ],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\"\n  ],\n  \"changed_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 13,\n  \"ms\": 6.874468,\n  \"name\": \"Combine2\",\n  \"removed_bodies\": [\n    \"LipX\"\n  ],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1342,7 +1327,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 39,
+      "id": 272,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1364,12 +1349,12 @@
   },
   {
     "response": {
-      "id": 39,
+      "id": 272,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Click lug\",\n  \"projected\": null,\n  \"sketch\": 15,\n  \"sketching_view\": 1\n}",
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Click lug\",\n  \"projected\": null,\n  \"sketch\": 14,\n  \"sketching_view\": 1\n}",
             "type": "text"
           }
         ]
@@ -1379,7 +1364,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 40,
+      "id": 273,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1422,7 +1407,7 @@
   },
   {
     "response": {
-      "id": 40,
+      "id": 273,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1437,7 +1422,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 41,
+      "id": 274,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1450,12 +1435,12 @@
   },
   {
     "response": {
-      "id": 41,
+      "id": 274,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 15\n}",
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 14\n}",
             "type": "text"
           }
         ]
@@ -1465,14 +1450,14 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 42,
+      "id": 275,
       "method": "tools/call",
       "params": {
         "name": "execute",
         "arguments": {
           "command": "solid.extrude",
           "params": {
-            "sketch": 15,
+            "sketch": 14,
             "direction": "positive",
             "operation": "new",
             "distance": "lug_height_mm",
@@ -1484,12 +1469,12 @@
   },
   {
     "response": {
-      "id": 42,
+      "id": 275,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugY\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LugY\"\n  ],\n  \"feature\": 16,\n  \"ms\": 2.846937,\n  \"name\": \"Extrude3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugY\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LugY\"\n  ],\n  \"feature\": 15,\n  \"ms\": 3.140702,\n  \"name\": \"Extrude3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1499,7 +1484,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 43,
+      "id": 276,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1512,7 +1497,7 @@
             "translate": [
               0.0,
               0.0,
-              "-19.5 mm"
+              "((body_height_mm - lug_height_mm) / 2)"
             ]
           }
         }
@@ -1527,12 +1512,12 @@
   },
   {
     "response": {
-      "id": 43,
+      "id": 276,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugY\"\n  ],\n  \"changed_bodies\": [\n    \"LugY\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 17,\n  \"ms\": 0.047148,\n  \"name\": \"Move5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugY\"\n  ],\n  \"changed_bodies\": [\n    \"LugY\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 16,\n  \"ms\": 0.08985800000000001,\n  \"name\": \"Move4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1542,7 +1527,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 44,
+      "id": 277,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1572,12 +1557,12 @@
   },
   {
     "response": {
-      "id": 44,
+      "id": 277,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugY\",\n    \"LugX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LugX\"\n  ],\n  \"feature\": 18,\n  \"ms\": 0.029816000000000002,\n  \"name\": \"Move6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugY\",\n    \"LugX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LugX\"\n  ],\n  \"feature\": 17,\n  \"ms\": 0.0371,\n  \"name\": \"Move5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1587,7 +1572,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 45,
+      "id": 278,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1613,12 +1598,12 @@
   },
   {
     "response": {
-      "id": 45,
+      "id": 278,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugX\"\n  ],\n  \"changed_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 19,\n  \"ms\": 7.459046000000001,\n  \"name\": \"Combine3\",\n  \"removed_bodies\": [\n    \"LugY\"\n  ],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugX\"\n  ],\n  \"changed_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 18,\n  \"ms\": 7.885308,\n  \"name\": \"Combine3\",\n  \"removed_bodies\": [\n    \"LugY\"\n  ],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1628,7 +1613,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 46,
+      "id": 279,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1647,7 +1632,7 @@
             "origin": [
               0.0,
               0.0,
-              "-19.5 mm"
+              "((body_height_mm - lug_height_mm) / 2)"
             ]
           }
         }
@@ -1662,12 +1647,12 @@
   },
   {
     "response": {
-      "id": 46,
+      "id": 279,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugX\"\n  ],\n  \"changed_bodies\": [\n    \"LugX\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 20,\n  \"ms\": 0.033994,\n  \"name\": \"Move7\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugX\"\n  ],\n  \"changed_bodies\": [\n    \"LugX\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 19,\n  \"ms\": 0.065714,\n  \"name\": \"Move6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1677,7 +1662,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 47,
+      "id": 280,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1685,7 +1670,7 @@
           "command": "body.rename",
           "params": {
             "body": "LugX",
-            "name": "__forge_mirror_16_LugX"
+            "name": "__forge_mirror_15_LugX"
           }
         }
       }
@@ -1699,12 +1684,12 @@
   },
   {
     "response": {
-      "id": 47,
+      "id": 280,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"body\": \"LugX\",\n  \"name\": \"__forge_mirror_16_LugX\"\n}",
+            "text": "{\n  \"body\": \"LugX\",\n  \"name\": \"__forge_mirror_15_LugX\"\n}",
             "type": "text"
           }
         ]
@@ -1714,7 +1699,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 48,
+      "id": 281,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1722,7 +1707,7 @@
           "command": "solid.mirror",
           "params": {
             "bodies": [
-              "__forge_mirror_16_LugX"
+              "__forge_mirror_15_LugX"
             ],
             "plane": "YZ",
             "combine": false,
@@ -1740,12 +1725,12 @@
   },
   {
     "response": {
-      "id": 48,
+      "id": 281,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"__forge_mirror_16_LugX\",\n    \"LugX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LugX\"\n  ],\n  \"feature\": 21,\n  \"ms\": 2.3511040000000003,\n  \"name\": \"Mirror2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"__forge_mirror_15_LugX\",\n    \"LugX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"LugX\"\n  ],\n  \"feature\": 20,\n  \"ms\": 2.739127,\n  \"name\": \"Mirror2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1755,7 +1740,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 49,
+      "id": 282,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1763,7 +1748,7 @@
           "command": "solid.remove",
           "params": {
             "bodies": [
-              "__forge_mirror_16_LugX"
+              "__forge_mirror_15_LugX"
             ]
           }
         }
@@ -1778,12 +1763,12 @@
   },
   {
     "response": {
-      "id": 49,
+      "id": 282,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 22,\n  \"ms\": 0.008797000000000001,\n  \"name\": \"Remove2\",\n  \"removed_bodies\": [\n    \"__forge_mirror_16_LugX\"\n  ],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\",\n    \"LugX\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 21,\n  \"ms\": 0.011562000000000001,\n  \"name\": \"Remove2\",\n  \"removed_bodies\": [\n    \"__forge_mirror_15_LugX\"\n  ],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1793,7 +1778,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 50,
+      "id": 283,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1819,12 +1804,12 @@
   },
   {
     "response": {
-      "id": 50,
+      "id": 283,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\"\n  ],\n  \"changed_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 23,\n  \"ms\": 7.983181000000001,\n  \"name\": \"Combine4\",\n  \"removed_bodies\": [\n    \"LugX\"\n  ],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\"\n  ],\n  \"changed_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 22,\n  \"ms\": 8.642660999999999,\n  \"name\": \"Combine4\",\n  \"removed_bodies\": [\n    \"LugX\"\n  ],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1834,7 +1819,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 51,
+      "id": 284,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1846,12 +1831,12 @@
               [
                 0,
                 -13.3,
-                -13.5
+                13.3
               ],
               [
                 -13.3,
                 0,
-                -13.5
+                13.3
               ]
             ],
             "tangent_chain": false,
@@ -1870,12 +1855,12 @@
   },
   {
     "response": {
-      "id": 51,
+      "id": 284,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerInsert\"\n  ],\n  \"changed_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 24,\n  \"ms\": 34.433853,\n  \"name\": \"Fillet1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\"\n  ],\n  \"changed_bodies\": [\n    \"CornerInsert\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 23,\n  \"ms\": 35.582096,\n  \"name\": \"Fillet1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1885,7 +1870,106 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 52,
+      "id": 285,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 285,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"materials\": [\n    {\n      \"density_g_cm3\": 1.29,\n      \"name\": \"Default\"\n    },\n    {\n      \"density_g_cm3\": 7.85,\n      \"name\": \"Steel\"\n    },\n    {\n      \"density_g_cm3\": 8.0,\n      \"name\": \"Stainless Steel\"\n    },\n    {\n      \"density_g_cm3\": 2.7,\n      \"name\": \"Aluminum\"\n    },\n    {\n      \"density_g_cm3\": 8.5,\n      \"name\": \"Brass\"\n    },\n    {\n      \"density_g_cm3\": 8.96,\n      \"name\": \"Copper\"\n    },\n    {\n      \"density_g_cm3\": 4.43,\n      \"name\": \"Titanium\"\n    },\n    {\n      \"density_g_cm3\": 7.2,\n      \"name\": \"Cast Iron\"\n    },\n    {\n      \"density_g_cm3\": 1.06,\n      \"name\": \"ABS Plastic\"\n    },\n    {\n      \"density_g_cm3\": 1.24,\n      \"name\": \"PLA\"\n    },\n    {\n      \"density_g_cm3\": 1.14,\n      \"name\": \"Nylon\"\n    },\n    {\n      \"density_g_cm3\": 1.2,\n      \"name\": \"Polycarbonate\"\n    },\n    {\n      \"density_g_cm3\": 0.75,\n      \"name\": \"Oak\"\n    },\n    {\n      \"density_g_cm3\": 2.5,\n      \"name\": \"Glass\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 286,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.create",
+          "params": {
+            "name": "PETG prototype",
+            "density_g_cm3": 1.27,
+            "color": "#30343B"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 286,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#30343b\",\n    \"name\": \"PETG prototype\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 1.27,\n  \"name\": \"PETG prototype\",\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 287,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.assign",
+          "params": {
+            "bodies": [
+              "CornerInsert"
+            ],
+            "material": "PETG prototype"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 287,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"CornerInsert\"\n  ],\n  \"material\": \"PETG prototype\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 288,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1899,14 +1983,8 @@
     }
   },
   {
-    "notification": {
-      "jsonrpc": "2.0",
-      "method": "notifications/resources/list_changed"
-    }
-  },
-  {
     "response": {
-      "id": 52,
+      "id": 288,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1921,7 +1999,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 53,
+      "id": 289,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -1933,12 +2011,12 @@
   },
   {
     "response": {
-      "id": 53,
+      "id": 289,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.5,\n          5.499999999999999,\n          -0.1999999999999993\n        ],\n        \"min\": [\n          -18.25,\n          -18.25,\n          -26.8\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 34,\n      \"name\": \"CornerInsert\",\n      \"volume_mm3\": 6544.030830062915\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 6544.030830062915\n  }\n}",
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.5,\n          5.499999999999999,\n          26.6\n        ],\n        \"min\": [\n          -18.25,\n          -18.25,\n          -1.4695761589768223e-16\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 34,\n      \"name\": \"CornerInsert\",\n      \"volume_mm3\": 6544.030830062917\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 6544.030830062917\n  }\n}",
             "type": "text"
           }
         ]
@@ -1948,7 +2026,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 54,
+      "id": 290,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -1961,12 +2039,12 @@
   },
   {
     "response": {
-      "id": 54,
+      "id": 290,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 117702,\n  \"name\": \"model\",\n  \"path\": \"/output/models/mft-rail-corner-insert/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 109244,\n  \"name\": \"model\",\n  \"path\": \"/output/models/mft-rail-corner-insert/model.sc\"\n}",
             "type": "text"
           }
         ]

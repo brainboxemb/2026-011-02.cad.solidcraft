@@ -27,771 +27,751 @@
                             "operation": "join",
                             "left": {
                               "geometry": {
-                                "type": "body_move",
+                                "type": "extrude",
                                 "source": {
-                                  "geometry": {
-                                    "type": "extrude",
-                                    "source": {
-                                      "type": "sketch",
-                                      "name": "Corner outline",
-                                      "plane": "XY",
-                                      "entities": [
+                                  "type": "sketch",
+                                  "name": "Corner outline",
+                                  "plane": "XY",
+                                  "entities": [
+                                    {
+                                      "type": "contour",
+                                      "vertices": [
                                         {
-                                          "type": "contour",
-                                          "vertices": [
+                                          "point": [
                                             {
-                                              "point": [
-                                                {
-                                                  "type": "negate",
-                                                  "operand": {
-                                                    "type": "parameter",
-                                                    "name": "outer_radius_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 18.0
-                                                    }
-                                                  }
-                                                },
-                                                0
-                                              ],
-                                              "name": "vertex1"
-                                            },
-                                            {
-                                              "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_entry_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 3.2
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_entry_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 3.2
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_entry_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 3.2
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_entry_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 3.2
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
+                                              "type": "negate",
+                                              "operand": {
+                                                "type": "parameter",
+                                                "name": "outer_radius_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 18.0
                                                 }
-                                              ],
-                                              "name": "vertex2"
+                                              }
                                             },
-                                            {
-                                              "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_entry_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 3.2
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_radius_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 1.2
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_entry_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 3.2
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_radius_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 1.2
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                }
-                                              ],
-                                              "name": "vertex3"
-                                            },
-                                            {
-                                              "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "notch_entry_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 3.2
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "notch_length_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 10.0
-                                                          }
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_radius_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 1.2
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "notch_entry_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 3.2
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "notch_length_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 10.0
-                                                          }
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_radius_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 1.2
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                }
-                                              ],
-                                              "name": "vertex4"
-                                            },
-                                            {
-                                              "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "notch_entry_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 3.2
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "notch_length_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 10.0
-                                                          }
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "parameter",
-                                                      "name": "notch_radius_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 1.2
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "notch_entry_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 3.2
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "notch_length_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 10.0
-                                                          }
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "parameter",
-                                                      "name": "notch_radius_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 1.2
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                }
-                                              ],
-                                              "name": "vertex5"
-                                            },
-                                            {
-                                              "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_entry_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 3.2
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "parameter",
-                                                      "name": "notch_radius_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 1.2
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_entry_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 3.2
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "parameter",
-                                                      "name": "notch_radius_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 1.2
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                }
-                                              ],
-                                              "name": "vertex6"
-                                            },
-                                            {
-                                              "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_entry_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 3.2
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "parameter",
-                                                      "name": "notch_entry_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 3.2
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "parameter",
-                                                        "name": "notch_entry_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 3.2
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "parameter",
-                                                      "name": "notch_entry_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 3.2
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                }
-                                              ],
-                                              "name": "vertex7"
-                                            },
-                                            {
-                                              "point": [
-                                                0,
-                                                {
-                                                  "type": "negate",
-                                                  "operand": {
-                                                    "type": "parameter",
-                                                    "name": "outer_radius_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 18.0
-                                                    }
-                                                  }
-                                                }
-                                              ],
-                                              "name": "vertex8"
-                                            }
-                                          ],
-                                          "segments": [
-                                            {
-                                              "type": "line",
-                                              "name": "line1"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line2"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line3"
-                                            },
-                                            {
-                                              "type": "arc_three_point",
-                                              "name": "arc1",
-                                              "through": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "parameter",
-                                                            "name": "notch_entry_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 3.2
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "parameter",
-                                                            "name": "notch_length_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 10.0
-                                                            }
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "notch_radius_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 1.2
-                                                          }
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "literal",
-                                                      "value": 0.0
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "parameter",
-                                                            "name": "notch_entry_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 3.2
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "parameter",
-                                                            "name": "notch_length_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 10.0
-                                                            }
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "notch_radius_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 1.2
-                                                          }
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "literal",
-                                                      "value": 0.0
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                }
-                                              ]
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line4"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line5"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line6"
-                                            },
-                                            {
-                                              "type": "arc_three_point",
-                                              "name": "arc2",
-                                              "through": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "negate",
-                                                    "operand": {
-                                                      "type": "parameter",
-                                                      "name": "outer_radius_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 18.0
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "negate",
-                                                    "operand": {
-                                                      "type": "parameter",
-                                                      "name": "outer_radius_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 18.0
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 0.7071067811865475
-                                                  }
-                                                }
-                                              ]
-                                            }
-                                          ],
-                                          "position": [
-                                            0,
                                             0
+                                          ],
+                                          "name": "vertex1"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_entry_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.2
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_entry_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.2
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_entry_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.2
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_entry_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.2
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex2"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_entry_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.2
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 1.2
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_entry_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.2
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 1.2
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex3"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "notch_entry_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 3.2
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_length_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 10.0
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 1.2
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "notch_entry_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 3.2
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_length_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 10.0
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 1.2
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex4"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "notch_entry_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 3.2
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_length_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 10.0
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "notch_radius_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 1.2
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "notch_entry_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 3.2
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_length_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 10.0
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "notch_radius_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 1.2
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex5"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_entry_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.2
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "notch_radius_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 1.2
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_entry_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.2
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "notch_radius_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 1.2
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex6"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_entry_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.2
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "notch_entry_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 3.2
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "parameter",
+                                                    "name": "notch_entry_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.2
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "notch_entry_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 3.2
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex7"
+                                        },
+                                        {
+                                          "point": [
+                                            0,
+                                            {
+                                              "type": "negate",
+                                              "operand": {
+                                                "type": "parameter",
+                                                "name": "outer_radius_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 18.0
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex8"
+                                        }
+                                      ],
+                                      "segments": [
+                                        {
+                                          "type": "line",
+                                          "name": "line1"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line2"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line3"
+                                        },
+                                        {
+                                          "type": "arc_three_point",
+                                          "name": "arc1",
+                                          "through": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "parameter",
+                                                        "name": "notch_length_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 10.0
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_radius_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 1.2
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "literal",
+                                                  "value": 0.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "notch_entry_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.2
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "parameter",
+                                                        "name": "notch_length_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 10.0
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "notch_radius_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 1.2
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "literal",
+                                                  "value": 0.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line4"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line5"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line6"
+                                        },
+                                        {
+                                          "type": "arc_three_point",
+                                          "name": "arc2",
+                                          "through": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "parameter",
+                                                  "name": "outer_radius_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 18.0
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "parameter",
+                                                  "name": "outer_radius_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 18.0
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7071067811865475
+                                              }
+                                            }
                                           ]
                                         }
+                                      ],
+                                      "position": [
+                                        0,
+                                        0
                                       ]
-                                    },
-                                    "distance": {
-                                      "type": "parameter",
-                                      "name": "body_height_mm",
-                                      "unit": "mm",
-                                      "expression": {
-                                        "type": "literal",
-                                        "value": 26.6
-                                      }
-                                    },
-                                    "direction": null
-                                  },
-                                  "position": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                  ],
-                                  "name": "CornerInsert"
+                                    }
+                                  ]
                                 },
-                                "offset": [
-                                  0.0,
-                                  0.0,
-                                  {
-                                    "type": "dimensioned_literal",
-                                    "value": -26.8,
-                                    "unit": "mm"
+                                "distance": {
+                                  "type": "parameter",
+                                  "name": "body_height_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 26.6
                                   }
-                                ]
+                                },
+                                "direction": null
                               },
                               "position": [
                                 0.0,
@@ -1193,9 +1173,34 @@
                                   0.0,
                                   0.0,
                                   {
-                                    "type": "dimensioned_literal",
-                                    "value": -22.25,
-                                    "unit": "mm"
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "body_height_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 26.6
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "lip_height_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 17.5
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
                                   }
                                 ]
                               },
@@ -1616,9 +1621,34 @@
                                           0.0,
                                           0.0,
                                           {
-                                            "type": "dimensioned_literal",
-                                            "value": -22.25,
-                                            "unit": "mm"
+                                            "type": "binary",
+                                            "operator": "/",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "body_height_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 26.6
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "lip_height_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 17.5
+                                                }
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            }
                                           }
                                         ]
                                       },
@@ -2036,9 +2066,34 @@
                           0.0,
                           0.0,
                           {
-                            "type": "dimensioned_literal",
-                            "value": -19.5,
-                            "unit": "mm"
+                            "type": "binary",
+                            "operator": "/",
+                            "left": {
+                              "type": "binary",
+                              "operator": "-",
+                              "left": {
+                                "type": "parameter",
+                                "name": "body_height_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 26.6
+                                }
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "lug_height_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 12.0
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 2.0
+                            }
                           }
                         ]
                       },
@@ -2435,9 +2490,34 @@
                                   0.0,
                                   0.0,
                                   {
-                                    "type": "dimensioned_literal",
-                                    "value": -19.5,
-                                    "unit": "mm"
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "body_height_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 26.6
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "lug_height_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 12.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
                                   }
                                 ]
                               },
@@ -2502,12 +2582,12 @@
                 [
                   0,
                   -13.3,
-                  -13.5
+                  13.3
                 ],
                 [
                   -13.3,
                   0,
-                  -13.5
+                  13.3
                 ]
               ]
             }
@@ -2517,7 +2597,12 @@
             0.0,
             0.0
           ],
-          "name": "CornerInsert"
+          "name": "CornerInsert",
+          "material": {
+            "name": "PETG prototype",
+            "density_g_cm3": 1.27,
+            "color": "#30343B"
+          }
         }
       ]
     }

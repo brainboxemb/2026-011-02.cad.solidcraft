@@ -52,3 +52,43 @@ copies/rotations), 4 joins, 1 fillet. Add explicit command count contracts
 and outer-radius/notch-entry edits; final readiness CI must qualify all
 8 parameter edits. Geometry only; physical material/presentation pending
 S69. No other owner is changed.
+
+## Local origin revision — #358
+
+Author the component base sketch at XY/Z=0 and extrude directly to 26.6 mm.
+Retaining lips and click lugs use fixed local offsets 4.55 and 7.3 mm;
+the root edge picks shift to Z=13.3. All eight editable dimensions and
+volumes remain unchanged; all axial bounds shift by +26.8 mm, including
+saved edits. Expect six rather than seven native solid.move operations.
+The two local feature moves are still needed until Forge DEV #291 provides
+positioned sketch planes. Camera targets shift by the same amount.
+The byte-pinned historical STEP is untouched: explicitly translate only the
+imported reference by +26.8 mm in the isolated verification document and
+require the existing native comparison tolerance. The candidate artifact
+is never moved in verification. Legacy scpf source and assembly stay in
+the old frame; future Forge assembly must supply Z=-26.8 placement.
+The fixed-offset local-origin revision passed CI 47119295203.
+
+## Height-dependent centering
+
+Maintainer requested removing the fixed local offsets too. Center both lip
+and lug independently over the body height: lower Z=(body height - feature
+height)/2, upper Z=(body height + feature height)/2. Keep the two native
+moves symbolic until offset sketch planes are available. The edge pick
+uses num(half(body height)) solely for the initial numeric native selector;
+no parametric geometry dimension is frozen. Default geometry, native
+parameter names and volumes are unchanged; edited lip cylinder axial
+intervals now follow both heights. Independently check all eight interior
+horizontal cap face positions (two lips and two lugs, both ends) after each
+saved edit, using the existing planar face verifier. New centered behavior
+requires native qualification.
+
+## Step0070 integration candidate — #360
+
+Use S70 at 2fe9ed89f56c48c2efeeef854a9750df6a4a4465 and existing SolidCraft 0.54.1.
+Restore the original PETG prototype material on the final body (1.27 g/cm³,
+#30343B). Independently inspect native material definition, body assignment,
+appearance and mass (= measured volume × density / 1e6 kg) after reopening
+and after each saved parameter edit. Native material.create and material.assign
+must each occur once in the authoring trace. Preserve independent geometry
+contracts. Pending exact-head CI and upstream permanent S70 qualification.

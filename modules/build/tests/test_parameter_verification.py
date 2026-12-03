@@ -1,6 +1,6 @@
 import unittest
 
-from cad_model_build.parameter_verification import verify_table
+from cad_model_build.parameter_verification import verify_presentation, verify_table
 
 
 class ParameterVerificationTests(unittest.TestCase):
@@ -27,3 +27,22 @@ class ParameterVerificationTests(unittest.TestCase):
         self.row["unit"] = "cm"
         with self.assertRaisesRegex(RuntimeError, "Incorrect native parameter"):
             verify_table(self.table, self.expected, [])
+
+
+    def test_native_presentation_checks_physical_mass_and_color(self):
+        body = {"volume_mm3": 1000}
+        expected = {"material": "PETG prototype", "density_g_cm3": 1.27,
+                    "color": "#30343B"}
+        measured = {"material": "PETG prototype", "volume_mm3": 1000,
+                    "mass_kg": 0.00127}
+        definition = {"name": "PETG prototype", "density_g_cm3": 1.27}
+        look = {"color": "#30343b"}
+        verify_presentation(body, measured, definition, look, expected)
+        for actual, material, appearance in (
+            ({**measured, "mass_kg": 0.002}, definition, look),
+            ({**measured, "material": "Other"}, definition, look),
+            (measured, {**definition, "density_g_cm3": 2}, look),
+            (measured, definition, {"color": "#FFFFFF"}),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "Native material/mass/appearance"):
+                verify_presentation(body, actual, material, appearance, expected)

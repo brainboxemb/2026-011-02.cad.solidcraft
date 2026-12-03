@@ -14,7 +14,7 @@
         75,
         0
       ],
-      "volume_mm3": 50452.763625850435
+      "volume_mm3": 49683.07342572093
     }
   ],
   "parameters": {
@@ -73,6 +73,10 @@
     "mft_screw_y_mm": {
       "unit": "mm",
       "value": 20
+    },
+    "screwdriver_clearance_diameter_mm": {
+      "unit": "mm",
+      "value": 14
     }
   },
   "edits": [
@@ -92,7 +96,7 @@
             80,
             0
           ],
-          "volume_mm3": 53182.763625850435
+          "volume_mm3": 52413.07342572093
         }
       ],
       "cylindrical_walls": [
@@ -176,6 +180,20 @@
             -2.5,
             0
           ],
+          "axial_centroid_tolerance_mm": 0.01,
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            20,
+            20
+          ],
+          "radius_mm": 7,
+          "axial_interval_mm": [
+            -27,
+            -22
+          ],
           "axial_centroid_tolerance_mm": 0.01
         }
       ],
@@ -212,7 +230,7 @@
             80,
             0
           ],
-          "volume_mm3": 57092.232630791215
+          "volume_mm3": 56322.54243066171
         }
       ],
       "cylindrical_walls": [
@@ -295,6 +313,20 @@
           "axial_interval_mm": [
             -2.5,
             0
+          ],
+          "axial_centroid_tolerance_mm": 0.01,
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            20,
+            20
+          ],
+          "radius_mm": 7,
+          "axial_interval_mm": [
+            -27,
+            -22
           ],
           "axial_centroid_tolerance_mm": 0.01
         }
@@ -332,7 +364,7 @@
             80,
             0
           ],
-          "volume_mm3": 61051.25256156936
+          "volume_mm3": 60281.56236143986
         }
       ],
       "cylindrical_walls": [
@@ -415,6 +447,20 @@
           "axial_interval_mm": [
             -2.5,
             0
+          ],
+          "axial_centroid_tolerance_mm": 0.01,
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            20,
+            20
+          ],
+          "radius_mm": 7,
+          "axial_interval_mm": [
+            -27,
+            -22
           ],
           "axial_centroid_tolerance_mm": 0.01
         }
@@ -452,7 +498,7 @@
             80,
             0
           ],
-          "volume_mm3": 60886.318947255895
+          "volume_mm3": 60116.62874712639
         }
       ],
       "cylindrical_walls": [
@@ -535,6 +581,20 @@
           "axial_interval_mm": [
             -2.5,
             0
+          ],
+          "axial_centroid_tolerance_mm": 0.01,
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            20,
+            20
+          ],
+          "radius_mm": 7,
+          "axial_interval_mm": [
+            -27,
+            -22
           ],
           "axial_centroid_tolerance_mm": 0.01
         }
@@ -572,7 +632,7 @@
             80,
             0
           ],
-          "volume_mm3": 60886.318947255895
+          "volume_mm3": 60116.62874712639
         }
       ],
       "cylindrical_walls": [
@@ -656,6 +716,20 @@
             -2.5,
             0
           ],
+          "axial_centroid_tolerance_mm": 0.01,
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            20,
+            20
+          ],
+          "radius_mm": 7,
+          "axial_interval_mm": [
+            -27,
+            -22
+          ],
           "axial_centroid_tolerance_mm": 0.01
         }
       ],
@@ -692,7 +766,7 @@
             80,
             0
           ],
-          "volume_mm3": 61787.060652813125
+          "volume_mm3": 61017.37045268362
         }
       ],
       "cylindrical_walls": [
@@ -776,6 +850,20 @@
             -3.5,
             0
           ],
+          "axial_centroid_tolerance_mm": 0.01,
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            20,
+            20
+          ],
+          "radius_mm": 7,
+          "axial_interval_mm": [
+            -27,
+            -22
+          ],
           "axial_centroid_tolerance_mm": 0.01
         }
       ],
@@ -795,13 +883,551 @@
           "area_mm2": 88.85765876316732
         }
       ]
+    },
+    {
+      "name": "screwdriver_clearance_diameter_mm",
+      "value": 15,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18,
+            -18,
+            -34
+          ],
+          "maximum": [
+            80,
+            80,
+            0
+          ],
+          "volume_mm3": 60903.487718991
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            12.5,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            65,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "y",
+          "center_mm": [
+            12.5,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "y",
+          "center_mm": [
+            65,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18,
+          "axial_interval_mm": [
+            -34,
+            -27
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            20,
+            20
+          ],
+          "radius_mm": 2.75,
+          "axial_interval_mm": [
+            -3.5,
+            0
+          ],
+          "axial_centroid_tolerance_mm": 0.01,
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            20,
+            20
+          ],
+          "radius_mm": 7.5,
+          "axial_interval_mm": [
+            -27,
+            -22
+          ],
+          "axial_centroid_tolerance_mm": 0.01
+        }
+      ],
+      "conical_faces": [
+        {
+          "apex_mm": [
+            20,
+            20,
+            -0.75
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "half_angle_deg": 45,
+          "area_mm2": 88.85765876316732
+        }
+      ]
+    },
+    {
+      "name": "mft_screw_x_mm",
+      "value": 19,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18,
+            -18,
+            -34
+          ],
+          "maximum": [
+            80,
+            80,
+            0
+          ],
+          "volume_mm3": 60903.487718991
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            12.5,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            65,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "y",
+          "center_mm": [
+            12.5,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "y",
+          "center_mm": [
+            65,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18,
+          "axial_interval_mm": [
+            -34,
+            -27
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            19,
+            20
+          ],
+          "radius_mm": 2.75,
+          "axial_interval_mm": [
+            -3.5,
+            0
+          ],
+          "axial_centroid_tolerance_mm": 0.01,
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            19,
+            20
+          ],
+          "radius_mm": 7.5,
+          "axial_interval_mm": [
+            -27,
+            -22
+          ],
+          "axial_centroid_tolerance_mm": 0.01
+        }
+      ],
+      "conical_faces": [
+        {
+          "apex_mm": [
+            19,
+            20,
+            -0.75
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "half_angle_deg": 45,
+          "area_mm2": 88.85765876316732
+        }
+      ]
+    },
+    {
+      "name": "mft_screw_y_mm",
+      "value": 19,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18,
+            -18,
+            -34
+          ],
+          "maximum": [
+            80,
+            80,
+            0
+          ],
+          "volume_mm3": 60903.487718991
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            12.5,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            65,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "y",
+          "center_mm": [
+            12.5,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "y",
+          "center_mm": [
+            65,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18,
+          "axial_interval_mm": [
+            -34,
+            -27
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            19,
+            19
+          ],
+          "radius_mm": 2.75,
+          "axial_interval_mm": [
+            -3.5,
+            0
+          ],
+          "axial_centroid_tolerance_mm": 0.01,
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            19,
+            19
+          ],
+          "radius_mm": 7.5,
+          "axial_interval_mm": [
+            -27,
+            -22
+          ],
+          "axial_centroid_tolerance_mm": 0.01
+        }
+      ],
+      "conical_faces": [
+        {
+          "apex_mm": [
+            19,
+            19,
+            -0.75
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "half_angle_deg": 45,
+          "area_mm2": 88.85765876316732
+        }
+      ]
+    },
+    {
+      "name": "bottom_gusset_thickness_mm",
+      "value": 6,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18,
+            -18,
+            -34
+          ],
+          "maximum": [
+            80,
+            80,
+            0
+          ],
+          "volume_mm3": 61651.27313222657
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            12.5,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            65,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "y",
+          "center_mm": [
+            12.5,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "y",
+          "center_mm": [
+            65,
+            -13.5
+          ],
+          "radius_mm": 4.5,
+          "axial_interval_mm": [
+            0,
+            6
+          ],
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18,
+          "axial_interval_mm": [
+            -34,
+            -27
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            19,
+            19
+          ],
+          "radius_mm": 2.75,
+          "axial_interval_mm": [
+            -3.5,
+            0
+          ],
+          "axial_centroid_tolerance_mm": 0.01,
+          "through": true
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            19,
+            19
+          ],
+          "radius_mm": 7.5,
+          "axial_interval_mm": [
+            -27,
+            -21
+          ],
+          "axial_centroid_tolerance_mm": 0.01
+        }
+      ],
+      "conical_faces": [
+        {
+          "apex_mm": [
+            19,
+            19,
+            -0.75
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "half_angle_deg": 45,
+          "area_mm2": 88.85765876316732
+        }
+      ]
     }
   ],
   "native_commands": {
     "solid.extrude": 4,
     "solid.fillet": 1,
-    "solid.hole": 3,
-    "solid.pattern.rectangular": 2
+    "solid.hole": 4,
+    "solid.pattern.rectangular": 2,
+    "material.create": 1,
+    "material.assign": 1
   },
   "cylindrical_walls": [
     {
@@ -884,6 +1510,20 @@
         -2.5,
         0
       ],
+      "axial_centroid_tolerance_mm": 0.01,
+      "through": true
+    },
+    {
+      "axis": "z",
+      "center_mm": [
+        20,
+        20
+      ],
+      "radius_mm": 7,
+      "axial_interval_mm": [
+        -27,
+        -22
+      ],
       "axial_centroid_tolerance_mm": 0.01
     }
   ],
@@ -903,11 +1543,9 @@
       "area_mm2": 88.85765876316732
     }
   ],
-  "reference_step": {
-    "file": "production-reference.step",
-    "git_blob": "00dd18caa0ea3618428e3ea01842f0663c6e9106",
-    "tolerance_mm": 0.05,
-    "volume_tolerance_mm3": 0.05,
-    "spacing_mm": 0.25
+  "presentation": {
+    "material": "PETG prototype",
+    "density_g_cm3": 1.27,
+    "color": "#30343B"
   }
 }

@@ -39,6 +39,8 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
                 backend, before, contract["planar_faces"], contract["tolerance_mm"])
         edits = contract.get("edits", [contract["edit"]] if "edit" in contract else [])
         expected = {name: dict(row) for name, row in contract["parameters"].items()}
+        if "presentation" in contract:
+            report["before_presentation"] = _verify_presentation(backend, before, contract["presentation"])
         report["edits"] = []
         for edit in edits:
             changed = _query(backend, "parameters.change",
@@ -64,8 +66,10 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
             if "planar_faces" in edit:
                 report["after_planar_faces"] = _verify_planar_faces(
                     backend, after, edit["planar_faces"], contract["tolerance_mm"])
+            if "presentation" in contract:
+                report["after_presentation"] = _verify_presentation(backend, after, contract["presentation"])
             report["edits"].append({key: report[key] for key in
-                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces") if key in report})
+                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces", "after_presentation") if key in report})
         report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
@@ -290,3 +294,34 @@ def verify_conical_faces(faces: list[dict], expected: list[dict],
             raise RuntimeError(f"Expected conical surface {wanted}, got area {area}")
         observed.append({**wanted, "area_mm2": area})
     return observed
+
+
+def _verify_presentation(backend, bodies: list[dict], expected: dict) -> dict:
+    """Inspect saved final-body material, appearance and physical mass."""
+    if len(bodies) != 1:
+        raise RuntimeError("Presentation verification requires one body")
+    body = bodies[0]
+    response = _query(backend, "assembly.mass_properties", {"every_placement": True})
+    observed = [item for occurrence in response["occurrences"]
+                for item in occurrence["bodies"]]
+    if len(observed) != 1 or observed[0]["name"] != body["name"]:
+        raise RuntimeError("Unexpected native material body identity")
+    definition = _query(backend, "material.inspect", {"material": expected["material"]})
+    appearance = _query(backend, "appearance.list", {"body": body["name"]})
+    look = appearance["body"]["appearance"]
+    verify_presentation(body, observed[0], definition, look, expected)
+    return {"body": observed[0], "definition": definition, "appearance": look}
+
+
+def verify_presentation(body: dict, measured: dict, definition: dict,
+                        appearance: dict, expected: dict) -> None:
+    """Check independent mass from geometric volume, definition and actual display."""
+    density = expected["density_g_cm3"]
+    if (measured.get("material") != expected["material"]
+            or definition.get("name") != expected["material"]
+            or not isclose(definition["density_g_cm3"], density, rel_tol=0, abs_tol=1e-9)
+            or not isclose(measured["volume_mm3"], body["volume_mm3"], rel_tol=0, abs_tol=0.01)
+            or not isclose(measured["mass_kg"], body["volume_mm3"] * density / 1e6,
+                           rel_tol=1e-7, abs_tol=1e-9)
+            or str(appearance.get("color")).upper() != expected["color"].upper()):
+        raise RuntimeError(f"Native material/mass/appearance mismatch: {measured}, {definition}, {appearance}")

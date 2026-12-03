@@ -100,3 +100,37 @@ and both views were generated. No geometry change in enabling this owner.
 Material and display color are intentionally deferred per maintainer;
 S69 #281 is now the next upstream step. Do not treat physical mass or
 presentation as qualified until that follow-up.
+
+## Intentional design revision — #356
+
+Maintainer requested driver access through the lower gusset and local
+machining on individual authored shape handles, directly after each
+extrusion. Proposed Ø14 mm access
+hole shares upper screw X/Y parameters; subtract pi*(14/2)^2*5 from the
+previous default volume, leaving 49683.07342572093 mm³.
+Keep upper countersink entry at Z=-top thickness (opens downward; drill
++Z). Drill top_gusset.bottom immediately after the upper extrusion and
+bottom_gusset.top immediately after the lower extrusion, with inferred
+inward direction; union the completed shapes afterward. Verify
+actual face-local orientation and saved history, not just emitted commands.
+The old STEP stays byte-pinned as the historical pre-access reference;
+identical STEP comparison is intentionally no longer applied to this
+modified design. All existing analytic checks stay, plus exact access
+cylinder and unobstructed axial ray through both holes. Ten sequential
+edits include clearance diameter, screw X/Y and lower thickness. The
+full access circle is inside the lower triangular gusset in every tested
+state; default minimum ligament toward diagonal is 15/sqrt(2)-7 mm.
+Initial native CI 47114504910 failed on S66: local face orientation is not
+qualified for this body history. The regrouping is a source-order change,
+not a fix for the backend face-selection limitation. Candidate not yet
+native-qualified. Material remains tracked in #355.
+
+## Step0070 integration candidate — #360
+
+Use S70 at 2fe9ed89f56c48c2efeeef854a9750df6a4a4465 and existing SolidCraft 0.54.1.
+Restore the original PETG prototype material on the final body (1.27 g/cm³,
+#30343B). Independently inspect native material definition, body assignment,
+appearance and mass (= measured volume × density / 1e6 kg) after reopening
+and after each saved parameter edit. Native material.create and material.assign
+must each occur once in the authoring trace. Preserve independent geometry
+contracts. Pending exact-head CI and upstream permanent S70 qualification.

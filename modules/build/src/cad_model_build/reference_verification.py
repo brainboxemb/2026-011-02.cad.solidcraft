@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from dataclasses import asdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -24,6 +25,16 @@ def reference_bytes(source: Path, contract: dict) -> bytes:
     return data
 
 
+def reference_translation(contract: dict) -> tuple[float, float, float]:
+    """Return an explicit, finite reference-only translation in millimetres."""
+    value = contract.get("translation_mm", [0, 0, 0])
+    if (not isinstance(value, list) or len(value) != 3
+            or any(type(axis) not in (int, float) or not math.isfinite(axis)
+                   for axis in value)):
+        raise RuntimeError("Reference STEP translation must be three finite numbers")
+    return tuple(value)
+
+
 def verify_comparison(comparison: dict, contract: dict) -> None:
     """Reject mismatched geometry, invalid comparison or excessive difference."""
     if (comparison.get("identical") is not True
@@ -37,9 +48,11 @@ def verify_saved_reference(*, saved: Path, source: Path, batch: SnapshotBatch,
                            contract: dict, evidence: Path) -> None:
     """Compare the default saved body in an isolated reopened native document."""
     data = reference_bytes(source, contract)
+    translation = reference_translation(contract)
     engine, backend = batch.session("verify")
     trace_start = len(backend.trace)
-    report = {"status": "failed", "reference_git_blob": contract["git_blob"]}
+    report = {"status": "failed", "reference_git_blob": contract["git_blob"],
+              "reference_translation_mm": translation}
     try:
         reset_document(engine, backend)
         query(backend, "doc.open", {"path": str(saved.resolve())})
@@ -62,6 +75,16 @@ def verify_saved_reference(*, saved: Path, source: Path, batch: SnapshotBatch,
                 raise RuntimeError("Expected a closed reference")
             if not abs(candidate.volume_mm3 - reference.volume_mm3) <= contract["volume_tolerance_mm3"]:
                 raise RuntimeError("Production STEP volume mismatch")
+            if any(translation):
+                query(backend, "solid.move", {
+                    "bodies": [reference.name], "translate": list(translation),
+                })
+                moved = engine.measure()
+                if len(moved) != 2 or candidate not in moved:
+                    raise RuntimeError("Reference translation changed the candidate")
+                (reference,) = [body for body in moved if body.name != candidate.name]
+                if not reference.closed or not abs(candidate.volume_mm3 - reference.volume_mm3) <= contract["volume_tolerance_mm3"]:
+                    raise RuntimeError("Translated reference volume mismatch")
             report.update(candidate=asdict(candidate), reference=asdict(reference))
             comparison = query(backend, "inspect.compare", {
                 "a": candidate.name, "b": reference.name,

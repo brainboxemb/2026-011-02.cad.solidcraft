@@ -69,6 +69,7 @@ class CornerBracketGeometry:
                 body = body.fillet(
                     self.inner_corner_size_mm,
                     edges=Edges.at_start("inner_horizontal"),
+                    name="inner_corner",
                 )
             case CornerType.CHAMFER:
                 body = body.chamfer(
@@ -111,16 +112,16 @@ class CornerBracketGeometry:
             Edges.from_profile("inner_horizontal", "inner_vertical")
             + Edges.at_start("horizontal_tip")
             + Edges.at_end("vertical_tip")
-            + Edges.from_operation("side_bevel", faces=(Faces.BOTTOM, Faces.RIGHT))
+            + Edges.between("side_bevel", "inner_horizontal")
+            + Edges.between("side_bevel", "inner_vertical")
         )
-        if self.inner_corner_type == CornerType.CHAMFER:
+        if self.inner_corner_type != CornerType.SHARP:
             print_edges = print_edges + Edges.from_operation(
                 "inner_corner", faces=(Faces.FRONT, Faces.BACK)
             )
         body = body.chamfer(
             relief,
             edges=print_edges,
-            tangent_chain=self.inner_corner_type == CornerType.FILLET,
             name="print_relief",
         )
 

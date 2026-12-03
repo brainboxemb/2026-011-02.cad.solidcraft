@@ -71,14 +71,16 @@ fillet; add remaining two parameter edits to the final readiness gate. Material/
 tracked in Forge DEV #281 (S69). S68 accepted upstream and permanent CI
 47109618903 green; CornerBracket can resume on a qualified newer pin after
 this isolated MFT work, no forced geometry approximation. Keep main/dev unchanged.
-#360 — candidate Step0070 2fe9ed89f56c48c2efeeef854a9750df6a4a4465.
+#360 — accepted Step0070 2fe9ed89f56c48c2efeeef854a9750df6a4a4465.
 S69 permanent CI 47121017947 passed; S70 upstream permanent qualification
-47122340318 pending when integration began. Combine #357 local face-relative
+47122340318 passed; consumer CI 47123180200 passed and #361 merged to exp. Combine #357 local face-relative
 screw and access holes with #359 centered insert and translated reference
 comparison, restore both native PETG assignments, requalify all eight active
 owners. Native mass/material/appearance checks on every saved edit. Keep
 both existing PRs intact until exact-head and upstream qualification pass;
 no main/dev changes. #291 and #294 remain non-blocking improvements.
+#362 — remove unnecessary diagonal-point and mirror helper functions in
+Corner Insert. Retain all existing native checks and exact reference.
 Open upstream API gaps rather than locally approximating geometry.
 
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline

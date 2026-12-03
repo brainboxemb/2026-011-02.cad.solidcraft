@@ -73,9 +73,13 @@ tracked in Forge DEV #281 (S69). S68 accepted upstream and permanent CI
 this isolated MFT work, no forced geometry approximation. Keep main/dev unchanged.
 #356 — intentional MFT bracket design correction: add concentric Ø14
 lower gusset screwdriver access and retain the upward screw orientation.
-Test delayed face-relative machining of separate shapes before union;
+Apply each face-relative hole immediately after its own gusset extrusion,
+then union the finished shapes;
 retain historical STEP, use new independent analytic volume/surface/ray
-contract for changed geometry. No Forge pin change. Material #355 pending.
+contract for changed geometry. Initial S66 run 47114504910 failed on local
+face orientation for the extruded body; regrouping the code does not by
+itself establish support for this selector. No Forge pin change.
+Material #355 pending.
 Open upstream API gaps rather than locally approximating geometry.
 
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline

@@ -3,7 +3,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from cad_model_build.reference_verification import reference_bytes, verify_comparison
+from cad_model_build.reference_verification import (
+    reference_bytes, reference_translation, verify_comparison,
+)
 
 
 class ReferenceVerificationTests(unittest.TestCase):
@@ -18,6 +20,15 @@ class ReferenceVerificationTests(unittest.TestCase):
             for override in ({"file": "../reference.step"}, {"git_blob": "bad"}):
                 with self.assertRaises(RuntimeError):
                     reference_bytes(source, {**contract, **override})
+
+    def test_reference_translation_is_explicit_and_finite(self):
+        self.assertEqual(reference_translation({}), (0, 0, 0))
+        self.assertEqual(reference_translation({"translation_mm": [0, 0, 26.8]}),
+                         (0, 0, 26.8))
+        for value in (None, [1, 2], [0, 0, True], [0, 0, "1"],
+                      [0, 0, float("nan")], [0, 0, float("inf")]):
+            with self.assertRaises(RuntimeError):
+                reference_translation({"translation_mm": value})
 
     def test_comparison_fails_closed(self):
         contract = {"tolerance_mm": 0.05, "volume_tolerance_mm3": 0.05}

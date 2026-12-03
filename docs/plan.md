@@ -71,6 +71,11 @@ fillet; add remaining two parameter edits to the final readiness gate. Material/
 tracked in Forge DEV #281 (S69). S68 accepted upstream and permanent CI
 47109618903 green; CornerBracket can resume on a qualified newer pin after
 this isolated MFT work, no forced geometry approximation. Keep main/dev unchanged.
+#358 — normalize Forge DEV Corner Insert to its own bottom-origin frame.
+Preserve all physical geometry, eight parameter edits and byte-pinned native
+reference comparison via explicit reference-only +26.8 mm translation.
+Legacy scpf and assembly stay unchanged; future Forge assembly supplies
+placement. Forge DEV #291 remains for positioned local lip/lug sketches.
 Open upstream API gaps rather than locally approximating geometry.
 
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline

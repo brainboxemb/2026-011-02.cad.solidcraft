@@ -13,9 +13,14 @@ The base body is taken directly from the source:
 
 - exact R18 outer quarter arc;
 - inner diagonal relief with the source rounded notch;
-- Z range: -26.8 mm to -0.2 mm;
-- two clip-lip profiles start at Z=-21.35 mm and extrude 15.7 mm upward;
-- each clip lip has a short 0.8 mm diagonal lead-in.
+- Forge DEV component-local Z range: 0 to 26.6 mm;
+- two clip lips start 4.55 mm above the base and extrude 17.5 mm upward;
+- each clip lip has a 1 mm diagonal lead-in;
+- the two C-profile lugs start 7.3 mm above the base and extrude 12 mm.
+
+The legacy scpf model remains in the historical assembly frame. A future
+Forge DEV assembly must place the local-origin insert at Z=-26.8 mm in that
+frame; do not apply this placement to the independently authored component.
 
 The complete `hoek_assembly.sc` and `hoek_assembly.json` are retained by
 the owning subassembly under

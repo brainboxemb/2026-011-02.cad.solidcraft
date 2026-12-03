@@ -52,3 +52,19 @@ copies/rotations), 4 joins, 1 fillet. Add explicit command count contracts
 and outer-radius/notch-entry edits; final readiness CI must qualify all
 8 parameter edits. Geometry only; physical material/presentation pending
 S69. No other owner is changed.
+
+## Local origin revision — #358
+
+Author the component base sketch at XY/Z=0 and extrude directly to 26.6 mm.
+Retaining lips and click lugs use fixed local offsets 4.55 and 7.3 mm;
+the root edge picks shift to Z=13.3. All eight editable dimensions and
+volumes remain unchanged; all axial bounds shift by +26.8 mm, including
+saved edits. Expect six rather than seven native solid.move operations.
+The two local feature moves are still needed until Forge DEV #291 provides
+positioned sketch planes. Camera targets shift by the same amount.
+The byte-pinned historical STEP is untouched: explicitly translate only the
+imported reference by +26.8 mm in the isolated verification document and
+require the existing native comparison tolerance. The candidate artifact
+is never moved in verification. Legacy scpf source and assembly stay in
+the old frame; future Forge assembly must supply Z=-26.8 placement.
+Native qualification of this revision is pending.

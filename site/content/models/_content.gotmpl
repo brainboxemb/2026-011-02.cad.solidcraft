@@ -2,7 +2,7 @@
 Generic model page adapter.
 
 - model.yml owns presentation metadata, including section/group taxonomy and
-  optional physical-owner variant grouping;
+  optional physical-owner variant grouping and supplementary source files;
 - site/data/cad/catalog.yml owns taxonomy labels/order;
 - ci.yml owns build/source identity;
 - prepared-build/main is mounted read-only so Pages can inspect the accepted
@@ -200,6 +200,31 @@ Generic model page adapter.
     {{ $slug := index $entry "slug" }}
     {{ $sourcePath := index $entry "source" }}
     {{ $model := index $entry "model" }}
+    {{/* Presentation-only files: shared owner list, then variant additions. */}}
+    {{ $sourceFiles := slice }}
+    {{ $sourceMetadata := slice $rootMeta }}
+    {{ if isset $rootMeta "variants" }}
+      {{ $sourceMetadata = $sourceMetadata | append $model }}
+    {{ end }}
+    {{ range $meta := $sourceMetadata }}
+      {{ if isset $meta "source_files" }}
+        {{ $files := index $meta "source_files" }}
+        {{ if not (reflect.IsSlice $files) }}
+          {{ errorf "%s: source_files must be a list of model-relative Python paths" $modelRoot }}
+        {{ end }}
+        {{ range $file := $files }}
+          {{ if or (ne (printf "%T" $file) "string") (not (findRE `^([A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.py$` (printf "%v" $file))) }}
+            {{ errorf "%s: invalid source_files path %v" $modelRoot $file }}
+          {{ end }}
+          {{ if and (ne $file $sourcePath) (not (in $sourceFiles $file)) }}
+            {{ if not (resources.Get (printf "cad-source/%s/%s" $modelRoot $file)) }}
+              {{ errorf "%s: missing supplementary source file %s" $modelRoot $file }}
+            {{ end }}
+            {{ $sourceFiles = $sourceFiles | append $file }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
     {{ $matches := where $rows "id" $slug }}
     {{ if ne (len $matches) 1 }}
       {{ errorf "%s: expected exactly one durable build row, found %d" $slug (len $matches) }}
@@ -227,6 +252,7 @@ Generic model page adapter.
         "cadOwnerPath" $ownerPath
         "cadOwnerTitle" $ownerTitle
         "sourcePath" $sourcePath
+        "sourceFiles" $sourceFiles
         "build" $build
         "toolchain" (dict
           "source" (dict

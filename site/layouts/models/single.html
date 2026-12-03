@@ -261,9 +261,19 @@
   <section class="cad-code-section cad-source-section">
     <p class="cad-section-label">Source</p>
     <h2 class="cad-section-title">SCPF source</h2>
-    <p class="cad-section-help">The exact SCPF Python source declared by this build variant.</p>
+    <p class="cad-section-help">The exact SCPF Python entry point declared by this build variant.{{ with .Params.sourceFiles }} Additional model-owned source files are shown below.{{ end }}</p>
     {{ with .Resources.Get "scpf-source.py" }}
       {{ partial "cad/codeblock.html" (dict "lang" "python" "content" .Content "label" $.Params.sourcePath) }}
+    {{ end }}
+    {{ range $file := .Params.sourceFiles }}
+      {{ with resources.Get (printf "cad-source/%s/%s" $.Params.cadRoot $file) }}
+        <div class="cad-source-file" data-cad-source-file="{{ $file }}">
+          <p class="cad-section-help"><a href="https://github.com/{{ $repo }}/blob/{{ $ref }}/{{ $root }}/{{ $file }}">View {{ $file }} on GitHub ↗</a></p>
+          {{ partial "cad/codeblock.html" (dict "lang" "python" "content" .Content "label" $file) }}
+        </div>
+      {{ else }}
+        {{ errorf "%s: missing supplementary source file %s" $.Params.cadRoot $file }}
+      {{ end }}
     {{ end }}
   </section>
 

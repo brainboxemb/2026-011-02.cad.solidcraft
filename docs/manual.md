@@ -480,7 +480,23 @@ reference assets are copied into the generated site.
 
 The primary model layout is shared. Model-specific additions use optional
 `page.md` for background prose and declarative `extra_views` in metadata for
-reference/build images. Extra-view kinds distinguish ownership explicitly:
+reference/build images. An optional `source_files` list displays supplementary
+model-local Python files after the selected entry point from `ci.yml`:
+
+```yaml
+source_files:
+  - forge/geometry.py
+  - forge/helpers.py
+```
+
+Owner-level files apply to every variant; a variant's presentation metadata can
+append its own list. The order is preserved and repeated paths (including the
+entry point) are displayed only once. Paths are relative to the physical model
+directory and must refer to existing Python files within it. Each file is shown
+with its original path, syntax highlighting, copy button and GitHub link.
+This is presentation-only; it does not change Forge execution or build identity.
+
+Extra-view kinds distinguish ownership explicitly:
 `url` renders a normal external provenance/reference link, `asset` renders a
 source-owned local presentation asset, and `build` renders a durable generated
 snapshot. Remote images used visually on a model page must be acquired once,

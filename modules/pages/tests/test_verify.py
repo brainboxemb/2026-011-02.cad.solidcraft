@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 
-from cad_model_pages.verify import PagesVerificationError, verify
+from cad_model_pages.verify import PagesVerificationError, _extra_source_files, verify
 
 
 class PagesVerifyTests(unittest.TestCase):
@@ -70,13 +70,18 @@ groups:
                 )
 
             (model / "model.yml").write_text(
-                "section: components\ngroup: mft\ntitle: Variant A\nparameters: 10 × 20 mm\n",
+                "section: components\ngroup: mft\ntitle: Variant A\n"
+                "parameters: 10 × 20 mm\nsource_files: [scpf/geometry.py]\n",
                 encoding="utf-8",
             )
             (model / "ci.yml").write_text(
                 "schema: 1\nid: variant-a\nbuilder: forge\nsource: scpf/model.py\n",
                 encoding="utf-8",
             )
+
+            geometry = model / "scpf/geometry.py"
+            geometry.parent.mkdir()
+            geometry.write_text("class Geometry: pass\n", encoding="utf-8")
 
             native = {
                 "png": "models/variant-a/model.png",
@@ -161,7 +166,7 @@ groups:
             raw = "https://raw.githubusercontent.com/example/cad/build/dev/"
             (page / "index.html").write_text(
                 "Variant A · 10 × 20 mm · Built in SolidCraft 0.48.1 · "
-                "<code>dev</code> · "
+                '<code>dev</code> · <div data-cad-source-file="scpf/geometry.py"></div> · '
                 f"{blob}{commands} · "
                 f"{raw}{native['png']} · "
                 f"{blob}{native['sc']} · "
@@ -174,6 +179,18 @@ groups:
             )
 
             verify(repo=repo, site=site, build_scope=build)
+
+            detail = page / "index.html"
+            full_html = detail.read_text(encoding="utf-8")
+            detail.write_text(
+                full_html.replace('data-cad-source-file="scpf/geometry.py"', ""),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(
+                PagesVerificationError, "missing rendered supplementary source file"
+            ):
+                verify(repo=repo, site=site, build_scope=build)
+            detail.write_text(full_html, encoding="utf-8")
 
             component_index = site / "models" / "components" / "index.html"
             grouped_html = component_index.read_text(encoding="utf-8")
@@ -195,6 +212,31 @@ groups:
             ):
                 verify(repo=repo, site=site, build_scope=build)
 
+
+    def test_extra_sources_combine_shared_and_variant_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            model = root / "model.yml"
+            (root / "ci.yml").write_text(
+                "variants:\n  - id: sharp\n    source: forge/sharp.py\n",
+                encoding="utf-8",
+            )
+            (root / "forge").mkdir()
+            for name in ("geometry.py", "helpers.py"):
+                (root / "forge" / name).write_text("# source\n", encoding="utf-8")
+            shared = {"source_files": ["forge/geometry.py", "forge/sharp.py"]}
+            variant = {"source_files": ["forge/geometry.py", "forge/helpers.py"]}
+            self.assertEqual(
+                _extra_source_files(model, shared, variant, "sharp"),
+                ("forge/geometry.py", "forge/helpers.py"),
+            )
+            for invalid in ("../outside.py", "/absolute.py", "missing.py", 42):
+                with self.subTest(invalid=invalid), self.assertRaises(
+                    PagesVerificationError
+                ):
+                    _extra_source_files(model, {"source_files": [invalid]}, {}, "sharp")
+            with self.assertRaisesRegex(PagesVerificationError, "must be a list"):
+                _extra_source_files(model, {"source_files": "forge/geometry.py"}, {}, "sharp")
 
     def test_accepts_exp_and_test_build_namespaces(self):
         for namespace in ("exp", "test"):

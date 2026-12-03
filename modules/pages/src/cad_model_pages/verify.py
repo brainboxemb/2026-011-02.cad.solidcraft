@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import json
+import re
 import tomllib
 
 import yaml
@@ -50,6 +51,43 @@ def _metadata_for_variant(model: dict, variant_id: str, path: Path) -> dict:
             f"{path}: no presentation metadata for build variant {variant_id!r}"
         )
     return value
+
+
+def _extra_source_files(
+    model_path: Path, root: dict, variant: dict, variant_id: str
+) -> tuple[str, ...]:
+    """Resolve explicit presentation sources, with the entry point excluded."""
+    ci = _load_yaml(model_path.with_name("ci.yml"))
+    primary = ci.get("source")
+    if "variants" in ci:
+        primary = next(
+            (row.get("source") for row in ci["variants"] if row.get("id") == variant_id),
+            None,
+        )
+    result: list[str] = []
+    for metadata in (root, variant) if root is not variant else (root,):
+        files = metadata.get("source_files", [])
+        if not isinstance(files, list):
+            raise PagesVerificationError(f"{model_path}: source_files must be a list")
+        for name in files:
+            if not isinstance(name, str) or not re.fullmatch(
+                r"([A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.py",
+                name,
+            ):
+                raise PagesVerificationError(
+                    f"{model_path}: invalid source_files path {name!r}"
+                )
+            if name == primary or name in result:
+                continue
+            path = model_path.parent / name
+            if not path.is_file() or not path.resolve().is_relative_to(
+                model_path.parent.resolve()
+            ):
+                raise PagesVerificationError(
+                    f"{model_path}: missing or external supplementary source file {name}"
+                )
+            result.append(name)
+    return tuple(result)
 
 
 def _repository_name(repo: Path) -> str:
@@ -296,6 +334,18 @@ def verify(
 
         for source_name in ("scpf-source.py", "model.yml", "ci.yml"):
             _require_file(page_root / source_name)
+
+        for name in _extra_source_files(
+            model_path, root_metadata, metadata, variant_id
+        ):
+            markers = (
+                f'data-cad-source-file="{name}"',
+                f"data-cad-source-file={name}",
+            )
+            if not any(marker in html for marker in markers):
+                raise PagesVerificationError(
+                    f"{page_path}: missing rendered supplementary source file {name}"
+                )
 
         commands = row.get("commands")
         if not isinstance(commands, str) or not commands:

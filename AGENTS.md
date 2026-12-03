@@ -170,7 +170,8 @@ The page data boundary is explicit:
 - `ci.yml`: build/source identity and variants;
 - generated `build/main`: accepted model artifacts;
 - optional model-local `page.md`: additional background prose;
-- optional model metadata `extra_views`: additional reference/build views.
+- optional model metadata `extra_views`: additional reference/build views;
+- optional model metadata `source_files`: model-relative Python sources displayed after the selected entry point.
 
 Shared layouts must not branch on model names. Model-specific content belongs in
 model-owned metadata/resources. Pages never runs Forge or SolidCraft.

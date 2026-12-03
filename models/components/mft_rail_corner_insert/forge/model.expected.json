@@ -1,0 +1,180 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.01,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        -18.25,
+        -18.25,
+        -26.8
+      ],
+      "maximum": [
+        5.5,
+        5.5,
+        -0.1999999999999993
+      ],
+      "volume_mm3": 6544.030830062914
+    }
+  ],
+  "parameters": {
+    "outer_radius_mm": {
+      "unit": "mm",
+      "value": 18
+    },
+    "body_height_mm": {
+      "unit": "mm",
+      "value": 26.6
+    },
+    "notch_entry_mm": {
+      "unit": "mm",
+      "value": 3.2
+    },
+    "notch_length_mm": {
+      "unit": "mm",
+      "value": 10
+    },
+    "notch_radius_mm": {
+      "unit": "mm",
+      "value": 1.2
+    },
+    "lip_height_mm": {
+      "unit": "mm",
+      "value": 17.5
+    },
+    "lug_height_mm": {
+      "unit": "mm",
+      "value": 12
+    },
+    "lip_root_fillet_mm": {
+      "unit": "mm",
+      "value": 0.8
+    }
+  },
+  "edits": [
+    {
+      "name": "notch_length_mm",
+      "value": 9.5,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.1999999999999993
+          ],
+          "volume_mm3": 6575.950830062914
+        }
+      ]
+    },
+    {
+      "name": "notch_radius_mm",
+      "value": 1.1,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.1999999999999993
+          ],
+          "volume_mm3": 6636.100961990245
+        }
+      ]
+    },
+    {
+      "name": "body_height_mm",
+      "value": 26.4,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6591.815293713174
+        }
+      ]
+    },
+    {
+      "name": "lip_height_mm",
+      "value": 18,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6609.052638888599
+        }
+      ]
+    },
+    {
+      "name": "lug_height_mm",
+      "value": 12.5,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6615.002638888599
+        }
+      ]
+    },
+    {
+      "name": "lip_root_fillet_mm",
+      "value": 0.7,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6613.843788970945
+        }
+      ]
+    }
+  ],
+  "native_commands": {
+    "solid.extrude": 3,
+    "solid.fillet": 1
+  }
+}

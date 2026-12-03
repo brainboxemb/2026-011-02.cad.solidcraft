@@ -8,7 +8,8 @@ subtract half the plate dimensions to get the centered seed (-39,-21).
 Pitch remains 16 × 22 mm. Geometry is unchanged apart from the deliberate
 XY origin translation. The independent wall-coordinate expectations are
 translated by (-60,-40) for the default and all nine existing edit states.
-Centered-frame native requalification is required before integration.
+Centered-frame native qualification passed in S62 run 47092295904
+and again in 47092775938.
 
 One rectangle, one through-all cut, and one native solid feature pattern
 referencing the applied cut. No feature context and no sketch pattern.

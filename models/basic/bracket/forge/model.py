@@ -14,21 +14,20 @@ hole_x_mm = 25
 hole_offset_mm = 15
 hole_y_mm = half(width_mm) - hole_offset_mm
 
-# Profile in world XZ, viewed with +Z up (same geometry as the sketch).
-# Local Up goes toward world -Z; extrusion is along world +/-Y.
+# Profile in sketch-local coordinates (Plane.XZ: Up = world -Z).
 #
-# (0, 0)       (1) Right / +X
-#    A ----------------------------> B
-#    ^                               | (2) Up
-#    | (6) Close / local Down        v
-#    |           D <---------------- C
-#    |           |     (3) Left
-#    |           | (4) Up
-#    |           v
-#    F <-------- E
 #       (5) Left
+#    F <-------- E
+#    |           ^
+#    |           | (4) Up
+#    |           |
+#    |           D <---------------- C
+#    |                (3) Left       ^
+#    v (6) Close / Down              | (2) Up
+#    A ----------------------------> B
+# (0, 0)          (1) Right
 #
-# +Z is upward on this drawing; the profile extends toward -Z.
+# Close draws the final line back to Start.
 with Sketch("Profile", plane=Plane.XZ) as sketch:
     Path2D([
         Start(0, 0),

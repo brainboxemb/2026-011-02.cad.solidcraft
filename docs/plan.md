@@ -46,8 +46,9 @@ Bolted Flange (#343 / PR #344) independently qualified on Step0062 in
 47090727571: one closed body, 87289.15187999237 mm³, six bolts and central
 through bore, eight native parameters and eight save/reopen edits. Enable
 owner. Maintainer requested centered Vent Plate with edge-relative offsets
-and Bracket symmetric Y extrusion, symmetric holes and world-XZ ASCII;
-requalify with all six active owners.
+and Bracket symmetric Y extrusion, symmetric holes and sketch-local ASCII.
+Centered versions passed all six owners in S62 run 47092775938;
+final comment-only clarification must pass before integration.
 Pause Wall Hook, CornerBracket and remaining migration work at maintainer
 request; do not activate parked owners. Keep main/dev unchanged.
 Open upstream API gaps rather than locally approximating geometry.

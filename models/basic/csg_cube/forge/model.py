@@ -13,4 +13,4 @@ hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X)
 hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y)
 hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z)
 
-model = body - (hole_x + hole_y + hole_z)
+body = body - (hole_x + hole_y + hole_z)

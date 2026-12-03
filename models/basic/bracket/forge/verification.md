@@ -19,4 +19,4 @@ bore positions. Save/reopen edits exercise length, width, thickness, hole
 diameter, symmetric offset, x location and fillet radius. The default saved
 artifact must remain unchanged.
 
-Upstream S56 run 47054287284 was green; catalog qualification is pending.
+Upstream S56 run 47054287284 was green; catalog qualification passed in S58 run 47068561456 (seven reopen edits).

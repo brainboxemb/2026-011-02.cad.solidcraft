@@ -160,3 +160,15 @@ expectations remain intact. Historical mirrored-wedge experiments above
 are superseded by this native construction and not used by the source.
 Pin the accepted S75 merge c7ceb2d441d209a06920b261684da44b1fa1b10b and requalify all
 12 active variants on the actual integration candidate before merge.
+
+## Reusable hole composition candidate (#333)
+
+Forge DEV PR brainboxemb/lib.py.cad.forge.DEV#341 provides the approved
+composition-first public API. Candidate pin d6a44bfe18d5f578b00c88d831ee8019d963b957 / step0078 is a review
+pin only, not a released upstream version. The four local ordered drilling
+operations are authored once, copied, rotated and positioned on both arms.
+All three variants use the same source. Keep every accepted expected geometry,
+parameter, edit (12 + 11 + 12), command count and STEP tolerance unchanged.
+Do not merge until the upstream step is accepted and this branch has been
+repinned to the accepted revision and requalified against the active catalog.
+No new geometry results claimed at creation.

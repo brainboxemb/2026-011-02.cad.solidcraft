@@ -174,8 +174,8 @@ mount = (
     + Hole(d=screw_d_mm, depth=base_depth_mm - TUBE_DEPTH_MM,
            direction=Vector(0, -1, 0)).at(0, -TUBE_DEPTH_MM, 0)
 )
-body = body + mount.copy().at(x=-screw_x_mm)
-body = body + mount.copy().at(x=screw_x_mm)
+body = body + mount.copy().at(-screw_x_mm, 0, 0)
+body = body + mount.copy().at(screw_x_mm, 0, 0)
 
 # One stepped locator made from two cylinders, reused at the diagonal pair.
 pad = Cylinder(r=PAD_RADIUS_MM, h=PAD_HEIGHT_MM, axis=Axis.Y).at(

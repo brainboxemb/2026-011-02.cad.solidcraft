@@ -36,12 +36,24 @@ until independent catalog CI passes. S56 catalog CI 47055814823 was green.
 S58 upstream dev CI 47066036902 passed; use the direct applied Hole and
 cut-tool pattern API (#242). Requalify Plate and Bracket and qualify Vent
 Plate with one sketch rectangle, through-all cut, and native solid feature
-pattern. Keep Vent Plate parked pending independent consumer evidence.
+pattern. S58 catalog CI 47067665303 passed all five models, including Vent Plate's
+12 user parameters, nine reopen edits and native command counts. Keep
+Bracket and Vent Plate parked until the expanded native wall-position gate
+passes. Then enable both and integrate into exp via /merge.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,
 components, subassemblies and assemblies. Keep main/dev unchanged.
 Open upstream API gaps rather than locally approximating geometry.
+
+### #337 — reuse SolidCraft process in Forge DEV model batch
+
+One Docker container and one Forge wheel per batch are already implemented.
+The snapshot adapter still opens one native process per model, another for
+parameter verification, and separate CLI exports. Reuse an existing native
+session with explicit document isolation and native exports where possible;
+inspect the production Forge builder and coordinate with upstream DEV first.
+Measure process starts and phase durations, retain all qualification gates.
 
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline
 

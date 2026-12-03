@@ -46,8 +46,7 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
             request, values = _edit_request(edit, expected)
             changed = _query(backend, "parameters.change", request)
             report["change"] = changed
-            if changed["errors"] or changed["recomputed"] < 1:
-                raise RuntimeError(f"Native parameter edit failed: {changed}")
+            _verify_edit_result(changed, values, expected)
             report["after"] = _parameter_table(backend)
             for name, value in values.items():
                 expected[name]["value"] = value
@@ -111,6 +110,14 @@ def _edit_request(edit: dict, expected: dict) -> tuple[dict, dict]:
     if not set(values) <= set(expected):
         raise RuntimeError("Parameter edit names must be declared user parameters")
     return request, dict(values)
+
+
+def _verify_edit_result(changed: dict, values: dict, expected: dict) -> None:
+    """Require a real native edit; a cached feature restore is also valid."""
+    if (changed["errors"]
+            or not any(values[name] != expected[name]["value"] for name in values)
+            or (changed["recomputed"] < 1 and changed.get("restored", 0) < 1)):
+        raise RuntimeError(f"Native parameter edit failed: {changed}")
 
 
 def _parameter_table(backend) -> dict:

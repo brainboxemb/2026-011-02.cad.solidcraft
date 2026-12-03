@@ -1,25 +1,25 @@
-"""HUB75 Center Coupler — retained source features 65–81.
+"""HUB75 Center Coupler — locally centered, directly authored native features.
 
-The optional reference ticks and tapered holes are not part of this baseline.
-Dimensions are in mm. The three size rows share the same associative model.
+Small/Medium/Large share one symbolic geometry. Native configuration tables
+and the optional rear reference pattern are separate qualification work.
 """
 
 from forge import (
     ArcBy,
     ArcTo,
     Axis,
-    AxisLine,
-    Circle2D,
+    Cylinder,
     Close,
-    Direction,
+    Faces,
+    Hole,
     LineTo,
     Loft,
     Path2D,
     Plane,
-    Polygon2D,
     RoundedRectangle2D,
     Sketch,
     Start,
+    Vector,
     cadmath,
 )
 
@@ -54,7 +54,8 @@ SEAM_WIDTH_MM = 2.8
 TAPER_LENGTH_MM = 12.5
 TAPER_INSET_MM = 1.25
 KEY_END_RADIUS_MM = 1
-OVERLAP_MM = 0.05
+GUIDE_MARGIN_MM = 0.05
+SEAM_OVERLAP_MM = 0.05
 
 _half_mm = size_mm / 2
 _cross_x_mm = RIB_X_MM + fit_mm + wall_mm
@@ -66,171 +67,137 @@ _inner_r_mm = cadmath.min(
 )
 
 
-def rounded_cross(half_mm, x_mm, z_mm, outer_mm, inner_mm):
-    """Trace the twelve retained tangent corners in local XZ.
-
-    Use exact quarter arcs, not a sampled polygon. On the 60 mm source
-    row adjacent theoretical fillet setbacks overlap by 0.8765625 mm;
-    ordinary polygon corner fillets would change that retained contour.
-    """
-    s = 0.7071067811865476
-    q = 1 - s
-    r = outer_mm
-    t = inner_mm
-    return Path2D(
-        [
-            Start(-x_mm, half_mm - r),
-            ArcBy(through=(q * r, s * r), end=(r, r)),
-            LineTo(x_mm - r, half_mm),
-            ArcBy(through=(s * r, -q * r), end=(r, -r)),
-            LineTo(x_mm, z_mm + t),
-            ArcBy(through=(q * t, -s * t), end=(t, -t)),
-            LineTo(half_mm - r, z_mm),
-            ArcBy(through=(s * r, -q * r), end=(r, -r)),
-            LineTo(half_mm, -z_mm + r),
-            ArcBy(through=(-q * r, -s * r), end=(-r, -r)),
-            LineTo(x_mm + t, -z_mm),
-            ArcBy(through=(-s * t, -q * t), end=(-t, -t)),
-            LineTo(x_mm, -half_mm + r),
-            ArcBy(through=(-q * r, -s * r), end=(-r, -r)),
-            LineTo(-x_mm + r, -half_mm),
-            ArcBy(through=(-s * r, q * r), end=(-r, r)),
-            LineTo(-x_mm, -z_mm - t),
-            ArcBy(through=(-q * t, s * t), end=(-t, t)),
-            LineTo(-half_mm + r, -z_mm),
-            ArcBy(through=(-s * r, q * r), end=(-r, r)),
-            LineTo(-half_mm, z_mm - r),
-            ArcBy(through=(q * r, s * r), end=(r, r)),
-            LineTo(-x_mm - t, z_mm),
-            ArcBy(through=(s * t, q * t), end=(t, t)),
-            Close(),
-        ]
-    )
-
-
-def guide_profile(half_mm, x_mm, z_mm, outer_mm, inner_mm):
-    """One curved guide quadrant; the sketch mirrors the other three."""
-    ix_mm = RIB_X_MM + fit_mm
-    iz_mm = RIB_Z_MM + fit_mm
-    jx_mm = RIB_X_MM + BAY_RADIUS_MM
-    jz_mm = RIB_Z_MM + BAY_RADIUS_MM
-    bay_mm = BAY_RADIUS_MM - fit_mm
-    g_mm = cadmath.min(GUIDE_RADIUS_MM, wall_mm / 2 - OVERLAP_MM)
-    edge_mm = half_mm - outer_mm
-    ox_mm = x_mm - outer_mm
-    oz_mm = z_mm - outer_mm
-    gx_mm = ix_mm + g_mm
-    gz_mm = iz_mm + g_mm
-    # Tangent direction of the end rounding, and its half-angle bisectors.
-    cos_ratio = (outer_mm - wall_mm + g_mm) / (outer_mm - g_mm)
-    sin_ratio = cadmath.sqrt(1 - cos_ratio * cos_ratio)
-    half_sin = cadmath.sqrt((1 - cos_ratio) / 2)
-    half_cos = cadmath.sqrt((1 + cos_ratio) / 2)
-    end_mm = edge_mm + (outer_mm - g_mm) * sin_ratio
-    tx_mm = edge_mm + outer_mm * sin_ratio
-    tz_mm = oz_mm + outer_mm * cos_ratio
-    ux_mm = ox_mm + outer_mm * cos_ratio
-
-    s = 0.7071067811865476
-    return Path2D(
-        [
-            Start(-end_mm, -iz_mm),
-            ArcTo(
-                through=(-end_mm - g_mm * half_cos, -gz_mm + g_mm * half_sin),
-                end=(-tx_mm, -tz_mm),
-            ),
-            ArcTo(
-                through=(-edge_mm - outer_mm * half_sin, -oz_mm - outer_mm * half_cos),
-                end=(-edge_mm, -z_mm),
-            ),
-            LineTo(-x_mm - inner_mm, -z_mm),
-            ArcTo(
-                through=(-x_mm - inner_mm * (1 - s), -z_mm - inner_mm * (1 - s)),
-                end=(-x_mm, -z_mm - inner_mm),
-            ),
-            LineTo(-x_mm, -edge_mm),
-            ArcTo(
-                through=(-ox_mm - outer_mm * half_cos, -edge_mm - outer_mm * half_sin),
-                end=(-ux_mm, -tx_mm),
-            ),
-            ArcTo(
-                through=(-gx_mm + g_mm * half_sin, -end_mm - g_mm * half_cos),
-                end=(-ix_mm, -end_mm),
-            ),
-            LineTo(-ix_mm, -jz_mm),
-            ArcTo(
-                through=(-jx_mm + bay_mm * s, -jz_mm + bay_mm * s),
-                end=(-jx_mm, -iz_mm),
-            ),
-            Close(),
-        ]
-    )
-
+S = 0.7071067811865476
+Q = 1 - S
 
 with Sketch("Rounded cross base", plane=Plane.XZ) as sketch:
-    rounded_cross(_half_mm, _cross_x_mm, _cross_z_mm, _outer_r_mm, _inner_r_mm)
+    quadrant = Path2D([
+        Start(0, 0),
+        LineTo(0, _half_mm),
+        LineTo(_cross_x_mm - _outer_r_mm, _half_mm),
+        ArcBy(through=(S * _outer_r_mm, -Q * _outer_r_mm), end=(_outer_r_mm, -_outer_r_mm)),
+        LineTo(_cross_x_mm, _cross_z_mm + _inner_r_mm),
+        ArcBy(through=(Q * _inner_r_mm, -S * _inner_r_mm), end=(_inner_r_mm, -_inner_r_mm)),
+        LineTo(_half_mm - _outer_r_mm, _cross_z_mm),
+        ArcBy(through=(S * _outer_r_mm, -Q * _outer_r_mm), end=(_outer_r_mm, -_outer_r_mm)),
+        LineTo(_half_mm, 0),
+        Close(),
+    ])
+    left = sketch.mirror(quadrant, Axis.Y)
+    sketch.mirror(quadrant, Axis.X)
+    sketch.mirror(left, Axis.X)
+
 body = sketch.extrude(base_depth_mm, name="Center")
 
-with Sketch("Guide quadrants", plane=Plane.XZ, offset=OVERLAP_MM) as sketch:
-    seed = guide_profile(_half_mm, _cross_x_mm, _cross_z_mm, _outer_r_mm, _inner_r_mm)
-    left = sketch.mirror(seed, Axis.Y)
-    sketch.mirror(seed, Axis.X)
-    sketch.mirror(left, Axis.X)
-body = body + sketch.extrude(guide_depth_mm + OVERLAP_MM, dir=Direction.NEGATIVE)
+# The original tangent guide contour, authored once and mirrored.
+_ix_mm = RIB_X_MM + fit_mm
+_iz_mm = RIB_Z_MM + fit_mm
+_jx_mm = RIB_X_MM + BAY_RADIUS_MM
+_jz_mm = RIB_Z_MM + BAY_RADIUS_MM
+_bay_mm = BAY_RADIUS_MM - fit_mm
+_g_mm = cadmath.min(GUIDE_RADIUS_MM, wall_mm / 2 - GUIDE_MARGIN_MM)
+_edge_mm = _half_mm - _outer_r_mm
+_ox_mm = _cross_x_mm - _outer_r_mm
+_oz_mm = _cross_z_mm - _outer_r_mm
+_gx_mm = _ix_mm + _g_mm
+_gz_mm = _iz_mm + _g_mm
 
-# Two circular bushing clearances.
-with Sketch(
-    "Bushing clearance", plane=Plane.XZ, offset=-guide_depth_mm - OVERLAP_MM
-) as sketch:
-    Circle2D(r=BUSHING_RADIUS_MM + BUSHING_GAP_MM).move(x=-screw_x_mm, y=BUSHING_Z_MM)
-clearance = sketch.extrude(guide_depth_mm + OVERLAP_MM)
+# Source mid_tip and the two tangent transitions at the arm ends.
+_tip_mm = cadmath.sqrt(
+    (_outer_r_mm - _g_mm) ** 2
+    - (_outer_r_mm - wall_mm + _g_mm) ** 2
+)
+_end_mm = _edge_mm + _tip_mm
+_tx_mm = _edge_mm + _tip_mm * _outer_r_mm / (_outer_r_mm - _g_mm)
+_tz_mm = _oz_mm + (_gz_mm - _oz_mm) * _outer_r_mm / (_outer_r_mm - _g_mm)
+_ux_mm = _ox_mm + (_gx_mm - _ox_mm) * _outer_r_mm / (_outer_r_mm - _g_mm)
+
+# ArcTo needs a point on each exact circle. These half-angle terms only
+# translate the retained center/end arcs into Step0080's three-point API.
+_c = (_outer_r_mm - wall_mm + _g_mm) / (_outer_r_mm - _g_mm)
+_hs = cadmath.sqrt((1 - _c) / 2)
+_hc = cadmath.sqrt((1 + _c) / 2)
+
+with Sketch("Guides", plane=body.face(Faces.BACK)) as sketch:
+    guide = Path2D([
+        Start(-_end_mm, -_iz_mm),
+        ArcTo(
+            through=(-_end_mm - _g_mm * _hc, -_gz_mm + _g_mm * _hs),
+            end=(-_tx_mm, -_tz_mm),
+        ),
+        ArcTo(
+            through=(-_edge_mm - _outer_r_mm * _hs, -_oz_mm - _outer_r_mm * _hc),
+            end=(-_edge_mm, -_cross_z_mm),
+        ),
+        LineTo(-_cross_x_mm - _inner_r_mm, -_cross_z_mm),
+        ArcTo(
+            through=(-_cross_x_mm - _inner_r_mm * Q, -_cross_z_mm - _inner_r_mm * Q),
+            end=(-_cross_x_mm, -_cross_z_mm - _inner_r_mm),
+        ),
+        LineTo(-_cross_x_mm, -_edge_mm),
+        ArcTo(
+            through=(-_ox_mm - _outer_r_mm * _hc, -_edge_mm - _outer_r_mm * _hs),
+            end=(-_ux_mm, -_tx_mm),
+        ),
+        ArcTo(
+            through=(-_gx_mm + _g_mm * _hs, -_end_mm - _g_mm * _hc),
+            end=(-_ix_mm, -_end_mm),
+        ),
+        LineTo(-_ix_mm, -_jz_mm),
+        ArcTo(
+            through=(-_jx_mm + _bay_mm * S, -_jz_mm + _bay_mm * S),
+            end=(-_jx_mm, -_iz_mm),
+        ),
+        Close(),
+    ])
+    reflected = sketch.mirror(guide, Axis.Y)
+    sketch.mirror(guide, Axis.X)
+    sketch.mirror(reflected, Axis.X)
+
+body = body + sketch.extrude(guide_depth_mm)
+
+# Guide clearance, repeated around the local Y axis.
+clearance = Cylinder(
+    r=BUSHING_RADIUS_MM + BUSHING_GAP_MM,
+    h=guide_depth_mm,
+    axis=Axis.Y,
+).at(x=-screw_x_mm, y=guide_depth_mm / 2, z=BUSHING_Z_MM)
 body = (body - clearance).circular_pattern(clearance, count=2, axis=Axis.Y)
 
-# One stepped screw seat, repeated on the other side.
-_bore_r_mm = screw_d_mm / 2
-_seat_r_mm = TUBE_RADIUS_MM + TUBE_GAP_MM
-with Sketch("Mounting half section") as sketch:
-    Polygon2D(
-        [
-            (0, -base_depth_mm - 0.1),
-            (_bore_r_mm + RELIEF_RADIUS_MM, -base_depth_mm - 0.1),
-            (_bore_r_mm + RELIEF_RADIUS_MM, -base_depth_mm + RELIEF_DEPTH_MM),
-            (_bore_r_mm, -base_depth_mm + RELIEF_DEPTH_MM),
-            (_bore_r_mm, -TUBE_DEPTH_MM),
-            (_seat_r_mm, -TUBE_DEPTH_MM),
-            (_seat_r_mm, 0.025),
-            (0, 0.025),
-        ]
-    ).move(x=-screw_x_mm)
-mount = sketch.revolve(axis=AxisLine(Axis.Y, origin=(-screw_x_mm, 0, 0)))
-body = (body - mount).linear_pattern(mount, count=2, spacing=2 * screw_x_mm)
+# Three coaxial native holes form one reusable mounting seat.
+mount = (
+    Hole(r=TUBE_RADIUS_MM + TUBE_GAP_MM, depth=TUBE_DEPTH_MM,
+         direction=Vector(0, -1, 0)).at(0, 0, 0)
+    + Hole(d=screw_d_mm + 2 * RELIEF_RADIUS_MM, depth=RELIEF_DEPTH_MM,
+           direction=Vector(0, 1, 0)).at(0, -base_depth_mm, 0)
+    + Hole(d=screw_d_mm, depth=base_depth_mm - TUBE_DEPTH_MM,
+           direction=Vector(0, -1, 0)).at(0, -TUBE_DEPTH_MM, 0)
+)
+body = body + mount.copy().at(x=-screw_x_mm)
+body = body + mount.copy().at(x=screw_x_mm)
 
-# One locator pin and foot, repeated diagonally.
-with Sketch("Locator half section", offset=BUSHING_Z_MM) as sketch:
-    Polygon2D(
-        [
-            (0, -OVERLAP_MM),
-            (PAD_RADIUS_MM, -OVERLAP_MM),
-            (PAD_RADIUS_MM, PAD_HEIGHT_MM),
-            (PIN_RADIUS_MM, PAD_HEIGHT_MM),
-            (PIN_RADIUS_MM, PAD_HEIGHT_MM + PIN_HEIGHT_MM),
-            (0, PAD_HEIGHT_MM + PIN_HEIGHT_MM),
-        ]
-    ).move(x=-screw_x_mm)
-locator = sketch.revolve(axis=AxisLine(Axis.Y, origin=(-screw_x_mm, 0, BUSHING_Z_MM)))
-body = (body + locator).circular_pattern(locator, count=2, axis=Axis.Y)
+# One stepped locator made from two cylinders, reused at the diagonal pair.
+pad = Cylinder(r=PAD_RADIUS_MM, h=PAD_HEIGHT_MM, axis=Axis.Y).at(
+    y=PAD_HEIGHT_MM / 2
+)
+pin = Cylinder(r=PIN_RADIUS_MM, h=PIN_HEIGHT_MM, axis=Axis.Y).at(
+    y=PAD_HEIGHT_MM + PIN_HEIGHT_MM / 2
+)
+locator = pad + pin
+body = body + locator.copy().at(x=-screw_x_mm, z=BUSHING_Z_MM)
+body = body + locator.at(x=screw_x_mm, z=-BUSHING_Z_MM)
 
 # Exact two-section rounded seam guide.
 _key_width_mm = SEAM_WIDTH_MM - 2 * fit_mm
 _taper_ratio = cadmath.min(key_height_mm, TAPER_LENGTH_MM) / TAPER_LENGTH_MM
 _tip_width_mm = _key_width_mm - 2 * TAPER_INSET_MM * _taper_ratio
-with Sketch("Seam foot", plane=Plane.XZ, offset=OVERLAP_MM) as foot:
+with Sketch("Seam foot", plane=Plane.XZ, offset=SEAM_OVERLAP_MM) as foot:
     RoundedRectangle2D(
         _key_width_mm,
         size_mm,
         radius=cadmath.min(KEY_END_RADIUS_MM, _key_width_mm / 2 - 0.01),
     )
-with Sketch("Seam tip", plane=Plane.XZ, offset=-key_height_mm - OVERLAP_MM) as tip:
+with Sketch("Seam tip", plane=Plane.XZ, offset=-key_height_mm - SEAM_OVERLAP_MM) as tip:
     RoundedRectangle2D(
         _tip_width_mm,
         size_mm,

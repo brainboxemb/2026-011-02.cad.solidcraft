@@ -1,59 +1,41 @@
-# Center Coupler baseline — migration candidate
+# Center Coupler — direct native modeling on accepted S80
 
-Actual Forge DEV S81 model copied without modification from
-`4bef18155712179ab2236f9c2756b39df246bb34`, provisional pin `4aa3638b82c710e988209830bfe8f08628cf6e7b`.
-The original family remains parked; its production source is retained.
-Only Center is separated into an independently selectable physical owner
-in exp, retaining the existing build variant ID.
+Retained source: uploaded hub75-screen-2panel-couplers-clamp(2).json / .sc,
+features 65–81, 145–146 and 153–155; active Medium. Preserve original
+profile dimensions, tangent transitions, locator and mounting axes, seam
+loft and the four coupled size dimensions. Local origin is the center
+of the cross on the guide support plane (Y=0); assembly placement is separate.
 
-Independent reference: original retained SolidCraft authoring JSON blob
-`a33efc1531e6e14116bd667f584ff9bb5659c0a7`, features 65–81, optional reference details off.
-Upstream native run [47207965328](https://github.com/brainboxemb/lib.py.cad.forge.DEV/actions/runs/47207965328)
-passed the actual Center test and 393 native tests before an unrelated
-documentation generation failure. The extracted `step-evidence` artifact
-15775228118 contains the independently reconstructed retained STEP files
-and native comparisons after saved size edits:
+* Exact closed quarter cross and three native sketch mirrors: already
+  qualified independently in CAD #382, run 47219584537. Small/Large/Medium
+  native edit and restore, independent geometry, one body, one extrusion.
+* One original guide contour plus three native mirrors; attach to the
+  actual +Y face of the cross and extrude by guide depth, no axial overlap.
+* One cylindrical bushing clearance and a two-instance native feature
+  pattern. No sketch or offset workaround.
+* Reusable three-operation native hole composition (tube recess, rear
+  relief, bore), applied twice. No revolve.
+* Locator: two simple concentric cylinders; copy and position the compound
+  once, use the original for the second position. No revolve.
+* Retain original exact two-section seam loft, including the source 0.05 mm
+  section offsets, pending separate review. Do not silently change its shape.
+* Prepare Small/Medium/Large via four coupled parameters. Native config
+  tables are not implemented here.
 
-| Size | Source volume mm³ | Maximum surface deviation mm |
-| --- | ---: | ---: |
-| 60 | 6803.942698422333 | 0.01176260620840673 |
-| 80 | 17837.386443570107 | 0.01176260620840673 |
-| 100 | 41058.9480874617 | 0.011786518879426439 |
+The original independent baseline volumes for all three sizes are unchanged
+from the S81 retained source reference proof. Do not weaken them to obtain
+green CI. Native command expectations are provisional until exact S80
+execution. Cached restore verification from #382 is retained with strict
+parameter and geometry checks. Full catalog qualification and independent
+reference STEP transfer remain mandatory before merge. No main/dev changes.
 
-All comparisons identical within 0.05 mm and 0.05 mm³; Medium
-bounds (-40,-3,-40) to (40,6,40). The independent Medium STEP Git blob is
-`f108663dd05ec72fe3b5aacb891e5fc9463b4400`.
-Candidate metrics: 239 source lines, 73 observed commands, nine native material
-features, 1.6099 s model execution in that runtime (not total CI duration).
-
-The model-local contract verifies native default bounds, independent volume,
-eight user parameters and exact material command counts. The upstream
-source reconstruction and row-edit comparisons are separate evidence.
-Do not activate the owner or merge this PR before an accepted S81 pin,
-independent STEP reference integration and full active catalog qualification.
-Native configuration rows and optional reference details remain pending.
-
-## Independent catalog qualification and coupled size edits
-
-Consumer CI 47211089500 on 95175ad6 passed the exact S81 candidate on
-Medium: 17837.38644357018 mm³, one closed body, eight user parameters,
-three extrusions, two revolves, one loft, three native material patterns,
-three native sketch mirrors, zero solid.combine. No changes to the authored
-model are necessary. Exact S80 compatibility is tested separately in #381.
-
-The retained native source artifact 15775228118 was downloaded and inspected:
-retained-60.step Git blob 1cc82fa62ac6aa2b886880bbaa35b2b16d849313,
-retained-80.step f108663dd05ec72fe3b5aacb891e5fc9463b4400,
-retained-100.step 1221f6d936cac62edfd40c06debeee0b0d61d6af.
-Independent comparison files record one closed body per size, 78 faces,
-204 edges, 136 vertices and equal reference volumes within the original limits.
-Small Y maximum is 4.4 (locator tip), not guide depth 4.
-
-Add a generic atomic `changes` map alongside the existing single-parameter
-edit contract. The Center size rows must change size/wall/base/guide together
-as in the actual qualified upstream native request, not pass through arbitrary
-intermediate shapes. Verify Medium -> Small -> Large -> Medium in the
-independently reopened native document, with the original retained geometry
-expectations and all eight user parameters. This is a parameter edit regression,
-not native configuration table support. Exact reference STEP transfer into
-the Git-accessible consumer tree and accepted S81 qualification still pending.
+Rear reference pattern is the next separate feature group, not yet in this
+candidate: feature 145/146 has a central cross and alternate 2.2/4 mm
+ticks at 5 mm half-pitch, width 0.8, depth 0.4, edge margin 4; source has
+no X-axis ticks at ±5 or ±10 (mounting seats). Features 153–155 are blind
+Ø3 holes at 10 mm pitch, first station 20 mm, two transverse lanes derived
+from half arm width rounded to 2.5 mm; tapered tip Ø2, depth capped to
+retain 0.7 mm floor. Use native size-dependent pattern counts, not source
+workaround that moves inactive geometry outside the part. Qualify separately
+with a patterned retained source oracle. Do not infer native configuration
+support from saved dimension edits.

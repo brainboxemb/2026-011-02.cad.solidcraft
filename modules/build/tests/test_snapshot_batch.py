@@ -20,6 +20,7 @@ class SnapshotBatchTests(unittest.TestCase):
         class Backend:
             def __init__(self, connector):
                 self.connector = connector
+                self.trace = ()
 
         class Forge:
             def configure_backend(self, backend):
@@ -56,6 +57,11 @@ class SnapshotBatchTests(unittest.TestCase):
         query.side_effect = [
             {"document_id": "old"}, {}, {"document_id": "new"},
             {"parameters": [], "cycles": []},
+            {"bodies": [], "params": [], "sketches": [], "selection": [],
+             "timeline": [], "active_sketch": None, "path": None},
+            {"active": 0, "active_path": [], "pending_moves": [],
+             "components": [{"id": 0, "bodies": 0, "features": 0, "sketches": 0,
+                             "construction": 0, "occurrences": [], "children": []}]},
         ]
         self.assertEqual(reset_document(engine, Mock()), "new")
         self.assertEqual(query.call_args_list[1].args[1], "file.new")
@@ -79,6 +85,19 @@ class SnapshotBatchTests(unittest.TestCase):
             {"parameters": ["old"], "cycles": []},
         ]
         with self.assertRaisesRegex(RuntimeError, "contains parameters"):
+            reset_document(engine, Mock())
+
+    @patch("cad_model_build.snapshot_batch.query")
+    def test_reset_rejects_residual_sketch_or_selection(self, query):
+        engine = Mock()
+        engine.measure.return_value = ()
+        query.side_effect = [
+            {"document_id": "a"}, {}, {"document_id": "b"},
+            {"parameters": [], "cycles": []},
+            {"bodies": [], "params": [], "sketches": ["Sketch1"], "selection": [],
+             "timeline": [], "active_sketch": None, "path": None},
+        ]
+        with self.assertRaisesRegex(RuntimeError, "residual design state"):
             reset_document(engine, Mock())
 
     @patch("cad_model_build.snapshot_batch.query")

@@ -106,8 +106,8 @@
         "height": "thickness_mm",
         "operation": "new",
         "center": [
-          "(-(-(length_mm * 0.5)))",
-          "(-(-(width_mm * 0.5)))",
+          0.0,
+          0.0,
           "(-(-(thickness_mm * 0.5)))"
         ],
         "body_name": "Box"
@@ -164,8 +164,8 @@
         "name": "Vent",
         "plane": {
           "face": [
-            30.942649910105064,
-            49.05735008989508,
+            -29.057350089894932,
+            9.057350089895081,
             4.0
           ],
           "body": "Box",
@@ -178,12 +178,12 @@
       "command": "sketch.rectangle.center",
       "params": {
         "center": [
-          "offset_x_mm",
-          "offset_y_mm"
+          "(offset_x_mm - (length_mm / 2))",
+          "(offset_y_mm - (width_mm / 2))"
         ],
         "corner": [
-          "(offset_x_mm + (vent_length_mm) / 2)",
-          "(offset_y_mm + (vent_width_mm) / 2)"
+          "((offset_x_mm - (length_mm / 2)) + (vent_length_mm) / 2)",
+          "((offset_y_mm - (width_mm / 2)) + (vent_width_mm) / 2)"
         ]
       }
     },

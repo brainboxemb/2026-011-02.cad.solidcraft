@@ -70,7 +70,24 @@
       "command": "sketch.create",
       "params": {
         "name": "Profile",
-        "plane": "XZ"
+        "plane": {
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
       }
     },
     {
@@ -87,19 +104,19 @@
           ],
           [
             "length_mm",
-            "thickness_mm"
+            "(-thickness_mm)"
           ],
           [
             "(length_mm + (-(length_mm - thickness_mm)))",
-            "thickness_mm"
+            "(-thickness_mm)"
           ],
           [
             "(length_mm + (-(length_mm - thickness_mm)))",
-            "(thickness_mm + (height_mm - thickness_mm))"
+            "((-thickness_mm) + (-(height_mm - thickness_mm)))"
           ],
           [
             "((length_mm + (-(length_mm - thickness_mm))) + (-thickness_mm))",
-            "(thickness_mm + (height_mm - thickness_mm))"
+            "((-thickness_mm) + (-(height_mm - thickness_mm)))"
           ]
         ],
         "closed": true
@@ -113,9 +130,9 @@
       "command": "solid.extrude",
       "params": {
         "sketch": 1,
-        "direction": "positive",
+        "direction": "symmetric",
         "operation": "new",
-        "distance": "(-width_mm)"
+        "distance": "width_mm"
       }
     },
     {
@@ -155,7 +172,7 @@
         "edges": [
           {
             "body": "Body1",
-            "index": 14
+            "index": 8
           }
         ],
         "tangent_chain": false,
@@ -173,7 +190,7 @@
     {
       "command": "expr.evaluate",
       "params": {
-        "expression": "(-hole_offset_mm)",
+        "expression": "(-((width_mm / 2) - hole_offset_mm))",
         "kind": "length"
       }
     },
@@ -194,7 +211,7 @@
               0.001
             ],
             "dir": [
-              -0.0,
+              0.0,
               -0.0,
               -1.0
             ]
@@ -214,7 +231,7 @@
         ],
         "position": [
           "hole_x_mm",
-          "(-hole_offset_mm)",
+          "(-((width_mm / 2) - hole_offset_mm))",
           0.0
         ],
         "diameter": "hole_diameter_mm"
@@ -230,7 +247,7 @@
     {
       "command": "expr.evaluate",
       "params": {
-        "expression": "((-width_mm) + hole_offset_mm)",
+        "expression": "((width_mm / 2) - hole_offset_mm)",
         "kind": "length"
       }
     },
@@ -247,7 +264,7 @@
           {
             "origin": [
               25.0,
-              -45.0,
+              15.0,
               0.001
             ],
             "dir": [
@@ -271,7 +288,7 @@
         ],
         "position": [
           "hole_x_mm",
-          "((-width_mm) + hole_offset_mm)",
+          "((width_mm / 2) - hole_offset_mm)",
           0.0
         ],
         "diameter": "hole_diameter_mm"

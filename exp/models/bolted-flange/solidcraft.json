@@ -1,0 +1,271 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_diameter_mm",
+        "expression": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_thickness_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bolt_diameter_mm",
+        "expression": 9.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bolt_circle_mm",
+        "expression": 70.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bolt_count",
+        "expression": 6.0,
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hub_diameter_mm",
+        "expression": 44.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hub_height_mm",
+        "expression": 16.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_diameter_mm",
+        "expression": 24.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "flange_diameter_mm",
+        "height": "flange_thickness_mm",
+        "base": [
+          0.0,
+          0.0,
+          "((-(-(flange_thickness_mm * 0.5))) + (flange_thickness_mm * -0.5))"
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Cylinder"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "HolePoint2",
+        "plane": {
+          "face": [
+            -21.722077384657272,
+            -5.982775812686339,
+            10.0
+          ],
+          "body": "Cylinder",
+          "index": 1
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "(bolt_circle_mm / 2)",
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Cylinder"
+        ],
+        "sketch": 2,
+        "points": [
+          "p1"
+        ],
+        "single": true,
+        "diameter": "bolt_diameter_mm"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 3
+      }
+    },
+    {
+      "command": "solid.pattern.circular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count": "bolt_count",
+        "angle": 360,
+        "axis": {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "features": [
+          "Hole1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hub_diameter_mm",
+        "height": "hub_height_mm",
+        "base": [
+          0.0,
+          0.0,
+          "(0 mm - (hub_height_mm) * 0.5)"
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder4"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Cylinder4"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Cylinder"
+      }
+    },
+    {
+      "command": "solid.align",
+      "params": {
+        "bodies": [
+          "Cylinder4"
+        ],
+        "from_frame": {
+          "face": "F5:bottom",
+          "body": "Cylinder4"
+        },
+        "to_frame": {
+          "face": "F1:top",
+          "body": "Cylinder"
+        }
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Cylinder",
+        "tools": [
+          "Cylinder4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Cylinder"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "HolePoint7",
+        "plane": {
+          "face": [
+            12.639078347452005,
+            3.3090193095792317,
+            26.0
+          ],
+          "body": "Cylinder",
+          "index": 10
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.constraint.fix",
+      "params": {
+        "entities": [
+          "p1"
+        ],
+        "fixed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Cylinder"
+        ],
+        "sketch": 8,
+        "points": [
+          "p1"
+        ],
+        "single": true,
+        "diameter": "bore_diameter_mm"
+      }
+    }
+  ]
+}

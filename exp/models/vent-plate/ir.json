@@ -48,7 +48,7 @@
                     0.0,
                     0.0
                   ],
-                  "anchor": "front_bottom_left"
+                  "anchor": "bottom"
                 },
                 "size": {
                   "type": "parameter",
@@ -119,7 +119,7 @@
                             0.0,
                             0.0
                           ],
-                          "anchor": "front_bottom_left"
+                          "anchor": "bottom"
                         },
                         "size": {
                           "type": "parameter",
@@ -167,21 +167,63 @@
                       },
                       "position": [
                         {
-                          "type": "parameter",
-                          "name": "offset_x_mm",
-                          "unit": "mm",
-                          "expression": {
-                            "type": "literal",
-                            "value": 21.0
+                          "type": "binary",
+                          "operator": "-",
+                          "left": {
+                            "type": "parameter",
+                            "name": "offset_x_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 21.0
+                            }
+                          },
+                          "right": {
+                            "type": "binary",
+                            "operator": "/",
+                            "left": {
+                              "type": "parameter",
+                              "name": "length_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 120.0
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 2.0
+                            }
                           }
                         },
                         {
-                          "type": "parameter",
-                          "name": "offset_y_mm",
-                          "unit": "mm",
-                          "expression": {
-                            "type": "literal",
-                            "value": 19.0
+                          "type": "binary",
+                          "operator": "-",
+                          "left": {
+                            "type": "parameter",
+                            "name": "offset_y_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 19.0
+                            }
+                          },
+                          "right": {
+                            "type": "binary",
+                            "operator": "/",
+                            "left": {
+                              "type": "parameter",
+                              "name": "width_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 80.0
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 2.0
+                            }
                           }
                         }
                       ]

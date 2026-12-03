@@ -56,12 +56,15 @@
                                   }
                                 },
                                 {
-                                  "type": "parameter",
-                                  "name": "thickness_mm",
-                                  "unit": "mm",
-                                  "expression": {
-                                    "type": "literal",
-                                    "value": 6.0
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "parameter",
+                                    "name": "thickness_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 6.0
+                                    }
                                   }
                                 }
                               ],
@@ -108,12 +111,15 @@
                                   }
                                 },
                                 {
-                                  "type": "parameter",
-                                  "name": "thickness_mm",
-                                  "unit": "mm",
-                                  "expression": {
-                                    "type": "literal",
-                                    "value": 6.0
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "parameter",
+                                    "name": "thickness_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 6.0
+                                    }
                                   }
                                 }
                               ],
@@ -163,33 +169,39 @@
                                   "type": "binary",
                                   "operator": "+",
                                   "left": {
-                                    "type": "parameter",
-                                    "name": "thickness_mm",
-                                    "unit": "mm",
-                                    "expression": {
-                                      "type": "literal",
-                                      "value": 6.0
-                                    }
-                                  },
-                                  "right": {
-                                    "type": "binary",
-                                    "operator": "-",
-                                    "left": {
-                                      "type": "parameter",
-                                      "name": "height_mm",
-                                      "unit": "mm",
-                                      "expression": {
-                                        "type": "literal",
-                                        "value": 30.0
-                                      }
-                                    },
-                                    "right": {
+                                    "type": "negate",
+                                    "operand": {
                                       "type": "parameter",
                                       "name": "thickness_mm",
                                       "unit": "mm",
                                       "expression": {
                                         "type": "literal",
                                         "value": 6.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "height_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 30.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "thickness_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
                                       }
                                     }
                                   }
@@ -257,33 +269,39 @@
                                   "type": "binary",
                                   "operator": "+",
                                   "left": {
-                                    "type": "parameter",
-                                    "name": "thickness_mm",
-                                    "unit": "mm",
-                                    "expression": {
-                                      "type": "literal",
-                                      "value": 6.0
-                                    }
-                                  },
-                                  "right": {
-                                    "type": "binary",
-                                    "operator": "-",
-                                    "left": {
-                                      "type": "parameter",
-                                      "name": "height_mm",
-                                      "unit": "mm",
-                                      "expression": {
-                                        "type": "literal",
-                                        "value": 30.0
-                                      }
-                                    },
-                                    "right": {
+                                    "type": "negate",
+                                    "operand": {
                                       "type": "parameter",
                                       "name": "thickness_mm",
                                       "unit": "mm",
                                       "expression": {
                                         "type": "literal",
                                         "value": 6.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "height_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 30.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "thickness_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
                                       }
                                     }
                                   }
@@ -326,18 +344,15 @@
                       ]
                     },
                     "distance": {
-                      "type": "negate",
-                      "operand": {
-                        "type": "parameter",
-                        "name": "width_mm",
-                        "unit": "mm",
-                        "expression": {
-                          "type": "literal",
-                          "value": 60.0
-                        }
+                      "type": "parameter",
+                      "name": "width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 60.0
                       }
                     },
-                    "direction": null
+                    "direction": "both"
                   },
                   "position": [
                     0.0,
@@ -393,12 +408,33 @@
               {
                 "type": "negate",
                 "operand": {
-                  "type": "parameter",
-                  "name": "hole_offset_mm",
-                  "unit": "mm",
-                  "expression": {
-                    "type": "literal",
-                    "value": 15.0
+                  "type": "binary",
+                  "operator": "-",
+                  "left": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 60.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  },
+                  "right": {
+                    "type": "parameter",
+                    "name": "hole_offset_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 15.0
+                    }
                   }
                 }
               },
@@ -435,10 +471,11 @@
           },
           {
             "type": "binary",
-            "operator": "+",
+            "operator": "-",
             "left": {
-              "type": "negate",
-              "operand": {
+              "type": "binary",
+              "operator": "/",
+              "left": {
                 "type": "parameter",
                 "name": "width_mm",
                 "unit": "mm",
@@ -446,6 +483,10 @@
                   "type": "literal",
                   "value": 60.0
                 }
+              },
+              "right": {
+                "type": "literal",
+                "value": 2.0
               }
             },
             "right": {

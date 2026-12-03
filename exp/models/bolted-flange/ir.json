@@ -1,0 +1,394 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "hole",
+        "source": {
+          "geometry": {
+            "type": "boolean",
+            "operation": "join",
+            "left": {
+              "geometry": {
+                "type": "body_pattern",
+                "source": {
+                  "geometry": {
+                    "type": "hole",
+                    "source": {
+                      "geometry": {
+                        "type": "cylinder",
+                        "diameter": {
+                          "type": "parameter",
+                          "name": "flange_diameter_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 100.0
+                          }
+                        },
+                        "height": {
+                          "type": "parameter",
+                          "name": "flange_thickness_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 10.0
+                          }
+                        },
+                        "axis": "Z"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "anchor": "bottom"
+                    },
+                    "diameter": {
+                      "type": "parameter",
+                      "name": "bolt_diameter_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 9.0
+                      }
+                    },
+                    "depth": "through_all",
+                    "entry": [
+                      {
+                        "type": "binary",
+                        "operator": "/",
+                        "left": {
+                          "type": "parameter",
+                          "name": "bolt_circle_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 70.0
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 2.0
+                        }
+                      },
+                      0.0,
+                      0.0
+                    ],
+                    "direction": null,
+                    "options": null,
+                    "face": "top",
+                    "face_frame": "local"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "kind": "circular",
+                "counts": [
+                  {
+                    "type": "parameter",
+                    "name": "bolt_count",
+                    "unit": "",
+                    "expression": {
+                      "type": "literal",
+                      "value": 6.0
+                    }
+                  }
+                ],
+                "spacing": [],
+                "direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "direction2": null,
+                "angle": 360,
+                "alignment": [
+                  "start"
+                ],
+                "reversed": [
+                  false
+                ],
+                "feature": null,
+                "source_step": 0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "right": {
+              "geometry": {
+                "type": "attachment",
+                "target": {
+                  "owner": {
+                    "geometry": {
+                      "type": "body_pattern",
+                      "source": {
+                        "geometry": {
+                          "type": "hole",
+                          "source": {
+                            "geometry": {
+                              "type": "cylinder",
+                              "diameter": {
+                                "type": "parameter",
+                                "name": "flange_diameter_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 100.0
+                                }
+                              },
+                              "height": {
+                                "type": "parameter",
+                                "name": "flange_thickness_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 10.0
+                                }
+                              },
+                              "axis": "Z"
+                            },
+                            "position": [
+                              0.0,
+                              0.0,
+                              0.0
+                            ],
+                            "anchor": "bottom"
+                          },
+                          "diameter": {
+                            "type": "parameter",
+                            "name": "bolt_diameter_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 9.0
+                            }
+                          },
+                          "depth": "through_all",
+                          "entry": [
+                            {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "parameter",
+                                "name": "bolt_circle_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 70.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            },
+                            0.0,
+                            0.0
+                          ],
+                          "direction": null,
+                          "options": null,
+                          "face": "top",
+                          "face_frame": "local"
+                        },
+                        "position": [
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      "kind": "circular",
+                      "counts": [
+                        {
+                          "type": "parameter",
+                          "name": "bolt_count",
+                          "unit": "",
+                          "expression": {
+                            "type": "literal",
+                            "value": 6.0
+                          }
+                        }
+                      ],
+                      "spacing": [],
+                      "direction": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ],
+                      "direction2": null,
+                      "angle": 360,
+                      "alignment": [
+                        "start"
+                      ],
+                      "reversed": [
+                        false
+                      ],
+                      "feature": null,
+                      "source_step": 0
+                    },
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "name": "top"
+                },
+                "child": {
+                  "owner": {
+                    "geometry": {
+                      "type": "cylinder",
+                      "diameter": {
+                        "type": "parameter",
+                        "name": "hub_diameter_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 44.0
+                        }
+                      },
+                      "height": {
+                        "type": "parameter",
+                        "name": "hub_height_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 16.0
+                        }
+                      },
+                      "axis": "Z"
+                    },
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "name": "bottom"
+                },
+                "surface_offset": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "diameter": {
+          "type": "parameter",
+          "name": "bore_diameter_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 24.0
+          }
+        },
+        "depth": "through_all",
+        "entry": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": null,
+        "options": null,
+        "face": "top",
+        "face_frame": "local"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "flange_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 100.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "flange_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bolt_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 9.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bolt_circle_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 70.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bolt_count",
+      "unit": "",
+      "expression": {
+        "type": "literal",
+        "value": 6.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hub_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 44.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hub_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 16.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bore_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 24.0
+      }
+    }
+  ]
+}

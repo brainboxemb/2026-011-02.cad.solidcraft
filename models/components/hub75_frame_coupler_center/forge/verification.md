@@ -15,8 +15,9 @@ of the cross on the guide support plane (Y=0); assembly placement is separate.
   and a two-instance native feature pattern. No offset or overlap.
 * Reusable three-operation native hole composition (tube recess, rear
   relief, bore), applied twice. No revolve.
-* Locator: two simple concentric cylinders; copy and position the compound
-  once, use the original for the second position. No revolve.
+* Locator: two simple concentric cylinders anchored at FRONT, copy and
+  position the compound once, use the original for the second position.
+  No revolve.
 * Retain original exact two-section seam loft, including the source 0.05 mm
   section offsets, pending separate review. Do not silently change its shape.
 * Prepare Small/Medium/Large via four coupled parameters. Native config
@@ -29,8 +30,8 @@ execution. Cached restore verification from #382 is retained with strict
 parameter and geometry checks. Full catalog qualification and independent
 reference STEP transfer remain mandatory before merge. No main/dev changes.
 
-Rear reference pattern is the next separate feature group, not yet in this
-candidate: feature 145/146 has a central cross and alternate 2.2/4 mm
+Rear reference pattern is integrated from the independently qualified
+probe #383: feature 145/146 has a central cross and alternate 2.2/4 mm
 ticks at 5 mm half-pitch, width 0.8, depth 0.4, edge margin 4; source has
 no X-axis ticks at ±5 or ±10 (mounting seats). Features 153–155 are blind
 Ø3 holes at 10 mm pitch, first station 20 mm, two transverse lanes derived
@@ -44,3 +45,15 @@ Run 47225728577 reached the bushing pattern after the face-attached guide
 join; native Cylinder subtraction was lowered to Combine, which SolidCraft
 cannot pattern. Replace it with a single direct circular extrusion from
 local Y=0, preserving exactly the finite clearance and circular pattern.
+
+Reference pattern exact native run 47225855920 passed on S80: 8/16/24
+blind tapered holes across the three size rows, eight native sketch patterns,
+four native material patterns, and exact independent volume/bounds on all
+three saved edits. The tapered hole requires a real radial profile with
+one conical segment: use native Revolve Cut instead of patterning a Combine.
+This does not reintroduce Revolve for the plain mounting or locator features.
+Full-patterned expected volume = independent retained source baseline minus
+analytically verified rear-pattern material removal. The baseline reference
+STEP excludes these rear patterns; do not compare a patterned solid directly
+against it. Full integrated qualification still required. Retained baseline
+STEP artifact is not yet a Git-accessible blob.

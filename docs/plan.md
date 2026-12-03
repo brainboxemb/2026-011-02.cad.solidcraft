@@ -6,7 +6,7 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Candidate Step0058 at bc1df500fa228d76d0a50fe6840fdbba9cfe78c8
+Accepted Step0058 at bc1df500fa228d76d0a50fe6840fdbba9cfe78c8
 with SolidCraft 0.53.0 / runtime v0.3.10. Start with Simple Box.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
@@ -38,22 +38,21 @@ cut-tool pattern API (#242). Requalify Plate and Bracket and qualify Vent
 Plate with one sketch rectangle, through-all cut, and native solid feature
 pattern. S58 catalog CI 47067665303 passed all five models, including Vent Plate's
 12 user parameters, nine reopen edits and native command counts. Expanded native wall-position gate passed in 47068561456, including all
-nine edits; enable Bracket and Vent Plate. Integrate into exp via /merge.
-Bolted Flange is next after process reuse investigation.
+nine edits. PR #336 integrated into exp as 5897a91d; Bracket and Vent Plate are enabled.
+Bolted Flange is next.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,
 components, subassemblies and assemblies. Keep main/dev unchanged.
 Open upstream API gaps rather than locally approximating geometry.
 
-### #337 — reuse SolidCraft process in Forge DEV model batch
+### #339 — native snapshot camera parity
 
-One Docker container and one Forge wheel per batch are already implemented.
-The snapshot adapter still opens one native process per model, another for
-parameter verification, and separate CLI exports. Reuse an existing native
-session with explicit document isolation and native exports where possible;
-inspect the production Forge builder and coordinate with upstream DEV first.
-Measure process starts and phase durations, retain all qualification gates.
+The two-process model build and independent verification lifecycle and native
+STEP/STL exports are accepted (#337 / PR #338). See modules/build/process-reuse.md.
+Qualify session-native PNG rendering against the existing CLI default and
+custom camera contract before eliminating the remaining presentation processes.
+Keep CLI output for unsupported cases; do not change visual defaults silently.
 
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline
 

@@ -37,4 +37,12 @@ moving those into the session requires separate native parity proof.
   9.81 seconds. The 6 existing CLI snapshots and version probe remain, for
   9 native invocations instead of 22. Timing is one run per candidate on
   shared runners, not a controlled benchmark; compare counts independently.
-- Expanded reset/evidence checks require a fresh exact-head CI before merge.
+- Final exact-head S58 PR #338 run 47070797507: 107 module tests, all five
+  models, all 20 edits, expanded empty-document assertions, two actual
+  persistent PIDs, six measured snapshot CLI invocations and one version
+  probe. Batch 6.00 s; pull-complete to plan 9.97 s. Total native invocations
+  22 to 9, with original camera behavior unchanged.
+- Merged to exp via /merge at 720ce50d85a779e7ea872e9b7bb949fed1f17d83.
+  Permanent CI runs 47071127198 and 47071123563 passed. Follow-up #339 covers
+  PNG camera parity. The standalone batch report remains local output / CI
+  log evidence; per-model export/session evidence is published.

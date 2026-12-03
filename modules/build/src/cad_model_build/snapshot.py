@@ -10,27 +10,27 @@ from pathlib import Path
 
 from .measurements import verify_measurements
 from .parameter_verification import verify_saved_parameters
+from .snapshot_batch import SnapshotBatch, reset_document
 
 
-def execute_model(*, source: Path, saved: Path, commands: Path, workspace: Path) -> None:
-    """Compile and execute once; persist neutral IR and observed wire evidence."""
-    from forge.backend.solidcraft import SolidCraftBackend
-    from forge.forge import Forge
-
-    engine = Forge()
-    backend = SolidCraftBackend(workspace=workspace)
-    engine.configure_backend(backend)
+def execute_model(*, source: Path, saved: Path, commands: Path,
+                  batch: SnapshotBatch) -> None:
+    """Compile and execute once; persist per-document neutral and wire evidence."""
+    engine, backend = batch.session("build")
+    trace_start = len(backend.trace)
+    document_id = reset_document(engine, backend)
+    batch.models.append({"source": str(source), "document_id": document_id})
+    authored_start = len(backend.trace)
     model = engine.load_file_model(source)
     _write(commands.with_name("ir.json"), model.to_dict())
     try:
-        with engine:
-            result = engine.execute(model)
-            if result.simulated:
-                raise RuntimeError("Native model execution must not be simulated")
-            measurements = engine.measure()
-            engine.save(saved)
+        result = engine.execute(model)
+        if result.simulated:
+            raise RuntimeError("Native model execution must not be simulated")
+        measurements = engine.measure()
+        engine.save(saved)
     finally:
-        _write(commands.with_name("session.json"), list(backend.trace))
+        _write(commands.with_name("session.json"), list(backend.trace[trace_start:]))
     measured = [asdict(body) for body in measurements]
     _write(commands.with_name("measurements.json"), measured)
     print(f"Native measurements for {source}: {json.dumps(measured)}", flush=True)
@@ -41,9 +41,9 @@ def execute_model(*, source: Path, saved: Path, commands: Path, workspace: Path)
     if expectation.is_file():
         contract = json.loads(expectation.read_text(encoding="utf-8"))
         if "parameters" in contract:
-            verify_saved_parameters(saved=saved, workspace=workspace, contract=contract,
+            verify_saved_parameters(saved=saved, batch=batch, contract=contract,
                                     evidence=commands.with_name("parameter-verification.json"))
-    evidence = list(backend.trace)
+    evidence = list(backend.trace[authored_start:])
     observed = [
         entry["request"]["params"]["arguments"]
         for entry in evidence

@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+from time import perf_counter
 
 
 _VERSION = re.compile(r"(?<!\d)(\d+\.\d+\.\d+)(?!\d)")
@@ -388,9 +389,12 @@ def _build_one(output_root: Path, row: dict) -> None:
         )
 
 
-def _build_snapshot_one(output_root: Path, row: dict) -> None:
+def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
     """Execute the new Forge engine, then reuse native artifact exporters."""
     from .snapshot import execute_model
+    from .snapshot_batch import export_model
+
+    started = perf_counter()
 
     native = row["native"]
     saved = output_root / native["sc"]
@@ -401,17 +405,18 @@ def _build_snapshot_one(output_root: Path, row: dict) -> None:
         source=Path("/workspace") / row["source"],
         saved=saved,
         commands=output_root / row["commands"],
-        workspace=output_root,
+        batch=batch,
     )
-    subprocess.run(
-        ["solidcraft-cli", "run", "--in", str(saved), "--out", str(step)],
-        check=True,
-    )
+    _, backend = batch.session("build")
+    export_model(backend, step, format="step")
     _snapshot(saved, png, row.get("snapshot", {}).get("camera"))
     required = [saved, step, png]
     if native.get("stl"):
         stl = output_root / native["stl"]
-        _export_stl(saved=saved, target=stl, artifact_options=row.get("artifact_options", {}))
+        options = row.get("artifact_options", {}).get("stl", {})
+        if not isinstance(options, dict) or set(options) - {"quality"}:
+            raise RuntimeError("invalid STL artifact options")
+        export_model(backend, stl, format="stl", quality=options.get("quality"))
         required.append(stl)
     for extra in row.get("snapshots", []):
         target = output_root / extra["path"]
@@ -420,6 +425,7 @@ def _build_snapshot_one(output_root: Path, row: dict) -> None:
     for artifact in required:
         if not artifact.is_file() or artifact.stat().st_size == 0:
             raise RuntimeError(f"{row['id']}: missing native artifact {artifact}")
+    batch.models[-1]["elapsed_seconds"] = perf_counter() - started
 
 
 def run(plan_path: Path) -> None:
@@ -437,10 +443,23 @@ def run(plan_path: Path) -> None:
         raise RuntimeError("build plan SolidCraft version differs from runtime contract")
 
     output_root = plan_path.parent
-    for row in plan.get("models", []):
-        if plan.get("forge", {}).get("snapshot"):
-            _build_snapshot_one(output_root, row)
-        else:
+    if plan.get("forge", {}).get("snapshot"):
+        from .snapshot_batch import SnapshotBatch
+
+        batch = SnapshotBatch(output_root)
+        started = perf_counter()
+        try:
+            with batch:
+                for row in plan.get("models", []):
+                    _build_snapshot_one(output_root, row, batch)
+        finally:
+            report = {"process_starts": batch.starts, "models": batch.models,
+                      "elapsed_seconds": perf_counter() - started}
+            (output_root / "native-batch-sessions.json").write_text(
+                json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            print(f"Native batch sessions: {json.dumps(report)}", flush=True)
+    else:
+        for row in plan.get("models", []):
             _build_one(output_root, row)
 
 

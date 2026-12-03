@@ -7,61 +7,58 @@ from math import isclose
 from pathlib import Path
 
 from .measurements import verify_measurements
+from .snapshot_batch import SnapshotBatch, query as _query, reset_document
 
 
-def verify_saved_parameters(*, saved: Path, workspace: Path, contract: dict,
+def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict,
                             evidence: Path) -> None:
-    """Open the original native design in a fresh session; edit only in memory."""
-    from forge.backend.solidcraft import SolidCraftBackend
-    from forge.forge import Forge
-
-    backend = SolidCraftBackend(workspace=workspace)
-    engine = Forge()
-    engine.configure_backend(backend)
+    """Open the saved design in an independent persistent verification process."""
+    engine, backend = batch.session("verify")
+    trace_start = len(backend.trace)
     report = {}
     try:
-        with engine:
-            _query(backend, "doc.open", {"path": str(saved.resolve())})
-            before = [asdict(body) for body in engine.measure()]
-            verify_measurements(before, contract)
-            report["before"] = _parameter_table(backend)
-            report["before_geometry"] = before
-            verify_table(report["before"], contract["parameters"],
-                         contract.get("forbidden_parameters", []))
-            if "holes" in contract:
-                report["before_holes"] = _verify_holes(backend, before, contract["holes"],
-                                                       contract["tolerance_mm"])
-            if "planar_faces" in contract:
-                report["before_planar_faces"] = _verify_planar_faces(
-                    backend, before, contract["planar_faces"], contract["tolerance_mm"])
-            edits = contract.get("edits", [contract["edit"]] if "edit" in contract else [])
-            expected = {name: dict(row) for name, row in contract["parameters"].items()}
-            report["edits"] = []
-            for edit in edits:
-                changed = _query(backend, "parameters.change",
-                                 {"name": edit["name"], "expression": edit["value"]})
-                report["change"] = changed
-                if changed["errors"] or changed["recomputed"] < 1:
-                    raise RuntimeError(f"Native parameter edit failed: {changed}")
-                report["after"] = _parameter_table(backend)
-                expected[edit["name"]]["value"] = edit["value"]
-                verify_table(report["after"], expected, contract.get("forbidden_parameters", []))
-                after = [asdict(body) for body in engine.measure()]
-                report["after_geometry"] = after
-                verify_measurements(after, {**contract, "bodies": edit["bodies"]})
-                if "holes" in edit:
-                    report["after_holes"] = _verify_holes(backend, after, edit["holes"],
-                                                          contract["tolerance_mm"])
-                if "planar_faces" in edit:
-                    report["after_planar_faces"] = _verify_planar_faces(
-                        backend, after, edit["planar_faces"], contract["tolerance_mm"])
-                report["edits"].append({key: report[key] for key in
-                    ("change", "after", "after_geometry", "after_holes", "after_planar_faces") if key in report})
-            report["status"] = "passed"
+        reset_document(engine, backend)
+        _query(backend, "doc.open", {"path": str(saved.resolve())})
+        before = [asdict(body) for body in engine.measure()]
+        verify_measurements(before, contract)
+        report["before"] = _parameter_table(backend)
+        report["before_geometry"] = before
+        verify_table(report["before"], contract["parameters"],
+                     contract.get("forbidden_parameters", []))
+        if "holes" in contract:
+            report["before_holes"] = _verify_holes(backend, before, contract["holes"],
+                                                   contract["tolerance_mm"])
+        if "planar_faces" in contract:
+            report["before_planar_faces"] = _verify_planar_faces(
+                backend, before, contract["planar_faces"], contract["tolerance_mm"])
+        edits = contract.get("edits", [contract["edit"]] if "edit" in contract else [])
+        expected = {name: dict(row) for name, row in contract["parameters"].items()}
+        report["edits"] = []
+        for edit in edits:
+            changed = _query(backend, "parameters.change",
+                             {"name": edit["name"], "expression": edit["value"]})
+            report["change"] = changed
+            if changed["errors"] or changed["recomputed"] < 1:
+                raise RuntimeError(f"Native parameter edit failed: {changed}")
+            report["after"] = _parameter_table(backend)
+            expected[edit["name"]]["value"] = edit["value"]
+            verify_table(report["after"], expected, contract.get("forbidden_parameters", []))
+            after = [asdict(body) for body in engine.measure()]
+            report["after_geometry"] = after
+            verify_measurements(after, {**contract, "bodies": edit["bodies"]})
+            if "holes" in edit:
+                report["after_holes"] = _verify_holes(backend, after, edit["holes"],
+                                                      contract["tolerance_mm"])
+            if "planar_faces" in edit:
+                report["after_planar_faces"] = _verify_planar_faces(
+                    backend, after, edit["planar_faces"], contract["tolerance_mm"])
+            report["edits"].append({key: report[key] for key in
+                ("change", "after", "after_geometry", "after_holes", "after_planar_faces") if key in report})
+        report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
         evidence.with_name("reopen-session.json").write_text(
-            json.dumps(list(backend.trace), indent=2, default=str) + "\n", encoding="utf-8")
+            json.dumps(list(backend.trace[trace_start:]), indent=2, default=str) + "\n", encoding="utf-8")
     print(f"Native parameter verification: {json.dumps(report)}", flush=True)
 
 
@@ -87,13 +84,6 @@ def _parameter_table(backend) -> dict:
             raise RuntimeError(f"Native parameter cycles: {response['cycles']}")
         table[kind] = {row["name"]: row for row in response["parameters"]}
     return table
-
-
-def _query(backend, command: str, params: dict) -> dict:
-    # The native backend has no public document-open/parameter-query API.
-    # Use the same native transport as its own save/reopen acceptance tests.
-    return backend._payload(backend._require_session().call(
-        "execute", {"command": command, "params": params}))
 
 
 def _verify_holes(backend, bodies: list[dict], expected: dict, tolerance: float) -> list:

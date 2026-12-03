@@ -10,6 +10,19 @@ hole_diameter_mm = 8
 hole_x_mm = 25
 hole_offset_mm = 15
 
+# Sketch-local coordinates (XZ plane: local up = world -Z).
+#       (5) Left
+#    F <-------- E
+#    |           ^
+#    |           | (4) Up
+#    |           |
+#    |           D <---------------- C
+#    |                (3) Left       ^
+#    v (6) Close / Down              | (2) Up
+#    A ----------------------------> B
+# (0, 0)          (1) Right
+#
+# Close draws the final vertical segment F -> A.
 with Sketch("Profile", plane=Plane.XZ) as sketch:
     Path2D([
         Start(0, 0),
@@ -18,7 +31,7 @@ with Sketch("Profile", plane=Plane.XZ) as sketch:
         Left(length_mm - thickness_mm, name="shoulder"),
         Up(height_mm - thickness_mm, name="inner"),
         Left(thickness_mm, name="top"),
-        Close(name="back"),
+        Close(name="back"),  # Down(height_mm) back to Start
     ])
 
 body = sketch.extrude(-width_mm)

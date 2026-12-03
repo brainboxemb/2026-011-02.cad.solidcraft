@@ -6,11 +6,11 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Step0060 candidate at 26f8e3c144872c92e1144ca3ce02035609798ec3
-with SolidCraft 0.54.1 / runtime v0.3.11. Upstream PR #248 and dev run
-47077415025 passed. Consumer run 47079639411 passed all five active models,
-110 module tests, 20 saved-design edits, six byte-identical PNGs and two
-persistent native processes with zero snapshot CLI starts.
+Step0062 candidate at 0b957540b305c4ccd0b278bf9af8e20b4372ca3c
+with SolidCraft 0.54.1 / runtime v0.3.11. Upstream PR #254 and dev run
+47087013451 passed. Consumer run 47090727571 passed all six models,
+113 module tests and 28 saved-design edits. Bolted Flange is enabled after
+native qualification; final readiness run includes readability updates.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
 one closed body, bounds (-20,-15,0) to (20,15,10), volume 12000 mm³,
@@ -42,18 +42,13 @@ Plate with one sketch rectangle, through-all cut, and native solid feature
 pattern. S58 catalog CI 47067665303 passed all five models, including Vent Plate's
 12 user parameters, nine reopen edits and native command counts. Expanded native wall-position gate passed in 47068561456, including all
 nine edits. PR #336 integrated into exp as 5897a91d; Bracket and Vent Plate are enabled.
-Bolted Flange (#343 / draft #344) remains parked pending independent consumer
-qualification. Forge DEV Step0062 at 0b957540b305c4ccd0b278bf9af8e20b4372ca3c is the
-candidate for #249: upstream PR #254 merged and permanent run 47087013451
-passed; unchanged flange source and native edits qualified upstream. Requalify
-all five enabled owners and Bolted Flange with the same runtime v0.3.11.
-Keep approved source and verification contract unchanged. Prepare Wall Hook independently. PR #345 readability changes passed
-and are integrated into exp. Wall Hook must preserve original geometry;
-qualify advanced features separately and retain drawing/appearance requirements.
-Explicitly select parked owners in build.yml for qualification; enable only
-after native artifact and geometry parity checks. Order: CSG Cube, Plate,
-Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,
-components, subassemblies and assemblies. Keep main/dev unchanged.
+Bolted Flange (#343 / PR #344) independently qualified on Step0062 in
+47090727571: one closed body, 87289.15187999237 mm³, six bolts and central
+through bore, eight native parameters and eight save/reopen edits. Enable
+owner. Maintainer requested centered Vent Plate with edge-relative offsets
+and Bracket profile ASCII comments; requalify with all six active owners.
+Pause Wall Hook, CornerBracket and remaining migration work at maintainer
+request; do not activate parked owners. Keep main/dev unchanged.
 Open upstream API gaps rather than locally approximating geometry.
 
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline

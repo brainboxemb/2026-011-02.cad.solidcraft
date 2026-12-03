@@ -1,7 +1,13 @@
 schema: 1
 id: corner-bracket
 builder: forge
-source: forge/model.py
+variants:
+  - id: corner-bracket
+    source: forge/model.py
+  - id: corner-bracket-sharp
+    source: forge/sharp.py
+  - id: corner-bracket-chamfer
+    source: forge/chamfer.py
 process: true
 
 snapshot:

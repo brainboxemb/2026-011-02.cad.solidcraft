@@ -591,11 +591,195 @@
           ]
         }
       ]
+    },
+    {
+      "name": "outer_radius_mm",
+      "value": 18.1,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6688.695375535377
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -8.980256121069154,
+            -8.980256121069154
+          ],
+          "radius_mm": 1.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 180,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0.7,
+            -12.600000000000001
+          ],
+          "radius_mm": 0.7,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -12.600000000000001,
+            0.7
+          ],
+          "radius_mm": 0.7,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notch_entry_mm",
+      "value": 3.3,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -18.25,
+            -18.25,
+            -26.8
+          ],
+          "maximum": [
+            5.5,
+            5.5,
+            -0.40000000000000213
+          ],
+          "volume_mm3": 6671.535375535377
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "z",
+          "center_mm": [
+            0,
+            0
+          ],
+          "radius_mm": 18.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -9.05096679918781,
+            -9.05096679918781
+          ],
+          "radius_mm": 1.1,
+          "axial_interval_mm": [
+            -26.8,
+            -0.40000000000000213
+          ],
+          "sweep_deg": 180,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            0.7,
+            -12.600000000000001
+          ],
+          "radius_mm": 0.7,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "axis": "z",
+          "center_mm": [
+            -12.600000000000001,
+            0.7
+          ],
+          "radius_mm": 0.7,
+          "axial_interval_mm": [
+            -22.25,
+            -4.25
+          ],
+          "sweep_deg": 90,
+          "radial_direction": [
+            -0.7071067811865476,
+            -0.7071067811865476
+          ]
+        }
+      ]
     }
   ],
   "native_commands": {
     "solid.extrude": 3,
-    "solid.fillet": 1
+    "solid.fillet": 1,
+    "sketch.arc.three_point": 2,
+    "solid.mirror": 2,
+    "solid.combine": 4,
+    "solid.move": 7
   },
   "cylindrical_walls": [
     {

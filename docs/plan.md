@@ -8,8 +8,10 @@ This file contains unfinished work only.
 
 Step0066 at 04488fadffb2bac52b591dd6450ae9850ade4bb2 with SolidCraft
 0.54.1 / runtime v0.3.11 is the accepted exp baseline. Seven owners are
-geometry-qualified, including MFT Rail Corner Bracket in 47110414253:
-75 build-module tests, 34 saved-design edits. MFT material/appearance
+geometry-qualified and published, including MFT Rail Corner Bracket in
+47110886466 (75 build-module tests, 34 saved edits; merged #352 as c4e42dbf).
+The eighth candidate MFT Rail Corner Insert passed initial geometry and
+reference qualification; final eight-edit readiness gate pending. MFT material/appearance
 qualification is separate, pending Forge DEV S69 (#281).
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
@@ -61,8 +63,11 @@ geometry-qualified: native FRONT + LEFT on the extruded Path2D support foot,
 14 parameters, six saved edits, four exact extrusions, one R18 fillet,
 three hole operations and two native patterns; independently compared to
 pinned production STEP, max surface deviation 0.006179 mm, volume difference
-1.46e-11 mm³, identical within 0.05 mm. Enable Bracket on exp; keep Insert
-parked until its independent qualification. Material/appearance separately
+1.46e-11 mm³, identical within 0.05 mm. Enable Bracket on exp; enable Insert (#353 / PR #354) after exact-head qualification. First run
+47111747459 passed six saved edits and native reference comparison
+(max deviation 4.34e-13 mm, volume difference 1.82e-12 mm³). Three native
+extrusions, two mirrors, two exact arcs and two R0.8 root edges in one
+fillet; add remaining two parameter edits to the final readiness gate. Material/appearance separately
 tracked in Forge DEV #281 (S69). S68 accepted upstream and permanent CI
 47109618903 green; CornerBracket can resume on a qualified newer pin after
 this isolated MFT work, no forced geometry approximation. Keep main/dev unchanged.

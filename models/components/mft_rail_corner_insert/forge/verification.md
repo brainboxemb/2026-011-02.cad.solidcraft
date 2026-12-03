@@ -1,8 +1,7 @@
 # MFT Rail Corner Insert qualification
 
 Independent candidate on accepted exp Step0066 / SolidCraft 0.54.1. Retain
-scpf/model.py and native production geometry. Owner is parked pending actual
-native qualification. Physical material/appearance awaits Forge DEV #281/S69.
+scpf/model.py and native production geometry. Owner is geometry-qualified; enable on exp subject to final exact-head CI. Physical material/appearance awaits Forge DEV #281/S69.
 
 Exact production STEP from build d94390f5ed4edb3c8ba5c183b59177f6bc882b6d,
 main/models/mft-rail-corner-insert/model.step, Git blob
@@ -22,9 +21,9 @@ Independent volume for default and edited states:
 - each lug area = 4*2.25 - 0.5*1.2*1.75 = 7.95 mm². Lip overlap 4*0.5 =
   2 mm², net 5.95 mm² per lug, multiplied by lug_height.
 - each concave root fillet adds (1 - pi/4)*radius^2*lip_height.
-All six edited states preserve those overlap relationships. Default expected
+All eight edited states preserve those overlap relationships. Default expected
 volume 6544.030830062914 mm³; bounds and volume must pass, not be fitted
-to measured output. Eight native parameters and six sequential saved edits.
+to measured output. Eight native parameters and eight sequential saved edits (first six already passed).
 
 Attempt one native extrusion for each of the body, lip and lug; two native
 copies reflected across X=Y via rotate(z=90) then mirror(Plane.YZ). Check
@@ -40,3 +39,16 @@ fixed rail datum only, not for editable geometry. No public parameter is
 frozen. The subsequent candidate incorporates exp c4e42dbf (#352), enables
 native reference comparison and verifies four cylinder surfaces after every
 edit. No Forge pin change or other owner activation.
+
+Run 47111747459, exact head 66b4d5115c92378eb42c5c1b7fc981ff68bc2c59,
+passed: default volume 6544.030830062915 mm³, one closed body, all eight native
+mm parameters and six saved edits, four exact analytic cylinder checks at
+all stages. Independent STEP comparison identical at 0.05 mm, maximum
+deviation 4.33432265474349e-13 mm, volume difference 1.8189894035458565e-12
+mm³, identical surface area 3152.910299326396 mm², no warnings. Both bodies
+have 34 faces (4 cylinder, 30 plane), 86 edges and 56 vertices. Native
+command counts: 3 extrusions, 2 three-point arcs, 2 mirrors, 7 moves (includes
+copies/rotations), 4 joins, 1 fillet. Add explicit command count contracts
+and outer-radius/notch-entry edits; final readiness CI must qualify all
+8 parameter edits. Geometry only; physical material/presentation pending
+S69. No other owner is changed.

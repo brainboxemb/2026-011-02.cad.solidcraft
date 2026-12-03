@@ -17,9 +17,9 @@ an empty root component. No failure fallback silently restarts a process.
 Model IR, observed authored commands, per-model session slices and reopen
 verification are retained. The batch report records actual connector PIDs,
 initialization exchanges, model document identities, timing and remaining CLI
-snapshot invocations. Native exports have their own trace. CLI snapshots are
-retained to preserve the established default and model-specific camera contract;
-moving those into the session requires separate native parity proof.
+snapshot invocations. Native exports have their own trace. Default and complete explicit-camera snapshots now use the same persistent
+build session. Partial/unsupported camera and exploded-presentation modes keep
+the original CLI path; no supported native error silently falls back.
 
 ## Measured qualification
 
@@ -46,3 +46,25 @@ moving those into the session requires separate native parity proof.
   Permanent CI runs 47071127198 and 47071123563 passed. Follow-up #339 covers
   PNG camera parity. The standalone batch report remains local output / CI
   log evidence; per-model export/session evidence is published.
+
+## Session-native PNG parity (#339)
+
+Exploratory run 47071852601 proved exact byte and pixel equality for Vent
+Plate and Simple Box default/iso renders and the custom top camera. The
+SolidCraft 0.53 legacy MCP screenshot accepts an explicit camera even though
+tools/list does not advertise it. The consumer uses Forge.screenshot for
+default views and the existing native transport for full cameras pending
+Forge DEV #247.
+
+Implementation PR #342 run 47072396698: 110 module tests and all five models
+passed. All six PNG Git blob IDs exactly match the previously published CLI
+artifacts, including Simple Box top.png. Observed two persistent PIDs, zero
+snapshot CLI invocations and one version probe. Thus the current five-model
+batch uses 3 native invocations rather than the original 22 (86% reduction).
+Measured batch time 5.04 s, versus 6.00 s for the prior session-only
+optimization; pull-complete to plan 10.61 s, versus 11.51 s baseline. These
+are single shared-runner samples, not a controlled speed benchmark.
+
+Per-model presentation evidence records exact hashes, camera and elapsed
+time without duplicating PNG bytes in the exported trace. Existing partial
+camera and exploded-view configurations remain on their qualified CLI path.

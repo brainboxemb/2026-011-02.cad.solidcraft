@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import struct
 from contextlib import ExitStack
 from pathlib import Path
 import subprocess
@@ -18,6 +21,7 @@ class SnapshotBatch:
         self.starts = []
         self.models = []
         self.snapshot_process_starts = []
+        self.native_snapshots = []
 
     def __enter__(self):
         return self
@@ -49,6 +53,42 @@ class SnapshotBatch:
             self._sessions[role] = (engine, backend)
         return self._sessions[role]
 
+    def snapshot(self, target: Path, camera: dict | None) -> bool:
+        """Render in the existing model process when the native camera is supported."""
+        if not supports_snapshot_camera(camera):
+            return False
+        engine, backend = self.session("build")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        started = perf_counter()
+        if camera is None:
+            engine.screenshot(target, view="iso", width=1280, height=800,
+                              grid=False, axes=False)
+        else:
+            # S58 public Forge.screenshot only takes named views. The native
+            # explicit camera contract is qualified against the CLI output;
+            # use the existing transport until upstream Forge DEV #247 lands.
+            result = backend._require_session().call("screenshot", {
+                "camera": camera, "width": 1280, "height": 800,
+                "grid": False, "axes": False,
+            })
+            images = [item["data"] for item in result.get("content", [])
+                      if item.get("type") == "image" and item.get("mimeType") == "image/png"]
+            if len(images) != 1:
+                raise RuntimeError("Expected one native PNG preview")
+            target.write_bytes(base64.b64decode(images[0], validate=True))
+        png = target.read_bytes()
+        if not png.startswith(b"\x89PNG\r\n\x1a\n") or len(png) < 24:
+            raise RuntimeError(f"Invalid native PNG: {target}")
+        if struct.unpack(">II", png[16:24]) != (1280, 800):
+            raise RuntimeError(f"Unexpected native PNG dimensions: {target}")
+        blob = hashlib.sha1(f"blob {len(png)}\0".encode() + png).hexdigest()
+        self.native_snapshots.append({
+            "path": str(target), "camera": camera, "bytes": len(png),
+            "git_blob": blob, "sha256": hashlib.sha256(png).hexdigest(),
+            "elapsed_seconds": perf_counter() - started,
+        })
+        return True
+
     def run_snapshot_cli(self, command, **kwargs):
         """Count CLI presentation process invocations separately from MCP starts."""
         row = {"command": command, "status": "attempted"}
@@ -60,6 +100,17 @@ class SnapshotBatch:
             return result
         finally:
             row["elapsed_seconds"] = perf_counter() - started
+
+
+def supports_snapshot_camera(camera: dict | None) -> bool:
+    """Keep the original CLI for partial/unsupported camera or presentation modes."""
+    if camera is None:
+        return True
+    if not isinstance(camera, dict):
+        return False
+    required = {"target", "yaw", "pitch", "distance"}
+    allowed = required | {"fov", "roll", "frame"}
+    return required.issubset(camera) and set(camera).issubset(allowed)
 
 
 def query(backend, command: str, params: dict) -> dict:

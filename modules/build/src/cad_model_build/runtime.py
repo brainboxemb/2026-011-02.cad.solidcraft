@@ -412,7 +412,6 @@ def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
     _, backend = batch.session("build")
     export_start = len(backend.trace)
     export_model(backend, step, format="step")
-    _snapshot(saved, png, row.get("snapshot", {}).get("camera"), runner=batch.run_snapshot_cli)
     required = [saved, step, png]
     if native.get("stl"):
         stl = output_root / native["stl"]
@@ -421,16 +420,25 @@ def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
             raise RuntimeError("invalid STL artifact options")
         export_model(backend, stl, format="stl", quality=options.get("quality"))
         required.append(stl)
+    (output_root / row["commands"]).with_name("exports-session.json").write_text(
+        json.dumps(list(backend.trace[export_start:]), indent=2, default=str) + "\n",
+        encoding="utf-8")
+    presentation_start = len(batch.native_snapshots)
+    camera = row.get("snapshot", {}).get("camera")
+    if not batch.snapshot(png, camera):
+        _snapshot(saved, png, camera, runner=batch.run_snapshot_cli)
     for extra in row.get("snapshots", []):
         target = output_root / extra["path"]
-        _snapshot(saved, target, extra.get("camera"), extra.get("exploded_view"),
-                  runner=batch.run_snapshot_cli)
+        camera = extra.get("camera")
+        exploded_view = extra.get("exploded_view")
+        if exploded_view or not batch.snapshot(target, camera):
+            _snapshot(saved, target, camera, exploded_view, runner=batch.run_snapshot_cli)
         required.append(target)
     for artifact in required:
         if not artifact.is_file() or artifact.stat().st_size == 0:
             raise RuntimeError(f"{row['id']}: missing native artifact {artifact}")
-    (output_root / row["commands"]).with_name("exports-session.json").write_text(
-        json.dumps(list(backend.trace[export_start:]), indent=2, default=str) + "\n",
+    (output_root / row["commands"]).with_name("presentation-evidence.json").write_text(
+        json.dumps(batch.native_snapshots[presentation_start:], indent=2) + "\n",
         encoding="utf-8")
     batch.models[-1]["elapsed_seconds"] = perf_counter() - started
 
@@ -465,6 +473,7 @@ def run(plan_path: Path) -> None:
             report = {"status": "passed" if completed else "failed",
                       "process_starts": batch.starts, "models": batch.models,
                       "snapshot_cli_invocations": batch.snapshot_process_starts,
+                      "native_snapshots": batch.native_snapshots,
                       "version_probe_invocations": 1,
                       "elapsed_seconds": perf_counter() - started}
             (output_root / "native-batch-sessions.json").write_text(

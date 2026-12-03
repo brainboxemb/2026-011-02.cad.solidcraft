@@ -48,3 +48,33 @@ of both inner rails (and generated chamfer rails if applicable) for SHARP or
 CHAMFER. S70 face-relative holes are qualified for bounded support faces,
 not automatically for this XZ profile's compound/recessed surfaces. Retain
 exact absolute native entry positions until the new face references are proven.
+
+## Path2D and alternate corner-type qualification
+
+CI 47127530898 on 0b7088ce passed the named Path2D conversion and all twelve
+cumulative saved edits. Nominal STEP max deviation remained 0.010313716250066083
+mm; nominal volume 35136.38448349047 mm³. Length edits yielded
+35646.93083414406 and 36497.85083414405 mm³; width 26 yielded
+39741.86092597418 mm³, matching independent predictions. All 16 cylindrical
+and four conical seat faces passed at every state.
+
+The next candidate shares an undecorated geometry class between three local
+@component roots (each keeps root parameter binding and no duplicate CAD
+geometry). The initial fillet root remains the default catalog variant and
+retains its complete STEP and saved-edit contracts. Sharp and chamfer roots
+are explicit create-time choices. The sharp branch selects both inside rails;
+the chamfer branch also selects the two generated broad-face edges of the
+named inner chamfer. The fillet branch retains the qualified tangent chain.
+
+Independent alternate volume predictions relative to sharp, for width W,
+inside relief d, radius r or setback s, use integration across both beveled
+broad faces. Rounded corner adds (1-pi/4)*(W*r²+2*r*d²+2*d³/3). Chamfered corner
+adds W*s²/2+s*(2-sqrt(2))*d²+(2-sqrt(2))²*d³/3. These assume equal-distance
+inner broad-face chamfers and full miter intersections; qualify, not fit,
+against the real native solid. For W=24,d=0.6,r=s=4 the sharp prediction is
+35053.328422281185 mm³, chamfer 35246.196661245405 mm³, and s=5 chamfer
+35354.40754436295 mm³. All variants retain independent bore/seat contracts.
+The sharp variant must publish 18 parameters (not the unused corner size);
+chamfer 19 and six chamfers, no fillet. Draft CI selects all three roots.
+Whether alternate roots should remain visible in the catalog is a separate
+maintainer decision. Default production STEP remains unchanged.

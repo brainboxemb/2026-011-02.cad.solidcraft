@@ -6,8 +6,11 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Accepted Step0058 at bc1df500fa228d76d0a50fe6840fdbba9cfe78c8
-with SolidCraft 0.53.0 / runtime v0.3.10. Start with Simple Box.
+Step0060 candidate at 26f8e3c144872c92e1144ca3ce02035609798ec3
+with SolidCraft 0.54.1 / runtime v0.3.11. Upstream PR #248 and dev run
+47077415025 passed. Consumer run 47079639411 passed all five active models,
+110 module tests, 20 saved-design edits, six byte-identical PNGs and two
+persistent native processes with zero snapshot CLI starts.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
 one closed body, bounds (-20,-15,0) to (20,15,10), volume 12000 mm³,
@@ -39,7 +42,11 @@ Plate with one sketch rectangle, through-all cut, and native solid feature
 pattern. S58 catalog CI 47067665303 passed all five models, including Vent Plate's
 12 user parameters, nine reopen edits and native command counts. Expanded native wall-position gate passed in 47068561456, including all
 nine edits. PR #336 integrated into exp as 5897a91d; Bracket and Vent Plate are enabled.
-Bolted Flange is next.
+Bolted Flange (#343 / draft #344) is parked on upstream Forge DEV #249;
+keep its approved source unchanged. Prepare Wall Hook independently while
+waiting for the composite placement fix. PR #345 readability changes passed
+and are integrated into exp. Wall Hook must preserve original geometry;
+qualify advanced features separately and retain drawing/appearance requirements.
 Explicitly select parked owners in build.yml for qualification; enable only
 after native artifact and geometry parity checks. Order: CSG Cube, Plate,
 Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,

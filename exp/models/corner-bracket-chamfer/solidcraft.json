@@ -61,16 +61,16 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "elephant_foot_relief_mm",
-        "expression": 0.6,
+        "name": "side_edge_chamfer_mm",
+        "expression": 2.0,
         "unit": "mm"
       }
     },
     {
       "command": "parameters.add",
       "params": {
-        "name": "side_edge_chamfer_mm",
-        "expression": 2.0,
+        "name": "elephant_foot_relief_mm",
+        "expression": 0.6,
         "unit": "mm"
       }
     },
@@ -384,30 +384,6 @@
       }
     },
     {
-      "command": "solid.chamfer",
-      "params": {
-        "body": "CornerBracket",
-        "edges": [
-          {
-            "body": "CornerBracket",
-            "index": 27
-          },
-          {
-            "body": "CornerBracket",
-            "index": 14
-          }
-        ],
-        "tangent_chain": false,
-        "distance": "elephant_foot_relief_mm"
-      }
-    },
-    {
-      "command": "model.edges",
-      "params": {
-        "body": "CornerBracket"
-      }
-    },
-    {
       "command": "model.faces",
       "params": {
         "body": "CornerBracket"
@@ -420,23 +396,7 @@
         "edges": [
           {
             "body": "CornerBracket",
-            "index": 8
-          },
-          {
-            "body": "CornerBracket",
-            "index": 24
-          },
-          {
-            "body": "CornerBracket",
             "index": 6
-          },
-          {
-            "body": "CornerBracket",
-            "index": 26
-          },
-          {
-            "body": "CornerBracket",
-            "index": 10
           },
           {
             "body": "CornerBracket",
@@ -452,11 +412,19 @@
           },
           {
             "body": "CornerBracket",
-            "index": 7
+            "index": 8
           },
           {
             "body": "CornerBracket",
-            "index": 25
+            "index": 20
+          },
+          {
+            "body": "CornerBracket",
+            "index": 12
+          },
+          {
+            "body": "CornerBracket",
+            "index": 15
           },
           {
             "body": "CornerBracket",
@@ -464,19 +432,34 @@
           },
           {
             "body": "CornerBracket",
-            "index": 9
-          },
-          {
-            "body": "CornerBracket",
             "index": 23
           },
           {
             "body": "CornerBracket",
-            "index": 27
+            "index": 4
+          },
+          {
+            "body": "CornerBracket",
+            "index": 7
+          },
+          {
+            "body": "CornerBracket",
+            "index": 16
+          },
+          {
+            "body": "CornerBracket",
+            "index": 21
           }
         ],
         "tangent_chain": false,
+        "name": "side_bevel",
         "distance": "side_edge_chamfer_mm"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "CornerBracket"
       }
     },
     {
@@ -498,19 +481,43 @@
         "edges": [
           {
             "body": "CornerBracket",
-            "index": 61
+            "index": 56
           },
           {
             "body": "CornerBracket",
-            "index": 50
+            "index": 55
           },
           {
             "body": "CornerBracket",
-            "index": 62
+            "index": 58
           },
           {
             "body": "CornerBracket",
-            "index": 48
+            "index": 59
+          },
+          {
+            "body": "CornerBracket",
+            "index": 54
+          },
+          {
+            "body": "CornerBracket",
+            "index": 57
+          },
+          {
+            "body": "CornerBracket",
+            "index": 21
+          },
+          {
+            "body": "CornerBracket",
+            "index": 28
+          },
+          {
+            "body": "CornerBracket",
+            "index": 5
+          },
+          {
+            "body": "CornerBracket",
+            "index": 37
           },
           {
             "body": "CornerBracket",
@@ -518,403 +525,12 @@
           },
           {
             "body": "CornerBracket",
-            "index": 59
+            "index": 51
           }
         ],
         "tangent_chain": false,
+        "name": "print_relief",
         "distance": "elephant_foot_relief_mm"
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile8",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            "((-elephant_foot_relief_mm) - 1 mm)",
-            -1
-          ],
-          [
-            1,
-            -1
-          ],
-          [
-            1,
-            "(elephant_foot_relief_mm + 1 mm)"
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 11,
-        "direction": "positive",
-        "operation": "new",
-        "distance": "((side_edge_chamfer_mm * 1.4142135623730951) + 2 mm)"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body1"
-        ],
-        "matrix": [
-          [
-            0.7071067811865476,
-            0.0,
-            0.7071067811865475,
-            0.0
-          ],
-          [
-            0.7071067811865475,
-            0.0,
-            -0.7071067811865476,
-            0.0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body1"
-        ],
-        "translate": [
-          "((horizontal_arm_length_mm - side_edge_chamfer_mm) - 0.7071067811865475 mm)",
-          "((arm_width_mm / 2) + 0.7071067811865475 mm)",
-          0.0
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "CornerBracket",
-        "tools": [
-          "Body1"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile12",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            "((-elephant_foot_relief_mm) - 1 mm)",
-            -1
-          ],
-          [
-            1,
-            -1
-          ],
-          [
-            1,
-            "(elephant_foot_relief_mm + 1 mm)"
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 16,
-        "direction": "positive",
-        "operation": "new",
-        "distance": "(-((side_edge_chamfer_mm * 1.4142135623730951) + 2 mm))"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body2"
-        ],
-        "matrix": [
-          [
-            0.7071067811865476,
-            0.0,
-            -0.7071067811865475,
-            0.0
-          ],
-          [
-            -0.7071067811865475,
-            0.0,
-            -0.7071067811865476,
-            0.0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body2"
-        ],
-        "translate": [
-          "((horizontal_arm_length_mm - side_edge_chamfer_mm) - 0.7071067811865475 mm)",
-          "((-(arm_width_mm / 2)) - 0.7071067811865475 mm)",
-          0.0
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "CornerBracket",
-        "tools": [
-          "Body2"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile16",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            "((-elephant_foot_relief_mm) - 1 mm)",
-            -1
-          ],
-          [
-            1,
-            -1
-          ],
-          [
-            1,
-            "(elephant_foot_relief_mm + 1 mm)"
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 21,
-        "direction": "positive",
-        "operation": "new",
-        "distance": "((side_edge_chamfer_mm * 1.4142135623730951) + 2 mm)"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body3"
-        ],
-        "matrix": [
-          [
-            0.0,
-            -1.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.7071067811865476,
-            0.0,
-            0.7071067811865475,
-            0.0
-          ],
-          [
-            -0.7071067811865475,
-            0.0,
-            0.7071067811865476,
-            0.0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body3"
-        ],
-        "translate": [
-          0.0,
-          "(((arm_width_mm / 2) - side_edge_chamfer_mm) - 0.7071067811865475 mm)",
-          "((-vertical_arm_length_mm) - 0.7071067811865475 mm)"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "CornerBracket",
-        "tools": [
-          "Body3"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile20",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            "((-elephant_foot_relief_mm) - 1 mm)",
-            -1
-          ],
-          [
-            1,
-            -1
-          ],
-          [
-            1,
-            "(elephant_foot_relief_mm + 1 mm)"
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 26,
-        "direction": "positive",
-        "operation": "new",
-        "distance": "(-((side_edge_chamfer_mm * 1.4142135623730951) + 2 mm))"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body4"
-        ],
-        "matrix": [
-          [
-            0.0,
-            -1.0,
-            0.0,
-            0.0
-          ],
-          [
-            -0.7071067811865476,
-            0.0,
-            0.7071067811865475,
-            0.0
-          ],
-          [
-            -0.7071067811865475,
-            0.0,
-            -0.7071067811865476,
-            0.0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body4"
-        ],
-        "translate": [
-          0.0,
-          "(-(((arm_width_mm / 2) - side_edge_chamfer_mm) - 0.7071067811865475 mm))",
-          "((-vertical_arm_length_mm) - 0.7071067811865475 mm)"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "CornerBracket",
-        "tools": [
-          "Body4"
-        ],
-        "keep_tools": false
       }
     },
     {

@@ -31,6 +31,9 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
         if "cylindrical_walls" in contract:
             report["before_cylindrical_walls"] = _verify_cylindrical_walls(
                 backend, before, contract["cylindrical_walls"], contract["tolerance_mm"])
+        if "conical_faces" in contract:
+            report["before_conical_faces"] = _verify_conical_faces(
+                backend, before, contract["conical_faces"], contract["tolerance_mm"])
         if "planar_faces" in contract:
             report["before_planar_faces"] = _verify_planar_faces(
                 backend, before, contract["planar_faces"], contract["tolerance_mm"])
@@ -55,11 +58,14 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
             if "cylindrical_walls" in edit:
                 report["after_cylindrical_walls"] = _verify_cylindrical_walls(
                     backend, after, edit["cylindrical_walls"], contract["tolerance_mm"])
+            if "conical_faces" in edit:
+                report["after_conical_faces"] = _verify_conical_faces(
+                    backend, after, edit["conical_faces"], contract["tolerance_mm"])
             if "planar_faces" in edit:
                 report["after_planar_faces"] = _verify_planar_faces(
                     backend, after, edit["planar_faces"], contract["tolerance_mm"])
             report["edits"].append({key: report[key] for key in
-                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls") if key in report})
+                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces") if key in report})
         report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
@@ -239,7 +245,8 @@ def verify_cylindrical_walls(faces: list[dict], expected: list[dict],
         centroid = [sum(face["area"] * face["centroid"][i] for face in matches) / area
                     for i in range(3)]
         axial_center = centroid[axis]
-        if not isclose(axial_center, (low + high) / 2, rel_tol=0, abs_tol=tolerance):
+        if not isclose(axial_center, (low + high) / 2, rel_tol=0,
+                       abs_tol=wall.get("axial_centroid_tolerance_mm", tolerance)):
             raise RuntimeError(f"Incorrect cylindrical wall axial center: {axial_center}")
         if "radial_direction" in wall:
             radial = [centroid[i] - c for i, c in zip(transverse, center, strict=True)]
@@ -252,4 +259,34 @@ def verify_cylindrical_walls(faces: list[dict], expected: list[dict],
         observed.append({"center_mm": center, "radius_mm": radius,
                          "axis": wall.get("axis", "z"), "area_mm2": area,
                          "axial_center_mm": axial_center, "centroid_mm": centroid})
+    return observed
+
+def _verify_conical_faces(backend, bodies: list[dict], expected: list[dict],
+                          tolerance: float) -> list:
+    """Check exact native conical geometry on the single target solid."""
+    if len(bodies) != 1:
+        raise RuntimeError("Conical face verification requires one body")
+    faces = _query(backend, "model.faces", {"body": bodies[0]["name"]})["faces"]
+    return verify_conical_faces(faces, expected, tolerance)
+
+
+def verify_conical_faces(faces: list[dict], expected: list[dict],
+                         tolerance: float) -> list:
+    """Match cone apex, signed opening axis, half-angle and trimmed area."""
+    observed = []
+    for wanted in expected:
+        matches = [
+            face for face in faces if (cone := face.get("cone"))
+            and all(isclose(a, b, rel_tol=0, abs_tol=tolerance)
+                    for a, b in zip(cone["apex"], wanted["apex_mm"], strict=True))
+            and all(isclose(a, b, rel_tol=0, abs_tol=tolerance)
+                    for a, b in zip(cone["axis"], wanted["axis"], strict=True))
+            and isclose(cone["half_angle_deg"], wanted["half_angle_deg"],
+                        rel_tol=0, abs_tol=tolerance)
+        ]
+        area = sum(face["area"] for face in matches)
+        if not matches or not isclose(area, wanted["area_mm2"],
+                                      rel_tol=1e-7, abs_tol=0.01):
+            raise RuntimeError(f"Expected conical surface {wanted}, got area {area}")
+        observed.append({**wanted, "area_mm2": area})
     return observed

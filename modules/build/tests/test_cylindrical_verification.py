@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from cad_model_build.parameter_verification import (
-    _verify_cylindrical_walls, verify_cylindrical_walls,
+    _verify_cylindrical_walls, verify_cylindrical_walls, verify_conical_faces,
 )
 
 
@@ -66,3 +66,29 @@ class CylindricalVerificationTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             verify_cylindrical_walls([{**curved, "centroid": [36 / pi, -36 / pi, -30]}],
                                      [corner], 0.0001)
+
+    def test_explicit_sampled_axial_centroid_tolerance(self):
+        wall = {**self.wall, "axial_centroid_tolerance_mm": 0.01}
+        face = self.face()
+        face["centroid"][2] += 0.0015
+        with self.assertRaises(RuntimeError):
+            verify_cylindrical_walls([face], [self.wall], 0.0001)
+        verify_cylindrical_walls([face], [wall], 0.0001)
+        face["centroid"][2] += 0.1
+        with self.assertRaises(RuntimeError):
+            verify_cylindrical_walls([face], [wall], 0.0001)
+
+    def test_countersink_signed_axis_apex_angle_and_area(self):
+        wanted = {"apex_mm": [20, 20, 0.25], "axis": [0, 0, -1],
+                  "half_angle_deg": 45, "area_mm2": pi * 8 * 2.5 * sqrt(2)}
+        face = {"cone": {"apex": wanted["apex_mm"], "axis": wanted["axis"],
+                         "half_angle_deg": 45}, "area": wanted["area_mm2"]}
+        verify_conical_faces([face], [wanted], 0.0001)
+        for override in ({"apex": [20, 20, 0.5]}, {"axis": [0, 0, 1]},
+                         {"half_angle_deg": 44}):
+            with self.assertRaises(RuntimeError):
+                verify_conical_faces([{**face, "cone": {**face["cone"], **override}}],
+                                     [wanted], 0.0001)
+        with self.assertRaises(RuntimeError):
+            verify_conical_faces([{**face, "area": face["area"] / 2}],
+                                 [wanted], 0.0001)

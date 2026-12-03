@@ -57,3 +57,24 @@ already agree. The check now uses the normalized transverse centroid direction
 assuming exact radial centroid integration. Exact geometry tolerances and
 axial centroid check are unchanged. Added a unit regression for the sampled
 centroid and retained the rejection of a wrong quadrant.
+
+Run 47109412060 passed the quarter's angular check but exposed sampled axial
+centroid on the short screw cylinder (-1.2514979336672611 vs -1.25 mm).
+Only that face receives an explicit 0.01 mm sampled-centroid allowance;
+axis, radius, exact area and all other centroid tolerances remain unchanged.
+Added an independent exact countersink cone apex, signed axis, half-angle
+and trimmed-area contract in the default and each edited state.
+
+## Independent production reference inspection
+
+Pinned build commit d94390f5ed4edb3c8ba5c183b59177f6bc882b6d,
+main/models/mft-rail-corner-bracket/model.step, AP242, parsed its actual
+STEP topology and analytic surfaces (not candidate output). One
+MANIFOLD_SOLID_BREP, one CLOSED_SHELL, 42 topological vertices, vertex
+bounds (-18,-18,-33)..(75,75,0). Cylindrical surfaces #530/#662: Y axis,
+X=62.5/12.5 and Z=-13.5, radius 4.25. #768/#929: X axis, Y=62.5/12.5,
+Z=-13.5, radius 4.25. #1050: Z axis through (20,20), radius 2.75.
+#1226: Z axis through (0,0), radius 18. Conical surface #24: radius 5.25
+at (20,20,-5), opens toward -Z, half-angle 45 degrees. These independently
+confirm the default native analytic contracts. This is a STEP entity
+inspection, not a full imported-solid surface-distance comparison.

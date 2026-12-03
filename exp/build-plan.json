@@ -54,6 +54,198 @@
     {
       "artifact_options": {},
       "artifacts": [],
+      "built_source_sha": "614a91781cf271e2ca678de637d9ca48975093c5",
+      "commands": "models/corner-bracket/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "corner-bracket",
+      "native": {
+        "png": "models/corner-bracket/model.png",
+        "sc": "models/corner-bracket/model.sc",
+        "step": "models/corner-bracket/model.step",
+        "stl": null
+      },
+      "owner": "corner-bracket",
+      "priority": 20,
+      "root": "models/components/corner_bracket",
+      "snapshot": {
+        "camera": {
+          "distance": 125,
+          "fov": 0,
+          "pitch": 0.3,
+          "target": [
+            24,
+            0,
+            -24
+          ],
+          "yaw": -0.45
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 42,
+            "fov": 0,
+            "pitch": 0.2,
+            "target": [
+              58,
+              0,
+              0
+            ],
+            "yaw": -0.65
+          },
+          "name": "horizontal-tip.png",
+          "path": "models/corner-bracket/horizontal-tip.png"
+        },
+        {
+          "camera": {
+            "distance": 42,
+            "fov": 0,
+            "pitch": 0.2,
+            "target": [
+              0,
+              0,
+              -58
+            ],
+            "yaw": -0.65
+          },
+          "name": "vertical-tip.png",
+          "path": "models/corner-bracket/vertical-tip.png"
+        }
+      ],
+      "source": "models/components/corner_bracket/forge/model.py"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "614a91781cf271e2ca678de637d9ca48975093c5",
+      "commands": "models/corner-bracket-chamfer/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "corner-bracket-chamfer",
+      "native": {
+        "png": "models/corner-bracket-chamfer/model.png",
+        "sc": "models/corner-bracket-chamfer/model.sc",
+        "step": "models/corner-bracket-chamfer/model.step",
+        "stl": null
+      },
+      "owner": "corner-bracket",
+      "priority": 20,
+      "root": "models/components/corner_bracket",
+      "snapshot": {
+        "camera": {
+          "distance": 125,
+          "fov": 0,
+          "pitch": 0.3,
+          "target": [
+            24,
+            0,
+            -24
+          ],
+          "yaw": -0.45
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 42,
+            "fov": 0,
+            "pitch": 0.2,
+            "target": [
+              58,
+              0,
+              0
+            ],
+            "yaw": -0.65
+          },
+          "name": "horizontal-tip.png",
+          "path": "models/corner-bracket-chamfer/horizontal-tip.png"
+        },
+        {
+          "camera": {
+            "distance": 42,
+            "fov": 0,
+            "pitch": 0.2,
+            "target": [
+              0,
+              0,
+              -58
+            ],
+            "yaw": -0.65
+          },
+          "name": "vertical-tip.png",
+          "path": "models/corner-bracket-chamfer/vertical-tip.png"
+        }
+      ],
+      "source": "models/components/corner_bracket/forge/chamfer.py"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "614a91781cf271e2ca678de637d9ca48975093c5",
+      "commands": "models/corner-bracket-sharp/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "corner-bracket-sharp",
+      "native": {
+        "png": "models/corner-bracket-sharp/model.png",
+        "sc": "models/corner-bracket-sharp/model.sc",
+        "step": "models/corner-bracket-sharp/model.step",
+        "stl": null
+      },
+      "owner": "corner-bracket",
+      "priority": 20,
+      "root": "models/components/corner_bracket",
+      "snapshot": {
+        "camera": {
+          "distance": 125,
+          "fov": 0,
+          "pitch": 0.3,
+          "target": [
+            24,
+            0,
+            -24
+          ],
+          "yaw": -0.45
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 42,
+            "fov": 0,
+            "pitch": 0.2,
+            "target": [
+              58,
+              0,
+              0
+            ],
+            "yaw": -0.65
+          },
+          "name": "horizontal-tip.png",
+          "path": "models/corner-bracket-sharp/horizontal-tip.png"
+        },
+        {
+          "camera": {
+            "distance": 42,
+            "fov": 0,
+            "pitch": 0.2,
+            "target": [
+              0,
+              0,
+              -58
+            ],
+            "yaw": -0.65
+          },
+          "name": "vertical-tip.png",
+          "path": "models/corner-bracket-sharp/vertical-tip.png"
+        }
+      ],
+      "source": "models/components/corner_bracket/forge/sharp.py"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
       "built_source_sha": "c4b11b68f267cc4f63ef5ec18a1f09563240c2c1",
       "commands": "models/csg-cube/solidcraft.json",
       "dependencies": [],
@@ -132,7 +324,7 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "c4b11b68f267cc4f63ef5ec18a1f09563240c2c1",
+      "built_source_sha": "614a91781cf271e2ca678de637d9ca48975093c5",
       "commands": "models/mft-rail-corner-insert/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -288,5 +480,5 @@
     "version": "0.54.1"
   },
   "source_ref": "exp",
-  "source_sha": "3fa33a779d18b13b13667d5ffe1a10e91b18978b"
+  "source_sha": "614a91781cf271e2ca678de637d9ca48975093c5"
 }

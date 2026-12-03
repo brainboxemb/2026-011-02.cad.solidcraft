@@ -1,0 +1,33 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 317,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/corner-bracket-sharp/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 317,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 212653,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/corner-bracket-sharp/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -94,16 +94,16 @@
             0
           ],
           [
-            "(((-notch_entry_mm) + (-notch_entry_mm)) * 0.7071067811865475)",
-            "(((-notch_entry_mm) - (-notch_entry_mm)) * 0.7071067811865475)"
+            "(-2 * (notch_entry_mm * 0.7071067811865475))",
+            0
           ],
           [
-            "(((-notch_entry_mm) + (-notch_radius_mm)) * 0.7071067811865475)",
-            "(((-notch_entry_mm) - (-notch_radius_mm)) * 0.7071067811865475)"
+            "((-(notch_entry_mm * 0.7071067811865475)) - (notch_radius_mm * 0.7071067811865475))",
+            "((-(notch_entry_mm * 0.7071067811865475)) + (notch_radius_mm * 0.7071067811865475))"
           ],
           [
-            "(((-(notch_entry_mm + notch_length_mm)) + (-notch_radius_mm)) * 0.7071067811865475)",
-            "(((-(notch_entry_mm + notch_length_mm)) - (-notch_radius_mm)) * 0.7071067811865475)"
+            "((-((notch_entry_mm + notch_length_mm) * 0.7071067811865475)) - (notch_radius_mm * 0.7071067811865475))",
+            "((-((notch_entry_mm + notch_length_mm) * 0.7071067811865475)) + (notch_radius_mm * 0.7071067811865475))"
           ]
         ],
         "closed": false
@@ -113,16 +113,16 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          "(((-(notch_entry_mm + notch_length_mm)) + (-notch_radius_mm)) * 0.7071067811865475)",
-          "(((-(notch_entry_mm + notch_length_mm)) - (-notch_radius_mm)) * 0.7071067811865475)"
+          "((-((notch_entry_mm + notch_length_mm) * 0.7071067811865475)) - (notch_radius_mm * 0.7071067811865475))",
+          "((-((notch_entry_mm + notch_length_mm) * 0.7071067811865475)) + (notch_radius_mm * 0.7071067811865475))"
         ],
         "end": [
-          "(((-(notch_entry_mm + notch_length_mm)) + notch_radius_mm) * 0.7071067811865475)",
-          "(((-(notch_entry_mm + notch_length_mm)) - notch_radius_mm) * 0.7071067811865475)"
+          "((-((notch_entry_mm + notch_length_mm) * 0.7071067811865475)) + (notch_radius_mm * 0.7071067811865475))",
+          "((-((notch_entry_mm + notch_length_mm) * 0.7071067811865475)) - (notch_radius_mm * 0.7071067811865475))"
         ],
         "through": [
-          "(((-((notch_entry_mm + notch_length_mm) + notch_radius_mm)) + 0 mm) * 0.7071067811865475)",
-          "(((-((notch_entry_mm + notch_length_mm) + notch_radius_mm)) - 0 mm) * 0.7071067811865475)"
+          "((-((notch_entry_mm + notch_length_mm) * 0.7071067811865475)) - (notch_radius_mm * 0.7071067811865475))",
+          "((-((notch_entry_mm + notch_length_mm) * 0.7071067811865475)) - (notch_radius_mm * 0.7071067811865475))"
         ],
         "connect": true
       }
@@ -132,16 +132,16 @@
       "params": {
         "points": [
           [
-            "(((-(notch_entry_mm + notch_length_mm)) + notch_radius_mm) * 0.7071067811865475)",
-            "(((-(notch_entry_mm + notch_length_mm)) - notch_radius_mm) * 0.7071067811865475)"
+            "((-((notch_entry_mm + notch_length_mm) * 0.7071067811865475)) + (notch_radius_mm * 0.7071067811865475))",
+            "((-((notch_entry_mm + notch_length_mm) * 0.7071067811865475)) - (notch_radius_mm * 0.7071067811865475))"
           ],
           [
-            "(((-notch_entry_mm) + notch_radius_mm) * 0.7071067811865475)",
-            "(((-notch_entry_mm) - notch_radius_mm) * 0.7071067811865475)"
+            "((-(notch_entry_mm * 0.7071067811865475)) + (notch_radius_mm * 0.7071067811865475))",
+            "((-(notch_entry_mm * 0.7071067811865475)) - (notch_radius_mm * 0.7071067811865475))"
           ],
           [
-            "(((-notch_entry_mm) + notch_entry_mm) * 0.7071067811865475)",
-            "(((-notch_entry_mm) - notch_entry_mm) * 0.7071067811865475)"
+            0,
+            "(-2 * (notch_entry_mm * 0.7071067811865475))"
           ],
           [
             0,

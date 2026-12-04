@@ -6,6 +6,12 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
+#406 plain Corner left/right independently pass S87 native saved edits and STEP
+comparisons (47376065042, 47376368809). Qualify the clean separate owner in
+full active catalog CI before activation. Native configuration/suppression
+upstream #399, original configured family, reference markings and tube
+interfaces remain unfinished. No main/dev changes.
+
 Accepted S82 baseline (#380, merged 963bcb5a) pins Forge DEV
 `1d27a6109fb659420ae7bffe3d06c7004fe9c839`, SolidCraft 0.54.1 / runtime
 v0.3.11. Eleven owners / thirteen variants passed regression 47322885957

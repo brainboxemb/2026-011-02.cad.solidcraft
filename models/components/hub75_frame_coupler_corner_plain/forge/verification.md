@@ -1,0 +1,39 @@
+# Corner Coupler — plain native verification
+
+Retained source: `models/components/hub75_frame_coupler/reference/hub75-screen-2panel-couplers.json`,
+pinned Git blob `a33efc1531e6e14116bd667f584ff9bb5659c0a7`, actual SHA256
+`ed5e40736fa09026285d798ca4bdf04cefa6040cc3a6976ce891f203b425d954`.
+The historical upload documented hash differs; no byte-identical upload claim.
+The independent numeric oracle (`reference-replay.py`) reads original sketch
+points/through points, native lofts and original solid operations, not the
+Forge candidate. Left component 90: 93,103,106,124,126,128. Right component 94:
+97,107,110,130,132,134. Right feature 136 is included only in the independent
+Large configured control. Normalize X by ±panel_w, Y at the mounting datum,
+Z at the panel edge.
+
+| Plain state | Left reference volume (mm³) | Right reference volume (mm³) |
+| --- | ---: | ---: |
+| Small | 5672.531923970387 | 5672.531923970386 |
+| Medium | 12743.41449385784 | 12743.41449385785 |
+| Large | 27483.103410844236 | 27483.103410844233 |
+
+Independent source run [47375486564](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47375486564).
+Native candidate run [47376065042](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47376065042)
+and exact operation-count/fixture run [47376368809](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47376368809)
+passed both variants, all saved Small/Large/restored Medium edits, appearance
+and one closed body. Medium STEP maximum deviations: left 0.011412906722664361
+mm, right 0.0121391033687 mm, zero area beyond 0.05 mm, spacing 0.25 mm.
+Both candidates and imported STEP have 46 faces and 119 edges; volumes and
+surface areas agree to numerical roundoff. Numerically evaluated stock and
+loft path segments agree with both reflected source profiles to 2.57e-14 mm.
+Pinned left STEP blob `aee56830a866a80c17bfd8d197e65480d00e4e8c` (114678 bytes), right
+`44175fd54620991fca20148396fa60bd8633440e` (113454 bytes). Both are independently generated and were
+transferred without byte changes. Native commands: one extrusion, one loft,
+three holes, fourteen exact three-point arcs per side; the right also uses
+one native solid mirror. No explicit radius/mirror API workaround is required
+for the whole-solid mirror. Native Path2D radius constraints remain upstream #369.
+
+Large right with the original panel-pin feature enabled independently measures
+27460.56876674003 mm³, not claimed as candidate coverage. Native configuration
+and suppression remains upstream #399; original nine-variant SCPF family and
+tube interfaces remain parked and unchanged.

@@ -19,6 +19,19 @@ def main():
     spec=importlib.util.spec_from_file_location("panel_source",source)
     module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    # Reuse the already successful independent replay evidence as the
+    # diagnostic baseline; preflight the candidate first to preserve the
+    # precise failing native command instead of re-running the oracle on failure.
+    out.mkdir(parents=True,exist_ok=True)
+    with SnapshotBatch(root) as preflight:
+        engine,backend=preflight.session("build")
+        try:
+            candidate=engine.load_file_model(source.with_name("housing.py"))
+            engine.execute(candidate)
+        except Exception:
+            (out/"candidate-failure-trace.json").write_text(json.dumps(backend.trace,indent=2,default=str))
+            print("PANEL CANDIDATE FAILURE TAIL "+json.dumps(backend.trace[-4:],default=str),flush=True)
+            raise
     records=module.generate(out)
     run(args.plan)
     plan=json.loads(args.plan.read_text())

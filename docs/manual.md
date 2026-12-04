@@ -19,6 +19,11 @@ changes:
 The bootstrap reads `dependencies.forge.version` from root `ci.yml`,
 installs SCPF directly from that release tag's `cadlib/` package and checks the installed package
 version plus the SolidCraft version qualified by that Forge release.
+On exp, Forge DEV S83+ installs the root distribution `forge-dev` directly
+from its exact commit SHA. `snapshot: stepXXXX` is a milestone label, not a
+subdirectory. Bootstrap checks the installed VCS commit; the pinned native
+runtime is checked in CI. Historical root snapshots use upstream
+`archive/steps` / `snapshot/stepXXXX` tags resolved to immutable commits.
 
 After bootstrap, models can be sent directly to an open SolidCraft GUI:
 

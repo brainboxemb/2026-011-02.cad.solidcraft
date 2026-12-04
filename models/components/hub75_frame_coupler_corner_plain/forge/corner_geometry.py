@@ -16,6 +16,10 @@ from models.components.hub75_frame_coupler_edge_plain.forge.model import (
     EDGE_END_REAR_MM, EDGE_END_INNER_MM, EDGE_SCREW_IN_MM,
 )
 
+from models.components.hub75_frame_coupler_edge_plain.forge.reference_features import (
+    cut_reference_marks, cut_corner_reference_holes,
+)
+
 CORNER_OUT_MM = 19.5
 CLEARANCE_SPAN_MM = 100
 DIAGONAL = math.sqrt(0.5)
@@ -30,6 +34,7 @@ class CornerGeometry:
     screw_d_mm = 3.4
     screw_x_mm = 8
     right = False
+    reference_pattern = False
 
     def build(self):
         half = self.size_mm / 2
@@ -47,8 +52,9 @@ class CornerGeometry:
                                     cadmath.min(CORNER_OUT_MM-top, half+bottom))-0.01)
         with Sketch("Rounded Corner stock", plane=Plane.XZ, offset=self.base_depth_mm) as stock:
             Path2D(_stock(half, outside_x, arm_x, top, bottom, r, i))
-        body = stock.extrude(self.base_depth_mm+self.guide_depth_mm,
+        stock_body = stock.extrude(self.base_depth_mm+self.guide_depth_mm,
                              dir=Direction.NEGATIVE, name="Corner")
+        body = stock_body
         support_z = -EDGE_SCREW_IN_MM-BUSHING_Z_MM
         support = Cylinder(r=BUSHING_RADIUS_MM+BUSHING_GAP_MM+self.wall_mm,
                            h=self.base_depth_mm+self.guide_depth_mm,
@@ -56,6 +62,14 @@ class CornerGeometry:
         body = body + support.at(x=self.screw_x_mm, y=-self.base_depth_mm, z=support_z)
         body = body - self._rib_clearance(inside_x, inside_top, inside_bottom)
         body = self._mounting_features(body, support_z)
+        if self.reference_pattern:
+            body = cut_reference_marks(body, stock_body.front, self.base_depth_mm, (
+                (Axis.X, -1, 4), (Axis.X, 1, 10),
+                (Axis.Y, -1, 10), (Axis.Y, 1, 4),
+            ))
+            body = cut_corner_reference_holes(
+                body, self.size_mm, self.base_depth_mm, arm_x, -bottom,
+            )
         if self.right:
             body = body.mirror(Plane.YZ)
         return body.with_appearance(SOURCE_RED)

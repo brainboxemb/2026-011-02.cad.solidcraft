@@ -17,10 +17,8 @@ ROWS = {
 KEYS = ("size_mm", "wall_mm", "base_depth_mm", "guide_depth_mm")
 OPTIONS = {
     "default": {},
-    "standard": {"quality": "standard"},
-    "fine": {"quality": "fine"},
-    "chord-005": {"chord": .05},
-    "chord-010": {"chord": .10},
+    "chord-003": {"chord": .03},
+    "chord-004": {"chord": .04},
 }
 
 
@@ -133,7 +131,7 @@ def audit(plan_path):
                         imported = query(backend, "file.insert_mesh", {"path":str(path.resolve()),"name":"AuditMesh","units":"mm","origin":False})
                         (name,) = imported["bodies"]
                         comparison = query(backend, "inspect.compare", {"a":cad.name,"b":name,
-                            "tolerance":.05,"spacing":.5,"max_points":500000,"measure_regions":False})
+                            "tolerance":.05,"spacing":.25,"max_points":2000000,"measure_regions":False})
                         row["surface_comparison"] = comparison
                     except Exception as exc:
                         row["surface_comparison_error"] = str(exc)
@@ -155,6 +153,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--plan", type=Path, required=True)
     args = parser.parse_args()
+    import subprocess
+    help_text = subprocess.run(["solidcraft-cli", "run", "--help"], check=True, capture_output=True, text=True).stdout
+    print("STL CLI OPTIONS: " + json.dumps([line.strip() for line in help_text.splitlines() if "chord" in line or "quality" in line]), flush=True)
     run(args.plan)
     audit(args.plan)
 

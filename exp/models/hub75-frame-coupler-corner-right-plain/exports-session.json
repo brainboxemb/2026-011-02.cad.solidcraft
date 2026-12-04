@@ -1,0 +1,64 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 78,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-corner-right-plain/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 78,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 114080,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-right-plain/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 79,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-corner-right-plain/model.stl",
+            "format": "stl"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 79,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 647184,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-right-plain/model.stl\",\n  \"warnings\": [\n    \"Corner: face 30: smallest angle 7.33\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 34: smallest angle 7.33\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 42: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 25.30\u00b0)\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

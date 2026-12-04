@@ -1,0 +1,372 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"5971725950386fd208aafb06bf1df2c0-3\",\n  \"revision\": 2819386586159304\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"5971725950386fd208aafb06bf1df2c0-4\",\n  \"revision\": 2819386586159306\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-corner-right-plain/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 20,\n  \"name\": \"model\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-right-plain/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          19.5,\n          6.000000000000003,\n          19.5\n        ],\n        \"min\": [\n          -40.0,\n          -3.0000000000000004,\n          -40.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 46,\n      \"name\": \"Corner\",\n      \"volume_mm3\": 12743.414493857836\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12743.414493857836\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.insert_step",
+          "params": {
+            "path": "/output/reference-9c8hmkrn/production-reference.step",
+            "name": "ProductionReference",
+            "link": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 38,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Retained\"\n  ],\n  \"component\": 23,\n  \"component_name\": \"ProductionReference\",\n  \"content_sha256\": \"736b02746cdc1eda93a8af003118b579011e8463616e64db7f4ce7148e067134\",\n  \"created_bodies\": [\n    \"Retained\"\n  ],\n  \"exporter\": \"SolidCraft\",\n  \"exporter_up\": \"z\",\n  \"feature\": 25,\n  \"name\": \"ProductionReference\",\n  \"occurrence\": 24,\n  \"path\": \"/output/reference-9c8hmkrn/production-reference.step\",\n  \"system\": \"SolidCraft\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 39,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          19.5,\n          6.000000000000003,\n          19.5\n        ],\n        \"min\": [\n          -40.0,\n          -3.0000000000000004,\n          -40.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 46,\n      \"name\": \"Corner\",\n      \"volume_mm3\": 12743.414493857836\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          19.5,\n          6.00000000000006,\n          19.5\n        ],\n        \"min\": [\n          -40.00000000000001,\n          -3.0000000000000004,\n          -40.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 46,\n      \"name\": \"Retained\",\n      \"volume_mm3\": 12743.414493857852\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 25486.828987715686\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Corner",
+            "b": "Retained",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 40,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 6375.931606807796,\n    \"bbox\": {\n      \"max\": [\n        19.5,\n        6.000000000000003,\n        19.5\n      ],\n      \"min\": [\n        -40.0,\n        -3.0000000000000004,\n        -40.0\n      ]\n    },\n    \"center_of_mass\": [\n      -6.877650100270095,\n      0.9549302089225896,\n      -6.442850021732367\n    ],\n    \"closed\": true,\n    \"edges\": 119,\n    \"face_types\": {\n      \"cylinder\": 21,\n      \"plane\": 25\n    },\n    \"faces\": 46,\n    \"kernel\": {\n      \"edges\": 119,\n      \"faces\": 46,\n      \"shells\": 1,\n      \"vertices\": 79\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Corner\",\n    \"notes\": [],\n    \"vertices\": 79,\n    \"volume_mm3\": 12743.414493857836\n  },\n  \"b\": {\n    \"area_mm2\": 6375.931606807799,\n    \"bbox\": {\n      \"max\": [\n        19.5,\n        6.00000000000006,\n        19.5\n      ],\n      \"min\": [\n        -40.00000000000001,\n        -3.0000000000000004,\n        -40.0\n      ]\n    },\n    \"center_of_mass\": [\n      -6.877650100270116,\n      0.9549302089225896,\n      -6.442850021732371\n    ],\n    \"closed\": true,\n    \"edges\": 119,\n    \"face_types\": {\n      \"cylinder\": 21,\n      \"plane\": 25\n    },\n    \"faces\": 46,\n    \"kernel\": {\n      \"edges\": 121,\n      \"faces\": 47,\n      \"shells\": 1,\n      \"vertices\": 80\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Retained\",\n    \"notes\": [],\n    \"vertices\": 79,\n    \"volume_mm3\": 12743.414493857852\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 6375.205374135866,\n      \"at\": [\n        -19.4499940349957,\n        1.8749999999999982,\n        -19.011687538793524\n      ],\n      \"max_mm\": 0.0121391033687,\n      \"mean_mm\": 0.00011396944901916359,\n      \"points\": 1103097\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 6375.154229590315,\n      \"at\": [\n        -19.43785882285729,\n        -0.34375000000000044,\n        -19.014045791678843\n      ],\n      \"max_mm\": 0.012071614277294907,\n      \"mean_mm\": 0.00011409449470638202,\n      \"points\": 1107200\n    },\n    \"max_mm\": 0.0121391033687\n  },\n  \"difference\": {\n    \"area_mm2\": 2.7284841053187847e-12,\n    \"bbox_max\": [\n      0.0,\n      5.773159728050814e-14,\n      0.0\n    ],\n    \"bbox_min\": [\n      -7.105427357601002e-15,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      -2.042810365310288e-14,\n      0.0,\n      -4.440892098500626e-15\n    ],\n    \"center_of_mass_distance_mm\": 2.090523717857419e-14,\n    \"volume_mm3\": 1.6370904631912708e-11,\n    \"volume_percent\": 1.2846560582176212e-13\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 4318,\n    \"triangles_b\": 4262\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0121 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

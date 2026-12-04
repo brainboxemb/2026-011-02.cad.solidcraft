@@ -22,8 +22,24 @@ def main():
     module.verify_candidate_arc_points(args.plan.parent / "edge-reference")
     module.generate(args.plan.parent / "edge-reference")
     from .runtime import run
+    # Disposable probe only: measure after native solid operations, with
+    # no change to the authored model, native operation or acceptance limits.
+    from forge.backend.mcp_session import McpSession
+    from unittest.mock import patch
+    original = McpSession.call
+    def measured(session, name, arguments):
+        result = original(session, name, arguments)
+        command = arguments.get("command", "")
+        if name == "execute" and command.startswith("solid."):
+            observation = original(session, "measure", {"summary": True})
+            print("Edge candidate stage: " + json.dumps({
+                "command": command, "params": arguments.get("params"),
+                "measurement": observation.get("structuredContent", observation.get("content")),
+            }), flush=True)
+        return result
     try:
-        run(args.plan)
+        with patch.object(McpSession, "call", measured):
+            run(args.plan)
     except Exception:
         # Keep the actual rejected wire request, not just the backend error.
         from shutil import copyfile
@@ -39,7 +55,8 @@ def main():
             if session.is_file():
                 entries = json.loads(session.read_text())
                 requests = [item["request"] for item in entries
-                            if item.get("request", {}).get("method") == "tools/call"]
+                            if item.get("request", {}).get("method") == "tools/call"
+                            and item["request"]["params"].get("name") == "execute"]
                 for request in requests[-3:]:
                     print("Edge last native request: " + json.dumps(request), flush=True)
         raise

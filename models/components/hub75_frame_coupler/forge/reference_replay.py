@@ -212,6 +212,7 @@ def generate(root):
                 for feature_id in operations:
                     print(f"Edge source {label}: {feature_id}", flush=True)
                     model.execute(backend, feature_id)
+                    print(f"Edge source stage: {json.dumps({'row': label, 'feature': feature_id, 'bodies': [asdict(b) for b in engine.measure()]})}", flush=True)
                 (body,) = engine.measure()
                 if not body.closed:
                     raise RuntimeError("Source Edge did not produce one closed body")

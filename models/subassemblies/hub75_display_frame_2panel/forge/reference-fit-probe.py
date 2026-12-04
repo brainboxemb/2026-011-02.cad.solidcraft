@@ -4,6 +4,7 @@ Use pinned source STEP references, original source occurrence transforms and
 active clamp body-copy features. No candidate assembly or physical approval.
 """
 import argparse
+import base64
 from dataclasses import asdict
 import hashlib
 import importlib.util
@@ -61,13 +62,16 @@ def clamp_frame(source, feature):
     return [rot[i]+[translation[i]] for i in range(3)]
 
 
-def insert(backend, label, owner, contract_path, matrix):
+def insert(backend, out, label, owner, contract_path, matrix):
     contract_path=ROOT/owner/"forge"/contract_path
     contract=json.loads(contract_path.read_text())["reference_step"]
     step=contract_path.with_name(contract["file"])
     data=step.read_bytes()
     assert blob_id(data)==contract["git_blob"], step
-    result=query(backend,"file.insert_step",{"path":str(step.resolve()),
+    fixture=out/"fixtures"/(contract["git_blob"]+".step")
+    fixture.parent.mkdir(exist_ok=True)
+    fixture.write_bytes(data)
+    result=query(backend,"file.insert_step",{"path":str(fixture.resolve()),
         "name":label,"link":False,"matrix":matrix})
     assert result["content_sha256"]==hashlib.sha256(data).hexdigest()
     assert len(result["bodies"])==1, result
@@ -138,7 +142,7 @@ def generate(out):
                     expected_z=height/2 if component==63 else (height if i==0 else 0)
                     assert math.isclose(matrix[2][3],expected_z,abs_tol=1e-8)
                     assert math.isclose(matrix[1][3],y,abs_tol=1e-8)
-                    imports.append(insert(backend,label,owner,contract,matrix))
+                    imports.append(insert(backend,out,label,owner,contract,matrix))
             assert len(imports)==7
             tubes=[tube(backend,source,f,label) for f,label in
                    ((168,"Tube-Top"),(172,"Tube-Bottom"))]
@@ -152,7 +156,7 @@ def generate(out):
                 clamp_stations.append((x,cy,z))
                 assert cy==source.name("tube_axis_y") and z in (330,-10)
                 label=f"Clamp-{('Top' if z>0 else 'Bottom')}-{x:+g}"
-                imports.append(insert(backend,label,"hub75_tube_clamp",
+                imports.append(insert(backend,out,label,"hub75_tube_clamp",
                                       family+".expected.json",matrix))
             assert sorted(clamp_stations)==sorted((x,-6,z) for x in (-153,-20,20,153) for z in (-10,330))
             bodies=engine.measure()
@@ -172,8 +176,13 @@ def generate(out):
                 "summary":summary,"unchecked":report["unchecked"],
                 "budget_exceeded":report["budget_exceeded"]}),flush=True)
             query(backend,"file.export_step",{"path":str((out/f"{interface}-free-diagnostic.step").resolve())})
-            batch.snapshot(out/f"{interface}-free-diagnostic.png",
-                {"target":[0,-6,160],"yaw":2.88,"pitch":.16,"distance":520,"fov":0})
+            result=backend._require_session().call("screenshot",{
+                "camera":{"target":[0,-6,160],"yaw":2.88,"pitch":.16,"distance":520,"fov":0},
+                "width":1280,"height":800,"grid":False,"axes":False})
+            images=[item["data"] for item in result.get("content",[])
+                    if item.get("type")=="image" and item.get("mimeType")=="image/png"]
+            assert len(images)==1
+            (out/f"{interface}-free-diagnostic.png").write_bytes(base64.b64decode(images[0],validate=True))
     return records
 
 

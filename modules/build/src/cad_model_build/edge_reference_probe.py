@@ -22,7 +22,27 @@ def main():
     module.verify_candidate_arc_points(args.plan.parent / "edge-reference")
     module.generate(args.plan.parent / "edge-reference")
     from .runtime import run
-    run(args.plan)
+    try:
+        run(args.plan)
+    except Exception:
+        # Keep the actual rejected wire request, not just the backend error.
+        from shutil import copyfile
+        evidence = args.plan.parent / "edge-reference"
+        for row in plan["models"]:
+            directory = (args.plan.parent / row["commands"]).parent
+            for name in ("ir.json", "session.json", "measurements.json",
+                         "parameter-verification.json"):
+                candidate = directory / name
+                if candidate.is_file():
+                    copyfile(candidate, evidence / ("candidate-" + name))
+            session = directory / "session.json"
+            if session.is_file():
+                entries = json.loads(session.read_text())
+                requests = [item["request"] for item in entries
+                            if item.get("request", {}).get("method") == "tools/call"]
+                for request in requests[-3:]:
+                    print("Edge last native request: " + json.dumps(request), flush=True)
+        raise
     from .snapshot_batch import SnapshotBatch
     from .reference_verification import verify_saved_reference
     import hashlib

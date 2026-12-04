@@ -62,3 +62,36 @@ volumes 5639.3458406253385 / 12668.653364026233 /
 Maximum STEP surface deviations 0.011875746 mm left and 0.012139104 mm right.
 Medium pinned STEP blobs 8acdfabe3e6c27a70af34690b7d995d738108eec (left)
 and f6332f954b92562778bf2dc4d51c2772dd55ae10 (right).
+
+## #421 — Medium tube-interface qualification
+
+Source oracle run [47396803111](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47396803111),
+artifact 15876350604, exact source revision dce24ed9d0e7c4c227f1fbba7fe646e2d18d24ef.
+The receiver assembly source is pinned at 11d33d7c67e54bb993df1cb6c1005bf351d4a7c3;
+the earlier recovered rail source at 2c2d566ff80d00b798f63758b751fc98117999f1
+has no independently verified original upload digest. The independent replay uses
+original feature history, not candidate geometry. Receiver saved native edits
+0.1 -> 0.3 -> 0.2 mm match source-rebuilt body bounds and volume.
+Default Medium STEP comparisons meet 0.05 mm / 0.05 mm³ at 0.25 mm spacing.
+
+| State | Oracle volume (mm³) | Verified STEP Git blob |
+| --- | ---: | --- |
+| corner-left-receiver-plain | 11150.298530400 | `64a0baac00f7f0fc5b22587800f302d892ce4597` |
+| corner-left-receiver-patterned | 11075.537400568 | `409fb913b13bcc25a95b8bd14ec2b008bbb4af47` |
+| corner-right-receiver-plain | 11150.298530400 | `8f7c6aa57375918b7cd463ecf40a3c8f1f443598` |
+| corner-right-receiver-patterned | 11075.537400568 | `d6786f81e6afaf0d3f8bf4228b85d1eb540b848d` |
+| corner-left-rail-plain | 11288.770235304 | `d7283bd0d6755fe575f3b4120cd5891cbc9fc608` |
+| corner-left-rail-patterned | 11214.009105473 | `a976d0cea21d8dbc0cd3d4e6e0395139915aec78` |
+| corner-right-rail-plain | 11288.770235304 | `a6b651fe09832e8bd0917c65fbc9060e604cd006` |
+| corner-right-rail-patterned | 11214.009105473 | `f7d7762b3bda48bcac1615b15dbeb2b8a6a6b681` |
+
+**Integration gate:** these STEP fixtures must be transferred and pinned in each
+expected contract before merge. The temporary oracle/runtime/workflow must not
+be merged. Mesh acceptance at chord 0.04 mm passed on all twelve Medium artifacts
+in run 47400198294: zero welded topology defects, one component, maximum sampled
+surface deviation 0.039450 mm. Export warnings retained. All 24 Small/Large
+native edits returned one closed body, but the four Small Edge variants exceed
+the nominal half-width by 3.995844 mm on each side. Physical clamp fit is not
+qualified. The Medium identifiers are deliberately distinct from the parked
+configured-family identifiers. Existing plain/patterned entries remain unchanged.
+Do not approve the pending radius redesign (#411) here.

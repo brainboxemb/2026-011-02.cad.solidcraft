@@ -1,0 +1,185 @@
+{
+  "status": "passed",
+  "reference_git_blob": "5be75eb0da0f84723f413cdab84cdb99e9614bd9",
+  "reference_translation_mm": [
+    0,
+    0,
+    0
+  ],
+  "candidate": {
+    "name": "Clamp ring",
+    "closed": true,
+    "volume_mm3": 1217.331135018492,
+    "minimum": [
+      -8.85,
+      -8.0,
+      -6.000000000000002
+    ],
+    "maximum": [
+      5.101219330881976,
+      8.0,
+      6.000000000000002
+    ]
+  },
+  "reference": {
+    "name": "Retained",
+    "closed": true,
+    "volume_mm3": 1217.331135018492,
+    "minimum": [
+      -8.85,
+      -8.0,
+      -6.000000000000002
+    ],
+    "maximum": [
+      5.101219330881977,
+      8.0,
+      6.000000000000002
+    ]
+  },
+  "comparison": {
+    "a": {
+      "area_mm2": 1220.9172848078824,
+      "bbox": {
+        "max": [
+          5.101219330881976,
+          8.0,
+          6.000000000000002
+        ],
+        "min": [
+          -8.85,
+          -8.0,
+          -6.000000000000002
+        ]
+      },
+      "center_of_mass": [
+        -3.995087120004487,
+        -2.305142339577826e-15,
+        -2.288240052691166e-17
+      ],
+      "closed": true,
+      "edges": 60,
+      "face_types": {
+        "cylinder": 5,
+        "plane": 17
+      },
+      "faces": 22,
+      "kernel": {
+        "edges": 60,
+        "faces": 22,
+        "shells": 1,
+        "vertices": 40
+      },
+      "measured_by": "smlib",
+      "name": "Clamp ring",
+      "notes": [],
+      "vertices": 40,
+      "volume_mm3": 1217.331135018492
+    },
+    "b": {
+      "area_mm2": 1220.917284807882,
+      "bbox": {
+        "max": [
+          5.101219330881977,
+          8.0,
+          6.000000000000002
+        ],
+        "min": [
+          -8.85,
+          -8.0,
+          -6.000000000000002
+        ]
+      },
+      "center_of_mass": [
+        -3.9950871200044857,
+        -3.4388887869702203e-15,
+        -2.460604987526368e-15
+      ],
+      "closed": true,
+      "edges": 60,
+      "face_types": {
+        "cylinder": 5,
+        "plane": 17
+      },
+      "faces": 22,
+      "kernel": {
+        "edges": 60,
+        "faces": 22,
+        "shells": 1,
+        "vertices": 40
+      },
+      "measured_by": "smlib",
+      "name": "Retained",
+      "notes": [],
+      "vertices": 40,
+      "volume_mm3": 1217.331135018492
+    },
+    "deviation": {
+      "a_to_b": {
+        "area_beyond_mm2": 0.0,
+        "area_mm2": 1220.3393454842185,
+        "at": [
+          -6.35,
+          -5.222980906062813,
+          -6.0
+        ],
+        "max_mm": 1.1016635160894304e-13,
+        "mean_mm": 1.5471246295322417e-15,
+        "points": 261099
+      },
+      "b_to_a": {
+        "area_beyond_mm2": 0.0,
+        "area_mm2": 1220.3393454842244,
+        "at": [
+          -6.30000000000001,
+          4.209471359094221,
+          6.0
+        ],
+        "max_mm": 1.7676758881594861e-13,
+        "mean_mm": 1.5438679837613627e-15,
+        "points": 261330
+      },
+      "max_mm": 1.7676758881594861e-13
+    },
+    "difference": {
+      "area_mm2": -4.547473508864641e-13,
+      "bbox_max": [
+        8.881784197001252e-16,
+        0.0,
+        0.0
+      ],
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_of_mass": [
+        1.3322676295501878e-15,
+        -1.1337464473923944e-15,
+        -2.4377225869994563e-15
+      ],
+      "center_of_mass_distance_mm": 3.0004682059454446e-15,
+      "volume_mm3": 0.0,
+      "volume_percent": 0.0
+    },
+    "identical": true,
+    "only_in_a": {
+      "regions": 0,
+      "volume_mm3": 0.0
+    },
+    "only_in_b": {
+      "regions": 0,
+      "volume_mm3": 0.0
+    },
+    "regions": [],
+    "sampling": {
+      "chord_mm": 0.0125,
+      "spacing_mm": 0.25,
+      "triangles_a": 2664,
+      "triangles_b": 2664
+    },
+    "tolerance_mm": 0.05,
+    "unlisted_regions": 0,
+    "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+    "warnings": []
+  }
+}

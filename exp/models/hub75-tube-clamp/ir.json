@@ -1,0 +1,1951 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "Hub75TubeClampFree",
+      "objects": [
+        {
+          "geometry": {
+            "type": "edge_modifier",
+            "kind": "chamfer",
+            "source": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "boolean",
+                    "operation": "join",
+                    "left": {
+                      "geometry": {
+                        "type": "extrude",
+                        "source": {
+                          "type": "sketch",
+                          "name": "Open clamp ring",
+                          "plane": "XY",
+                          "entities": [
+                            {
+                              "type": "contour",
+                              "vertices": [
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "tube_d_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 10.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "clamp_interference_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.4
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "tube_d_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 10.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "clamp_interference_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.4
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "name": "vertex1"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "tube_d_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 10.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "clamp_interference_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.4
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": -0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "tube_d_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 10.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "clamp_interference_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.4
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "name": "vertex2"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "clamp_interference_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 0.4
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": -0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "clamp_interference_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 0.4
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "name": "vertex3"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "clamp_interference_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 0.4
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "clamp_interference_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 0.4
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "name": "vertex4"
+                                }
+                              ],
+                              "segments": [
+                                {
+                                  "type": "arc_three_point",
+                                  "name": "arc1",
+                                  "through": [
+                                    {
+                                      "type": "negate",
+                                      "operand": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "tube_d_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 10.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "clamp_interference_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.4
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    0
+                                  ]
+                                },
+                                {
+                                  "type": "arc_three_point",
+                                  "name": "arc2",
+                                  "through": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "/",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "tube_d_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 10.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "clamp_interference_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 0.4
+                                                }
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 1.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 1.0
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": -0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "/",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "tube_d_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 10.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "clamp_interference_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 0.4
+                                                }
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 1.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 1.0
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "arc_three_point",
+                                  "name": "arc3",
+                                  "through": [
+                                    {
+                                      "type": "negate",
+                                      "operand": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "clamp_interference_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 0.4
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    0
+                                  ]
+                                },
+                                {
+                                  "type": "arc_three_point",
+                                  "name": "arc4",
+                                  "through": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "/",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "tube_d_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 10.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "clamp_interference_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 0.4
+                                                }
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 1.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 1.0
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 0.7071067811865476
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "/",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "tube_d_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 10.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "clamp_interference_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 0.4
+                                                }
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 1.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 1.0
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "position": [
+                                0,
+                                0
+                              ]
+                            }
+                          ],
+                          "offset": -6.0
+                        },
+                        "distance": 12,
+                        "direction": null
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "name": "Clamp ring"
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "extrude",
+                        "source": {
+                          "type": "sketch",
+                          "name": "Rounded slide back",
+                          "plane": "XZ",
+                          "entities": [
+                            {
+                              "type": "rounded_rectangle2d",
+                              "length": {
+                                "type": "binary",
+                                "operator": "-",
+                                "left": {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "tube_d_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 10.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "clamp_interference_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 0.4
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.05
+                                  }
+                                },
+                                "right": {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "tube_d_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 10.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 0.65
+                                  }
+                                }
+                              },
+                              "width": 12.0,
+                              "radius": {
+                                "type": "dimensioned_literal",
+                                "value": 0.3,
+                                "unit": "mm"
+                              },
+                              "position": [
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "/",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "tube_d_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 10.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 2.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "binary",
+                                            "operator": "/",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "clamp_interference_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.4
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.05
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 0.65
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                0
+                              ]
+                            }
+                          ],
+                          "offset": 8.0
+                        },
+                        "distance": 16,
+                        "direction": "negative"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "Clamp ring"
+                },
+                "right": {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Rounded slide slot",
+                      "plane": "XZ",
+                      "entities": [
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "dimensioned_literal",
+                                      "value": 0.2,
+                                      "unit": "mm"
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "clamp_interference_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.4
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.05
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "dimensioned_literal",
+                                      "value": 5.8,
+                                      "unit": "mm"
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                }
+                              ],
+                              "name": "vertex1",
+                              "radius": {
+                                "type": "dimensioned_literal",
+                                "value": 0.15,
+                                "unit": "mm"
+                              }
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": 0.5,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "clamp_interference_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.4
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.05
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "dimensioned_literal",
+                                      "value": 5.8,
+                                      "unit": "mm"
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                }
+                              ],
+                              "name": "vertex2",
+                              "radius": {
+                                "type": "dimensioned_literal",
+                                "value": 0.15,
+                                "unit": "mm"
+                              }
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "dimensioned_literal",
+                                      "value": 1.75,
+                                      "unit": "mm"
+                                    },
+                                    "right": {
+                                      "type": "dimensioned_literal",
+                                      "value": 0.5,
+                                      "unit": "mm"
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "clamp_interference_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.4
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.05
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "dimensioned_literal",
+                                        "value": 5.8,
+                                        "unit": "mm"
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "*",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "dimensioned_literal",
+                                            "value": 1.75,
+                                            "unit": "mm"
+                                          },
+                                          "right": {
+                                            "type": "binary",
+                                            "operator": "*",
+                                            "left": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            },
+                                            "right": {
+                                              "type": "dimensioned_literal",
+                                              "value": 0.5,
+                                              "unit": "mm"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                }
+                              ],
+                              "name": "vertex3",
+                              "radius": {
+                                "type": "dimensioned_literal",
+                                "value": 0.15,
+                                "unit": "mm"
+                              }
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": 1.75,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "clamp_interference_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.4
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.05
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "dimensioned_literal",
+                                        "value": 5.8,
+                                        "unit": "mm"
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "*",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "dimensioned_literal",
+                                            "value": 1.75,
+                                            "unit": "mm"
+                                          },
+                                          "right": {
+                                            "type": "binary",
+                                            "operator": "*",
+                                            "left": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            },
+                                            "right": {
+                                              "type": "dimensioned_literal",
+                                              "value": 0.5,
+                                              "unit": "mm"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                }
+                              ],
+                              "name": "vertex4",
+                              "radius": {
+                                "type": "dimensioned_literal",
+                                "value": 0.15,
+                                "unit": "mm"
+                              }
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": 1.75,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "clamp_interference_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.4
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.05
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "dimensioned_literal",
+                                      "value": 5.8,
+                                      "unit": "mm"
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "dimensioned_literal",
+                                          "value": 1.75,
+                                          "unit": "mm"
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "*",
+                                          "left": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          },
+                                          "right": {
+                                            "type": "dimensioned_literal",
+                                            "value": 0.5,
+                                            "unit": "mm"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex5",
+                              "radius": {
+                                "type": "dimensioned_literal",
+                                "value": 0.15,
+                                "unit": "mm"
+                              }
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "dimensioned_literal",
+                                      "value": 1.75,
+                                      "unit": "mm"
+                                    },
+                                    "right": {
+                                      "type": "dimensioned_literal",
+                                      "value": 0.5,
+                                      "unit": "mm"
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "clamp_interference_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.4
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.05
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "dimensioned_literal",
+                                      "value": 5.8,
+                                      "unit": "mm"
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "dimensioned_literal",
+                                          "value": 1.75,
+                                          "unit": "mm"
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "*",
+                                          "left": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          },
+                                          "right": {
+                                            "type": "dimensioned_literal",
+                                            "value": 0.5,
+                                            "unit": "mm"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex6",
+                              "radius": {
+                                "type": "dimensioned_literal",
+                                "value": 0.15,
+                                "unit": "mm"
+                              }
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": 0.5,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "clamp_interference_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.4
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.05
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": 5.8,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex7",
+                              "radius": {
+                                "type": "dimensioned_literal",
+                                "value": 0.15,
+                                "unit": "mm"
+                              }
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "dimensioned_literal",
+                                      "value": 0.2,
+                                      "unit": "mm"
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "tube_d_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 10.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "clamp_interference_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.4
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.05
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": 5.8,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex8",
+                              "radius": {
+                                "type": "dimensioned_literal",
+                                "value": 0.15,
+                                "unit": "mm"
+                              }
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line3"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line4"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line5"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line6"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line7"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line8"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ],
+                      "offset": 8.05
+                    },
+                    "distance": {
+                      "type": "binary",
+                      "operator": "+",
+                      "left": {
+                        "type": "binary",
+                        "operator": "-",
+                        "left": {
+                          "type": "literal",
+                          "value": 16.0
+                        },
+                        "right": {
+                          "type": "dimensioned_literal",
+                          "value": 1.0,
+                          "unit": "mm"
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 0.05
+                      }
+                    },
+                    "direction": "negative"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "name": "Clamp ring"
+            },
+            "size": {
+              "type": "dimensioned_literal",
+              "value": 0.14,
+              "unit": "mm"
+            },
+            "edges": {
+              "kind": "points",
+              "faces": [],
+              "points": [
+                [
+                  -7.975,
+                  -8,
+                  3.275
+                ],
+                [
+                  -7.1,
+                  -8,
+                  0
+                ],
+                [
+                  -7.975,
+                  -8,
+                  -3.275
+                ]
+              ]
+            },
+            "tangent_chain": true
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "Clamp ring",
+          "operation_name": "Slot entry chamfer"
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "tube_d_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "clamp_interference_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 0.4
+      }
+    }
+  ]
+}

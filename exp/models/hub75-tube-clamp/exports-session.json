@@ -1,0 +1,65 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 44,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-tube-clamp/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 44,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 111038,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/hub75-tube-clamp/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 45,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-tube-clamp/model.stl",
+            "format": "stl",
+            "chord": 0.01
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 45,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 1607584,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-tube-clamp/model.stl\",\n  \"warnings\": [\n    \"Clamp ring: face 35: smallest angle 2.04\u00b0, short of the 25\u00b0 asked (stopped by: Corner, Narrow)\",\n    \"Clamp ring: face 40: smallest angle 2.04\u00b0, short of the 25\u00b0 asked (stopped by: Corner, Narrow)\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,1381 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"6a6dfe00bc8c4faabbb4ae78d4a7bfa6-1\",\n  \"revision\": 2863623979817661\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"6a6dfe00bc8c4faabbb4ae78d4a7bfa6-2\",\n  \"revision\": 2863623979817663\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "tube_d_mm",
+            "expression": 10.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"name\": \"tube_d_mm\",\n  \"unit\": \"mm\",\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "clamp_interference_mm",
+            "expression": 0.4,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.4,\n  \"name\": \"clamp_interference_mm\",\n  \"unit\": \"mm\",\n  \"value\": 0.4\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.create",
+          "params": {
+            "name": "Hub75TubeClampMaleFree",
+            "parent": 0,
+            "activate": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 1,\n  \"grounded\": true,\n  \"name\": \"Hub75TubeClampMaleFree\",\n  \"occurrence\": 2,\n  \"parent\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Open clamp ring",
+            "plane": {
+              "origin": [
+                0,
+                0,
+                -6.0
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ],
+              "y_dir": [
+                0,
+                1,
+                0
+              ]
+            },
+            "frame": "component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"frame\": \"component\",\n  \"name\": \"Open clamp ring\",\n  \"projected\": null,\n  \"sketch\": 3,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))",
+              "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))"
+            ],
+            "end": [
+              "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))",
+              "(-0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))"
+            ],
+            "through": [
+              "(-(((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))",
+              0
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\",\n    \"k2\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k1\",\n      \"k2\"\n    ],\n    \"curves\": [\n      \"a1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"p3\",\n      \"a1.center\"\n    ]\n  },\n  \"curves\": [\n    \"a1\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))",
+              "(-0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))"
+            ],
+            "end": [
+              "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))",
+              "(-0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))"
+            ],
+            "through": [
+              "(0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) + 1 mm))",
+              "(-0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) - 1 mm))"
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k3\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k3\"\n    ],\n    \"curves\": [\n      \"a2\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p4\",\n      \"p5\",\n      \"p6\",\n      \"a2.center\"\n    ]\n  },\n  \"curves\": [\n    \"a2\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))",
+              "(-0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))"
+            ],
+            "end": [
+              "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))",
+              "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))"
+            ],
+            "through": [
+              "(-((tube_d_mm - clamp_interference_mm) / 2))",
+              0
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k4\",\n    \"k5\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k4\",\n      \"k5\"\n    ],\n    \"curves\": [\n      \"a3\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p7\",\n      \"p8\",\n      \"p9\",\n      \"a3.center\"\n    ]\n  },\n  \"curves\": [\n    \"a3\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))",
+              "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))"
+            ],
+            "end": [
+              "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))",
+              "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))"
+            ],
+            "through": [
+              "(0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) + 1 mm))",
+              "(0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) - 1 mm))"
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k6\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k6\"\n    ],\n    \"curves\": [\n      \"a4\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p10\",\n      \"p11\",\n      \"p12\",\n      \"a4.center\"\n    ]\n  },\n  \"curves\": [\n    \"a4\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 3\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"c\": 0,\n      \"id\": \"k1\",\n      \"name\": \"Coincident\",\n      \"p\": 3,\n      \"type\": \"point_on_curve\"\n    },\n    {\n      \"id\": \"k2\",\n      \"name\": \"Coincident\",\n      \"p\": 0,\n      \"q\": 4,\n      \"type\": \"coincident\"\n    },\n    {\n      \"c\": 1,\n      \"id\": \"k3\",\n      \"name\": \"Coincident\",\n      \"p\": 7,\n      \"type\": \"point_on_curve\"\n    },\n    {\n      \"c\": 2,\n      \"id\": \"k4\",\n      \"name\": \"Coincident\",\n      \"p\": 11,\n      \"type\": \"point_on_curve\"\n    },\n    {\n      \"id\": \"k5\",\n      \"name\": \"Coincident\",\n      \"p\": 0,\n      \"q\": 12,\n      \"type\": \"coincident\"\n    },\n    {\n      \"c\": 3,\n      \"id\": \"k6\",\n      \"name\": \"Coincident\",\n      \"p\": 15,\n      \"type\": \"point_on_curve\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        0.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"end\": \"p2\",\n      \"end_at\": [\n        4.8083261120685235,\n        -4.8083261120685235\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a1\",\n      \"radius\": 6.800000000000001,\n      \"start\": \"p1\",\n      \"start_at\": [\n        4.8083261120685235,\n        4.8083261120685235\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a2.center\",\n      \"center_at\": [\n        4.1012193308819755,\n        -4.1012193308819755\n      ],\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        3.394112549695428,\n        -3.394112549695428\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a2\",\n      \"radius\": 1.0000000000000004,\n      \"start\": \"p4\",\n      \"start_at\": [\n        4.8083261120685235,\n        -4.8083261120685235\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a3.center\",\n      \"center_at\": [\n        0.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"end\": \"p7\",\n      \"end_at\": [\n        3.394112549695428,\n        -3.394112549695428\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a3\",\n      \"radius\": 4.8,\n      \"start\": \"p8\",\n      \"start_at\": [\n        3.394112549695428,\n        3.394112549695428\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a4.center\",\n      \"center_at\": [\n        4.1012193308819755,\n        4.1012193308819755\n      ],\n      \"construction\": false,\n      \"end\": \"p11\",\n      \"end_at\": [\n        4.8083261120685235,\n        4.8083261120685235\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a4\",\n      \"radius\": 0.9999999999999999,\n      \"start\": \"p10\",\n      \"start_at\": [\n        3.394112549695428,\n        3.394112549695428\n      ],\n      \"type\": \"arc\"\n    }\n  ],\n  \"dof\": 0,\n  \"failing\": [],\n  \"fully_constrained\": true,\n  \"id\": 3,\n  \"links\": [],\n  \"name\": \"Open clamp ring\",\n  \"planar_dof\": 0,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      -6.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        4.8083261120685235,\n        4.8083261120685235\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))\",\n        \"y\": \"(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        4.8083261120685235,\n        4.8083261120685235,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        4.8083261120685235,\n        -4.8083261120685235\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))\",\n        \"y\": \"(-0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        4.8083261120685235,\n        -4.8083261120685235,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        -6.8,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(-(((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        -6.8,\n        0.0,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        4.8083261120685235,\n        -4.8083261120685235\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))\",\n        \"y\": \"(-0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        4.8083261120685235,\n        -4.8083261120685235,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        3.394112549695428,\n        -3.394112549695428\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))\",\n        \"y\": \"(-0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        3.394112549695428,\n        -3.394112549695428,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        4.8083261120685235,\n        -3.394112549695428\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) + 1 mm))\",\n        \"y\": \"(-0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) - 1 mm))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p6\",\n      \"link\": null,\n      \"world\": [\n        4.8083261120685235,\n        -3.394112549695428,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        4.1012193308819755,\n        -4.1012193308819755\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a2.center\",\n      \"link\": null,\n      \"world\": [\n        4.1012193308819755,\n        -4.1012193308819755,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        3.394112549695428,\n        -3.394112549695428\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))\",\n        \"y\": \"(-0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p7\",\n      \"link\": null,\n      \"world\": [\n        3.394112549695428,\n        -3.394112549695428,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        3.394112549695428,\n        3.394112549695428\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))\",\n        \"y\": \"(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p8\",\n      \"link\": null,\n      \"world\": [\n        3.394112549695428,\n        3.394112549695428,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        -4.8,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(-((tube_d_mm - clamp_interference_mm) / 2))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p9\",\n      \"link\": null,\n      \"world\": [\n        -4.8,\n        0.0,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a3.center\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        3.394112549695428,\n        3.394112549695428\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))\",\n        \"y\": \"(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p10\",\n      \"link\": null,\n      \"world\": [\n        3.394112549695428,\n        3.394112549695428,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        4.8083261120685235,\n        4.8083261120685235\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))\",\n        \"y\": \"(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p11\",\n      \"link\": null,\n      \"world\": [\n        4.8083261120685235,\n        4.8083261120685235,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        4.8083261120685235,\n        3.394112549695428\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) + 1 mm))\",\n        \"y\": \"(0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) - 1 mm))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p12\",\n      \"link\": null,\n      \"world\": [\n        4.8083261120685235,\n        3.394112549695428,\n        -6.0\n      ]\n    },\n    {\n      \"at\": [\n        4.1012193308819755,\n        4.1012193308819755\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a4.center\",\n      \"link\": null,\n      \"world\": [\n        4.1012193308819755,\n        4.1012193308819755,\n        -6.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 57.805304826052215,\n      \"centroid_sketch\": [\n        -1.4233110164319547,\n        9.37430776894911e-16\n      ],\n      \"curves\": [\n        \"a1\",\n        \"a2\",\n        \"a3\",\n        \"a4\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      -6.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 3,
+            "direction": "positive",
+            "operation": "new",
+            "distance": 12,
+            "body_name": "Clamp ring"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Clamp ring\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Clamp ring\"\n  ],\n  \"feature\": 4,\n  \"ms\": 69.83185999999999,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Male dovetail with flat groove bottoms",
+            "plane": {
+              "origin": [
+                0,
+                -8.0,
+                0
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ],
+              "y_dir": [
+                0,
+                0,
+                1
+              ]
+            },
+            "frame": "component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"frame\": \"component\",\n  \"name\": \"Male dovetail with flat groove bottoms\",\n  \"projected\": null,\n  \"sketch\": 5,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 2.05 mm) + 0.2 mm)",
+                6.0
+              ],
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 2.05 mm) + 0.8 mm)",
+                6.0
+              ],
+              [
+                "((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm)",
+                "(10.8 mm / 2)"
+              ],
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + 0.4 mm)",
+                "(10.8 mm / 2)"
+              ],
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + ((12 mm - 10.8 mm) / 2))",
+                6.0
+              ],
+              [
+                "(-((tube_d_mm / 2) + 0.65 mm))",
+                6.0
+              ],
+              [
+                "(-((tube_d_mm / 2) + 0.65 mm))",
+                -6.0
+              ],
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + ((12 mm - 10.8 mm) / 2))",
+                -6.0
+              ],
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + 0.4 mm)",
+                "(-(10.8 mm / 2))"
+              ],
+              [
+                "((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm)",
+                "(-(10.8 mm / 2))"
+              ],
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 2.05 mm) + 0.8 mm)",
+                -6.0
+              ],
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 2.05 mm) + 0.2 mm)",
+                -6.0
+              ],
+              [
+                "((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 2.05 mm)",
+                -5.8
+              ],
+              [
+                "((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 2.05 mm)",
+                5.8
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\",\n      \"l5\",\n      \"l6\",\n      \"l7\",\n      \"l8\",\n      \"l9\",\n      \"l10\",\n      \"l11\",\n      \"l12\",\n      \"l13\",\n      \"l14\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"p3\",\n      \"p4\",\n      \"p5\",\n      \"p6\",\n      \"p7\",\n      \"p8\",\n      \"p9\",\n      \"p10\",\n      \"p11\",\n      \"p12\",\n      \"p13\",\n      \"p14\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\",\n    \"l5\",\n    \"l6\",\n    \"l7\",\n    \"l8\",\n    \"l9\",\n    \"l10\",\n    \"l11\",\n    \"l12\",\n    \"l13\",\n    \"l14\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 5\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 5,
+            "direction": "negative",
+            "operation": "new",
+            "distance": 16
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Clamp ring\",\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 6,\n  \"ms\": 11.220657000000001,\n  \"name\": \"Extrude2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "join",
+            "target": "Clamp ring",
+            "tools": [
+              "Body1"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Clamp ring\"\n  ],\n  \"changed_bodies\": [\n    \"Clamp ring\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 21.790287,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"Body1\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Lower 45 degree flank correction",
+            "plane": {
+              "origin": [
+                0,
+                -8.1,
+                0
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ],
+              "y_dir": [
+                0,
+                0,
+                1
+              ]
+            },
+            "frame": "component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"frame\": \"component\",\n  \"name\": \"Lower 45 degree flank correction\",\n  \"projected\": null,\n  \"sketch\": 8,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + 0.2 mm)",
+                "(-1 * ((10.8 mm / 2) + 0.05 mm))"
+              ],
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + 0.4 mm)",
+                "(-1 * (10.8 mm / 2))"
+              ],
+              [
+                "((((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + 0.4 mm) + ((6 mm - (10.8 mm / 2)) + 0.1 mm))",
+                -6.1
+              ],
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + 0.2 mm)",
+                -6.1
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"p3\",\n      \"p4\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 8\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 8,
+            "direction": "negative",
+            "operation": "new",
+            "distance": 16.2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Clamp ring\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body2\"\n  ],\n  \"feature\": 9,\n  \"ms\": 2.8581380000000003,\n  \"name\": \"Extrude3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "Clamp ring",
+            "tools": [
+              "Body2"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Clamp ring\"\n  ],\n  \"changed_bodies\": [\n    \"Clamp ring\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 8.152529000000001,\n  \"name\": \"Combine2\",\n  \"removed_bodies\": [\n    \"Body2\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Upper 45 degree flank correction",
+            "plane": {
+              "origin": [
+                0,
+                -8.1,
+                0
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ],
+              "y_dir": [
+                0,
+                0,
+                1
+              ]
+            },
+            "frame": "component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"frame\": \"component\",\n  \"name\": \"Upper 45 degree flank correction\",\n  \"projected\": null,\n  \"sketch\": 11,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + 0.2 mm)",
+                "(1 * ((10.8 mm / 2) + 0.05 mm))"
+              ],
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + 0.4 mm)",
+                "(1 * (10.8 mm / 2))"
+              ],
+              [
+                "((((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + 0.4 mm) + ((6 mm - (10.8 mm / 2)) + 0.1 mm))",
+                6.1
+              ],
+              [
+                "(((-(((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2))) - 0.65 mm) + 0.2 mm)",
+                6.1
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"p3\",\n      \"p4\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 11\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 11,
+            "direction": "negative",
+            "operation": "new",
+            "distance": 16.2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Clamp ring\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body3\"\n  ],\n  \"feature\": 12,\n  \"ms\": 2.349784,\n  \"name\": \"Extrude4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "Clamp ring",
+            "tools": [
+              "Body3"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Clamp ring\"\n  ],\n  \"changed_bodies\": [\n    \"Clamp ring\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 13,\n  \"ms\": 8.684548,\n  \"name\": \"Combine3\",\n  \"removed_bodies\": [\n    \"Body3\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.activate",
+          "params": {
+            "component": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.101219330881976,\n          8.0,\n          6.000000000000002\n        ],\n        \"min\": [\n          -8.85,\n          -8.0,\n          -6.000000000000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 22,\n      \"name\": \"Clamp ring\",\n      \"volume_mm3\": 1217.331135018492\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 1217.331135018492\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/output/models/hub75-tube-clamp-male/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 95793,\n  \"name\": \"model\",\n  \"path\": \"/output/models/hub75-tube-clamp-male/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

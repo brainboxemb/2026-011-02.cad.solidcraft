@@ -2034,6 +2034,176 @@
       "source": "models/components/hub75_frame_tube/forge/model.py"
     },
     {
+      "artifact_options": {
+        "stl": {
+          "chord_mm": 0.01
+        }
+      },
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "0f9319fe84fb9d0b4c42016e77cb9bee1811e4fe",
+      "commands": "models/hub75-tube-clamp/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "hub75-tube-clamp",
+      "native": {
+        "png": "models/hub75-tube-clamp/model.png",
+        "sc": "models/hub75-tube-clamp/model.sc",
+        "step": "models/hub75-tube-clamp/model.step",
+        "stl": "models/hub75-tube-clamp/model.stl"
+      },
+      "owner": "hub75-tube-clamp",
+      "priority": 20,
+      "root": "models/components/hub75_tube_clamp",
+      "snapshot": {
+        "camera": {
+          "distance": 42,
+          "fov": 0,
+          "pitch": 0.4,
+          "target": [
+            -3.5,
+            0,
+            0
+          ],
+          "yaw": -0.75
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 38,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              -3.5,
+              0,
+              0
+            ],
+            "yaw": 0
+          },
+          "name": "front.png",
+          "path": "models/hub75-tube-clamp/front.png"
+        },
+        {
+          "camera": {
+            "distance": 38,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              -3.5,
+              0,
+              0
+            ],
+            "yaw": 3.14
+          },
+          "name": "rear.png",
+          "path": "models/hub75-tube-clamp/rear.png"
+        },
+        {
+          "camera": {
+            "distance": 38,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              -3.5,
+              0,
+              0
+            ],
+            "yaw": -1.57
+          },
+          "name": "side.png",
+          "path": "models/hub75-tube-clamp/side.png"
+        }
+      ],
+      "source": "models/components/hub75_tube_clamp/forge/female.py"
+    },
+    {
+      "artifact_options": {
+        "stl": {
+          "chord_mm": 0.01
+        }
+      },
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "0f9319fe84fb9d0b4c42016e77cb9bee1811e4fe",
+      "commands": "models/hub75-tube-clamp-male/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "hub75-tube-clamp-male",
+      "native": {
+        "png": "models/hub75-tube-clamp-male/model.png",
+        "sc": "models/hub75-tube-clamp-male/model.sc",
+        "step": "models/hub75-tube-clamp-male/model.step",
+        "stl": "models/hub75-tube-clamp-male/model.stl"
+      },
+      "owner": "hub75-tube-clamp",
+      "priority": 20,
+      "root": "models/components/hub75_tube_clamp",
+      "snapshot": {
+        "camera": {
+          "distance": 42,
+          "fov": 0,
+          "pitch": 0.4,
+          "target": [
+            -3.5,
+            0,
+            0
+          ],
+          "yaw": -0.75
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 38,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              -3.5,
+              0,
+              0
+            ],
+            "yaw": 0
+          },
+          "name": "front.png",
+          "path": "models/hub75-tube-clamp-male/front.png"
+        },
+        {
+          "camera": {
+            "distance": 38,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              -3.5,
+              0,
+              0
+            ],
+            "yaw": 3.14
+          },
+          "name": "rear.png",
+          "path": "models/hub75-tube-clamp-male/rear.png"
+        },
+        {
+          "camera": {
+            "distance": 38,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              -3.5,
+              0,
+              0
+            ],
+            "yaw": -1.57
+          },
+          "name": "side.png",
+          "path": "models/hub75-tube-clamp-male/side.png"
+        }
+      ],
+      "source": "models/components/hub75_tube_clamp/forge/male.py"
+    },
+    {
       "artifact_options": {},
       "artifacts": [
         "stl"
@@ -2270,5 +2440,5 @@
     "version": "0.54.1"
   },
   "source_ref": "exp",
-  "source_sha": "4f1c954d485eb3270c4bb3e57c0ef380cc3e8120"
+  "source_sha": "0f9319fe84fb9d0b4c42016e77cb9bee1811e4fe"
 }

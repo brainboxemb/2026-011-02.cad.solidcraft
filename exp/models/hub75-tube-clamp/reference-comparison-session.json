@@ -1,0 +1,372 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 39,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"460a611339da13ea78609f6bb00c4da4-3\",\n  \"revision\": 4105054731876876\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 40,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 41,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 41,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"460a611339da13ea78609f6bb00c4da4-4\",\n  \"revision\": 4105054731876878\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 42,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 42,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 43,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 43,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 44,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 44,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 45,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 45,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 46,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/hub75-tube-clamp/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 46,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 9,\n  \"name\": \"model\",\n  \"path\": \"/output/models/hub75-tube-clamp/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 47,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 47,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.101219330881976,\n          8.0,\n          6.000000000000002\n        ],\n        \"min\": [\n          -8.85,\n          -8.000000000000027,\n          -6.000000000000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 45,\n      \"name\": \"Clamp ring\",\n      \"volume_mm3\": 1064.3148626078564\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 1064.3148626078564\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 48,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.insert_step",
+          "params": {
+            "path": "/output/reference-ennpvf28/production-reference.step",
+            "name": "ProductionReference",
+            "link": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 48,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Retained\"\n  ],\n  \"component\": 12,\n  \"component_name\": \"ProductionReference\",\n  \"content_sha256\": \"6a2e35004c2c3fe77a361fd867af7b6e3973622464824a1a399c7370cb55622f\",\n  \"created_bodies\": [\n    \"Retained\"\n  ],\n  \"exporter\": \"SolidCraft\",\n  \"exporter_up\": \"z\",\n  \"feature\": 14,\n  \"name\": \"ProductionReference\",\n  \"occurrence\": 13,\n  \"path\": \"/output/reference-ennpvf28/production-reference.step\",\n  \"system\": \"SolidCraft\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 49,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 49,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.101219330881976,\n          8.0,\n          6.000000000000002\n        ],\n        \"min\": [\n          -8.85,\n          -8.000000000000027,\n          -6.000000000000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 45,\n      \"name\": \"Clamp ring\",\n      \"volume_mm3\": 1064.3148626078564\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          5.101219330881977,\n          8.0,\n          6.000000000000008\n        ],\n        \"min\": [\n          -8.850000000000026,\n          -8.000000000000014,\n          -6.000000000000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 45,\n      \"name\": \"Retained\",\n      \"volume_mm3\": 1064.3148626078575\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 2128.6297252157137\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 50,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Clamp ring",
+            "b": "Retained",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 50,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 1286.0464376987911,\n    \"bbox\": {\n      \"max\": [\n        5.101219330881976,\n        8.0,\n        6.000000000000002\n      ],\n      \"min\": [\n        -8.85,\n        -8.000000000000027,\n        -6.000000000000002\n      ]\n    },\n    \"center_of_mass\": [\n      -3.4180761285100596,\n      0.08154158941929766,\n      4.24668523971969e-15\n    ],\n    \"closed\": true,\n    \"edges\": 119,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 22\n    },\n    \"faces\": 45,\n    \"kernel\": {\n      \"edges\": 117,\n      \"faces\": 45,\n      \"shells\": 1,\n      \"vertices\": 74\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Clamp ring\",\n    \"notes\": [],\n    \"vertices\": 76,\n    \"volume_mm3\": 1064.3148626078564\n  },\n  \"b\": {\n    \"area_mm2\": 1286.0464377796998,\n    \"bbox\": {\n      \"max\": [\n        5.101219330881977,\n        8.0,\n        6.000000000000008\n      ],\n      \"min\": [\n        -8.850000000000026,\n        -8.000000000000014,\n        -6.000000000000002\n      ]\n    },\n    \"center_of_mass\": [\n      -3.418076128510065,\n      0.08154158941929793,\n      -1.1099873594713261e-15\n    ],\n    \"closed\": true,\n    \"edges\": 119,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 22\n    },\n    \"faces\": 45,\n    \"kernel\": {\n      \"edges\": 117,\n      \"faces\": 45,\n      \"shells\": 1,\n      \"vertices\": 74\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Retained\",\n    \"notes\": [],\n    \"vertices\": 76,\n    \"volume_mm3\": 1064.3148626078575\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 1285.0462112877333,\n      \"at\": [\n        -5.9068844703813985,\n        -6.2497910746101315,\n        5.9936699380723315\n      ],\n      \"max_mm\": 0.00040685138798282145,\n      \"mean_mm\": 4.092834791021302e-8,\n      \"points\": 239082\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 1285.0462127862263,\n      \"at\": [\n        -5.906884470381396,\n        -6.2497910746101315,\n        -5.9936699380723315\n      ],\n      \"max_mm\": 0.00040685138797390415,\n      \"mean_mm\": 4.0298447064280154e-8,\n      \"points\": 238735\n    },\n    \"max_mm\": 0.00040685138798282145\n  },\n  \"difference\": {\n    \"area_mm2\": 8.09086486697197e-8,\n    \"bbox_max\": [\n      8.881784197001252e-16,\n      0.0,\n      6.217248937900877e-15\n    ],\n    \"bbox_min\": [\n      -2.6645352591003757e-14,\n      1.2434497875801753e-14,\n      0.0\n    ],\n    \"center_of_mass\": [\n      -5.329070518200751e-15,\n      2.636779683484747e-16,\n      -5.356672599191016e-15\n    ],\n    \"center_of_mass_distance_mm\": 7.560585955722787e-15,\n    \"volume_mm3\": 1.1368683772161603e-12,\n    \"volume_percent\": 1.0681692205542713e-13\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 3532,\n    \"triangles_b\": 3532\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0004 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

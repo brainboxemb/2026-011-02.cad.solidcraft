@@ -1,0 +1,404 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tube_d_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clamp_interference_mm",
+        "expression": 0.4,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Hub75TubeClampFree",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Open clamp ring",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            -6.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))",
+          "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))"
+        ],
+        "end": [
+          "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))",
+          "(-0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))"
+        ],
+        "through": [
+          "(-(((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))",
+          0
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))",
+          "(-0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))"
+        ],
+        "end": [
+          "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))",
+          "(-0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))"
+        ],
+        "through": [
+          "(0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) + 1 mm))",
+          "(-0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) - 1 mm))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))",
+          "(-0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))"
+        ],
+        "end": [
+          "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))",
+          "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))"
+        ],
+        "through": [
+          "(-((tube_d_mm - clamp_interference_mm) / 2))",
+          0
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))",
+          "(0.7071067811865476 * ((tube_d_mm - clamp_interference_mm) / 2))"
+        ],
+        "end": [
+          "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))",
+          "(0.7071067811865476 * (((tube_d_mm - clamp_interference_mm) / 2) + 2 mm))"
+        ],
+        "through": [
+          "(0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) + 1 mm))",
+          "(0.7071067811865476 * ((((tube_d_mm - clamp_interference_mm) / 2) + 1 mm) - 1 mm))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 12,
+        "body_name": "Clamp ring"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded slide back",
+        "plane": {
+          "origin": [
+            0,
+            -8.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          "(((-(((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm) + ((tube_d_mm / 2) + 0.65 mm))) / 2) + ((-(((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm) - ((tube_d_mm / 2) + 0.65 mm)))) / 2)",
+          -6.0
+        ],
+        "p1": [
+          "(((-(((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm) + ((tube_d_mm / 2) + 0.65 mm))) / 2) + ((((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm) - ((tube_d_mm / 2) + 0.65 mm))) / 2)",
+          6.0
+        ],
+        "radius": "0.3 mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 5
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 16
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Clamp ring",
+        "tools": [
+          "Body1"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded slide slot",
+        "plane": {
+          "origin": [
+            0,
+            -8.05,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((-0.2 mm) - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            "(-(5.8 mm / 2))"
+          ],
+          [
+            "(0.5 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            "(-(5.8 mm / 2))"
+          ],
+          [
+            "((1.75 mm - 0.5 mm) - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            "(-((5.8 mm + (2 * (1.75 mm - (2 * 0.5 mm)))) / 2))"
+          ],
+          [
+            "(1.75 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            "(-((5.8 mm + (2 * (1.75 mm - (2 * 0.5 mm)))) / 2))"
+          ],
+          [
+            "(1.75 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            "((5.8 mm + (2 * (1.75 mm - (2 * 0.5 mm)))) / 2)"
+          ],
+          [
+            "((1.75 mm - 0.5 mm) - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            "((5.8 mm + (2 * (1.75 mm - (2 * 0.5 mm)))) / 2)"
+          ],
+          [
+            "(0.5 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            "(5.8 mm / 2)"
+          ],
+          [
+            "((-0.2 mm) - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            "(5.8 mm / 2)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": "0.15 mm"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": "0.15 mm"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": "0.15 mm"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": "0.15 mm"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l4",
+        "b": "l5",
+        "radius": "0.15 mm"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l5",
+        "b": "l6",
+        "radius": "0.15 mm"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l6",
+        "b": "l7",
+        "radius": "0.15 mm"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l7",
+        "b": "l8",
+        "radius": "0.15 mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 8
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 8,
+        "direction": "negative",
+        "operation": "new",
+        "distance": "((16 mm - 1 mm) + 0.05 mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Clamp ring",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Clamp ring",
+        "edges": [
+          [
+            -7.975,
+            -8,
+            3.275
+          ],
+          [
+            -7.1,
+            -8,
+            0
+          ],
+          [
+            -7.975,
+            -8,
+            -3.275
+          ]
+        ],
+        "tangent_chain": true,
+        "name": "Slot entry chamfer",
+        "distance": "0.14 mm"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}

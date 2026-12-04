@@ -25,6 +25,7 @@ EDGE_END_INNER_MM = 10.8852578125
 EDGE_SCREW_IN_MM = 8
 CLEARANCE_SPAN_MM = 100
 DIAGONAL = math.sqrt(0.5)
+MIN_STRAIGHT_MM = 0.25  # Provisional minimum tangent length (#411).
 
 
 @component
@@ -58,10 +59,21 @@ class EdgeCoupler:
         )
         inner = cadmath.min(
             INNER_RADIUS_MM,
-            cadmath.min(half-arm_x, half-cadmath.max(cadmath.abs(top), cadmath.abs(bottom)))-0.01,
+            cadmath.min(half-arm_x, half-cadmath.max(cadmath.abs(top), cadmath.abs(bottom)))
+            - outer - MIN_STRAIGHT_MM,
         )
         with Sketch("Rounded stock", plane=Plane.XZ, offset=self.base_depth_mm) as stock:
-            right = Path2D(_stock_half(half, arm_x, top, bottom, outer, inner))
+            right = Path2D([
+                Start(0, half),
+                LineTo(arm_x, half),
+                LineTo(arm_x, top, radius=outer),
+                LineTo(half, top, radius=inner),
+                LineTo(half, bottom, radius=outer),
+                LineTo(arm_x, bottom, radius=outer),
+                LineTo(arm_x, -half, radius=inner),
+                LineTo(0, -half, radius=outer),
+                Close(),
+            ])
             stock.mirror(right, Axis.Y)
         stock_body = stock.extrude(
             self.base_depth_mm + self.guide_depth_mm,
@@ -151,27 +163,6 @@ class EdgeCoupler:
         with Sketch("Seam tip", plane=Plane.XZ, offset=-self.key_height_mm-SEAM_OVERLAP_MM) as tip:
             RoundedRectangle2D(tip_width, half, radius=cadmath.min(KEY_END_RADIUS_MM, tip_width/2-0.01)).move(y=-half/2)
         return Loft([foot, tip])
-
-
-def _stock_half(half, arm, top, bottom, outer, inner):
-    """Right half of the source's asymmetric rounded cross."""
-    d, q = DIAGONAL, 1-DIAGONAL
-    r, i = outer, inner
-    return [
-        Start(0, half), LineTo(arm-r, half),
-        ArcBy(through=(d*r, -q*r), end=(r, -r)),
-        LineTo(arm, top+i),
-        ArcBy(through=(q*i, -d*i), end=(i, -i)),
-        LineTo(half-r, top),
-        ArcBy(through=(d*r, -q*r), end=(r, -r)),
-        LineTo(half, bottom+r),
-        ArcBy(through=(-q*r, -d*r), end=(-r, -r)),
-        LineTo(arm+i, bottom),
-        ArcBy(through=(-d*i, -q*i), end=(-i, -i)),
-        LineTo(arm, -half+r),
-        ArcBy(through=(-q*r, -d*r), end=(-r, -r)),
-        LineTo(0, -half), Close(),
-    ]
 
 
 def _rib_path(inside_x, top, bottom, r):

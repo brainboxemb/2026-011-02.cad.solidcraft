@@ -187,6 +187,53 @@ def generate(root):
     return reports
 
 
+def compare_candidates(root, plan):
+    """Compare every changed saved row directly to the independent corrected STEP."""
+    from .reference_verification import verify_saved_reference
+
+    oracle = root / "radius-source-oracle"
+    ids = {
+        "center": "hub75-frame-coupler-center",
+        "center-plain": "hub75-frame-coupler-center-plain",
+        "edge": "hub75-frame-coupler-edge-plain",
+        "corner-left": "hub75-frame-coupler-corner-left-plain",
+        "corner-right": "hub75-frame-coupler-corner-right-plain",
+    }
+    models = {row["id"]: row for row in plan["models"]}
+    with SnapshotBatch(root) as batch:
+        for family, size_label in VALUES:
+            label = f"{family}-{size_label}"
+            row = models[ids[family]]
+            engine, backend = batch.session("verify")
+            reset_document(engine, backend)
+            query(backend, "doc.open", {"path": str((root / row["native"]["sc"]).resolve())})
+            changes = dict(zip(("size_mm", "wall_mm", "base_depth_mm", "guide_depth_mm"),
+                               ROWS[size_label], strict=True))
+            result = query(backend, "parameters.change", {"changes": changes})
+            assert not result["errors"], result
+            edited = oracle / f"{label}-candidate.sc"
+            engine.save(edited)
+            reference = oracle / f"{label}-corrected.step"
+            data = reference.read_bytes()
+            blob = hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+            evidence = oracle / f"{label}-candidate-comparison.json"
+            verify_saved_reference(
+                saved=edited, source=reference.with_name("unused.py"), batch=batch,
+                contract={"file": reference.name, "git_blob": blob,
+                          "tolerance_mm": .05, "volume_tolerance_mm3": .05,
+                          "spacing_mm": .25},
+                evidence=evidence,
+            )
+            report = json.loads(evidence.read_text())
+            print(f"Corrected candidate {label}: " + json.dumps({
+                "volume_mm3": report["candidate"]["volume_mm3"],
+                "reference_volume_mm3": report["reference"]["volume_mm3"],
+                "max_mm": report["comparison"]["deviation"]["max_mm"],
+                "identical": report["comparison"]["identical"],
+                "reference_git_blob": blob,
+            }), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--plan", type=Path, required=True)
@@ -196,6 +243,7 @@ def main():
     assert actual == plan["solidcraft"]["version"] == os.environ["EXPECTED_SOLIDCRAFT_VERSION"]
     generate(args.plan.parent / "radius-source-oracle")
     run(args.plan)
+    compare_candidates(args.plan.parent, plan)
 
 
 if __name__ == "__main__":

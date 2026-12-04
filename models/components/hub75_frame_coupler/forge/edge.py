@@ -176,32 +176,30 @@ def _rib_path(inside_x, top, bottom, r):
 
 
 def _tip_cut(half, wall, outer, radius, frame):
-    """Two tangent circles; exact midpoints from normalized radial sums."""
-    u = half-outer
-    center_distance = outer-radius
-    transverse = outer-wall+radius
-    ratio = transverse / center_distance
-    run = center_distance * cadmath.sqrt(1-ratio*ratio)
-    raw_ratio = (outer-wall)/outer
-    raw = outer * cadmath.sqrt(1-raw_ratio*raw_ratio)
-    a = (u+run, 0)
-    b = (u+raw, 0)
-    c = (u+run*outer/(outer-radius),
-         wall-outer+outer*(outer-wall+radius)/(outer-radius))
-    outer_mid = _arc_midpoint(b, c, (u, wall-outer), outer)
-    tip_mid = _arc_midpoint(c, a, (u+run, radius), radius)
+    """Two tangent circles using dimensionless directions and exact arc points."""
+    u = half - outer
+    center_distance = outer - radius
+    cos_theta = (outer - wall + radius) / center_distance
+    sin_theta = cadmath.sqrt(1 - cos_theta * cos_theta)
+    cos_start = (outer - wall) / outer
+    sin_start = cadmath.sqrt(1 - cos_start * cos_start)
+    run = center_distance * sin_theta
+    a = (u + run, 0)
+    b = (u + outer * sin_start, 0)
+    c = (u + outer * sin_theta, wall - outer + outer * cos_theta)
+    # Normalize the sum of two unit radial directions, not lengths.
+    dx = sin_start + sin_theta
+    dy = cos_start + cos_theta
+    norm = cadmath.sqrt(dx * dx + dy * dy)
+    outer_mid = (u + outer * (dx / norm),
+                 wall - outer + outer * (dy / norm))
+    tip_mid = (u + run + radius * cadmath.sqrt((1 + cos_theta) / 2),
+               radius - radius * cadmath.sqrt((1 - cos_theta) / 2))
     return [
         Start(*frame(*a)), LineTo(*frame(*b)),
         ArcTo(through=frame(*outer_mid), end=frame(*c)),
         ArcTo(through=frame(*tip_mid), end=frame(*a)), Close(),
     ]
-
-
-def _arc_midpoint(a, b, center, r):
-    x = (a[0]+b[0]-2*center[0])/r
-    y = (a[1]+b[1]-2*center[1])/r
-    length = cadmath.sqrt(x*x+y*y)
-    return center[0]+r*x/length, center[1]+r*y/length
 
 
 model = EdgeCoupler()

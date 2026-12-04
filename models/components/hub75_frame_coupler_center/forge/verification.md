@@ -1,0 +1,109 @@
+# Center Coupler — direct native modeling — S82 consumer qualification
+
+Retained source: uploaded hub75-screen-2panel-couplers-clamp(2).json / .sc,
+features 65–81, 145–146 and 153–155; active Medium. Preserve original
+profile dimensions, tangent transitions, locator and mounting axes, seam
+loft and the four coupled size dimensions. Local origin is the center
+of the cross on the guide support plane (Y=0); assembly placement is separate.
+
+* Exact closed quarter cross and three native sketch mirrors: already
+  qualified independently in CAD #382, run 47219584537. Small/Large/Medium
+  native edit and restore, independent geometry, one body, one extrusion.
+* One original guide contour plus three native mirrors; attach to the
+  actual +Y face of the cross and extrude by guide depth, no axial overlap.
+* One circle on the local XZ datum, a finite native Extrude Cut in +Y,
+  and a two-instance native feature pattern. No offset or overlap.
+* Reusable three-operation native hole composition (tube recess, rear
+  relief, bore), applied twice. No revolve.
+* Locator: two simple concentric cylinders anchored at FRONT, copy and
+  position the compound once, use the original for the second position.
+  No revolve.
+* Retain original exact two-section seam loft, including the source 0.05 mm
+  section offsets, pending separate review. Do not silently change its shape.
+* Prepare Small/Medium/Large via four coupled parameters. Native config
+  tables are not implemented here.
+
+The original independent baseline volumes for all three sizes are unchanged
+from the S81 retained source reference proof. Do not weaken them to obtain
+green CI. Native command expectations are provisional until exact S80
+execution. Cached restore verification from #382 is retained with strict
+parameter and geometry checks. Full catalog qualification and independent
+reference STEP transfer remain mandatory before merge. No main/dev changes.
+
+Rear reference pattern is integrated from the independently qualified
+probe #383: feature 145/146 has a central cross and alternate 2.2/4 mm
+ticks at 5 mm half-pitch, width 0.8, depth 0.4, edge margin 4; source has
+no X-axis ticks at ±5 or ±10 (mounting seats). Features 153–155 are blind
+Ø3 holes at 10 mm pitch, first station 20 mm, two transverse lanes derived
+from half arm width rounded to 2.5 mm; tapered tip Ø2, depth capped to
+retain 0.7 mm floor. Use native size-dependent pattern counts, not source
+workaround that moves inactive geometry outside the part. Qualify separately
+with a patterned retained source oracle. Do not infer native configuration
+support from saved dimension edits.
+
+Run 47225728577 reached the bushing pattern after the face-attached guide
+join; native Cylinder subtraction was lowered to Combine, which SolidCraft
+cannot pattern. Replace it with a single direct circular extrusion from
+local Y=0, preserving exactly the finite clearance and circular pattern.
+
+Reference pattern exact native run 47225855920 passed on S80: 8/16/24
+blind tapered holes across the three size rows, eight native sketch patterns,
+four native material patterns, and exact independent volume/bounds on all
+three saved edits. The tapered hole requires a real radial profile with
+one conical segment: use native Revolve Cut instead of patterning a Combine.
+This does not reintroduce Revolve for the plain mounting or locator features.
+Full-patterned expected volume = independent retained source baseline minus
+analytically verified rear-pattern material removal. The baseline reference
+STEP excludes these rear patterns; do not compare a patterned solid directly
+against it. Full integrated qualification still required. Retained baseline
+STEP artifact is not yet a Git-accessible blob.
+
+Run 47226094127 confirmed S80 also lowers the standalone XZ extrusion to
+Combine, so it is not a patternable native feature. Retain one anchored
+Cylinder definition, place it on each of the two diagonal positions and
+subtract directly. Same finite cylinder geometry. No artificial overlap.
+The independently qualified rear reference feature patterns remain native.
+
+## S82 consumer qualification (Forge DEV #349 / #361)
+
+Accepted Forge DEV dev revision `1d27a6109fb659420ae7bffe3d06c7004fe9c839`,
+permanent qualification run 47321038582 passed. Retain the original cross as
+`base`, attach guides to `base.back` and rear reference marks to `base.front`.
+These are associative historical owner datums, not arbitrary native face picks
+on the final composite. All cuts still target the current `body`. The S80
+failure in run 47226543608 was FRONT ambiguity (three planar matches).
+No geometry, independent expectations, tolerances or saved edits changed in
+this retest. Keep owner process-disabled until exact-head native and full
+catalog regression plus independent reference qualification pass.
+
+Focused exact-source run 47322436190 (c3980f1) passed on S82. Native
+Medium / Small / Large / Medium volumes in mm³: 17601.70693333087,
+6720.503010737893, 40710.61282210294, 17601.70693333087. All bounds and
+one closed body passed, as did eight user parameters, three saved edits
+and all native command counts (six sketch mirrors, three extrusions,
+six holes, one loft, eight sketch patterns, four revolved cuts and four
+solid rectangular patterns). Native build/snapshot elapsed 10.26 s.
+This resolves the observed historical FRONT ambiguity in this consumer.
+Run the complete ten-owner active exp regression plus the parked Center
+candidate on S82. Independent matching reference STEP remains outstanding;
+do not activate or merge on the focused proof alone.
+
+## S82 complete geometry and independent reference gate
+
+Full catalog regression 47322885957 passed 11 owners / 13 variants, 90 saved
+parameter edits and 26 snapshots (150.0 s native batch). Independent source
+replay 47324050799 (commit 42b8c3c) reconstructed Medium features 65–81,
+145–146 and 153–155 using retained source coordinates and 16 individually
+revolved cylindrical/conical cuts, without the candidate's pattern logic.
+25 source marking profiles remove 26.24 mm³; 16 blind holes remove
+209.43951023931956 mm³. Reference volume 17601.706933330777 mm³,
+candidate 17601.70693333087 mm³; max deviation 0.011754595750344207 mm,
+zero area beyond 0.05 mm, identical within 0.05 mm. Both have 259 faces
+and 608 edges. Pinned STEP blob `a4276df8726df1909f2c38e87cde47a36f8c1f5d`
+is the exported independent Medium reference, not candidate output. The
+ordinary reference_step contract rechecks this byte-pinned reference in CI.
+The temporary shared-runtime replay hook has been removed. Source numeric
+fixture and standalone replay helper are retained for audit only; no model-specific
+logic in the build module. Small and Large remain covered by independent volume,
+bounds and native saved edits, not full surface comparisons. Native configuration
+tables and Edge/Corner migration remain separate.

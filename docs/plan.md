@@ -6,13 +6,16 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Step0066 at 04488fadffb2bac52b591dd6450ae9850ade4bb2 with SolidCraft
-0.54.1 / runtime v0.3.11 is the accepted exp baseline. Seven owners are
-geometry-qualified and published, including MFT Rail Corner Bracket in
-47110886466 (75 build-module tests, 34 saved edits; merged #352 as c4e42dbf).
-The eighth candidate MFT Rail Corner Insert passed initial geometry and
-reference qualification; final eight-edit readiness gate pending. MFT material/appearance
-qualification is separate, pending Forge DEV S69 (#281).
+Current S82 integration candidate (#380) pins Forge DEV
+`1d27a6109fb659420ae7bffe3d06c7004fe9c839`, SolidCraft 0.54.1 / runtime
+v0.3.11. Eleven owners / thirteen variants passed regression 47322885957
+(90 saved edits); Center Coupler passed independent patterned STEP comparison
+47324050799 (0.011755 mm max deviation, tolerance 0.05 mm).
+Enable Center only after the pinned-reference final gate; retain the Edge/Corner
+family and other unqualified owners parked. Native configuration tables remain
+future work. No main/dev changes.
+
+Earlier migration evidence follows.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
 one closed body, bounds (-20,-15,0) to (20,15,10), volume 12000 mm³,

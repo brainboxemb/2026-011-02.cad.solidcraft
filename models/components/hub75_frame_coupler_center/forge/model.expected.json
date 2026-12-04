@@ -1,0 +1,145 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        -40,
+        -3,
+        -40
+      ],
+      "maximum": [
+        40,
+        6,
+        40
+      ],
+      "volume_mm3": 17601.706933330788
+    }
+  ],
+  "parameters": {
+    "size_mm": {
+      "unit": "mm",
+      "value": 80
+    },
+    "wall_mm": {
+      "unit": "mm",
+      "value": 4
+    },
+    "base_depth_mm": {
+      "unit": "mm",
+      "value": 3
+    },
+    "guide_depth_mm": {
+      "unit": "mm",
+      "value": 6
+    },
+    "fit_mm": {
+      "unit": "mm",
+      "value": 0.25
+    },
+    "screw_d_mm": {
+      "unit": "mm",
+      "value": 3.4
+    },
+    "screw_x_mm": {
+      "unit": "mm",
+      "value": 8
+    },
+    "key_height_mm": {
+      "unit": "mm",
+      "value": 4
+    }
+  },
+  "native_commands": {
+    "solid.extrude": 3,
+    "solid.revolve": 4,
+    "solid.loft": 1,
+    "sketch.mirror": 6,
+    "solid.hole": 6,
+    "solid.pattern.circular": 0,
+    "solid.pattern.rectangular": 4,
+    "sketch.pattern.rectangular": 8
+  },
+  "edits": [
+    {
+      "changes": {
+        "size_mm": 60,
+        "wall_mm": 2,
+        "base_depth_mm": 2,
+        "guide_depth_mm": 4
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -30,
+            -2,
+            -30
+          ],
+          "maximum": [
+            30,
+            4.4,
+            30
+          ],
+          "volume_mm3": 6720.503010737904
+        }
+      ]
+    },
+    {
+      "changes": {
+        "size_mm": 100,
+        "wall_mm": 6,
+        "base_depth_mm": 4,
+        "guide_depth_mm": 10
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -50,
+            -4,
+            -50
+          ],
+          "maximum": [
+            50,
+            10,
+            50
+          ],
+          "volume_mm3": 40710.61282210272
+        }
+      ]
+    },
+    {
+      "changes": {
+        "size_mm": 80,
+        "wall_mm": 4,
+        "base_depth_mm": 3,
+        "guide_depth_mm": 6
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -40,
+            -3,
+            -40
+          ],
+          "maximum": [
+            40,
+            6,
+            40
+          ],
+          "volume_mm3": 17601.706933330788
+        }
+      ]
+    }
+  ],
+  "reference_step": {
+    "file": "production-reference.step",
+    "git_blob": "a4276df8726df1909f2c38e87cde47a36f8c1f5d",
+    "tolerance_mm": 0.05,
+    "volume_tolerance_mm3": 0.05,
+    "spacing_mm": 0.25
+  }
+}

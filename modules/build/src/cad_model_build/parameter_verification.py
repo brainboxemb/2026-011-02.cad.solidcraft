@@ -43,13 +43,13 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
             report["before_presentation"] = _verify_presentation(backend, before, contract["presentation"])
         report["edits"] = []
         for edit in edits:
-            changed = _query(backend, "parameters.change",
-                             {"name": edit["name"], "expression": edit["value"]})
+            request, values = _edit_request(edit, expected)
+            changed = _query(backend, "parameters.change", request)
             report["change"] = changed
-            if changed["errors"] or changed["recomputed"] < 1:
-                raise RuntimeError(f"Native parameter edit failed: {changed}")
+            _verify_edit_result(changed, values, expected)
             report["after"] = _parameter_table(backend)
-            expected[edit["name"]]["value"] = edit["value"]
+            for name, value in values.items():
+                expected[name]["value"] = value
             verify_table(report["after"], expected, contract.get("forbidden_parameters", []))
             after = [asdict(body) for body in engine.measure()]
             report["after_geometry"] = after
@@ -90,6 +90,34 @@ def verify_table(table: dict, expected: dict, forbidden: list[str]) -> None:
         if (row["unit"] != wanted["unit"] or row.get("error")
                 or not isclose(row["value"], wanted["value"], rel_tol=0, abs_tol=1e-8)):
             raise RuntimeError(f"Incorrect native parameter {name}: {row}")
+
+
+def _edit_request(edit: dict, expected: dict) -> tuple[dict, dict]:
+    """Build one atomic edit request without accepting unknown user parameters.
+
+    A row can change several coupled dimensions in one native recomputation.
+    Preserve the existing single-parameter contract and request form.
+    """
+    if "changes" in edit:
+        values = edit["changes"]
+        if ("name" in edit or "value" in edit or not isinstance(values, dict)
+                or not values):
+            raise RuntimeError("Expected one nonempty atomic parameter change map")
+        request = {"changes": dict(values)}
+    else:
+        values = {edit["name"]: edit["value"]}
+        request = {"name": edit["name"], "expression": edit["value"]}
+    if not set(values) <= set(expected):
+        raise RuntimeError("Parameter edit names must be declared user parameters")
+    return request, dict(values)
+
+
+def _verify_edit_result(changed: dict, values: dict, expected: dict) -> None:
+    """Require a real native edit; a cached feature restore is also valid."""
+    if (changed["errors"]
+            or not any(values[name] != expected[name]["value"] for name in values)
+            or (changed["recomputed"] < 1 and changed.get("restored", 0) < 1)):
+        raise RuntimeError(f"Native parameter edit failed: {changed}")
 
 
 def _parameter_table(backend) -> dict:

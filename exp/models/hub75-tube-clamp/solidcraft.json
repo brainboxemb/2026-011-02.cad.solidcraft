@@ -177,7 +177,7 @@
           "(((-(((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm) + ((tube_d_mm / 2) + 0.65 mm))) / 2) + ((((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm) - ((tube_d_mm / 2) + 0.65 mm))) / 2)",
           6.0
         ],
-        "radius": "0.3 mm"
+        "radius": 0.3
       }
     },
     {
@@ -239,36 +239,36 @@
       "params": {
         "points": [
           [
-            "((-0.2 mm) - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
-            "(-(5.8 mm / 2))"
+            "(-0.2 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            -2.9
           ],
           [
             "(0.5 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
-            "(-(5.8 mm / 2))"
+            -2.9
           ],
           [
-            "((1.75 mm - 0.5 mm) - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
-            "(-((5.8 mm + (2 * (1.75 mm - (2 * 0.5 mm)))) / 2))"
-          ],
-          [
-            "(1.75 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
-            "(-((5.8 mm + (2 * (1.75 mm - (2 * 0.5 mm)))) / 2))"
+            "(1.25 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            -3.65
           ],
           [
             "(1.75 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
-            "((5.8 mm + (2 * (1.75 mm - (2 * 0.5 mm)))) / 2)"
+            -3.65
           ],
           [
-            "((1.75 mm - 0.5 mm) - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
-            "((5.8 mm + (2 * (1.75 mm - (2 * 0.5 mm)))) / 2)"
+            "(1.75 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            3.65
+          ],
+          [
+            "(1.25 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            3.65
           ],
           [
             "(0.5 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
-            "(5.8 mm / 2)"
+            2.9
           ],
           [
-            "((-0.2 mm) - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
-            "(5.8 mm / 2)"
+            "(-0.2 mm - ((((tube_d_mm / 2) + 2 mm) - (clamp_interference_mm / 2)) + 2.05 mm))",
+            2.9
           ]
         ],
         "closed": true
@@ -279,7 +279,7 @@
       "params": {
         "a": "l8",
         "b": "l1",
-        "radius": "0.15 mm"
+        "radius": 0.15
       }
     },
     {
@@ -287,7 +287,7 @@
       "params": {
         "a": "l1",
         "b": "l2",
-        "radius": "0.15 mm"
+        "radius": 0.15
       }
     },
     {
@@ -295,7 +295,7 @@
       "params": {
         "a": "l2",
         "b": "l3",
-        "radius": "0.15 mm"
+        "radius": 0.15
       }
     },
     {
@@ -303,7 +303,7 @@
       "params": {
         "a": "l3",
         "b": "l4",
-        "radius": "0.15 mm"
+        "radius": 0.15
       }
     },
     {
@@ -311,7 +311,7 @@
       "params": {
         "a": "l4",
         "b": "l5",
-        "radius": "0.15 mm"
+        "radius": 0.15
       }
     },
     {
@@ -319,7 +319,7 @@
       "params": {
         "a": "l5",
         "b": "l6",
-        "radius": "0.15 mm"
+        "radius": 0.15
       }
     },
     {
@@ -327,7 +327,7 @@
       "params": {
         "a": "l6",
         "b": "l7",
-        "radius": "0.15 mm"
+        "radius": 0.15
       }
     },
     {
@@ -335,7 +335,7 @@
       "params": {
         "a": "l7",
         "b": "l8",
-        "radius": "0.15 mm"
+        "radius": 0.15
       }
     },
     {
@@ -354,7 +354,7 @@
         "sketch": 8,
         "direction": "negative",
         "operation": "new",
-        "distance": "((16 mm - 1 mm) + 0.05 mm)"
+        "distance": 15.05
       }
     },
     {
@@ -391,7 +391,7 @@
         ],
         "tangent_chain": true,
         "name": "Slot entry chamfer",
-        "distance": "0.14 mm"
+        "distance": 0.14
       }
     },
     {

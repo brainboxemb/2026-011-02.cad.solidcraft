@@ -15,11 +15,7 @@
               "entities": [
                 {
                   "type": "circle2d",
-                  "diameter": {
-                    "type": "dimensioned_literal",
-                    "value": 10.0,
-                    "unit": "mm"
-                  },
+                  "diameter": 10.0,
                   "position": [
                     0,
                     0
@@ -27,28 +23,7 @@
                 },
                 {
                   "type": "circle2d",
-                  "diameter": {
-                    "type": "binary",
-                    "operator": "-",
-                    "left": {
-                      "type": "dimensioned_literal",
-                      "value": 10.0,
-                      "unit": "mm"
-                    },
-                    "right": {
-                      "type": "binary",
-                      "operator": "*",
-                      "left": {
-                        "type": "literal",
-                        "value": 2.0
-                      },
-                      "right": {
-                        "type": "dimensioned_literal",
-                        "value": 1.0,
-                        "unit": "mm"
-                      }
-                    }
-                  },
+                  "diameter": 8.0,
                   "position": [
                     0,
                     0

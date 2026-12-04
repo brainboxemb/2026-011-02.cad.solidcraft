@@ -60,3 +60,13 @@ from the independent corrected-source reference (temporary #413).
 The unchanged loft and tip wedge point-check utility still works without the
 removed stock helper. Expected explicit arcs = four in the two loft profiles
 plus six in the three tip wedges, and six native stock fillets.
+
+Independent source oracle run 47379851880 first reproduced the original
+Small volume, then replayed the same retained source expressions with only
+edge_cr corrected. Corrected volume 4219.6754252077 mm³, one closed body,
+unchanged bounds. Against the legacy Small STEP max deviation 0.4702413392
+mm, volume delta -43.18907918043624 mm³, so this is not identical within the
+original 0.05 mm tolerance. The draft candidate Small volume is now sourced
+from that independent reference, not the candidate output. Medium/Large
+and the pinned Medium STEP gate are unchanged. Physical fit and changed
+Small STEP acceptance still required; no merge.

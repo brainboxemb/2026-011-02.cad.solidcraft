@@ -52,3 +52,13 @@ errors on both sides, volume 5577.9618394673535 / 5577.961839467356 mm³ vs
 legacy 5672.531923970387 / 5672.531923970386. Do not copy measured volumes
 into the acceptance contract; wait for independent corrected source replay
 in temporary #413, then verify both Small and Large changes and STEP.
+
+Independent source oracle 47379851880 reproduced both legacy Small and Large
+volumes, then changed only the source corner_cr expression. Both corrected
+sides remain one closed body with unchanged bounds. Corrected Small volume
+5577.961839495215 / 5577.961839495214 mm³; Large 27170.473706815785 /
+27170.473706815777 mm³. Small delta -94.57008447517183 mm³ and max surface
+0.4732065711 mm; Large delta -312.62970402844 mm³ and max surface
+0.6682999329 mm versus legacy STEP. The candidate saved edit contracts now
+use the independent corrected-source volumes. Medium pinned STEP and all
+tolerances are unchanged; changed-design physical fit acceptance pending.

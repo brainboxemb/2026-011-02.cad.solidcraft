@@ -111,7 +111,7 @@ def generate(root):
             # Center source feature expressions use mid_row, not panel_h.
             # The inherited replay uses panel_h only for z normalization here.
             assert not any("panel_h" in json.dumps(f) for f in self.features.values()
-                           if f["component"] == 63)
+                           if f.get("component") == 63)
             self.values["panel_h"] = self.name("mid_row")
 
         def shift_x(self):

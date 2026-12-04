@@ -48,10 +48,10 @@ REAR_CUT_Z_MM = 17.10822346032927
 
 def _path(start, segments):
     elements = [Start(*start)]
-    for index, (end, through) in enumerate(segments):
+    for end, through in segments:
         if through is not None:
             elements.append(ArcTo(through=through, end=end))
-        elif index != len(segments)-1 or end != start:
+        else:
             elements.append(LineTo(*end))
     return Path2D([*elements, Close()])
 
@@ -78,7 +78,7 @@ def _symmetric_path(start, right):
         for i, (_, through) in reversed(list(enumerate(right)))
     ]
     return _path(left_start, [
-        _line(start), *right, _line(_mirror_point(points[-1], -1)), *left,
+        _line(start), *right, _line(_mirror_point(points[-1], -1)), *left[:-1],
     ])
 
 
@@ -169,7 +169,7 @@ def _rail_points(center):
 def _rails(body, stations):
     for center in stations:
         points = _rail_points(center)
-        with Sketch("Male slide rail", plane=Plane.XY, offset=RAIL_START_Z_MM) as sketch:
+        with Sketch(f"Male slide rail {center}", plane=Plane.XY, offset=RAIL_START_Z_MM) as sketch:
             _path(points[0], [_line(p) for p in points[1:]])
         body = body + sketch.extrude(RAIL_LENGTH_MM)
     return body
@@ -204,7 +204,7 @@ def _receiver(body, stations, fit_mm):
     ]
     for center in stations:
         loop = [(center+x, y) for x,y in points]
-        with Sketch("Female dovetail groove", plane=Plane.XY, offset=GROOVE_START_Z_MM) as sketch:
+        with Sketch(f"Female dovetail groove {center}", plane=Plane.XY, offset=GROOVE_START_Z_MM) as sketch:
             _path(loop[0], [_line(p) for p in loop[1:]])
         body = body - sketch.extrude(GROOVE_LENGTH_MM)
     return body

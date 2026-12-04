@@ -20,6 +20,10 @@ from models.components.hub75_frame_coupler_center.forge.center_coupler import (
     TAPER_INSET_MM, KEY_END_RADIUS_MM, SEAM_OVERLAP_MM, SOURCE_RED,
 )
 
+from models.components.hub75_frame_coupler_edge_plain.forge.reference_features import (
+    cut_reference_marks, cut_edge_reference_holes,
+)
+
 EDGE_END_REAR_MM = 1.395
 EDGE_END_INNER_MM = 10.8852578125
 EDGE_SCREW_IN_MM = 8
@@ -39,6 +43,7 @@ class EdgeCoupler:
     screw_d_mm = 3.4
     screw_x_mm = 8
     key_height_mm = 4
+    reference_pattern = False
 
     def build(self):
         half = self.size_mm / 2
@@ -84,6 +89,14 @@ class EdgeCoupler:
         body = self._mounting_features(body, support_z)
         body = self._rounded_ends(body, stock_body, half, outer, inside_x, inside_top, inside_bottom)
         body = body + self._seam_guide()
+        if self.reference_pattern:
+            body = cut_reference_marks(body, self.base_depth_mm, (
+                (Axis.X, -1, 10), (Axis.X, 1, 10),
+                (Axis.Y, -1, 10), (Axis.Y, 1, 2),
+            ))
+            body = cut_edge_reference_holes(
+                body, self.size_mm, self.base_depth_mm, arm_x, -bottom,
+            )
         return body.with_appearance(SOURCE_RED)
 
     def _rib_clearance(self, inside_x, inside_top, inside_bottom):

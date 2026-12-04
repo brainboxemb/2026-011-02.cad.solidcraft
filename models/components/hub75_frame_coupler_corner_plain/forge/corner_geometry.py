@@ -16,6 +16,10 @@ from models.components.hub75_frame_coupler_edge_plain.forge.model import (
     EDGE_END_REAR_MM, EDGE_END_INNER_MM, EDGE_SCREW_IN_MM,
 )
 
+from models.components.hub75_frame_coupler_edge_plain.forge.reference_features import (
+    cut_reference_marks, cut_corner_reference_holes,
+)
+
 CORNER_OUT_MM = 19.5
 CLEARANCE_SPAN_MM = 100
 DIAGONAL = math.sqrt(0.5)
@@ -30,6 +34,7 @@ class CornerGeometry:
     screw_d_mm = 3.4
     screw_x_mm = 8
     right = False
+    reference_pattern = False
 
     def build(self):
         half = self.size_mm / 2
@@ -56,6 +61,14 @@ class CornerGeometry:
         body = body + support.at(x=self.screw_x_mm, y=-self.base_depth_mm, z=support_z)
         body = body - self._rib_clearance(inside_x, inside_top, inside_bottom)
         body = self._mounting_features(body, support_z)
+        if self.reference_pattern:
+            body = cut_reference_marks(body, self.base_depth_mm, (
+                (Axis.X, -1, 4), (Axis.X, 1, 10),
+                (Axis.Y, -1, 10), (Axis.Y, 1, 4),
+            ))
+            body = cut_corner_reference_holes(
+                body, self.size_mm, self.base_depth_mm, arm_x, -bottom,
+            )
         if self.right:
             body = body.mirror(Plane.YZ)
         return body.with_appearance(SOURCE_RED)

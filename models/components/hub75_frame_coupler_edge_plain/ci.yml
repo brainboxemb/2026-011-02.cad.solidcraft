@@ -1,7 +1,11 @@
 schema: 1
 id: hub75-frame-coupler-edge-plain
 builder: forge
-source: forge/model.py
+variants:
+  - id: hub75-frame-coupler-edge-plain
+    source: forge/model.py
+  - id: hub75-frame-coupler-edge-patterned
+    source: forge/patterned.py
 process: true
 artifacts: [stl]
 watch:

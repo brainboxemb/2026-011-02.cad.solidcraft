@@ -130,6 +130,39 @@ def generate(root):
         right = reports[f"corner-right-{row}"]["patterned"]["volume_mm3"]
         assert isclose(left, right, abs_tol=.05, rel_tol=0), (row, left, right)
 
+def compare_candidates(root, plan):
+    from .reference_verification import verify_saved_reference
+    oracle = root / "reference-pattern-oracle"
+    models = {row["id"]: row for row in plan["models"]}
+    with SnapshotBatch(root) as batch:
+        for family in FAMILIES:
+            row = models[f"hub75-frame-coupler-{family}-patterned"]
+            for size_label, values in ROWS.items():
+                label = f"{family}-{size_label}-legacy"
+                engine, backend = batch.session("verify")
+                reset_document(engine, backend)
+                query(backend, "doc.open", {"path": str((root / row["native"]["sc"]).resolve())})
+                changes = dict(zip(("size_mm", "wall_mm", "base_depth_mm", "guide_depth_mm"),
+                                   values, strict=True))
+                if size_label != "medium":
+                    result = query(backend, "parameters.change", {"changes": changes})
+                    assert not result["errors"], result
+                edited = oracle / f"{label}-candidate.sc"
+                engine.save(edited)
+                reference = oracle / f"{label}.step"
+                data = reference.read_bytes()
+                blob = hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+                evidence = oracle / f"{label}-candidate-comparison.json"
+                verify_saved_reference(
+                    saved=edited, source=reference.with_name("unused.py"), batch=batch,
+                    contract={"file": reference.name, "git_blob": blob,
+                              "tolerance_mm": .05, "volume_tolerance_mm3": .05,
+                              "spacing_mm": .25}, evidence=evidence,
+                )
+                report = json.loads(evidence.read_text())
+                print(f"Patterned candidate {label}: {report['comparison']['deviation']['max_mm']} mm", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--plan", type=Path, required=True)
@@ -139,6 +172,7 @@ def main():
     assert actual == plan["solidcraft"]["version"] == os.environ["EXPECTED_SOLIDCRAFT_VERSION"]
     generate(args.plan.parent / "reference-pattern-oracle")
     run(args.plan)
+    compare_candidates(args.plan.parent, plan)
 
 if __name__ == "__main__":
     main()

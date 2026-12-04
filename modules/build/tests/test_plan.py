@@ -105,7 +105,7 @@ class BuildPlanTests(unittest.TestCase):
                 artifacts=("stl",), snapshots=(), stl_chord_mm=0.04,
             )
             plan = resolve_plan(repo=repo, project=self.project(), models=(model,),
-                                selected_ids=("box",), source_ref="dev")
+                                selected_ids=("box",), source_ref="dev", namespace="dev")
             self.assertEqual(plan["models"][0]["artifact_options"],
                              {"stl": {"chord_mm": 0.04}})
 

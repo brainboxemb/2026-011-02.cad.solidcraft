@@ -150,12 +150,16 @@ def reset_document(engine, backend):
     return after
 
 
-def export_model(backend, target: Path, *, format: str, quality=None):
+def export_model(backend, target: Path, *, format: str, quality=None, chord_mm=None):
     """Export current native geometry without launching another CLI."""
     target.parent.mkdir(parents=True, exist_ok=True)
     params = {"path": str(target.resolve()), "format": format}
     if quality is not None:
         params["quality"] = quality
+    if chord_mm is not None:
+        if quality is not None:
+            raise RuntimeError("STL quality and chord_mm are mutually exclusive")
+        params["chord"] = chord_mm
     query(backend, "file.export", params)
     if not target.is_file() or not target.stat().st_size:
         raise RuntimeError(f"SolidCraft produced no {format} artifact: {target}")

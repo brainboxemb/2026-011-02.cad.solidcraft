@@ -147,6 +147,27 @@ artifacts:
             ):
                 discover_models(repo, load_project(repo))
 
+    def test_explicit_stl_chord_and_invalid_values(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            write_project(repo)
+            model = repo / "models" / "box"
+            write_source(model, "scpf/model.py")
+            prefix = "schema: 1\nid: box\nbuilder: forge\nsource: scpf/model.py\nartifacts:\n  stl:\n"
+            path = model / "ci.yml"
+            path.write_text(prefix + "    chord_mm: 0.04\n", encoding="utf-8")
+            (result,) = discover_models(repo, load_project(repo))
+            self.assertEqual(result.stl_chord_mm, 0.04)
+            self.assertIsNone(result.stl_quality)
+            for value in ("0", "-1", "true", "'0.04'", ".nan", ".inf"):
+                with self.subTest(value=value):
+                    path.write_text(prefix + f"    chord_mm: {value}\n", encoding="utf-8")
+                    with self.assertRaisesRegex(BuildConfigError, "chord_mm"):
+                        discover_models(repo, load_project(repo))
+            path.write_text(prefix + "    quality: fine\n    chord_mm: 0.04\n", encoding="utf-8")
+            with self.assertRaisesRegex(BuildConfigError, "mutually exclusive"):
+                discover_models(repo, load_project(repo))
+
     def test_multi_variant_owner_expands_sources(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -292,6 +293,23 @@ def _export_drawings(
 
     return tuple(produced)
 
+def _stl_options(artifact_options: dict) -> tuple[str | None, float | None]:
+    """Validate the adapter boundary, including the native chord range."""
+    options = artifact_options.get("stl", {})
+    if not isinstance(options, dict) or set(options) - {"quality", "chord_mm"}:
+        raise RuntimeError("invalid STL artifact options")
+    quality = options.get("quality")
+    chord = options.get("chord_mm")
+    if quality is not None and (not isinstance(quality, str) or not quality):
+        raise RuntimeError("invalid STL quality")
+    if chord is not None:
+        if type(chord) not in (int, float) or not math.isfinite(chord) or not .001 <= chord <= 1000:
+            raise RuntimeError("invalid SolidCraft STL chord_mm: expected 0.001..1000 mm")
+        if quality is not None:
+            raise RuntimeError("STL quality and chord_mm are mutually exclusive")
+    return quality, chord
+
+
 def _export_stl(
     *,
     saved: Path,
@@ -299,9 +317,7 @@ def _export_stl(
     artifact_options: dict,
 ) -> None:
     """SolidCraft adapter for generic STL artifact intent."""
-    options = artifact_options.get("stl", {})
-    if not isinstance(options, dict) or set(options) - {"quality"}:
-        raise RuntimeError("invalid STL artifact options")
+    quality, chord = _stl_options(artifact_options)
 
     command = [
         "solidcraft-cli",
@@ -315,11 +331,10 @@ def _export_stl(
     # No generic quality means adapter-owned default behavior.  For the current
     # SolidCraft adapter that is deliberately expressed by omitting --quality,
     # leaving the pinned runtime to use its native default.
-    quality = options.get("quality")
     if quality is not None:
-        if not isinstance(quality, str) or not quality:
-            raise RuntimeError("invalid STL quality")
         command.extend(["--quality", quality])
+    if chord is not None:
+        command.extend(["--chord", str(chord)])
 
     subprocess.run(command, check=True)
     if not target.is_file() or target.stat().st_size == 0:
@@ -418,11 +433,9 @@ def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
     required = [saved, step, png]
     if native.get("stl"):
         stl = output_root / native["stl"]
-        options = row.get("artifact_options", {}).get("stl", {})
-        if not isinstance(options, dict) or set(options) - {"quality"}:
-            raise RuntimeError("invalid STL artifact options")
+        quality, chord = _stl_options(row.get("artifact_options", {}))
         with phase("export_stl"):
-            export_model(backend, stl, format="stl", quality=options.get("quality"))
+            export_model(backend, stl, format="stl", quality=quality, chord_mm=chord)
         required.append(stl)
     (output_root / row["commands"]).with_name("exports-session.json").write_text(
         json.dumps(list(backend.trace[export_start:]), indent=2, default=str) + "\n",

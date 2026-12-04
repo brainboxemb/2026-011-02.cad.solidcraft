@@ -112,6 +112,20 @@ class SnapshotBatchTests(unittest.TestCase):
             query.assert_called_once_with(backend, "file.export", {
                 "path": str(target.resolve()), "format": "stl", "quality": "fine"})
 
+    @patch("cad_model_build.snapshot_batch.query")
+    def test_export_maps_chord_mm_to_native_chord(self, query):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "model.stl"
+            def write(backend, command, params):
+                Path(params["path"]).write_bytes(b"native")
+            query.side_effect = write
+            backend = Mock()
+            export_model(backend, target, format="stl", chord_mm=0.04)
+            query.assert_called_once_with(backend, "file.export", {
+                "path": str(target.resolve()), "format": "stl", "chord": 0.04})
+            with self.assertRaisesRegex(RuntimeError, "mutually exclusive"):
+                export_model(backend, target, format="stl", quality="fine", chord_mm=0.04)
+
     @patch("cad_model_build.snapshot_batch.subprocess.run")
     def test_presentation_invocations_reported_separately(self, run):
         batch = SnapshotBatch(Path("."))

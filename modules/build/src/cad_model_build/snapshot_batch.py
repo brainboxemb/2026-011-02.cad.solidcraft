@@ -8,6 +8,8 @@ import struct
 from contextlib import ExitStack
 from pathlib import Path
 import subprocess
+
+from .performance import native_command
 from time import perf_counter
 
 
@@ -115,8 +117,9 @@ def supports_snapshot_camera(camera: dict | None) -> bool:
 
 def query(backend, command: str, params: dict) -> dict:
     """Use the existing native transport, pending a public Forge lifecycle API."""
-    return backend._payload(backend._require_session().call(
-        "execute", {"command": command, "params": params}))
+    with native_command(command):
+        return backend._payload(backend._require_session().call(
+            "execute", {"command": command, "params": params}))
 
 
 def reset_document(engine, backend):

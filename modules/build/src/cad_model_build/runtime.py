@@ -11,6 +11,8 @@ import subprocess
 import tempfile
 from time import perf_counter
 
+from .performance import ModelProfile, phase
+
 
 _VERSION = re.compile(r"(?<!\d)(\d+\.\d+\.\d+)(?!\d)")
 
@@ -411,28 +413,32 @@ def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
     )
     _, backend = batch.session("build")
     export_start = len(backend.trace)
-    export_model(backend, step, format="step")
+    with phase("export_step"):
+        export_model(backend, step, format="step")
     required = [saved, step, png]
     if native.get("stl"):
         stl = output_root / native["stl"]
         options = row.get("artifact_options", {}).get("stl", {})
         if not isinstance(options, dict) or set(options) - {"quality"}:
             raise RuntimeError("invalid STL artifact options")
-        export_model(backend, stl, format="stl", quality=options.get("quality"))
+        with phase("export_stl"):
+            export_model(backend, stl, format="stl", quality=options.get("quality"))
         required.append(stl)
     (output_root / row["commands"]).with_name("exports-session.json").write_text(
         json.dumps(list(backend.trace[export_start:]), indent=2, default=str) + "\n",
         encoding="utf-8")
     presentation_start = len(batch.native_snapshots)
     camera = row.get("snapshot", {}).get("camera")
-    if not batch.snapshot(png, camera):
-        _snapshot(saved, png, camera, runner=batch.run_snapshot_cli)
+    with phase("snapshot"):
+        if not batch.snapshot(png, camera):
+            _snapshot(saved, png, camera, runner=batch.run_snapshot_cli)
     for extra in row.get("snapshots", []):
         target = output_root / extra["path"]
         camera = extra.get("camera")
         exploded_view = extra.get("exploded_view")
-        if exploded_view or not batch.snapshot(target, camera):
-            _snapshot(saved, target, camera, exploded_view, runner=batch.run_snapshot_cli)
+        with phase("snapshot"):
+            if exploded_view or not batch.snapshot(target, camera):
+                _snapshot(saved, target, camera, exploded_view, runner=batch.run_snapshot_cli)
         required.append(target)
     for artifact in required:
         if not artifact.is_file() or artifact.stat().st_size == 0:
@@ -464,10 +470,23 @@ def run(plan_path: Path) -> None:
         batch = SnapshotBatch(output_root)
         started = perf_counter()
         completed = False
+        profiles = []
         try:
             with batch:
                 for row in plan.get("models", []):
-                    _build_snapshot_one(output_root, row, batch)
+                    profile = ModelProfile()
+                    model_started = perf_counter()
+                    passed = False
+                    try:
+                        with profile.activate():
+                            _build_snapshot_one(output_root, row, batch)
+                        passed = True
+                    finally:
+                        profiles.append({
+                            "id": row["id"], "status": "passed" if passed else "failed",
+                            "elapsed_seconds": perf_counter() - model_started,
+                            **profile.report(),
+                        })
             completed = True
         finally:
             report = {"status": "passed" if completed else "failed",
@@ -478,6 +497,16 @@ def run(plan_path: Path) -> None:
                       "elapsed_seconds": perf_counter() - started}
             (output_root / "native-batch-sessions.json").write_text(
                 json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            performance = {
+                "schema": 1, "status": report["status"],
+                "source_sha": plan.get("source_sha"),
+                "forge": plan["forge"], "solidcraft": plan["solidcraft"],
+                "elapsed_seconds": report["elapsed_seconds"],
+                "models": profiles,
+            }
+            (output_root / "performance.json").write_text(
+                json.dumps(performance, indent=2) + "\n", encoding="utf-8")
+            print(f"Native performance: {json.dumps(performance)}", flush=True)
             print(f"Native batch sessions: {json.dumps(report)}", flush=True)
     else:
         for row in plan.get("models", []):

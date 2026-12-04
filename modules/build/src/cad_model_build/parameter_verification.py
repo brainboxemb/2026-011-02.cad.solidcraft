@@ -7,6 +7,7 @@ from math import hypot, isclose, pi
 from pathlib import Path
 
 from .measurements import verify_measurements
+from .performance import phase
 from .snapshot_batch import SnapshotBatch, query as _query, reset_document
 
 
@@ -17,8 +18,9 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
     trace_start = len(backend.trace)
     report = {}
     try:
-        reset_document(engine, backend)
-        _query(backend, "doc.open", {"path": str(saved.resolve())})
+        with phase("verify_document_reset_open"):
+            reset_document(engine, backend)
+            _query(backend, "doc.open", {"path": str(saved.resolve())})
         before = [asdict(body) for body in engine.measure()]
         verify_measurements(before, contract)
         report["before"] = _parameter_table(backend)
@@ -46,7 +48,8 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
         report["edits"] = []
         for edit in edits:
             request, values = _edit_request(edit, expected)
-            changed = _query(backend, "parameters.change", request)
+            with phase("parameter_edit"):
+                changed = _query(backend, "parameters.change", request)
             report["change"] = changed
             _verify_edit_result(changed, values, expected)
             report["after"] = _parameter_table(backend)

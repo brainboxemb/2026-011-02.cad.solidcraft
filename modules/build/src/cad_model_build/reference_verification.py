@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .snapshot_batch import SnapshotBatch, query, reset_document
+from .performance import phase
 
 
 def reference_bytes(source: Path, contract: dict) -> bytes:
@@ -54,17 +55,19 @@ def verify_saved_reference(*, saved: Path, source: Path, batch: SnapshotBatch,
     report = {"status": "failed", "reference_git_blob": contract["git_blob"],
               "reference_translation_mm": translation}
     try:
-        reset_document(engine, backend)
-        query(backend, "doc.open", {"path": str(saved.resolve())})
+        with phase("reference_document_reset_open"):
+            reset_document(engine, backend)
+            query(backend, "doc.open", {"path": str(saved.resolve())})
         (candidate,) = engine.measure()
         if not candidate.closed:
             raise RuntimeError("Expected a closed candidate")
         with TemporaryDirectory(prefix="reference-", dir=batch.workspace) as tmp:
             target = Path(tmp) / "production-reference.step"
             target.write_bytes(data)
-            imported = query(backend, "file.insert_step", {
-                "path": str(target.resolve()), "name": "ProductionReference", "link": False,
-            })
+            with phase("reference_import"):
+                imported = query(backend, "file.insert_step", {
+                    "path": str(target.resolve()), "name": "ProductionReference", "link": False,
+                })
             if imported["content_sha256"] != hashlib.sha256(data).hexdigest():
                 raise RuntimeError("Native reference import digest mismatch")
             bodies = engine.measure()
@@ -86,11 +89,12 @@ def verify_saved_reference(*, saved: Path, source: Path, batch: SnapshotBatch,
                 if not reference.closed or not abs(candidate.volume_mm3 - reference.volume_mm3) <= contract["volume_tolerance_mm3"]:
                     raise RuntimeError("Translated reference volume mismatch")
             report.update(candidate=asdict(candidate), reference=asdict(reference))
-            comparison = query(backend, "inspect.compare", {
-                "a": candidate.name, "b": reference.name,
-                "tolerance": contract["tolerance_mm"], "spacing": contract["spacing_mm"],
-                "measure_regions": False,
-            })
+            with phase("reference_compare"):
+                comparison = query(backend, "inspect.compare", {
+                    "a": candidate.name, "b": reference.name,
+                    "tolerance": contract["tolerance_mm"], "spacing": contract["spacing_mm"],
+                    "measure_regions": False,
+                })
             report["comparison"] = comparison
             verify_comparison(comparison, contract)
             report["status"] = "passed"

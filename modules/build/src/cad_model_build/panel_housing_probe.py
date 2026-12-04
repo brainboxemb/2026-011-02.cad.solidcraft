@@ -29,7 +29,7 @@ def main():
     default=records["default"]
     contract={"tolerance_mm":0.0001,"tolerance_mm3":0.05,
         "bodies":bodies(default),"parameters":{k+"_mm":{"value":v,"unit":"mm"} for k,v in default["parameters"].items()},
-        "edits":[]}
+        "edits":[], "presentation":{"material":"HUB75 housing","density_g_cm3":1.2,"color":"#B8B8B8"}}
     previous=default["parameters"]
     for state in ("depth","rail","bore","restored"):
         record=records[state]

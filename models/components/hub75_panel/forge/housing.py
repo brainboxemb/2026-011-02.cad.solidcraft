@@ -6,7 +6,7 @@ Separate connector envelopes and orientation marks are future work.
 from math import sqrt
 from forge import (
     Anchor, ArcTo, Box, Close, Cylinder, Direction, Hole, LineTo, Loft,
-    Path2D, Plane, Polygon2D, Rectangle2D, Sketch, Vector, component,
+    Path2D, Plane, Polygon2D, Rectangle2D, Sketch, Start, Vector, component,
 )
 
 SIDE_SCALE = 0.998125
@@ -39,6 +39,7 @@ class Hub75PanelHousing:
     mount_x_mm = 72
     mount_y_mm = 152
     hole_diameter_mm = 3
+    material = None
 
     def build(self):
         # Straight front and exact two-section rear loft.
@@ -59,9 +60,8 @@ class Hub75PanelHousing:
                 self._bay(bottom,top)
         body = body - bays.extrude(self.depth_mm-self.front_depth_mm,dir=Direction.NEGATIVE)
         # Reproduce the original alternating relief and mount-tube order.
-        mounts = ((-self.mount_x_mm,-self.mount_y_mm),(self.mount_x_mm,-self.mount_y_mm),
-                  (-self.mount_x_mm,0),(self.mount_x_mm,0),
-                  (-self.mount_x_mm,self.mount_y_mm),(self.mount_x_mm,self.mount_y_mm))
+        mounts = tuple((x,y) for x in (-self.mount_x_mm,self.mount_x_mm)
+                       for y in (-self.mount_y_mm,0,self.mount_y_mm))
         for x,y in mounts:
             body = body + self._hole(RELIEF_DIAMETER_MM,RELIEF_DEPTH_MM,x,y,self.depth_mm)
             body = body + Cylinder(d=MOUNT_OUTER_MM,
@@ -94,6 +94,8 @@ class Hub75PanelHousing:
                     (half+5,self.depth_mm),(half+5,self.front_depth_mm),
                 )])
             body=body-trim.extrude(self.height_mm+2,dir=Direction.BOTH)
+        if self.material is not None:
+            body=body.with_material(**self.material)
         return body
 
     def _hole(self,diameter,depth,x,y,z):
@@ -123,4 +125,5 @@ class Hub75PanelHousing:
         ])
 
 
-model=Hub75PanelHousing()
+HOUSING_MATERIAL = {"name":"HUB75 housing", "density_g_cm3":1.20, "color":"#B8B8B8"}
+model=Hub75PanelHousing(material=HOUSING_MATERIAL)

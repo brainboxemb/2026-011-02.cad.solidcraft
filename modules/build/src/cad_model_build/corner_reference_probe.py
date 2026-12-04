@@ -20,6 +20,24 @@ def main():
     spec.loader.exec_module(module)
     module.generate(args.plan.parent / "corner-reference")
     run(args.plan)
+    from .snapshot_batch import SnapshotBatch
+    from .reference_verification import verify_saved_reference
+    import hashlib
+    root = args.plan.parent
+    with SnapshotBatch(root) as batch:
+        for row in plan["models"]:
+            side = "right" if row["id"].endswith("right-plain") else "left"
+            reference = root / "corner-reference" / f"{side}-medium-plain.step"
+            data = reference.read_bytes()
+            blob = hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+            verify_saved_reference(
+                saved=root / row["native"]["sc"],
+                source=reference.with_name("unused.py"), batch=batch,
+                contract={"file": reference.name, "git_blob": blob,
+                          "tolerance_mm": 0.05, "volume_tolerance_mm3": 0.05,
+                          "spacing_mm": 0.25},
+                evidence=root / "corner-reference" / f"{side}-candidate-comparison.json",
+            )
 
 if __name__ == "__main__":
     main()

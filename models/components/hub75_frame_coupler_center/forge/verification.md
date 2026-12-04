@@ -141,3 +141,12 @@ plain volumes restore the analytically removed tick and blind-hole volumes
 from the already qualified source-based patterned expectations. Verify no
 reference sketch/solid patterns or revolves in the plain variant, and retain
 all native input, bounds, saved edit and color checks in both variants.
+
+Native Path2D radius + mirror probe 47330700510 passed initial Medium
+geometry, but Small edit failed on sketch orientation guard. Forge DEV #369
+tracks the exact failed source. Keep model-level radius inputs and expand
+quarter-circle geometry in the documented local helper using the previously
+qualified exact three-point arc construction until #369 is resolved. No
+relaxation of geometry, parameter or color checks. Forge DEV #176 also
+tracks fixed-unit literals in imported modules; the three fixed length
+divisors use the existing explicit uppercase-literal binding temporarily.

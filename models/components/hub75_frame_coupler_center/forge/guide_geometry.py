@@ -1,4 +1,4 @@
-"""Exact symbolic geometry for the Center Coupler's tangent guide wall.
+"""Exact symbolic geometry for the rounded cross and tangent guide wall.
 
 The two guide tips are the same planar construction, with their local axes
 exchanged. This module owns the circle intersection/tangency math; the model
@@ -7,7 +7,7 @@ only supplies dimensions and mirrors the resulting profile.
 
 from typing import NamedTuple
 
-from forge import ArcTo, Close, LineTo, Start, cadmath
+from forge import ArcBy, ArcTo, Close, LineTo, Start, cadmath
 from forge.frontend.parameters import Scalar
 
 Point = tuple[Scalar, Scalar]
@@ -20,6 +20,43 @@ class _TipPoints(NamedTuple):
     contact: Point
     outer_through: Point
     outer_end: Point
+
+
+def rounded_cross_quadrant(
+    *,
+    half_size_mm: Scalar,
+    arm_half_width_x_mm: Scalar,
+    arm_half_width_z_mm: Scalar,
+    outer_radius_mm: Scalar,
+    inner_radius_mm: Scalar,
+):
+    """Expand three specified corner radii into exact quarter-circle arcs.
+
+    In the positive quadrant, the theoretical corners are
+    (arm_half_width_x, half_size), (arm_half_width_x, arm_half_width_z),
+    and (half_size, arm_half_width_z). Each 90-degree arc trims the two
+    adjacent straight segments by its radius. Its halfway point is at
+    45 degrees: the radial projection is r/sqrt(2).
+
+    The model only supplies radius intent. This exact three-point lowering
+    is temporary until Forge DEV #369 supports native corner-radius fillets
+    followed by mirrored, saved size edits. It is not a polygon approximation.
+    """
+    outer = outer_radius_mm
+    inner = inner_radius_mm
+    inset = 1 - DIAGONAL
+    return [
+        Start(0, 0),
+        LineTo(0, half_size_mm),
+        LineTo(arm_half_width_x_mm - outer, half_size_mm),
+        ArcBy(through=(DIAGONAL * outer, -inset * outer), end=(outer, -outer)),
+        LineTo(arm_half_width_x_mm, arm_half_width_z_mm + inner),
+        ArcBy(through=(inset * inner, -DIAGONAL * inner), end=(inner, -inner)),
+        LineTo(half_size_mm - outer, arm_half_width_z_mm),
+        ArcBy(through=(DIAGONAL * outer, -inset * outer), end=(outer, -outer)),
+        LineTo(half_size_mm, 0),
+        Close(),
+    ]
 
 
 def guide_wall_path(

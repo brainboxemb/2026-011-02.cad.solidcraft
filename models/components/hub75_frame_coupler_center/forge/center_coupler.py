@@ -33,6 +33,7 @@ from forge.frontend.parameters import bind_parameter
 
 from models.components.hub75_frame_coupler_center.forge.guide_geometry import (
     guide_wall_path,
+    rounded_cross_quadrant,
 )
 
 # Fixed panel-interface dimensions from the retained SolidCraft design.
@@ -139,18 +140,13 @@ class CenterCouplerGeometry:
             half_size_mm - cadmath.max(arm_half_width_x_mm, arm_half_width_z_mm) - 0.01,
         )
         with Sketch("Rounded cross base", plane=Plane.XZ) as sketch:
-            # The radius belongs to the theoretical start of the outgoing line.
-            quadrant = Path2D([
-                Start(0, 0),
-                LineTo(0, half_size_mm),
-                LineTo(arm_half_width_x_mm, half_size_mm),
-                LineTo(arm_half_width_x_mm, arm_half_width_z_mm,
-                       radius=outer_radius_mm),
-                LineTo(half_size_mm, arm_half_width_z_mm,
-                       radius=inner_radius_mm),
-                LineTo(half_size_mm, 0, radius=outer_radius_mm),
-                Close(),
-            ])
+            quadrant = Path2D(rounded_cross_quadrant(
+                half_size_mm=half_size_mm,
+                arm_half_width_x_mm=arm_half_width_x_mm,
+                arm_half_width_z_mm=arm_half_width_z_mm,
+                outer_radius_mm=outer_radius_mm,
+                inner_radius_mm=inner_radius_mm,
+            ))
             left = sketch.mirror(quadrant, Axis.Y)
             sketch.mirror(quadrant, Axis.X)
             sketch.mirror(left, Axis.X)

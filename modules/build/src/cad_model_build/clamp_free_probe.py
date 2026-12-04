@@ -94,7 +94,7 @@ def audit_clamp_meshes(root, plan):
     with SnapshotBatch(root) as batch:
         engine, backend = batch.session("verify")
         for row in plan["models"]:
-            assert row["artifact_options"]["stl"]["chord_mm"] == .04
+            assert row["artifact_options"]["stl"]["chord_mm"] == .02
             path = root / row["native"]["stl"]
             stats = mesh_stats(path)
             reset_document(engine, backend)
@@ -105,7 +105,7 @@ def audit_clamp_meshes(root, plan):
             # inspect the original generated artifact for all quality metrics.
             check_path = out / "mesh-warning-probe.stl"
             response = query(backend, "file.export", {
-                "path": str(check_path.resolve()), "format": "stl", "chord": .04,
+                "path": str(check_path.resolve()), "format": "stl", "chord": .02,
             })
             check_path.unlink()
             imported = query(backend, "file.insert_mesh", {
@@ -169,10 +169,7 @@ def verify_edit_geometry(root, plan, reports, out):
                 query(backend, "doc.open", {"path": str(saved.resolve())})
                 if state == "restored":
                     query(backend, "parameters.change", {"changes": {"tube_d_mm": 11, "clamp_interference_mm": .5}})
-                if state == "restored":
-                    changed = query(backend, "parameters.change", {"changes": changes})
-                else:
-                    changed = query(backend, "parameters.change", {"changes": changes})
+                changed = query(backend, "parameters.change", {"changes": changes})
                 assert not changed["errors"], changed
                 (candidate,) = engine.measure()
                 label = f"{family}-{state}"
@@ -247,8 +244,8 @@ def main():
         print(f"CLAMP FREE QUALIFIED {family}",flush=True)
 
     verify_edit_geometry(root, plan, reports, out)
-    assert audit_clamp_meshes(root, plan), "Clamp STL mesh acceptance failed"
     transfer_defaults(out, reports)
+    assert audit_clamp_meshes(root, plan), "Clamp STL mesh acceptance failed"
 
 
 if __name__=="__main__":

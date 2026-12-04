@@ -10,6 +10,22 @@ variants:
     source: forge/left_patterned.py
   - id: hub75-frame-coupler-corner-right-patterned
     source: forge/right_patterned.py
+  - id: hub75-frame-coupler-corner-left-tube
+    source: forge/left_tube.py
+  - id: hub75-frame-coupler-corner-left-tube-patterned
+    source: forge/left_tube_patterned.py
+  - id: hub75-frame-coupler-corner-left-tube-receiver
+    source: forge/left_tube_receiver.py
+  - id: hub75-frame-coupler-corner-left-tube-receiver-patterned
+    source: forge/left_tube_receiver_patterned.py
+  - id: hub75-frame-coupler-corner-right-tube
+    source: forge/right_tube.py
+  - id: hub75-frame-coupler-corner-right-tube-patterned
+    source: forge/right_tube_patterned.py
+  - id: hub75-frame-coupler-corner-right-tube-receiver
+    source: forge/right_tube_receiver.py
+  - id: hub75-frame-coupler-corner-right-tube-receiver-patterned
+    source: forge/right_tube_receiver_patterned.py
 process: true
 artifacts:
   stl:
@@ -18,6 +34,7 @@ watch:
   - models/components/hub75_frame_coupler_center/forge/center_coupler.py
   - models/components/hub75_frame_coupler_edge_plain/forge/edge_geometry.py
   - models/components/hub75_frame_coupler_edge_plain/forge/reference_features.py
+  - models/components/hub75_frame_coupler_edge_plain/forge/tube_interfaces.py
   - models/components/hub75_frame_coupler/reference/hub75-screen-2panel-couplers.json
 
 snapshot:

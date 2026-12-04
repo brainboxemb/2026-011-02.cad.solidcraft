@@ -189,12 +189,40 @@ def generate(out):
                     print(f"Tube oracle complete {label}: {json.dumps(record)}", flush=True)
 
 
+def compare_candidates(root, plan):
+    from .reference_verification import verify_saved_reference
+    oracle = root / "tube-interface-oracle"
+    reports = json.loads((oracle/"report.json").read_text())
+    models = {row["id"]: row for row in plan["models"]}
+    for label, record in reports.items():
+        family, interface, pattern = label.rsplit("-", 2)
+        model_id = (f"hub75-frame-coupler-{family}-tube"
+                    + ("-receiver" if interface == "receiver" else "")
+                    + ("-patterned" if pattern == "patterned" else ""))
+        if model_id not in models:
+            continue
+        row = models[model_id]
+        reference = oracle / f"{label}.step"
+        evidence = oracle / f"{label}-candidate-comparison.json"
+        with SnapshotBatch(root) as batch:
+            verify_saved_reference(
+                saved=root / row["native"]["sc"],
+                source=reference.with_name("unused.py"), batch=batch,
+                contract={"file": reference.name, "git_blob": record["step_git_blob"],
+                          "tolerance_mm": .05, "volume_tolerance_mm3": .05,
+                          "spacing_mm": .25}, evidence=evidence,
+            )
+        data = json.loads(evidence.read_text())
+        print(f"Tube candidate {label}: {data['comparison']['deviation']['max_mm']} mm", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--plan", type=Path, required=True)
     args = parser.parse_args()
     generate(args.plan.parent / "tube-interface-oracle")
     run(args.plan)
+    compare_candidates(args.plan.parent, json.loads(args.plan.read_text()))
 
 if __name__ == "__main__":
     main()

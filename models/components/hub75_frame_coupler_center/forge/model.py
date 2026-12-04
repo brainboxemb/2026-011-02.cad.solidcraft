@@ -402,17 +402,44 @@ def _rounded_cross_quadrant(
     outer_radius_mm,
     inner_radius_mm,
 ):
-    """Expand three specified corner radii into exact quarter-circle arcs.
+    """Return one rounded quarter of the cross base as Path2D elements.
 
-    In the positive quadrant, the theoretical corners are
-    (arm_half_width_x, half_size), (arm_half_width_x, arm_half_width_z),
-    and (half_size, arm_half_width_z). Each 90-degree arc trims the two
-    adjacent straight segments by its radius. Its halfway point is at
-    45 degrees: the radial projection is r/sqrt(2).
+    Sketch-local X points right and Z points up. Start at the center O,
+    follow the sharp theoretical outline O-A-B-C-D-E-O, and round B,
+    C and D. The other three quadrants are created by sketch mirroring
+    in the caller, not by this function.
 
-    The model only supplies radius intent. This exact three-point lowering
-    is temporary until Forge DEV #369 supports native corner-radius fillets
-    followed by mirrored, saved size edits. It is not a polygon approximation.
+          Z
+          ^
+       A----------B   outer radius
+       |          |
+       |          |
+       |          C-----------D   outer radius
+       |          ^           |
+       |     inner radius     |
+       O----------------------E --> X
+
+    Args:
+        half_size_mm: Distance from O to either arm end, A or E.
+        arm_half_width_x_mm: X coordinate of B and C.
+        arm_half_width_z_mm: Z coordinate of C and D.
+        outer_radius_mm: Convex quarter-circle radius at B and D.
+        inner_radius_mm: Concave quarter-circle radius at C.
+
+    Returns:
+        Ordered Start, LineTo, ArcBy and Close elements for one closed
+        contour, retaining all symbolic dimensions.
+
+    Each corner is trimmed by its radius on both neighboring straight
+    segments. For a 90-degree circle the midpoint is at 45 degrees:
+    its projection from the circle center is r/sqrt(2). Relative to the
+    arc start, the convex midpoint is (r/sqrt(2), -r*(1-1/sqrt(2)));
+    the concave midpoint exchanges those two factors. Both arcs end at
+    displacement (r, -r). Thus all three arcs are exact circles and no
+    additional model parameters are required.
+
+    This radius-driven expansion uses public ArcBy until native corner
+    radius plus mirror supports saved size edits (Forge DEV #369).
     """
     outer = outer_radius_mm
     inner = inner_radius_mm

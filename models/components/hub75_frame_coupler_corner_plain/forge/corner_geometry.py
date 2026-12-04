@@ -13,7 +13,7 @@ from models.components.hub75_frame_coupler_center.forge.center_coupler import (
     PIN_HEIGHT_MM, SEAM_WIDTH_MM, TAPER_LENGTH_MM, SOURCE_RED,
 )
 from models.components.hub75_frame_coupler_edge_plain.forge.model import (
-    EDGE_END_REAR_MM, EDGE_END_INNER_MM, EDGE_SCREW_IN_MM,
+    EDGE_END_REAR_MM, EDGE_END_INNER_MM, EDGE_SCREW_IN_MM, MIN_STRAIGHT_MM,
 )
 
 CORNER_OUT_MM = 19.5
@@ -44,9 +44,24 @@ class CornerGeometry:
                         cadmath.min((arm_x-outside_x)/2, (top-bottom)/2)-0.01)
         i = cadmath.min(INNER_RADIUS_MM,
                         cadmath.min(cadmath.min(half-arm_x, CORNER_OUT_MM+outside_x),
-                                    cadmath.min(CORNER_OUT_MM-top, half+bottom))-0.01)
+                                    cadmath.min(CORNER_OUT_MM-top, half+bottom))
+                        - r - MIN_STRAIGHT_MM)
         with Sketch("Rounded Corner stock", plane=Plane.XZ, offset=self.base_depth_mm) as stock:
-            Path2D(_stock(half, outside_x, arm_x, top, bottom, r, i))
+            Path2D([
+                Start(outside_x, CORNER_OUT_MM, radius=r),
+                LineTo(arm_x, CORNER_OUT_MM),
+                LineTo(arm_x, top, radius=r),
+                LineTo(half, top, radius=i),
+                LineTo(half, bottom, radius=r),
+                LineTo(arm_x, bottom, radius=r),
+                LineTo(arm_x, -half, radius=i),
+                LineTo(outside_x, -half, radius=r),
+                LineTo(outside_x, bottom, radius=r),
+                LineTo(-CORNER_OUT_MM, bottom, radius=i),
+                LineTo(-CORNER_OUT_MM, top, radius=r),
+                LineTo(outside_x, top, radius=r),
+                Close(radius=i),
+            ])
         body = stock.extrude(self.base_depth_mm+self.guide_depth_mm,
                              dir=Direction.NEGATIVE, name="Corner")
         support_z = -EDGE_SCREW_IN_MM-BUSHING_Z_MM
@@ -92,36 +107,6 @@ class CornerGeometry:
                        axis=Axis.Y, anchor=Anchor.FRONT).at(y=PAD_HEIGHT_MM)
         )
         return body + locator.move(x=self.screw_x_mm, z=support_z)
-
-
-def _stock(half, a, b, top, bottom, r, i):
-    """Twelve orthogonal corners with exact tangent quarter-circle arcs.
-
-    Use the fixed edge directions, never numeric evaluation of symbolic
-    coordinates. Each corner arc starts/ends at the tangent points and
-    its through point is the 45-degree point on the circle.
-    """
-    out = CORNER_OUT_MM
-    vertices = (
-        (a, out, r), (b, out, r), (b, top, i),
-        (half, top, r), (half, bottom, r), (b, bottom, i),
-        (b, -half, r), (a, -half, r), (a, bottom, i),
-        (-out, bottom, r), (-out, top, r), (a, top, i),
-    )
-    east, west, up, down = (1, 0), (-1, 0), (0, 1), (0, -1)
-    directions = (east, down, east, down, west, down,
-                  west, up, west, up, east, up)
-    q = 1-DIAGONAL
-    elements = []
-    for index, (x, z, radius) in enumerate(vertices):
-        dx, dz = directions[index-1]
-        ex, ez = directions[index]
-        start = (x-dx*radius, z-dz*radius)
-        through = (x+(ex-dx)*q*radius, z+(ez-dz)*q*radius)
-        end = (x+ex*radius, z+ez*radius)
-        elements.append(Start(*start) if index == 0 else LineTo(*start))
-        elements.append(ArcTo(through=through, end=end))
-    return [*elements, Close()]
 
 
 def _relief(seam, inside_x, top, bottom, r):

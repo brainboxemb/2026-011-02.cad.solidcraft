@@ -44,3 +44,11 @@ revolve's 0.025 mm air-side extension is intentionally not added to the
 counterbore depth. The six tangent wedges are applied together from the
 historical stock back datum inward to Y=0, avoiding disconnected temporary
 bodies. This exactly preserves source feature 138.
+
+## #411 native tangent-domain candidate (diagnostic)
+
+Subtract adjacent outer radius and provisional 0.25 mm straight gap from the
+inner radius bound. Use six native fillets on one half and one sketch mirror.
+Small changes to R8.8734375; Medium/Large unchanged. Retain all independent
+legacy geometry expectations and STEP to measure actual Small delta first.
+No physical design/reference acceptance yet; do not merge.

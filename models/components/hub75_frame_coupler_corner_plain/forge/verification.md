@@ -37,3 +37,12 @@ Large right with the original panel-pin feature enabled independently measures
 27460.56876674003 mm³, not claimed as candidate coverage. Native configuration
 and suppression remains upstream #399; original nine-variant SCPF family and
 tube interfaces remain parked and unchanged.
+
+## #411 native tangent-domain candidate (diagnostic)
+
+Use a positive 0.25 mm straight gap for all mixed outer/inner corners.
+Small inner R8.8734375 and Large R8.395; Medium remains R10. Replace the
+manual stock expansion with twelve native fillets on the full stock contour;
+retain right whole-solid mirror. Keep legacy volume and STEP contracts first
+so the actual changed geometry is visible. No physical design/reference
+acceptance yet; do not merge.

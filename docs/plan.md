@@ -4,21 +4,6 @@ This file contains unfinished work only.
 
 ## Now
 
-### #387 — native regression performance (exp)
-
-Profile model phases and direct native verification RPCs on the accepted S85
-pin before changing requests. Keep all geometry and reference criteria.
-Then batch through-bore rays and share state-local face observations; measure
-serial before/after. Evaluate 1–4 isolated persistent executor pairs using
-Forge DEV's weighted scheduling approach, respecting model dependencies.
-No production changes or template propagation before native qualification.
-First parallel candidate uses execution.native_workers (1–4, default 1, DEV
-only) in ci.yml. One container and version probe; isolated Python subprocesses
-with one persistent session pair each. Weighted independent variants may be
-split; selected dependency-connected owners stay together in topological
-order. Exact variant/pin/lifecycle checks and exclusive artifact paths; no
-partial publication. Measure three workers first and compare with serial.
-
 ### #331 — Forge DEV catalog migration (exp only)
 
 Accepted S82 baseline (#380, merged 963bcb5a) pins Forge DEV

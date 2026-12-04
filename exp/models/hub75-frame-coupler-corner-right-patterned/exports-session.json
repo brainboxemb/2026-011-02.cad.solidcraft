@@ -2,7 +2,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 109,
+      "id": 229,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -18,7 +18,7 @@
   },
   {
     "response": {
-      "id": 109,
+      "id": 229,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -33,7 +33,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 110,
+      "id": 230,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -41,7 +41,8 @@
           "command": "file.export",
           "params": {
             "path": "/output/models/hub75-frame-coupler-corner-right-patterned/model.stl",
-            "format": "stl"
+            "format": "stl",
+            "chord": 0.04
           }
         }
       }
@@ -49,12 +50,12 @@
   },
   {
     "response": {
-      "id": 110,
+      "id": 230,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 936184,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-right-patterned/model.stl\",\n  \"warnings\": [\n    \"Corner (2): face 27: smallest angle 7.33\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner (2): face 31: smallest angle 7.33\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner (2): face 39: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 25.30\u00b0)\",\n    \"Corner (2): face 46: smallest angle 18.52\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner (2): face 49: smallest angle 18.53\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\"\n  ]\n}",
+            "text": "{\n  \"bytes\": 481784,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-right-patterned/model.stl\",\n  \"warnings\": [\n    \"Corner (2): face 27: smallest angle 14.43\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner (2): face 31: smallest angle 14.43\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner (2): face 38: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 28.46\u00b0)\",\n    \"Corner (2): face 46: smallest angle 18.52\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner (2): face 49: smallest angle 18.53\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\"\n  ]\n}",
             "type": "text"
           }
         ]

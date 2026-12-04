@@ -2,7 +2,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 75,
+      "id": 300,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -18,7 +18,7 @@
   },
   {
     "response": {
-      "id": 75,
+      "id": 300,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -33,7 +33,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 76,
+      "id": 301,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -41,7 +41,8 @@
           "command": "file.export",
           "params": {
             "path": "/output/models/hub75-frame-coupler-corner-left-plain/model.stl",
-            "format": "stl"
+            "format": "stl",
+            "chord": 0.04
           }
         }
       }
@@ -49,12 +50,12 @@
   },
   {
     "response": {
-      "id": 76,
+      "id": 301,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 645984,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-left-plain/model.stl\",\n  \"warnings\": [\n    \"Corner: face 30: smallest angle 7.33\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 34: smallest angle 7.33\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 42: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 25.30\u00b0)\"\n  ]\n}",
+            "text": "{\n  \"bytes\": 341784,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-left-plain/model.stl\",\n  \"warnings\": [\n    \"Corner: face 30: smallest angle 14.43\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 34: smallest angle 14.43\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 41: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 28.46\u00b0)\"\n  ]\n}",
             "type": "text"
           }
         ]

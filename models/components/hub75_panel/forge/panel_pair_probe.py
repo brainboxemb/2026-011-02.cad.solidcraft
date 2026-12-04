@@ -1,14 +1,6 @@
 """Temporary two-panel hierarchy diagnostic; fixed Medium poses only."""
 from forge import component
-from models.components.hub75_panel.forge.housing_geometry import Hub75PanelHousing, HOUSING_MATERIAL
-from models.components.hub75_panel.forge.detail_layout import PanelDetailsGeometry
-
-
-@component
-class Hub75PanelDetailed(PanelDetailsGeometry):
-    def build(self):
-        Hub75PanelHousing(name="housing",material=HOUSING_MATERIAL)
-        super().build()
+from models.components.hub75_panel.forge.detailed_component import Hub75PanelDetailed
 
 
 @component

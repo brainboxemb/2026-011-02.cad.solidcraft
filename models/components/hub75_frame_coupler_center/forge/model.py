@@ -36,9 +36,14 @@ from forge import (
 RIB_X_MM = 12.6265625
 RIB_Z_MM = 9.9909375
 BAY_RADIUS_MM = 4.990625
+
+# Rounded base and tangent guide wall.
 OUTER_RADIUS_MM = 6
 INNER_RADIUS_MM = 10
 GUIDE_RADIUS_MM = 1.5
+GUIDE_MARGIN_MM = 0.05
+
+# Mounting seats, bushings and stepped panel locators.
 BUSHING_Z_MM = 11
 BUSHING_RADIUS_MM = 7
 BUSHING_GAP_MM = 0.45
@@ -51,11 +56,12 @@ PAD_RADIUS_MM = 4.7
 PAD_HEIGHT_MM = 2.4
 PIN_RADIUS_MM = 1.05
 PIN_HEIGHT_MM = 2
+
+# Tapered seam guide.
 SEAM_WIDTH_MM = 2.8
 TAPER_LENGTH_MM = 12.5
 TAPER_INSET_MM = 1.25
 KEY_END_RADIUS_MM = 1
-GUIDE_MARGIN_MM = 0.05
 SEAM_OVERLAP_MM = 0.05
 
 # Rear reference scale and blind-hole dimensions.
@@ -110,15 +116,19 @@ class CenterCoupler:
         """Extrude one rounded quadrant mirrored about both sketch axes."""
         # XZ plane: +X right, +Z up; extrusion points toward -Y.
         # One quadrant, mirrored to form the complete cross:
-        #       +----+
-        #       |    )
-        #       |    +----+
-        #   ----O---------+  +X
-        #       ^ +Z
+        #       +Z
+        #        ^
+        #        +----)  outer radius
+        #        |    |
+        #        |    (-----)  inner/outer radii
+        #        O----------+--> +X
         half_size_mm = self.size_mm / 2
         arm_half_width_x_mm = RIB_X_MM + self.fit_mm + self.wall_mm
         arm_half_width_z_mm = RIB_Z_MM + self.fit_mm + self.wall_mm
-        outer_radius_mm = cadmath.min(OUTER_RADIUS_MM, cadmath.min(arm_half_width_x_mm, arm_half_width_z_mm) - 0.01)
+        outer_radius_mm = cadmath.min(
+            OUTER_RADIUS_MM,
+            cadmath.min(arm_half_width_x_mm, arm_half_width_z_mm) - 0.01,
+        )
         inner_radius_mm = cadmath.min(
             INNER_RADIUS_MM,
             half_size_mm - cadmath.max(arm_half_width_x_mm, arm_half_width_z_mm) - 0.01,
@@ -128,11 +138,20 @@ class CenterCoupler:
                 Start(0, 0),
                 LineTo(0, half_size_mm),
                 LineTo(arm_half_width_x_mm - outer_radius_mm, half_size_mm),
-                ArcBy(through=(DIAGONAL * outer_radius_mm, -ARC_INSET * outer_radius_mm), end=(outer_radius_mm, -outer_radius_mm)),
+                ArcBy(
+                    through=(DIAGONAL * outer_radius_mm, -ARC_INSET * outer_radius_mm),
+                    end=(outer_radius_mm, -outer_radius_mm),
+                ),
                 LineTo(arm_half_width_x_mm, arm_half_width_z_mm + inner_radius_mm),
-                ArcBy(through=(ARC_INSET * inner_radius_mm, -DIAGONAL * inner_radius_mm), end=(inner_radius_mm, -inner_radius_mm)),
+                ArcBy(
+                    through=(ARC_INSET * inner_radius_mm, -DIAGONAL * inner_radius_mm),
+                    end=(inner_radius_mm, -inner_radius_mm),
+                ),
                 LineTo(half_size_mm - outer_radius_mm, arm_half_width_z_mm),
-                ArcBy(through=(DIAGONAL * outer_radius_mm, -ARC_INSET * outer_radius_mm), end=(outer_radius_mm, -outer_radius_mm)),
+                ArcBy(
+                    through=(DIAGONAL * outer_radius_mm, -ARC_INSET * outer_radius_mm),
+                    end=(outer_radius_mm, -outer_radius_mm),
+                ),
                 LineTo(half_size_mm, 0),
                 Close(),
             ])
@@ -155,7 +174,10 @@ class CenterCoupler:
         half_size_mm = self.size_mm / 2
         arm_half_width_x_mm = RIB_X_MM + self.fit_mm + self.wall_mm
         arm_half_width_z_mm = RIB_Z_MM + self.fit_mm + self.wall_mm
-        outer_radius_mm = cadmath.min(OUTER_RADIUS_MM, cadmath.min(arm_half_width_x_mm, arm_half_width_z_mm) - 0.01)
+        outer_radius_mm = cadmath.min(
+            OUTER_RADIUS_MM,
+            cadmath.min(arm_half_width_x_mm, arm_half_width_z_mm) - 0.01,
+        )
         inner_radius_mm = cadmath.min(
             INNER_RADIUS_MM,
             half_size_mm - cadmath.max(arm_half_width_x_mm, arm_half_width_z_mm) - 0.01,
@@ -166,18 +188,25 @@ class CenterCoupler:
         bay_center_x_mm = RIB_X_MM + BAY_RADIUS_MM
         bay_center_z_mm = RIB_Z_MM + BAY_RADIUS_MM
         bay_clearance_radius_mm = BAY_RADIUS_MM - self.fit_mm
-        guide_tip_radius_mm = cadmath.min(GUIDE_RADIUS_MM, self.wall_mm / 2 - GUIDE_MARGIN_MM)
+        guide_tip_radius_mm = cadmath.min(
+            GUIDE_RADIUS_MM, self.wall_mm / 2 - GUIDE_MARGIN_MM
+        )
         arm_end_center_mm = half_size_mm - outer_radius_mm
         outer_center_x_mm = arm_half_width_x_mm - outer_radius_mm
         outer_center_z_mm = arm_half_width_z_mm - outer_radius_mm
-        guide_center_x_mm = guide_inner_x_mm + guide_tip_radius_mm
-        guide_center_z_mm = guide_inner_z_mm + guide_tip_radius_mm
 
-        # Source mid_tip and the two tangent transitions at the arm ends.
+        # Internal tangency: the distance between the two circle centers
+        # is the difference of their radii. Project this distance onto the
+        # wall direction to obtain the tangent angle and its contact points.
         tangent_center_distance_mm = outer_radius_mm - guide_tip_radius_mm
-        tangent_cos = (outer_radius_mm - self.wall_mm + guide_tip_radius_mm) / tangent_center_distance_mm
+        tangent_cos = (
+            (outer_radius_mm - self.wall_mm + guide_tip_radius_mm)
+            / tangent_center_distance_mm
+        )
         tangent_sin = cadmath.sqrt(1 - tangent_cos * tangent_cos)
-        guide_end_center_mm = arm_end_center_mm + tangent_center_distance_mm * tangent_sin
+        guide_end_center_mm = (
+            arm_end_center_mm + tangent_center_distance_mm * tangent_sin
+        )
         tangent_long_mm = arm_end_center_mm + outer_radius_mm * tangent_sin
         tangent_z_mm = outer_center_z_mm + outer_radius_mm * tangent_cos
         tangent_x_mm = outer_center_x_mm + outer_radius_mm * tangent_cos
@@ -191,30 +220,48 @@ class CenterCoupler:
             guide = Path2D([
                 Start(-guide_end_center_mm, -guide_inner_z_mm),
                 ArcTo(
-                    through=(-guide_end_center_mm - guide_tip_radius_mm * half_angle_cos, -guide_center_z_mm + guide_tip_radius_mm * half_angle_sin),
+                    through=(
+                        -guide_end_center_mm - guide_tip_radius_mm * half_angle_cos,
+                        -(guide_inner_z_mm + guide_tip_radius_mm) + guide_tip_radius_mm * half_angle_sin,
+                    ),
                     end=(-tangent_long_mm, -tangent_z_mm),
                 ),
                 ArcTo(
-                    through=(-arm_end_center_mm - outer_radius_mm * half_angle_sin, -outer_center_z_mm - outer_radius_mm * half_angle_cos),
+                    through=(
+                        -arm_end_center_mm - outer_radius_mm * half_angle_sin,
+                        -outer_center_z_mm - outer_radius_mm * half_angle_cos,
+                    ),
                     end=(-arm_end_center_mm, -arm_half_width_z_mm),
                 ),
                 LineTo(-arm_half_width_x_mm - inner_radius_mm, -arm_half_width_z_mm),
                 ArcTo(
-                    through=(-arm_half_width_x_mm - inner_radius_mm * ARC_INSET, -arm_half_width_z_mm - inner_radius_mm * ARC_INSET),
+                    through=(
+                        -arm_half_width_x_mm - inner_radius_mm * ARC_INSET,
+                        -arm_half_width_z_mm - inner_radius_mm * ARC_INSET,
+                    ),
                     end=(-arm_half_width_x_mm, -arm_half_width_z_mm - inner_radius_mm),
                 ),
                 LineTo(-arm_half_width_x_mm, -arm_end_center_mm),
                 ArcTo(
-                    through=(-outer_center_x_mm - outer_radius_mm * half_angle_cos, -arm_end_center_mm - outer_radius_mm * half_angle_sin),
+                    through=(
+                        -outer_center_x_mm - outer_radius_mm * half_angle_cos,
+                        -arm_end_center_mm - outer_radius_mm * half_angle_sin,
+                    ),
                     end=(-tangent_x_mm, -tangent_long_mm),
                 ),
                 ArcTo(
-                    through=(-guide_center_x_mm + guide_tip_radius_mm * half_angle_sin, -guide_end_center_mm - guide_tip_radius_mm * half_angle_cos),
+                    through=(
+                        -(guide_inner_x_mm + guide_tip_radius_mm) + guide_tip_radius_mm * half_angle_sin,
+                        -guide_end_center_mm - guide_tip_radius_mm * half_angle_cos,
+                    ),
                     end=(-guide_inner_x_mm, -guide_end_center_mm),
                 ),
                 LineTo(-guide_inner_x_mm, -bay_center_z_mm),
                 ArcTo(
-                    through=(-bay_center_x_mm + bay_clearance_radius_mm * DIAGONAL, -bay_center_z_mm + bay_clearance_radius_mm * DIAGONAL),
+                    through=(
+                        -bay_center_x_mm + bay_clearance_radius_mm * DIAGONAL,
+                        -bay_center_z_mm + bay_clearance_radius_mm * DIAGONAL,
+                    ),
                     end=(-bay_center_x_mm, -guide_inner_z_mm),
                 ),
                 Close(),
@@ -262,7 +309,6 @@ class CenterCoupler:
         body = body + locator.copy().at(x=-self.screw_x_mm, z=BUSHING_Z_MM)
         body = body + locator.at(x=self.screw_x_mm, z=-BUSHING_Z_MM)
 
-
         return body
 
     def _build_seam_guide(self):
@@ -295,9 +341,6 @@ class CenterCoupler:
         last_tick_index = cadmath.floor(
             (self.size_mm / 2 - REF_MARGIN_MM - REF_WIDTH_MM / 2) / half_pitch_mm
         )
-        cross_half_span_mm = REF_CROSS_MM / 2
-        stroke_half_width_mm = REF_WIDTH_MM / 2
-
         with Sketch("Rear reference marks", plane=base.front) as marks:
             # Sketch-local u/v: a single closed plus, not overlapping profiles.
             #                +---+
@@ -310,7 +353,7 @@ class CenterCoupler:
             #       <------ cross span ---->
             arm_extension_mm = (REF_CROSS_MM - REF_WIDTH_MM) / 2
             Path2D([
-                Start(-cross_half_span_mm, -stroke_half_width_mm),
+                Start(-REF_CROSS_MM / 2, -REF_WIDTH_MM / 2),
                 Right(arm_extension_mm),
                 Down(arm_extension_mm),
                 Right(REF_WIDTH_MM),
@@ -370,8 +413,12 @@ class CenterCoupler:
         station_count = cadmath.floor(
             (half_size_mm - REF_MARGIN_MM - REF_D_MM / 2) / REF_PITCH_MM
         ) - 1
-        x_arm_lane_mm = cadmath.round(arm_half_width_z_mm / 2 / REF_LANE_GRID_MM) * REF_LANE_GRID_MM
-        z_arm_lane_mm = cadmath.round(arm_half_width_x_mm / 2 / REF_LANE_GRID_MM) * REF_LANE_GRID_MM
+        x_arm_lane_mm = (
+            cadmath.round(arm_half_width_z_mm / 2 / REF_LANE_GRID_MM) * REF_LANE_GRID_MM
+        )
+        z_arm_lane_mm = (
+            cadmath.round(arm_half_width_x_mm / 2 / REF_LANE_GRID_MM) * REF_LANE_GRID_MM
+        )
 
         for sign in (-1, 1):
             for axis, lane_mm in ((Axis.X, x_arm_lane_mm), (Axis.Z, z_arm_lane_mm)):
@@ -405,5 +452,6 @@ class CenterCoupler:
                 )
 
         return body
+
 
 model = CenterCoupler(appearance=SOURCE_RED)

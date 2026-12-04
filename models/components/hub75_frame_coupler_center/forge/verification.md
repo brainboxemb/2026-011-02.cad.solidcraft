@@ -120,3 +120,9 @@ Original source component 63 has RGB (184, 13, 10), hex #B80D0A. Restore that
 appearance only; the retained source does not assign a physical coupler
 material. Verify the actual saved appearance before and after each size edit.
 MFT material/appearance contracts remain unchanged.
+
+Focused S83 run 47328498874 passed 84 build tests, all 8 inputs, all three
+saved size edits (original #B80D0A retained each time), native command counts
+including one component creation and appearance assignment, and the same
+independent STEP result (0.011754595750344207 mm max deviation). Full active
+catalog regression required for the final source revision.

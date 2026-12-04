@@ -173,6 +173,15 @@ def main():
     generate(args.plan.parent / "reference-pattern-oracle")
     run(args.plan)
     compare_candidates(args.plan.parent, plan)
+    # Transfer only the independently built and verified Medium source STEP.
+    import base64
+    for family in FAMILIES:
+        data = (args.plan.parent / "reference-pattern-oracle" / f"{family}-medium-legacy.step").read_bytes()
+        encoded = base64.b64encode(data).decode("ascii")
+        blob = hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+        for start in range(0, len(encoded), 2048):
+            print(f"Pattern STEP transfer {family} {start:08d}: {encoded[start:start+2048]}", flush=True)
+        print(f"Pattern STEP transfer complete {family}: {len(data)} bytes; Git blob {blob}", flush=True)
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,47 @@
+schema: 1
+id: hub75-tube-clamp
+builder: forge
+variants:
+  - id: hub75-tube-clamp
+    source: forge/female.py
+  - id: hub75-tube-clamp-male
+    source: forge/male.py
+process: true
+artifacts:
+  stl:
+    chord_mm: 0.01
+
+watch:
+  - models/subassemblies/hub75_display_frame_2panel/reference/hub75-screen-2panel-couplers-clamp.json
+  - models/components/hub75_frame_coupler_edge_plain/forge/reference-replay.py
+
+snapshot:
+  camera:
+    target: [-3.5, 0, 0]
+    yaw: -0.75
+    pitch: 0.4
+    distance: 42
+    fov: 0
+
+snapshots:
+  - name: front.png
+    camera:
+      target: [-3.5, 0, 0]
+      yaw: 0
+      pitch: 0
+      distance: 38
+      fov: 0
+  - name: rear.png
+    camera:
+      target: [-3.5, 0, 0]
+      yaw: 3.14
+      pitch: 0
+      distance: 38
+      fov: 0
+  - name: side.png
+    camera:
+      target: [-3.5, 0, 0]
+      yaw: -1.57
+      pitch: 0
+      distance: 38
+      fov: 0

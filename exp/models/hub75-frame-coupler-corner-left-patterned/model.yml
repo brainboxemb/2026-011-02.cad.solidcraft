@@ -12,8 +12,7 @@ description: &corner_description >
   The right is a native solid mirror of the left. Both match independently
   replayed retained source STEP files and pass saved Small, Large and
   restored Medium parameter edits. The optional rear scale and tapered blind holes are independently
-  qualified. Native configuration tables, panel-pin suppression and tube interfaces remain
-  separate work in the parked configured family.
+  qualified. Native configuration tables, panel-pin suppression remain separate work in the parked configured family. Tube-interface variants below are qualified only at Medium.
 parameters: &corner_parameters 80 mm size; 4 mm wall; 3 mm base; 6 mm guide; Ø3.4 mounting bore
 stages: &corner_stages
   - Extrude the exact twelve-arc rounded stock
@@ -48,3 +47,68 @@ variants:
     description: *corner_description
     parameters: *corner_parameters
     stages: *corner_stages
+
+  hub75-frame-coupler-corner-left-tube-receiver-medium:
+    title: HUB75 Corner Left — Tube receiver plain (Medium)
+    tagline: Native Medium tube interface; male dovetail clamp
+    description: >
+      Medium 80 mm mounting geometry with the source-derived female receiver.
+      Other size combinations and assembled physical fit are not qualified.
+      Without the optional rear reference pattern.
+    parameters: 80 mm size; 4 mm wall; 3 mm base; 6 mm guide; 0.2 mm dovetail fit
+  hub75-frame-coupler-corner-left-tube-receiver-patterned-medium:
+    title: HUB75 Corner Left — Tube receiver patterned (Medium)
+    tagline: Native Medium tube interface; male dovetail clamp
+    description: >
+      Medium 80 mm mounting geometry with the source-derived female receiver.
+      Other size combinations and assembled physical fit are not qualified.
+      Includes the optional rear reference pattern.
+    parameters: 80 mm size; 4 mm wall; 3 mm base; 6 mm guide; 0.2 mm dovetail fit
+  hub75-frame-coupler-corner-right-tube-receiver-medium:
+    title: HUB75 Corner Right — Tube receiver plain (Medium)
+    tagline: Native Medium tube interface; male dovetail clamp
+    description: >
+      Medium 80 mm mounting geometry with the source-derived female receiver.
+      Other size combinations and assembled physical fit are not qualified.
+      Without the optional rear reference pattern.
+    parameters: 80 mm size; 4 mm wall; 3 mm base; 6 mm guide; 0.2 mm dovetail fit
+  hub75-frame-coupler-corner-right-tube-receiver-patterned-medium:
+    title: HUB75 Corner Right — Tube receiver patterned (Medium)
+    tagline: Native Medium tube interface; male dovetail clamp
+    description: >
+      Medium 80 mm mounting geometry with the source-derived female receiver.
+      Other size combinations and assembled physical fit are not qualified.
+      Includes the optional rear reference pattern.
+    parameters: 80 mm size; 4 mm wall; 3 mm base; 6 mm guide; 0.2 mm dovetail fit
+  hub75-frame-coupler-corner-left-tube-medium:
+    title: HUB75 Corner Left — Tube rail plain (Medium)
+    tagline: Native Medium tube interface; female slot clamp
+    description: >
+      Medium 80 mm mounting geometry with the source-derived male slide rail.
+      Other size combinations and assembled physical fit are not qualified.
+      Without the optional rear reference pattern.
+    parameters: 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
+  hub75-frame-coupler-corner-left-tube-patterned-medium:
+    title: HUB75 Corner Left — Tube rail patterned (Medium)
+    tagline: Native Medium tube interface; female slot clamp
+    description: >
+      Medium 80 mm mounting geometry with the source-derived male slide rail.
+      Other size combinations and assembled physical fit are not qualified.
+      Includes the optional rear reference pattern.
+    parameters: 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
+  hub75-frame-coupler-corner-right-tube-medium:
+    title: HUB75 Corner Right — Tube rail plain (Medium)
+    tagline: Native Medium tube interface; female slot clamp
+    description: >
+      Medium 80 mm mounting geometry with the source-derived male slide rail.
+      Other size combinations and assembled physical fit are not qualified.
+      Without the optional rear reference pattern.
+    parameters: 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
+  hub75-frame-coupler-corner-right-tube-patterned-medium:
+    title: HUB75 Corner Right — Tube rail patterned (Medium)
+    tagline: Native Medium tube interface; female slot clamp
+    description: >
+      Medium 80 mm mounting geometry with the source-derived male slide rail.
+      Other size combinations and assembled physical fit are not qualified.
+      Includes the optional rear reference pattern.
+    parameters: 80 mm size; 4 mm wall; 3 mm base; 6 mm guide

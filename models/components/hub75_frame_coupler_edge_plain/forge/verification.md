@@ -66,3 +66,33 @@ three native feature arrays, three cones and zero revolves. Independent
 patterned volumes 4212.821856953138 / 11659.32703259724 /
 28291.908487150155 mm³. Maximum STEP surface deviation 0.011412907 mm.
 Medium pinned source STEP Git blob f3462cfac601dacc6374fcb7f5cd50f08127e913.
+
+## #421 — Medium tube-interface qualification
+
+Source oracle run [47396803111](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47396803111),
+artifact 15876350604, exact source revision dce24ed9d0e7c4c227f1fbba7fe646e2d18d24ef.
+The receiver assembly source is pinned at 11d33d7c67e54bb993df1cb6c1005bf351d4a7c3;
+the earlier recovered rail source at 2c2d566ff80d00b798f63758b751fc98117999f1
+has no independently verified original upload digest. The independent replay uses
+original feature history, not candidate geometry. Receiver saved native edits
+0.1 -> 0.3 -> 0.2 mm match source-rebuilt body bounds and volume.
+Default Medium STEP comparisons meet 0.05 mm / 0.05 mm³ at 0.25 mm spacing.
+
+| State | Oracle volume (mm³) | Verified STEP Git blob |
+| --- | ---: | --- |
+| edge-receiver-plain | 14502.135374092 | `275f0c96741d6301b01c9ee203ff02d62e54e57e` |
+| edge-receiver-patterned | 14371.109788204 | `9b211eaaa07b6221113f615e4e99e21f76118cb0` |
+| edge-rail-plain | 14890.093727430 | `341b162c8fc8f741ac790a44422250af3c8f0c6d` |
+| edge-rail-patterned | 14759.068141543 | `bdbc07b3752fc0a446618e7a4e935faf9f25573e` |
+
+All twelve original STEP fixtures were transferred byte-for-byte from artifact
+15876350604 using read-only transfer run 47401260268. Each is pinned in the
+corresponding native expected contract. The temporary oracle/runtime/workflow
+is excluded from this integration. Mesh acceptance at chord 0.04 mm passed on all twelve Medium artifacts
+in run 47400198294: zero welded topology defects, one component, maximum sampled
+surface deviation 0.039450 mm. Export warnings retained. All 24 Small/Large
+native edits returned one closed body, but the four Small Edge variants exceed
+the nominal half-width by 3.995844 mm on each side. Physical clamp fit is not
+qualified. The Medium identifiers are deliberately distinct from the parked
+configured-family identifiers. Existing plain/patterned entries remain unchanged.
+Do not approve the pending radius redesign (#411) here.

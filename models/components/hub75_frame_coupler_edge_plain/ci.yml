@@ -6,6 +6,14 @@ variants:
     source: forge/model.py
   - id: hub75-frame-coupler-edge-patterned
     source: forge/patterned.py
+  - id: hub75-frame-coupler-edge-tube-receiver-medium
+    source: forge/tube_receiver.py
+  - id: hub75-frame-coupler-edge-tube-receiver-patterned-medium
+    source: forge/tube_receiver_patterned.py
+  - id: hub75-frame-coupler-edge-tube-medium
+    source: forge/tube.py
+  - id: hub75-frame-coupler-edge-tube-patterned-medium
+    source: forge/tube_patterned.py
 process: true
 artifacts:
   stl:
@@ -13,6 +21,8 @@ artifacts:
 watch:
   - models/components/hub75_frame_coupler_center/forge/center_coupler.py
   - models/components/hub75_frame_coupler/reference/hub75-screen-2panel-couplers.json
+  - models/subassemblies/hub75_display_frame_2panel/reference/hub75-screen-2panel-couplers-clamp.json
+  - models/subassemblies/hub75_display_frame_2panel/reference/hub75-screen-2panel-couplers-clamp(3).json
 
 snapshot:
   camera:

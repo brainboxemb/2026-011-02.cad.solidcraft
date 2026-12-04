@@ -96,7 +96,11 @@ class EdgeGeometry:
             body = cut_edge_reference_holes(
                 body, self.size_mm, self.base_depth_mm, arm_x, -bottom,
             )
+        body = self._tube_interface(body)
         return body.with_appearance(SOURCE_RED)
+
+    def _tube_interface(self, body):
+        return body
 
     def _rib_clearance(self, inside_x, inside_top, inside_bottom):
         depth = self.guide_depth_mm + GUIDE_MARGIN_MM

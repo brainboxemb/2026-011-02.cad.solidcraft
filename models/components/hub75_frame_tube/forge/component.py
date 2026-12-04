@@ -11,8 +11,7 @@ ALUMINIUM = {
 }
 
 
-@component
-class Hub75FrameTube10mm:
+class Hub75FrameTube10mmDefinition:
     length_mm = 360
     material = None
 
@@ -25,3 +24,6 @@ class Hub75FrameTube10mm:
         if self.material is not None:
             body = body.with_material(**self.material)
         return body
+
+
+Hub75FrameTube10mm = component(name="Hub75FrameTube10mm")(Hub75FrameTube10mmDefinition)

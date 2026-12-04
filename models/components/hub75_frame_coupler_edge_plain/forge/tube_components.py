@@ -4,8 +4,7 @@ from models.components.hub75_frame_coupler_edge_plain.forge.edge_geometry import
 from models.components.hub75_frame_coupler_edge_plain.forge.tube_interfaces import edge_tube_interface
 
 
-@component
-class EdgeTubeRail(EdgeGeometry):
+class EdgeTubeRailDefinition(EdgeGeometry):
     def _tube_interface(self, body):
         return edge_tube_interface(
             body, receiver=False, fit_mm=0.2,
@@ -13,8 +12,7 @@ class EdgeTubeRail(EdgeGeometry):
         )
 
 
-@component
-class EdgeTubeReceiver(EdgeGeometry):
+class EdgeTubeReceiverDefinition(EdgeGeometry):
     dovetail_fit_mm = 0.2
 
     def _tube_interface(self, body):
@@ -22,3 +20,7 @@ class EdgeTubeReceiver(EdgeGeometry):
             body, receiver=True, fit_mm=self.dovetail_fit_mm,
             base_depth_mm=self.base_depth_mm, reference_pattern=self.reference_pattern,
         )
+
+
+EdgeTubeRail = component(name="EdgeTubeRail")(EdgeTubeRailDefinition)
+EdgeTubeReceiver = component(name="EdgeTubeReceiver")(EdgeTubeReceiverDefinition)

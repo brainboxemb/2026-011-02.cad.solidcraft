@@ -239,3 +239,12 @@ standalone snapshots are archived upstream on `archive/steps` and tagged
 `snapshot/stepXXXX`; resolve an exact commit before pinning. Never use a
 moving branch as a consumer pin. Requalify all active exp owners when changing
 this pin. Production release installation from `cadlib/` is unchanged.
+
+## Forge model authoring boundary (exp)
+
+Normal model sources, including imported model helpers, use only documented
+public Forge APIs. Do not import forge.frontend, forge.ir, forge.backend, or
+other internal implementation modules, even for typing or temporary fixes.
+A missing public capability is an upstream issue, not permission to bypass
+it. Keep the affected model or variant unqualified or defer it; never merge
+an internal API workaround just to obtain green CI.

@@ -159,3 +159,14 @@ Per maintainer instruction, consolidate the geometry helpers into the same
 implementation file below CenterCouplerGeometry; only the two small
 catalog entry points remain separate. No geometry changes in consolidation.
 Run the full active catalog against the consolidated revision.
+
+## Public API correction (maintainer review)
+
+Return to one directly loaded model.py with plain uppercase length constants.
+The optional pattern constructor argument remains, but only the patterned
+catalog entry is built/published. The separate plain entry is deferred until
+Forge DEV #176 supports imported dimensional constants through its public API.
+Remove all imports of Forge internal modules, including type annotations;
+no extra parameters or frozen symbolic values. Preserve the existing patterned
+geometry, saved edits, color and independent STEP checks. Document the five-point
+record used by the tangent calculation. Earlier two-variant evidence is historical.

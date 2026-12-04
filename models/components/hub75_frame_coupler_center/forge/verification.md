@@ -129,10 +129,11 @@ catalog regression required for the final source revision.
 
 ## Radius-based base and optional reference pattern
 
-The three simple quarter-circle corners use existing Path2D radius intent
-at theoretical vertices. The exact two-circle tangent-point derivation lives
-in model-local guide_geometry.py and is shared by both arm tips. No Forge API
-extension is needed for these operations. The reusable component takes one
+The three simple quarter-circle corners are specified by their radii.
+The exact quarter-circle expansion and two-circle tangent-point derivation
+live below the component class in center_coupler.py. Both arm tips reuse
+the same tangent helper. Native corner-radius edit support remains open in
+Forge DEV #369. The reusable component takes one
 ordinary create-time Boolean reference_pattern; it is not a native checkbox
 or configuration table. Both entry points share all other source geometry.
 The patterned Medium retains its original independent STEP. Plain Medium
@@ -145,8 +146,16 @@ all native input, bounds, saved edit and color checks in both variants.
 Native Path2D radius + mirror probe 47330700510 passed initial Medium
 geometry, but Small edit failed on sketch orientation guard. Forge DEV #369
 tracks the exact failed source. Keep model-level radius inputs and expand
-quarter-circle geometry in the documented local helper using the previously
+quarter-circle geometry in the documented helper in center_coupler.py using the previously
 qualified exact three-point arc construction until #369 is resolved. No
 relaxation of geometry, parameter or color checks. Forge DEV #176 also
 tracks fixed-unit literals in imported modules; the three fixed length
 divisors use the existing explicit uppercase-literal binding temporarily.
+
+Focused qualification 47331004465 passed both variants on S83, including
+84 build tests, three saved edits per variant, original red appearance,
+independent patterned Medium STEP and the plain geometry/volume contract.
+Per maintainer instruction, consolidate the geometry helpers into the same
+implementation file below CenterCouplerGeometry; only the two small
+catalog entry points remain separate. No geometry changes in consolidation.
+Run the full active catalog against the consolidated revision.

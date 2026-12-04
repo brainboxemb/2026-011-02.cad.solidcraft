@@ -101,8 +101,10 @@ class EdgeCoupler:
                              h=self.guide_depth_mm+GUIDE_MARGIN_MM,
                              axis=Axis.Y, anchor=Anchor.FRONT)
         mount = (
-            Hole(r=TUBE_RADIUS_MM+TUBE_GAP_MM, depth=TUBE_DEPTH_MM+0.025,
-                 direction=Vector(0, -1, 0)).at(0, 0.025, 0)
+            # Native Hole measures from the material entry face, not the
+            # source revolve's 0.025 mm air-side extension.
+            Hole(r=TUBE_RADIUS_MM+TUBE_GAP_MM, depth=TUBE_DEPTH_MM,
+                 direction=Vector(0, -1, 0)).at(0, 0, 0)
             + Hole(d=self.screw_d_mm+2*RELIEF_RADIUS_MM, depth=RELIEF_DEPTH_MM,
                    direction=Vector(0, 1, 0)).at(0, -self.base_depth_mm, 0)
             + Hole(d=self.screw_d_mm, depth=self.base_depth_mm-TUBE_DEPTH_MM,
@@ -117,8 +119,7 @@ class EdgeCoupler:
         for sign in (-1, 1):
             body = body - clearance.at(x=sign*self.screw_x_mm, z=support_z)
         for sign in (-1, 1):
-            # Keep the first Hole's authored Y=+0.025 entry and all
-            # coaxial offsets. Absolute at(..., y=0) shifts the entire stack.
+            # Relative placement preserves the coaxial depth offsets.
             body = body + mount.copy().move(x=sign*self.screw_x_mm, z=-EDGE_SCREW_IN_MM)
             placed = locator.copy() if sign < 0 else locator
             body = body + placed.move(x=sign*self.screw_x_mm, z=support_z)

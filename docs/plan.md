@@ -6,14 +6,20 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Current S82 integration candidate (#380) pins Forge DEV
+Accepted S82 baseline (#380, merged 963bcb5a) pins Forge DEV
 `1d27a6109fb659420ae7bffe3d06c7004fe9c839`, SolidCraft 0.54.1 / runtime
 v0.3.11. Eleven owners / thirteen variants passed regression 47322885957
 (90 saved edits); Center Coupler passed independent patterned STEP comparison
 47324050799 (0.011755 mm max deviation, tolerance 0.05 mm).
-Enable Center only after the pinned-reference final gate; retain the Edge/Corner
-family and other unqualified owners parked. Native configuration tables remain
+Center enabled after final gate 47324768747; permanent exp CI passed.
+Retain the Edge/Corner family and other unqualified owners parked. Native configuration tables remain
 future work. No main/dev changes.
+
+S83 root-package migration: upstream #365, exact dev revision
+`18dd59b2926ea4f991f5db3cc06c491788217101`. The milestone label is provenance,
+not an install path. Install `forge-dev` at the repository root; preserve
+all native contracts and qualify the complete active catalog before merge.
+No modeling changes in this migration. Historical evidence remains immutable.
 
 Earlier migration evidence follows.
 Park every model owner with process: false until qualified; retain sources and metadata.

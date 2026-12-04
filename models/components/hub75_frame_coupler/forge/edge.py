@@ -180,8 +180,10 @@ def _tip_cut(half, wall, outer, radius, frame):
     u = half-outer
     center_distance = outer-radius
     transverse = outer-wall+radius
-    run = cadmath.sqrt(center_distance*center_distance-transverse*transverse)
-    raw = cadmath.sqrt(outer*outer-(outer-wall)*(outer-wall))
+    ratio = transverse / center_distance
+    run = center_distance * cadmath.sqrt(1-ratio*ratio)
+    raw_ratio = (outer-wall)/outer
+    raw = outer * cadmath.sqrt(1-raw_ratio*raw_ratio)
     a = (u+run, 0)
     b = (u+raw, 0)
     c = (u+run*outer/(outer-radius),
@@ -196,8 +198,8 @@ def _tip_cut(half, wall, outer, radius, frame):
 
 
 def _arc_midpoint(a, b, center, r):
-    x = a[0]+b[0]-2*center[0]
-    y = a[1]+b[1]-2*center[1]
+    x = (a[0]+b[0]-2*center[0])/r
+    y = (a[1]+b[1]-2*center[1])/r
     length = cadmath.sqrt(x*x+y*y)
     return center[0]+r*x/length, center[1]+r*y/length
 

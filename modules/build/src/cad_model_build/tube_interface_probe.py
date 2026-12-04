@@ -131,7 +131,7 @@ def late_operation(model, backend, feature_id, component):
         raise ValueError(f["type"])
 
 
-def generate(out):
+def generate(out, *, fit_override=None):
     out.mkdir(parents=True, exist_ok=True)
     edge = load("edge_source", "hub75_frame_coupler_edge_plain", "reference-replay.py")
     corner = load("corner_source", "hub75_frame_coupler_corner_plain", "reference-replay.py")
@@ -142,6 +142,11 @@ def generate(out):
     with SnapshotBatch(out) as batch:
         engine, backend = batch.session("reference")
         for interface, (filename, expected_blob) in SOURCES.items():
+            if fit_override is not None and interface != "receiver":
+                continue
+            values = dict(VALUES)
+            if fit_override is not None:
+                values["dove_fit"] = fit_override
             raw = (REF / filename).read_bytes()
             blob = hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
             assert blob == expected_blob
@@ -151,13 +156,13 @@ def generate(out):
                     label = f"{family}-{interface}-{'patterned' if patterned else 'plain'}"
                     reset_document(engine, backend)
                     if component == 85:
-                        model = edge.NumericSource(source, VALUES)
+                        model = edge.NumericSource(source, values)
                         operations = edge.PLAIN_OPERATIONS
                         late = [189,191,195,198,227,229] if interface == "rail" else [189,195,227,229]
                         if patterned:
                             late.append(230)
                     else:
-                        model = corner.NumericSource(source, VALUES, component)
+                        model = corner.NumericSource(source, values, component)
                         operations = corner.OPERATIONS[component]
                         late = [213,214,216,217 if component == 90 else 218] if interface == "rail" else [213,214]
                     if interface == "receiver":
@@ -217,13 +222,45 @@ def compare_candidates(root, plan):
         print(f"Tube candidate {label}: {data['comparison']['deviation']['max_mm']} mm", flush=True)
 
 
+def verify_receiver_fit_edits(root, plan):
+    """Check edits on reopened native documents against independent source rebuilds."""
+    from .parameter_verification import verify_saved_parameters
+    oracle = root / "tube-interface-oracle"
+    refs = {fit: json.loads((oracle / f"fit-{fit}" / "report.json").read_text())
+            for fit in (0.1, 0.3)}
+    refs[0.2] = json.loads((oracle / "report.json").read_text())
+    for row in plan["models"]:
+        model_id = row["id"]
+        if "-tube-receiver" not in model_id or not model_id.endswith("-native-probe"):
+            continue
+        family = model_id.removeprefix("hub75-frame-coupler-").split("-tube-receiver")[0]
+        pattern = "patterned" if "-patterned-" in model_id else "plain"
+        label = f"{family}-receiver-{pattern}"
+        source = Path("/workspace") / row["source"]
+        contract = json.loads(source.with_suffix(".expected.json").read_text())
+        contract["edits"] = [
+            {"name": "dovetail_fit_mm", "value": fit,
+             "bodies": [{k: v for k, v in refs[fit][label]["body"].items() if k != "name"}]}
+            for fit in (0.1, 0.3, 0.2)
+        ]
+        with SnapshotBatch(root) as batch:
+            verify_saved_parameters(
+                saved=root / row["native"]["sc"], batch=batch, contract=contract,
+                evidence=oracle / f"{label}-fit-edit.json")
+        print(f"Receiver fit edits passed: {label} (0.1 -> 0.3 -> 0.2 mm)", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--plan", type=Path, required=True)
     args = parser.parse_args()
     generate(args.plan.parent / "tube-interface-oracle")
     run(args.plan)
-    compare_candidates(args.plan.parent, json.loads(args.plan.read_text()))
+    plan = json.loads(args.plan.read_text())
+    compare_candidates(args.plan.parent, plan)
+    for fit in (0.1, 0.3):
+        generate(args.plan.parent / "tube-interface-oracle" / f"fit-{fit}", fit_override=fit)
+    verify_receiver_fit_edits(args.plan.parent, plan)
 
 if __name__ == "__main__":
     main()

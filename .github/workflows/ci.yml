@@ -69,6 +69,14 @@ jobs:
             build/*/native-batch-sessions.json
           if-no-files-found: error
 
+      - name: Upload independent Edge source oracle
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: edge-reference-${{ github.run_id }}
+          path: build/exp/edge-reference/
+          if-no-files-found: warn
+
       - name: Detect rolling test output
         id: test-output
         run: |

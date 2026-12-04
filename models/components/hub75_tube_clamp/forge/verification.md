@@ -30,8 +30,17 @@ Mesh acceptance uses the same limits as the qualified Couplers: zero welded
 topology defects, one connected component, positive signed volume,
 0.1% maximum relative volume error and 0.05 mm sampled surface/bounds error.
 0.04 mm and 0.02 mm chord did not meet the volume criterion for these smaller
-parts; do not silently relax the threshold. Only a separately qualified
-clamp-local export chord may be integrated.
+parts; do not silently relax the threshold. Run [47442471223](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47442471223)
+qualifies clamp-local 0.01 mm chord on the actual generated STL files:
+
+| Model | Bytes | Triangles | Sampled surface max (mm) | Volume error (%) | Export warnings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Female | 1607584 | 32150 | 0.012388 | -0.069254 | 2 |
+| Male | 665784 | 13314 | 0.012203 | -0.063691 | 0 |
+
+Both meshes have one connected component and zero welded topology defects.
+The 0.01 mm chord is a model-local choice; Couplers retain 0.04 mm.
+Sampled deviation is measured, not assumed equal to the export chord.
 
 Free geometry only. Existing model IDs and historical SCPF sources remain.
 No Installed deformation, physical print test, or assembly interference

@@ -35,6 +35,7 @@ class CornerGeometry:
     screw_x_mm = 8
     right = False
     reference_pattern = False
+    _feature_prefix = ""  # Temporary #435 diagnostic only
 
     def build(self):
         half = self.size_mm / 2
@@ -50,10 +51,10 @@ class CornerGeometry:
         i = cadmath.min(INNER_RADIUS_MM,
                         cadmath.min(cadmath.min(half-arm_x, CORNER_OUT_MM+outside_x),
                                     cadmath.min(CORNER_OUT_MM-top, half+bottom))-0.01)
-        with Sketch("Rounded Corner stock", plane=Plane.XZ, offset=self.base_depth_mm) as stock:
+        with Sketch(self._feature_prefix+"Rounded Corner stock", plane=Plane.XZ, offset=self.base_depth_mm) as stock:
             Path2D(_stock(half, outside_x, arm_x, top, bottom, r, i))
         stock_body = stock.extrude(self.base_depth_mm+self.guide_depth_mm,
-                             dir=Direction.NEGATIVE, name="Corner")
+                             dir=Direction.NEGATIVE, name=self._feature_prefix+"Corner")
         body = stock_body
         support_z = -EDGE_SCREW_IN_MM-BUSHING_Z_MM
         support = Cylinder(r=BUSHING_RADIUS_MM+BUSHING_GAP_MM+self.wall_mm,
@@ -66,7 +67,7 @@ class CornerGeometry:
             body = cut_reference_marks(body, stock_body.front, self.base_depth_mm, (
                 (Axis.X, -1, 4), (Axis.X, 1, 10),
                 (Axis.Y, -1, 10), (Axis.Y, 1, 4),
-            ))
+            ), prefix=self._feature_prefix)
             body = cut_corner_reference_holes(
                 body, self.size_mm, self.base_depth_mm, arm_x, -bottom,
             )
@@ -83,9 +84,9 @@ class CornerGeometry:
         taper = 0.1*cadmath.min(depth, TAPER_LENGTH_MM)
         seam = SEAM_WIDTH_MM/2-self.fit_mm
         r = BAY_RADIUS_MM-self.fit_mm
-        with Sketch("Corner clearance foot", plane=Plane.XZ) as foot:
+        with Sketch(self._feature_prefix+"Corner clearance foot", plane=Plane.XZ) as foot:
             Path2D(_relief(seam, inside_x, top, bottom, r))
-        with Sketch("Corner clearance tip", plane=Plane.XZ, offset=-depth) as tip:
+        with Sketch(self._feature_prefix+"Corner clearance tip", plane=Plane.XZ, offset=-depth) as tip:
             Path2D(_relief(seam-taper, inside_x, top+taper, bottom, r))
         return Loft([foot, tip])
 

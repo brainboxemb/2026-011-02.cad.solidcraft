@@ -30,11 +30,11 @@ class MechanicalFrame:
         clamp_factory = Hub75TubeClampMaleFree if self.receiver else Hub75TubeClampFree
         CenterCoupler(reference_pattern=True, appearance=SOURCE_RED,
                       name="Coupler-Center-Top").at(y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM/2)
-        edge = edge_factory(reference_pattern=True,name="Coupler-Edge-Top")
+        edge = edge_factory(reference_pattern=True,_feature_prefix="Edge - ",name="Coupler-Edge-Top")
         edge.at(y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)
         edge.copy(name="Coupler-Edge-Bottom").at(y=COUPLER_Y_MM,rotation=(0,180,0))
         for right, label, x in ((False,"Left",-PANEL_PITCH_MM),(True,"Right",PANEL_PITCH_MM)):
-            corner=corner_factory(right=right,reference_pattern=True,name=f"Coupler-{label}-Top")
+            corner=corner_factory(right=right,reference_pattern=True,_feature_prefix=f"Corner {label} - ",name=f"Coupler-{label}-Top")
             corner.at(x=x,y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)
             corner.copy(name=f"Coupler-{label}-Bottom").at(x=-x,y=COUPLER_Y_MM,rotation=(0,180,0))
         tube=Hub75FrameTube10mm(material=ALUMINIUM,name="Tube-Top")

@@ -166,10 +166,10 @@ def _rail_points(center):
     )]
 
 
-def _rails(body, stations):
+def _rails(body, stations, prefix=""):
     for center in stations:
         points = _rail_points(center)
-        with Sketch(f"Male slide rail {center}", plane=Plane.XY, offset=RAIL_START_Z_MM) as sketch:
+        with Sketch(prefix+f"Male slide rail {center}", plane=Plane.XY, offset=RAIL_START_Z_MM) as sketch:
             _path(points[0], [_line(p) for p in points[1:]])
         body = body + sketch.extrude(RAIL_LENGTH_MM)
     return body
@@ -185,7 +185,7 @@ def _rail_entries(body, stations):
     return body.chamfer(RAIL_ENTRY_MM, distance2=RAIL_ENTRY_SECONDARY_MM, edges=picks)
 
 
-def _receiver(body, stations, fit_mm):
+def _receiver(body, stations, fit_mm, prefix=""):
     # Source #235 adds solid feet, #237 removes the open female profile.
     for center in stations:
         foot = Box(RECEIVER_WIDTH_MM, RECEIVER_FRONT_Y_MM-RECEIVER_REAR_Y_MM,
@@ -204,32 +204,32 @@ def _receiver(body, stations, fit_mm):
     ]
     for center in stations:
         loop = [(center+x, y) for x,y in points]
-        with Sketch(f"Female dovetail groove {center}", plane=Plane.XY, offset=GROOVE_START_Z_MM) as sketch:
+        with Sketch(prefix+f"Female dovetail groove {center}", plane=Plane.XY, offset=GROOVE_START_Z_MM) as sketch:
             _path(loop[0], [_line(p) for p in loop[1:]])
         body = body - sketch.extrude(GROOVE_LENGTH_MM)
     return body
 
 
-def edge_tube_interface(body, *, receiver, fit_mm, base_depth_mm, reference_pattern):
+def edge_tube_interface(body, *, receiver, fit_mm, base_depth_mm, reference_pattern, prefix=""):
     body = _foot_clearances(body, EDGE_STATIONS_MM, corner=False)
     if not receiver:
-        body = _rails(body, EDGE_STATIONS_MM)
+        body = _rails(body, EDGE_STATIONS_MM, prefix)
     body = _box_cut(body, EDGE_STATIONS_MM, 12.4, 5.4, 6.1, 3.55, 0.45)
     if not receiver:
         body = _rail_entries(body, EDGE_STATIONS_MM)
     body = _rear_geometry(body, base_depth_mm=base_depth_mm, reference_pattern=reference_pattern)
     if receiver:
-        body = _receiver(body, EDGE_STATIONS_MM, fit_mm)
+        body = _receiver(body, EDGE_STATIONS_MM, fit_mm, prefix)
     return body
 
 
-def corner_tube_interface(body, *, receiver, fit_mm):
+def corner_tube_interface(body, *, receiver, fit_mm, prefix=""):
     body = _foot_clearances(body, CORNER_STATIONS_MM, corner=True)
     body = body - Cylinder(d=TUBE_CLEARANCE_D_MM, h=364, axis=Axis.X,
                            anchor=Anchor.CENTER).move(
         x=160, y=TUBE_AXIS_Y_MM, z=TUBE_AXIS_Z_MM,
     )
     if receiver:
-        return _receiver(body, CORNER_STATIONS_MM, fit_mm)
-    body = _rails(body, CORNER_STATIONS_MM)
+        return _receiver(body, CORNER_STATIONS_MM, fit_mm, prefix)
+    body = _rails(body, CORNER_STATIONS_MM, prefix)
     return _rail_entries(body, CORNER_STATIONS_MM)

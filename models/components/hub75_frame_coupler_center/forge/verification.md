@@ -159,3 +159,49 @@ Per maintainer instruction, consolidate the geometry helpers into the same
 implementation file below CenterCouplerGeometry; only the two small
 catalog entry points remain separate. No geometry changes in consolidation.
 Run the full active catalog against the consolidated revision.
+
+## Public API correction (maintainer review)
+
+Return to one directly loaded model.py with plain uppercase length constants.
+The optional pattern constructor argument remains, but only the patterned
+catalog entry is built/published. The separate plain entry is deferred until
+Forge DEV #176 supports imported dimensional constants through its public API.
+Remove all imports of Forge internal modules, including type annotations;
+no extra parameters or frozen symbolic values. Preserve the existing patterned
+geometry, saved edits, color and independent STEP checks. Document the five-point
+record used by the tangent calculation. Earlier two-variant evidence is historical.
+
+## Center mark simplification
+
+Use two centered Rectangle2D profiles for the central cross instead of a
+12-point orthogonal contour. Require the existing independent STEP surface,
+volume, saved size edits and native feature contracts to pass unchanged;
+the overlapping center must be removed exactly once, with no residual seam.
+
+Full catalog run 47334363044 passed the direct model and two centered
+rectangles, including the independent STEP, unchanged parameter/edit/color
+contracts and four native reference hole patterns. Following further maintainer
+review, define the exact reference cutter as Cylinder + Cone (truncated,
+not pointed) once and place it for each native pattern. DIAGONAL is
+math.sqrt(0.5), not a hardcoded decimal. Test the composed cutter before merge;
+no geometric tolerances or parameter contracts change. The native revolve
+count changes from four to zero by design.
+
+Composite cut feature pattern probe 47335112474 failed on the native
+Combine7 cannot be patterned or mirrored yet diagnostic. Recorded on
+Forge DEV #371. Test the public whole-tool body pattern before the cut;
+require the same independent geometry and edit contracts, not individual
+hole reconstruction or internal API access.
+
+## S85 public imported constants and two catalog variants
+
+Forge DEV #176 accepted in S85 f3fcb496 (immutable snapshot tree
+325727d80c58be90e32e46b7ea1f626f0bdec129). Restore the two thin variant
+entry points and a single shared geometry file with ordinary canonical
+numeric constants, no internal imports or explicit unit binder. Retain the
+qualified two-rectangle center mark, documented helpers and math.sqrt(0.5).
+Both composed-cutter pattern probes failed (47335112474 and 47336086761);
+Forge DEV #372 tracks them. Restore the exact public revolve cut geometry
+and native pattern until that issue is resolved. No changed independent
+geometry, appearance, parameter/edit contracts or tolerances. Full active
+catalog qualification required for the new Forge pin and both variants.

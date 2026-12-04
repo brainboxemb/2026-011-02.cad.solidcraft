@@ -4,6 +4,7 @@ Small/Medium/Large share one symbolic geometry. Native configuration tables
 are separate future qualification work.
 """
 
+import math
 from typing import NamedTuple
 
 from forge import (
@@ -15,25 +16,19 @@ from forge import (
     Close,
     Cylinder,
     Direction,
-    Down,
     Hole,
-    Left,
     LineTo,
     Loft,
     Path2D,
     Plane,
     Polygon2D,
     Rectangle2D,
-    Right,
     RoundedRectangle2D,
     Sketch,
     Start,
-    Up,
     Vector,
     cadmath,
 )
-
-from forge.frontend.parameters import Scalar, bind_parameter
 
 # Fixed panel-interface dimensions from the retained SolidCraft design.
 RIB_X_MM = 12.6265625
@@ -61,17 +56,14 @@ PIN_RADIUS_MM = 1.05
 PIN_HEIGHT_MM = 2
 
 # Tapered seam guide.
-# Imported geometry modules are not preprocessed by the Forge model loader.
-# Explicitly bind fixed length divisors until Forge DEV #176 covers imports.
-# Uppercase binding retains a dimensioned literal, not a user parameter.
 SEAM_WIDTH_MM = 2.8
-TAPER_LENGTH_MM = bind_parameter("TAPER_LENGTH_MM", 12.5)
+TAPER_LENGTH_MM = 12.5
 TAPER_INSET_MM = 1.25
 KEY_END_RADIUS_MM = 1
 SEAM_OVERLAP_MM = 0.05
 
 # Rear reference scale and blind-hole dimensions.
-REF_PITCH_MM = bind_parameter("REF_PITCH_MM", 10)
+REF_PITCH_MM = 10
 REF_MARGIN_MM = 4
 REF_WIDTH_MM = 0.8
 REF_MINOR_MM = 2.2
@@ -83,7 +75,7 @@ REF_TIP_D_MM = 2
 REF_DEPTH_MM = 2
 REF_TIP_HEIGHT_MM = 0.5
 REF_FLOOR_MM = 0.7
-REF_LANE_GRID_MM = bind_parameter("REF_LANE_GRID_MM", 2.5)
+REF_LANE_GRID_MM = 2.5
 
 SOURCE_RED = "#B80D0A"
 
@@ -263,31 +255,10 @@ class CenterCouplerGeometry:
             (self.size_mm / 2 - REF_MARGIN_MM - REF_WIDTH_MM / 2) / half_pitch_mm
         )
         with Sketch("Rear reference marks", plane=base.front) as marks:
-            # Sketch-local u/v: a single closed plus, not overlapping profiles.
-            #                +---+
-            #                |   |
-            #       +--------+   +--------+
-            #       |          (0,0)      |  stroke width
-            #       +--------+   +--------+
-            #                |   |
-            #                +---+
-            #       <------ cross span ---->
-            arm_extension_mm = (REF_CROSS_MM - REF_WIDTH_MM) / 2
-            Path2D([
-                Start(-REF_CROSS_MM / 2, -REF_WIDTH_MM / 2),
-                Right(arm_extension_mm),
-                Down(arm_extension_mm),
-                Right(REF_WIDTH_MM),
-                Up(arm_extension_mm),
-                Right(arm_extension_mm),
-                Up(REF_WIDTH_MM),
-                Left(arm_extension_mm),
-                Up(arm_extension_mm),
-                Left(REF_WIDTH_MM),
-                Down(arm_extension_mm),
-                Left(arm_extension_mm),
-                Close(),
-            ])
+            # Center cross: two centered strokes with equal span and width.
+            Rectangle2D(REF_CROSS_MM, REF_WIDTH_MM)
+            Rectangle2D(REF_WIDTH_MM, REF_CROSS_MM)
+
             # The X axis starts at 15 mm, leaving both screw seats clear.
             for sign in (-1, 1):
                 for first_tick_index, tick_length_mm in ((3, REF_MINOR_MM), (4, REF_MAJOR_MM)):
@@ -377,37 +348,72 @@ class CenterCouplerGeometry:
 
 # Exact symbolic geometry helpers. Keep the model construction above readable;
 # the mathematical derivations and circle-point calculations live here.
-_Point = tuple[Scalar, Scalar]
-DIAGONAL = 0.7071067811865476
+DIAGONAL = math.sqrt(0.5)
 
 
 class _TipPoints(NamedTuple):
-    inner_start: _Point
-    tip_through: _Point
-    contact: _Point
-    outer_through: _Point
-    outer_end: _Point
+    """Five exact points in sketch-local coordinates for a rounded guide tip.
+
+    The contour runs from inner_start through tip_through to contact,
+    where the small tip circle meets the outer circle tangentially. It
+    continues through outer_through to outer_end. Coordinates can be
+    symbolic Forge expressions; this record only groups them and does
+    not evaluate or modify them.
+    """
+
+    inner_start: tuple
+    tip_through: tuple
+    contact: tuple
+    outer_through: tuple
+    outer_end: tuple
 
 
 def _rounded_cross_quadrant(
     *,
-    half_size_mm: Scalar,
-    arm_half_width_x_mm: Scalar,
-    arm_half_width_z_mm: Scalar,
-    outer_radius_mm: Scalar,
-    inner_radius_mm: Scalar,
+    half_size_mm,
+    arm_half_width_x_mm,
+    arm_half_width_z_mm,
+    outer_radius_mm,
+    inner_radius_mm,
 ):
-    """Expand three specified corner radii into exact quarter-circle arcs.
+    """Return one rounded quarter of the cross base as Path2D elements.
 
-    In the positive quadrant, the theoretical corners are
-    (arm_half_width_x, half_size), (arm_half_width_x, arm_half_width_z),
-    and (half_size, arm_half_width_z). Each 90-degree arc trims the two
-    adjacent straight segments by its radius. Its halfway point is at
-    45 degrees: the radial projection is r/sqrt(2).
+    Sketch-local X points right and Z points up. Start at the center O,
+    follow the sharp theoretical outline O-A-B-C-D-E-O, and round B,
+    C and D. The other three quadrants are created by sketch mirroring
+    in the caller, not by this function.
 
-    The model only supplies radius intent. This exact three-point lowering
-    is temporary until Forge DEV #369 supports native corner-radius fillets
-    followed by mirrored, saved size edits. It is not a polygon approximation.
+          Z
+          ^
+       A----------B   outer radius
+       |          |
+       |          |
+       |          C-----------D   outer radius
+       |          ^           |
+       |     inner radius     |
+       O----------------------E --> X
+
+    Args:
+        half_size_mm: Distance from O to either arm end, A or E.
+        arm_half_width_x_mm: X coordinate of B and C.
+        arm_half_width_z_mm: Z coordinate of C and D.
+        outer_radius_mm: Convex quarter-circle radius at B and D.
+        inner_radius_mm: Concave quarter-circle radius at C.
+
+    Returns:
+        Ordered Start, LineTo, ArcBy and Close elements for one closed
+        contour, retaining all symbolic dimensions.
+
+    Each corner is trimmed by its radius on both neighboring straight
+    segments. For a 90-degree circle the midpoint is at 45 degrees:
+    its projection from the circle center is r/sqrt(2). Relative to the
+    arc start, the convex midpoint is (r/sqrt(2), -r*(1-1/sqrt(2)));
+    the concave midpoint exchanges those two factors. Both arcs end at
+    displacement (r, -r). Thus all three arcs are exact circles and no
+    additional model parameters are required.
+
+    This radius-driven expansion uses public ArcBy until native corner
+    radius plus mirror supports saved size edits (Forge DEV #369).
     """
     outer = outer_radius_mm
     inner = inner_radius_mm
@@ -428,15 +434,15 @@ def _rounded_cross_quadrant(
 
 def _guide_wall_path(
     *,
-    half_size_mm: Scalar,
-    rib_x_mm: Scalar,
-    rib_z_mm: Scalar,
-    bay_radius_mm: Scalar,
-    fit_mm: Scalar,
-    wall_mm: Scalar,
-    outer_radius_mm: Scalar,
-    inner_radius_mm: Scalar,
-    tip_radius_mm: Scalar,
+    half_size_mm,
+    rib_x_mm,
+    rib_z_mm,
+    bay_radius_mm,
+    fit_mm,
+    wall_mm,
+    outer_radius_mm,
+    inner_radius_mm,
+    tip_radius_mm,
 ):
     """Return one closed guide contour in the negative sketch quadrant.
 
@@ -499,11 +505,11 @@ def _guide_wall_path(
 
 
 def _tangent_tip(
-    half_size: Scalar,
-    outside_width: Scalar,
-    wall: Scalar,
-    outer_radius: Scalar,
-    tip_radius: Scalar,
+    half_size,
+    outside_width,
+    wall,
+    outer_radius,
+    tip_radius,
 ) -> _TipPoints:
     """Calculate five points for two internally tangent circular arcs.
 
@@ -556,6 +562,7 @@ def _tangent_tip(
     )
 
 
-def _swap(point: _Point) -> _Point:
+def _swap(point: tuple) -> tuple:
     """Exchange arm-local coordinates for the perpendicular arm."""
     return point[1], point[0]
+

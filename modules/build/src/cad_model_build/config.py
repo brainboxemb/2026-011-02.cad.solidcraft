@@ -74,6 +74,7 @@ class ProjectConfig:
     models_root: Path
     output_root: Path
     experimental_branch: str = "exp"
+    native_workers: int = 1
 
 
 def _mapping(path: Path) -> dict[str, Any]:
@@ -427,10 +428,20 @@ def load_project(repo: Path) -> ProjectConfig:
     if not isinstance(solidcraft_version, str) or not solidcraft_version:
         raise BuildConfigError(f"invalid SolidCraft version: {path}")
 
+    execution = data.get("execution", {})
+    if not isinstance(execution, dict) or set(execution) - {"native_workers"}:
+        raise BuildConfigError(f"invalid execution configuration: {path}")
+    workers = execution.get("native_workers", 1)
+    if type(workers) is not int or not 1 <= workers <= 4:
+        raise BuildConfigError(f"execution.native_workers must be an integer from 1 to 4: {path}")
+    if workers != 1 and snapshot is None:
+        raise BuildConfigError(f"parallel native execution requires Forge DEV: {path}")
+
     return ProjectConfig(
         stable_branch=stable,
         development_branch=development,
         experimental_branch=experimental,
+        native_workers=workers,
         build_branch=build_branch,
         forge=ForgePin(repository, version, snapshot),
         solidcraft=SolidCraftPin(image, solidcraft_version),

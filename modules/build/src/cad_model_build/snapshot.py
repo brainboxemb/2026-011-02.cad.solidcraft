@@ -48,10 +48,6 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
             verify_saved_reference(saved=saved, source=source, batch=batch,
                                    contract=contract["reference_step"],
                                    evidence=commands.with_name("reference-comparison.json"))
-    probe = source.with_name("reference-probe.py")
-    if probe.is_file():
-        import runpy
-        runpy.run_path(str(probe))["verify"](saved, batch)
     evidence = list(backend.trace[authored_start:])
     observed = [
         entry["request"]["params"]["arguments"]

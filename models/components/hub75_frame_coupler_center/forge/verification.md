@@ -87,3 +87,23 @@ This resolves the observed historical FRONT ambiguity in this consumer.
 Run the complete ten-owner active exp regression plus the parked Center
 candidate on S82. Independent matching reference STEP remains outstanding;
 do not activate or merge on the focused proof alone.
+
+## S82 complete geometry and independent reference gate
+
+Full catalog regression 47322885957 passed 11 owners / 13 variants, 90 saved
+parameter edits and 26 snapshots (150.0 s native batch). Independent source
+replay 47324050799 (commit 42b8c3c) reconstructed Medium features 65–81,
+145–146 and 153–155 using retained source coordinates and 16 individually
+revolved cylindrical/conical cuts, without the candidate's pattern logic.
+25 source marking profiles remove 26.24 mm³; 16 blind holes remove
+209.43951023931956 mm³. Reference volume 17601.706933330777 mm³,
+candidate 17601.70693333087 mm³; max deviation 0.011754595750344207 mm,
+zero area beyond 0.05 mm, identical within 0.05 mm. Both have 259 faces
+and 608 edges. Pinned STEP blob `a4276df8726df1909f2c38e87cde47a36f8c1f5d`
+is the exported independent Medium reference, not candidate output. The
+ordinary reference_step contract rechecks this byte-pinned reference in CI.
+The temporary shared-runtime replay hook has been removed. Source numeric
+fixture and standalone replay helper are retained for audit only; no model-specific
+logic in the build module. Small and Large remain covered by independent volume,
+bounds and native saved edits, not full surface comparisons. Native configuration
+tables and Edge/Corner migration remain separate.

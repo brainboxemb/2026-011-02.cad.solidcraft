@@ -1,11 +1,10 @@
-"""One-off independent reference replay from retained source features 65–81, 145–146 and 153–155.
+"""Independent reference replay from retained source features 65–81, 145–146 and 153–155.
 Numeric original source coordinates; no import of the candidate or its pattern logic.
 """
-import base64
-import hashlib
+import argparse
 import json
 from pathlib import Path
-from cad_model_build.snapshot_batch import query, reset_document
+from cad_model_build.snapshot_batch import SnapshotBatch, query, reset_document
 
 def _reference(backend, case):
     def sketch(feature):
@@ -100,7 +99,7 @@ def _reference(backend, case):
 
 
 
-def verify(saved, batch):
+def generate_reference(path, batch):
     data = json.loads(Path(__file__).with_name("reference-source.json").read_text())
     engine, backend = batch.session("reference")
     reset_document(engine, backend)
@@ -124,19 +123,14 @@ def verify(saved, batch):
         query(backend,"solid.revolve",{"sketch":name,"axis":{"origin":[x,0,z],"dir":[0,1,0]},"angle":360,"operation":"cut","targets":["Retained"]})
     (body,) = engine.measure()
     assert body.closed
-    path = saved.with_name("independent-reference.step")
     query(backend,"file.export_step",{"path":str(path.resolve()),"bodies":["Retained"]})
-    engine, backend = batch.session("verify")
-    reset_document(engine,backend)
-    query(backend,"doc.open",{"path":str(saved.resolve())})
-    query(backend,"file.insert_step",{"path":str(path.resolve()),"name":"Reference","link":False})
-    bodies = engine.measure()
-    (ref,) = [b for b in bodies if b.name != "Center"]
-    comparison=query(backend,"inspect.compare",{"a":"Center","b":ref.name,"tolerance":0.05,"spacing":0.25,"measure_regions":False})
-    print("INDEPENDENT_REFERENCE_COMPARE "+json.dumps(comparison),flush=True)
-    assert comparison["identical"] and comparison["deviation"]["max_mm"] <= 0.05 and abs(comparison["difference"]["volume_mm3"]) <= 0.05
-    raw=path.read_bytes()
-    print("INDEPENDENT_REFERENCE_BLOB "+hashlib.sha1(f"blob {len(raw)}\\0".encode()+raw).hexdigest(),flush=True)
-    encoded=base64.b64encode(raw).decode()
-    for i in range(0,len(encoded),8000):
-        print("INDEPENDENT_REFERENCE_DATA "+encoded[i:i+8000],flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="Independent STEP output")
+    args = parser.parse_args()
+    output = args.output.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with SnapshotBatch(output.parent) as batch:
+        generate_reference(output, batch)

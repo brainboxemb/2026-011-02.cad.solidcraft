@@ -10,7 +10,7 @@ class PerformanceTests(unittest.TestCase):
         with first.activate():
             with phase("verify"):
                 for _ in range(2):
-                    with native_command("view.pick"):
+                    with native_command("view.pick", items=2):
                         pass
             with second.activate():
                 with native_command("view.pick"):
@@ -20,6 +20,7 @@ class PerformanceTests(unittest.TestCase):
         with native_command("outside"):
             pass
         self.assertEqual(first.commands["view.pick"]["count"], 2)
+        self.assertEqual(first.commands["view.pick"]["items"], 4)
         self.assertEqual(second.commands["view.pick"]["count"], 1)
         self.assertEqual(first.phases["verify"]["count"], 1)
         self.assertGreaterEqual(first.phases["verify"]["elapsed_seconds"],

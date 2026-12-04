@@ -27,18 +27,7 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
         report["before_geometry"] = before
         verify_table(report["before"], contract["parameters"],
                      contract.get("forbidden_parameters", []))
-        if "holes" in contract:
-            report["before_holes"] = _verify_holes(backend, before, contract["holes"],
-                                                   contract["tolerance_mm"])
-        if "cylindrical_walls" in contract:
-            report["before_cylindrical_walls"] = _verify_cylindrical_walls(
-                backend, before, contract["cylindrical_walls"], contract["tolerance_mm"])
-        if "conical_faces" in contract:
-            report["before_conical_faces"] = _verify_conical_faces(
-                backend, before, contract["conical_faces"], contract["tolerance_mm"])
-        if "planar_faces" in contract:
-            report["before_planar_faces"] = _verify_planar_faces(
-                backend, before, contract["planar_faces"], contract["tolerance_mm"])
+        _verify_state_geometry(backend, before, contract, contract, "before", report)
         edits = contract.get("edits", [contract["edit"]] if "edit" in contract else [])
         expected = {name: dict(row) for name, row in contract["parameters"].items()}
         if "appearance" in contract:
@@ -59,18 +48,7 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
             after = [asdict(body) for body in engine.measure()]
             report["after_geometry"] = after
             verify_measurements(after, {**contract, "bodies": edit["bodies"]})
-            if "holes" in edit:
-                report["after_holes"] = _verify_holes(backend, after, edit["holes"],
-                                                      contract["tolerance_mm"])
-            if "cylindrical_walls" in edit:
-                report["after_cylindrical_walls"] = _verify_cylindrical_walls(
-                    backend, after, edit["cylindrical_walls"], contract["tolerance_mm"])
-            if "conical_faces" in edit:
-                report["after_conical_faces"] = _verify_conical_faces(
-                    backend, after, edit["conical_faces"], contract["tolerance_mm"])
-            if "planar_faces" in edit:
-                report["after_planar_faces"] = _verify_planar_faces(
-                    backend, after, edit["planar_faces"], contract["tolerance_mm"])
+            _verify_state_geometry(backend, after, edit, contract, "after", report)
             if "appearance" in contract:
                 report["after_appearance"] = _verify_appearance(backend, after, contract["appearance"])
             if "presentation" in contract:
@@ -137,12 +115,30 @@ def _parameter_table(backend) -> dict:
     return table
 
 
-def _verify_holes(backend, bodies: list[dict], expected: dict, tolerance: float) -> list:
-    """Check distinct cylindrical bore centers using actual native face geometry."""
+def _verify_state_geometry(backend, bodies: list[dict], expected: dict,
+                           contract: dict, prefix: str, report: dict) -> None:
+    """Share one face observation only within the current unchanged document."""
+    checks = (
+        ("holes", verify_hole_centers),
+        ("cylindrical_walls", None),
+        ("conical_faces", verify_conical_faces),
+        ("planar_faces", verify_planar_faces),
+    )
+    if not any(key in expected for key, _ in checks):
+        return
     if len(bodies) != 1:
-        raise RuntimeError("Hole position verification requires one body")
+        raise RuntimeError("Native face verification requires one body")
+    tolerance = contract["tolerance_mm"]
     faces = _query(backend, "model.faces", {"body": bodies[0]["name"]})["faces"]
-    return verify_hole_centers(faces, expected, tolerance)
+    for key, verify in checks:
+        if key not in expected:
+            continue
+        if key == "cylindrical_walls":
+            value = _verify_cylindrical_walls(
+                backend, bodies, expected[key], tolerance, faces=faces)
+        else:
+            value = verify(faces, expected[key], tolerance)
+        report[f"{prefix}_{key}"] = value
 
 
 def verify_hole_centers(faces: list[dict], expected: dict, tolerance: float) -> list:
@@ -165,15 +161,6 @@ def verify_hole_centers(faces: list[dict], expected: dict, tolerance: float) -> 
     ):
         raise RuntimeError(f"Expected bore centers {wanted}, got {centers}")
     return sorted(centers)
-
-
-def _verify_planar_faces(backend, bodies: list[dict], expected: list[dict],
-                         tolerance: float) -> list:
-    """Check selected internal planar faces of the native solid."""
-    if len(bodies) != 1:
-        raise RuntimeError("Planar face verification requires one body")
-    faces = _query(backend, "model.faces", {"body": bodies[0]["name"]})["faces"]
-    return verify_planar_faces(faces, expected, tolerance)
 
 
 def verify_planar_faces(faces: list[dict], expected: list[dict], tolerance: float) -> list:
@@ -216,13 +203,16 @@ def _wall_frame(wall: dict) -> tuple[int, list[int], list[float]]:
 
 
 def _verify_cylindrical_walls(backend, bodies: list[dict], expected: list[dict],
-                              tolerance: float) -> list:
+                              tolerance: float, *, faces=None) -> list:
     """Check cylindrical surface geometry and axial clearance on one body."""
     if len(bodies) != 1:
         raise RuntimeError("Cylindrical wall verification requires one body")
     body = bodies[0]["name"]
-    faces = _query(backend, "model.faces", {"body": body})["faces"]
+    if faces is None:
+        faces = _query(backend, "model.faces", {"body": body})["faces"]
     observed = verify_cylindrical_walls(faces, expected, tolerance)
+    through = []
+    rays = []
     for wall in expected:
         if not wall.get("through", False):
             continue
@@ -232,18 +222,24 @@ def _verify_cylindrical_walls(backend, bodies: list[dict], expected: list[dict],
         origin = [0, 0, 0]
         for i, coord in zip(transverse, wall["center_mm"], strict=True):
             origin[i] = coord
-        rays = []
+        through.append(wall)
         for axial, sign in ((high + 1, -1), (low - 1, 1)):
             point = list(origin)
             point[axis] = axial
             direction = [0, 0, 0]
             direction[axis] = sign
             rays.append({"origin": point, "dir": direction})
-        hits = _query(backend, "view.pick", {"rays": rays, "bodies": [body],
-                                            "clouds": False})
-        if (hits.get("frame") != "rays" or hits.get("warnings")
-                or hits.get("hits") != [None, None]):
-            raise RuntimeError(f"Expected open through bore at {wall['center_mm']}, got {hits}")
+    if rays:
+        result = _query(backend, "view.pick", {"rays": rays, "bodies": [body],
+                                              "clouds": False})
+        hits = result.get("hits")
+        if (result.get("frame") != "rays" or result.get("warnings")
+                or not isinstance(hits, list) or len(hits) != len(rays)):
+            raise RuntimeError(f"Expected open through bore ray batch of {len(rays)}, got {result}")
+        for index, wall in enumerate(through):
+            pair = hits[2 * index:2 * index + 2]
+            if pair != [None, None]:
+                raise RuntimeError(f"Expected open through bore at {wall['center_mm']}, got {pair}")
     return observed
 
 
@@ -299,15 +295,6 @@ def verify_cylindrical_walls(faces: list[dict], expected: list[dict],
                          "axis": wall.get("axis", "z"), "area_mm2": area,
                          "axial_center_mm": axial_center, "centroid_mm": centroid})
     return observed
-
-def _verify_conical_faces(backend, bodies: list[dict], expected: list[dict],
-                          tolerance: float) -> list:
-    """Check exact native conical geometry on the single target solid."""
-    if len(bodies) != 1:
-        raise RuntimeError("Conical face verification requires one body")
-    faces = _query(backend, "model.faces", {"body": bodies[0]["name"]})["faces"]
-    return verify_conical_faces(faces, expected, tolerance)
-
 
 def verify_conical_faces(faces: list[dict], expected: list[dict],
                          tolerance: float) -> list:

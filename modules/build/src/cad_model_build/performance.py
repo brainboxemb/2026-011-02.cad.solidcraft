@@ -41,12 +41,15 @@ def phase(name):
 
 
 @contextmanager
-def native_command(name):
+def native_command(name, *, items=None):
     profile = _active.get()
     if profile is None:
         yield
     else:
         with _timed(profile.commands, name):
+            if items is not None:
+                row = profile.commands[name]
+                row["items"] = row.get("items", 0) + items
             yield
 
 

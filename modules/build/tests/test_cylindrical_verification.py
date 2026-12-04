@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from cad_model_build.parameter_verification import (
-    _verify_cylindrical_walls, verify_cylindrical_walls, verify_conical_faces,
+    _verify_cylindrical_walls, _verify_state_geometry, verify_cylindrical_walls, verify_conical_faces,
 )
 
 
@@ -92,3 +92,68 @@ class CylindricalVerificationTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             verify_conical_faces([{**face, "area": face["area"] / 2}],
                                  [wanted], 0.0001)
+
+    @patch("cad_model_build.parameter_verification._query")
+    def test_multiple_bores_use_one_ordered_batch(self, query):
+        body = [{"name": "Flange"}]
+        second = {**self.wall, "center_mm": [40, 0]}
+        second_face = self.face(x=40)
+        second_face["centroid"][0] = 40
+        faces = [self.face(), second_face]
+        query.side_effect = [{"faces": faces}, {"frame": "rays", "hits": [None] * 4}]
+        _verify_cylindrical_walls(None, body, [self.wall, second], 0.0001)
+        self.assertEqual(query.call_count, 2)
+        self.assertEqual(query.call_args.args[1], "view.pick")
+        self.assertEqual(query.call_args.args[2], {
+            "bodies": ["Flange"], "clouds": False, "rays": [
+                {"origin": [0, 0, 27], "dir": [0, 0, -1]},
+                {"origin": [0, 0, -1], "dir": [0, 0, 1]},
+                {"origin": [40, 0, 27], "dir": [0, 0, -1]},
+                {"origin": [40, 0, -1], "dir": [0, 0, 1]},
+            ],
+        })
+        for result in (
+            {"frame": "rays", "hits": [None] * 3},
+            {"frame": "rays", "hits": [None] * 5},
+            {"frame": "other", "hits": [None] * 4},
+            {"frame": "rays", "hits": [None] * 4, "warnings": ["bad"]},
+            {"frame": "rays", "hits": [None, None, {"body": "Flange"}, None]},
+        ):
+            query.side_effect = [{"faces": faces}, result]
+            with self.subTest(result=result), self.assertRaisesRegex(RuntimeError, "open through bore"):
+                _verify_cylindrical_walls(None, body, [self.wall, second], 0.0001)
+        query.side_effect = [{"faces": faces}, {
+            "frame": "rays", "hits": [None, None, None, {"body": "Flange"}]}]
+        with self.assertRaisesRegex(RuntimeError, r"\[40, 0\]"):
+            _verify_cylindrical_walls(None, body, [self.wall, second], 0.0001)
+
+    @patch("cad_model_build.parameter_verification._query")
+    def test_face_observation_is_shared_only_within_one_state(self, query):
+        body = [{"name": "Flange"}]
+        wall = {**self.wall, "through": False}
+        cone = {"apex_mm": [20, 20, 0], "axis": [0, 0, -1],
+                "half_angle_deg": 45, "area_mm2": 10}
+        face = {"cone": {"apex": cone["apex_mm"], "axis": cone["axis"],
+                         "half_angle_deg": 45}, "area": 10}
+        expected = {"cylindrical_walls": [wall], "conical_faces": [cone],
+                    "holes": {"radius_mm": 12, "centers": [[0, 0]]}}
+        query.side_effect = [{"faces": [self.face(), face]},
+                             {"faces": [self.face(), {**face, "area": 11}]}]
+        contract = {"tolerance_mm": 0.0001}
+        report = {}
+        _verify_state_geometry(None, body, expected, contract, "before", report)
+        self.assertEqual(set(report), {"before_cylindrical_walls",
+                                      "before_conical_faces", "before_holes"})
+        query.assert_called_once_with(None, "model.faces", {"body": "Flange"})
+        with self.assertRaisesRegex(RuntimeError, "Expected conical surface"):
+            _verify_state_geometry(None, body, expected, contract, "after", report)
+        self.assertEqual(query.call_count, 2)
+        self.assertIn("after_cylindrical_walls", report)
+        self.assertNotIn("after_conical_faces", report)
+
+    @patch("cad_model_build.parameter_verification._query")
+    def test_no_face_contract_does_not_query_native(self, query):
+        report = {}
+        _verify_state_geometry(None, [], {}, {}, "before", report)
+        self.assertEqual(report, {})
+        query.assert_not_called()

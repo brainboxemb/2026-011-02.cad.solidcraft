@@ -1,0 +1,20 @@
+"""Temporary diagnostic hook, never merge."""
+import argparse
+import importlib.util
+from pathlib import Path
+
+from .runtime import run
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--plan",type=Path,required=True)
+    args=parser.parse_args()
+    run(args.plan)
+    source=Path("/workspace/models/subassemblies/hub75_display_frame_2panel/forge/reference-fit-probe.py")
+    spec=importlib.util.spec_from_file_location("frame_fit_source",source)
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.generate(args.plan.parent/"frame-fit-oracle")
+
+if __name__=="__main__":
+    main()

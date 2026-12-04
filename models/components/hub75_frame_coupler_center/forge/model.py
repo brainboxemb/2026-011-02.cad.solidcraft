@@ -15,20 +15,16 @@ from forge import (
     Close,
     Cylinder,
     Direction,
-    Down,
     Hole,
-    Left,
     LineTo,
     Loft,
     Path2D,
     Plane,
     Polygon2D,
     Rectangle2D,
-    Right,
     RoundedRectangle2D,
     Sketch,
     Start,
-    Up,
     Vector,
     cadmath,
     component,
@@ -260,31 +256,10 @@ class CenterCoupler:
             (self.size_mm / 2 - REF_MARGIN_MM - REF_WIDTH_MM / 2) / half_pitch_mm
         )
         with Sketch("Rear reference marks", plane=base.front) as marks:
-            # Sketch-local u/v: a single closed plus, not overlapping profiles.
-            #                +---+
-            #                |   |
-            #       +--------+   +--------+
-            #       |          (0,0)      |  stroke width
-            #       +--------+   +--------+
-            #                |   |
-            #                +---+
-            #       <------ cross span ---->
-            arm_extension_mm = (REF_CROSS_MM - REF_WIDTH_MM) / 2
-            Path2D([
-                Start(-REF_CROSS_MM / 2, -REF_WIDTH_MM / 2),
-                Right(arm_extension_mm),
-                Down(arm_extension_mm),
-                Right(REF_WIDTH_MM),
-                Up(arm_extension_mm),
-                Right(arm_extension_mm),
-                Up(REF_WIDTH_MM),
-                Left(arm_extension_mm),
-                Up(arm_extension_mm),
-                Left(REF_WIDTH_MM),
-                Down(arm_extension_mm),
-                Left(arm_extension_mm),
-                Close(),
-            ])
+            # Center cross: two centered strokes with equal span and width.
+            Rectangle2D(REF_CROSS_MM, REF_WIDTH_MM)
+            Rectangle2D(REF_WIDTH_MM, REF_CROSS_MM)
+
             # The X axis starts at 15 mm, leaving both screw seats clear.
             for sign in (-1, 1):
                 for first_tick_index, tick_length_mm in ((3, REF_MINOR_MM), (4, REF_MAJOR_MM)):

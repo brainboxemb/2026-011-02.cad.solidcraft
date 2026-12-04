@@ -170,3 +170,10 @@ Remove all imports of Forge internal modules, including type annotations;
 no extra parameters or frozen symbolic values. Preserve the existing patterned
 geometry, saved edits, color and independent STEP checks. Document the five-point
 record used by the tangent calculation. Earlier two-variant evidence is historical.
+
+## Center mark simplification
+
+Use two centered Rectangle2D profiles for the central cross instead of a
+12-point orthogonal contour. Require the existing independent STEP surface,
+volume, saved size edits and native feature contracts to pass unchanged;
+the overlapping center must be removed exactly once, with no residual seam.

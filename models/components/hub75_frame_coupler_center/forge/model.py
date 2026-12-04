@@ -336,11 +336,11 @@ class CenterCoupler:
                     reversed_axes = (False, sign < 0)
 
                 bore = hole.move(x=x_mm, y=-self.base_depth_mm, z=z_mm)
-                body = body - bore
-                body = body.rectangular_pattern(
-                    bore, count=count, spacing=spacing, plane=Plane.XZ,
+                cutters = bore.rectangular_pattern(
+                    count=count, spacing=spacing, plane=Plane.XZ,
                     reversed=reversed_axes,
                 )
+                body = body - cutters
 
         return body
 

@@ -186,3 +186,9 @@ not pointed) once and place it for each native pattern. DIAGONAL is
 math.sqrt(0.5), not a hardcoded decimal. Test the composed cutter before merge;
 no geometric tolerances or parameter contracts change. The native revolve
 count changes from four to zero by design.
+
+Composite cut feature pattern probe 47335112474 failed on the native
+Combine7 cannot be patterned or mirrored yet diagnostic. Recorded on
+Forge DEV #371. Test the public whole-tool body pattern before the cut;
+require the same independent geometry and edit contracts, not individual
+hole reconstruction or internal API access.

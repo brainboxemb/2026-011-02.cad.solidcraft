@@ -117,7 +117,8 @@ def supports_snapshot_camera(camera: dict | None) -> bool:
 
 def query(backend, command: str, params: dict) -> dict:
     """Use the existing native transport, pending a public Forge lifecycle API."""
-    with native_command(command):
+    items = len(params["rays"]) if command == "view.pick" and "rays" in params else None
+    with native_command(command, items=items):
         return backend._payload(backend._require_session().call(
             "execute", {"command": command, "params": params}))
 

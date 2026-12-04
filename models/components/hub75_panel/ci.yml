@@ -1,29 +1,20 @@
 schema: 1
 id: hub75-panel
 builder: forge
-source: detailed/scpf/model.py
+variants:
+  - id: hub75-panel-detail-data
+    source: forge/data_probe.py
+  - id: hub75-panel-detail-power
+    source: forge/power_probe.py
+  - id: hub75-panel-detail-arrow-down
+    source: forge/arrow_down_probe.py
+  - id: hub75-panel-detail-arrow-right
+    source: forge/arrow_right_probe.py
 process: false
-
 snapshot:
   camera:
-    target: [0, 0, 7.25]
-    yaw: -0.40
+    target: [0,0,4]
+    yaw: -0.4
     pitch: 0.65
-    distance: 460
+    distance: 45
     fov: 0
-
-snapshots:
-  - name: front.png
-    camera:
-      target: [0, 0, 7.25]
-      yaw: 0
-      pitch: -1.55
-      distance: 460
-      fov: 0
-  - name: rear.png
-    camera:
-      target: [0, 0, 7.25]
-      yaw: 0
-      pitch: 1.55
-      distance: 460
-      fov: 0

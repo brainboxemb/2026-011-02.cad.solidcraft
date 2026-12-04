@@ -69,6 +69,14 @@ jobs:
             build/*/native-batch-sessions.json
           if-no-files-found: error
 
+      - name: Upload independent panel details
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: panel-detail-oracle-${{ github.run_id }}
+          path: build/exp/panel-detail-oracle/
+          if-no-files-found: warn
+
       - name: Detect rolling test output
         id: test-output
         run: |

@@ -241,7 +241,7 @@ def verify_candidate_arc_points(root):
     verification and does not establish associativity on its own.
     """
     from forge import ArcBy, ArcTo, LineTo, Start
-    from models.components.hub75_frame_coupler_edge_plain.forge.model import (
+    from models.components.hub75_frame_coupler_edge_plain.forge.edge_geometry import (
         _stock_half, _tip_cut, _rib_path,
     )
 

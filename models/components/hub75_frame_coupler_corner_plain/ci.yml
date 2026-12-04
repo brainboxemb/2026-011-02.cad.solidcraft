@@ -6,11 +6,16 @@ variants:
     source: forge/left.py
   - id: hub75-frame-coupler-corner-right-plain
     source: forge/right.py
+  - id: hub75-frame-coupler-corner-left-patterned
+    source: forge/left_patterned.py
+  - id: hub75-frame-coupler-corner-right-patterned
+    source: forge/right_patterned.py
 process: true
 artifacts: [stl]
 watch:
   - models/components/hub75_frame_coupler_center/forge/center_coupler.py
-  - models/components/hub75_frame_coupler_edge_plain/forge/model.py
+  - models/components/hub75_frame_coupler_edge_plain/forge/edge_geometry.py
+  - models/components/hub75_frame_coupler_edge_plain/forge/reference_features.py
   - models/components/hub75_frame_coupler/reference/hub75-screen-2panel-couplers.json
 
 snapshot:

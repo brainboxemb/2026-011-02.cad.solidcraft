@@ -1,0 +1,64 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 604,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-center-plain/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 604,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 243139,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/hub75-frame-coupler-center-plain/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 605,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-center-plain/model.stl",
+            "format": "stl"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 605,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 981884,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-frame-coupler-center-plain/model.stl\",\n  \"warnings\": [\n    \"Center: face 70: smallest angle 5.26\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Center: face 71: smallest angle 5.26\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

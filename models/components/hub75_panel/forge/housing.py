@@ -55,7 +55,7 @@ class Hub75PanelHousing:
         q = h/2
         rib = self.rear_crossbar_mm*END_SCALE/2
         rail = self.rear_end_rail_mm*END_SCALE
-        with Sketch("Four rear electronics bays", plane=Plane.XY, offset=self.depth_mm) as bays:
+        with Sketch("Four rear electronics bays", plane=body.top) as bays:
             for bottom,top in ((-h+rail,-q-rib),(-q+rib,-rib),(rib,q-rib),(q+rib,h-rail)):
                 self._bay(bottom,top)
         body = body - bays.extrude(self.depth_mm-self.front_depth_mm,dir=Direction.NEGATIVE)

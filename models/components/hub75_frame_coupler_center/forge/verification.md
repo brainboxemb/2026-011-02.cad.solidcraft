@@ -107,3 +107,55 @@ fixture and standalone replay helper are retained for audit only; no model-speci
 logic in the build module. Small and Large remain covered by independent volume,
 bounds and native saved edits, not full surface comparisons. Native configuration
 tables and Edge/Corner migration remain separate.
+
+## S83 readability and source appearance
+
+Keep the original eight public input names, geometry, native feature counts,
+independent STEP and all edit tolerances. The component follows the MFT
+standalone pattern: optional appearance at the consuming entry point, fixed
+panel-interface constants, short build orchestration, descriptive local
+names and sketch-local ASCII diagrams. The central reference cross uses a
+single orthogonal Path2D with relative directions, not overlapping rectangles.
+Original source component 63 has RGB (184, 13, 10), hex #B80D0A. Restore that
+appearance only; the retained source does not assign a physical coupler
+material. Verify the actual saved appearance before and after each size edit.
+MFT material/appearance contracts remain unchanged.
+
+Focused S83 run 47328498874 passed 84 build tests, all 8 inputs, all three
+saved size edits (original #B80D0A retained each time), native command counts
+including one component creation and appearance assignment, and the same
+independent STEP result (0.011754595750344207 mm max deviation). Full active
+catalog regression required for the final source revision.
+
+## Radius-based base and optional reference pattern
+
+The three simple quarter-circle corners are specified by their radii.
+The exact quarter-circle expansion and two-circle tangent-point derivation
+live below the component class in center_coupler.py. Both arm tips reuse
+the same tangent helper. Native corner-radius edit support remains open in
+Forge DEV #369. The reusable component takes one
+ordinary create-time Boolean reference_pattern; it is not a native checkbox
+or configuration table. Both entry points share all other source geometry.
+The patterned Medium retains its original independent STEP. Plain Medium
+uses the independently retained original feature 65–81 volume; Small/Large
+plain volumes restore the analytically removed tick and blind-hole volumes
+from the already qualified source-based patterned expectations. Verify no
+reference sketch/solid patterns or revolves in the plain variant, and retain
+all native input, bounds, saved edit and color checks in both variants.
+
+Native Path2D radius + mirror probe 47330700510 passed initial Medium
+geometry, but Small edit failed on sketch orientation guard. Forge DEV #369
+tracks the exact failed source. Keep model-level radius inputs and expand
+quarter-circle geometry in the documented helper in center_coupler.py using the previously
+qualified exact three-point arc construction until #369 is resolved. No
+relaxation of geometry, parameter or color checks. Forge DEV #176 also
+tracks fixed-unit literals in imported modules; the three fixed length
+divisors use the existing explicit uppercase-literal binding temporarily.
+
+Focused qualification 47331004465 passed both variants on S83, including
+84 build tests, three saved edits per variant, original red appearance,
+independent patterned Medium STEP and the plain geometry/volume contract.
+Per maintainer instruction, consolidate the geometry helpers into the same
+implementation file below CenterCouplerGeometry; only the two small
+catalog entry points remain separate. No geometry changes in consolidation.
+Run the full active catalog against the consolidated revision.

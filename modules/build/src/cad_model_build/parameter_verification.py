@@ -39,6 +39,8 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
                 backend, before, contract["planar_faces"], contract["tolerance_mm"])
         edits = contract.get("edits", [contract["edit"]] if "edit" in contract else [])
         expected = {name: dict(row) for name, row in contract["parameters"].items()}
+        if "appearance" in contract:
+            report["before_appearance"] = _verify_appearance(backend, before, contract["appearance"])
         if "presentation" in contract:
             report["before_presentation"] = _verify_presentation(backend, before, contract["presentation"])
         report["edits"] = []
@@ -66,10 +68,12 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
             if "planar_faces" in edit:
                 report["after_planar_faces"] = _verify_planar_faces(
                     backend, after, edit["planar_faces"], contract["tolerance_mm"])
+            if "appearance" in contract:
+                report["after_appearance"] = _verify_appearance(backend, after, contract["appearance"])
             if "presentation" in contract:
                 report["after_presentation"] = _verify_presentation(backend, after, contract["presentation"])
             report["edits"].append({key: report[key] for key in
-                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces", "after_presentation") if key in report})
+                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces", "after_presentation", "after_appearance") if key in report})
         report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
@@ -353,3 +357,19 @@ def verify_presentation(body: dict, measured: dict, definition: dict,
                            rel_tol=1e-7, abs_tol=1e-9)
             or str(appearance.get("color")).upper() != expected["color"].upper()):
         raise RuntimeError(f"Native material/mass/appearance mismatch: {measured}, {definition}, {appearance}")
+
+
+def _verify_appearance(backend, bodies: list[dict], expected: dict) -> dict:
+    """Verify saved display color without assigning a physical material."""
+    if len(bodies) != 1:
+        raise RuntimeError("Appearance verification requires one body")
+    response = _query(backend, "appearance.list", {"body": bodies[0]["name"]})
+    appearance = response["body"]["appearance"]
+    verify_appearance(appearance, expected)
+    return appearance
+
+
+def verify_appearance(appearance: dict, expected: dict) -> None:
+    """Reject missing or different display color independently of material."""
+    if not isinstance(appearance, dict) or str(appearance.get("color")).upper() != expected["color"].upper():
+        raise RuntimeError(f"Native appearance mismatch: {appearance}")

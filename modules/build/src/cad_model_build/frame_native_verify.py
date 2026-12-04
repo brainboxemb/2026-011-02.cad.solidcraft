@@ -89,7 +89,41 @@ def verify(root, records, sources, classifier):
                 "checked":report["checked"],"summary":summary,"unchecked":report["unchecked"]}),flush=True)
             assert not report["unchecked"] and not report["budget_exceeded"]
             assert len(summary)==8 and all(p["kind"]=="clamp+tube" and close(p["volume_mm3"],57.22517029727,.05) for p in summary),summary
-            engine.save(out/f"{family}-partial-free.sc")
+            saved=out/f"{family}-partial-free.sc"
+            engine.save(saved)
+            reset_document(engine,backend)
+            query(backend,"doc.open",{"path":str(saved.resolve())})
+            reopened_mass=query(backend,"assembly.mass_properties",{"every_placement":True})
+            reopened={labels[o["occurrence"]]:o for o in reopened_mass["occurrences"] if o["bodies"]}
+            assert set(reopened)==set(observed),reopened
+            assert len(engine.measure())==15
+            for label,actual in reopened.items():
+                before=observed[label]
+                wanted=expected[label]
+                assert actual["component"]==before["component"],(label,before,actual)
+                assert actual["occurrence"]==before["occurrence"],(label,before,actual)
+                (body,)=actual["bodies"]
+                assert body["closed"] and close(body["volume_mm3"],wanted["volume"],.05),(label,body,wanted)
+                for key in ("origin","x","y","z"):
+                    assert all(close(a,b) for a,b in zip(actual["frame"][key],wanted[key],strict=True)),(label,key,actual["frame"],wanted)
+            reopened_report=query(backend,"inspect.interference",{"budget_s":120})
+            assert not reopened_report["unchecked"] and not reopened_report["budget_exceeded"]
+            reopened_summary=[{"a":p["a"],"b":p["b"],"kind":native_classify(p),"volume_mm3":p["volume_mm3"]}
+                              for p in reopened_report["interferences"]]
+            def pairs(items):
+                return {tuple(sorted((p["a"],p["b"]))):p for p in items}
+            before_pairs,after_pairs=pairs(summary),pairs(reopened_summary)
+            assert len(before_pairs)==len(after_pairs)==8 and set(before_pairs)==set(after_pairs),(summary,reopened_summary)
+            for pair,actual in after_pairs.items():
+                assert actual["kind"]==before_pairs[pair]["kind"]=="clamp+tube"
+                assert close(actual["volume_mm3"],before_pairs[pair]["volume_mm3"],.05),(pair,actual)
+            (out/f"{family}-native-reopen.json").write_text(json.dumps({
+                "mass":reopened_mass,"interference":reopened_report,
+                "placements":len(reopened),"definitions":len({o["component"] for o in reopened.values()})
+            },indent=2)+"\n")
+            print("FRAME PARTIAL REOPEN QUALIFIED "+json.dumps({"family":family,
+                "placements":len(reopened),"definitions":len({o["component"] for o in reopened.values()}),
+                "checked":reopened_report["checked"],"preload_pairs":len(after_pairs)}),flush=True)
             query(backend,"file.export_step",{"path":str((out/f"{family}-native-free.step").resolve())})
             batch.snapshot(out/f"{family}-native-free.png",
                 {"target":[0,-6,160],"yaw":2.88,"pitch":.16,"distance":520,"fov":0})

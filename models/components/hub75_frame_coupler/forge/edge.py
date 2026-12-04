@@ -111,7 +111,8 @@ class EdgeCoupler:
             body = body - clearance.at(x=sign*self.screw_x_mm, z=support_z)
         for sign in (-1, 1):
             body = body + mount.copy().at(sign*self.screw_x_mm, 0, -EDGE_SCREW_IN_MM)
-            body = body + locator.copy().move(x=sign*self.screw_x_mm, z=support_z)
+            placed = locator.copy() if sign < 0 else locator
+            body = body + placed.move(x=sign*self.screw_x_mm, z=support_z)
         return body
 
     def _rounded_ends(self, half, outer, inside_x, inside_top, inside_bottom):

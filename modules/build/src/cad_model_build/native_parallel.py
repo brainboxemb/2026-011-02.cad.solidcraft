@@ -13,6 +13,8 @@ import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
+from .performance import runtime_environment
+
 
 def partition(rows: list[dict], count: int, weights: dict[str, float]) -> list[list[dict]]:
     """Schedule independent variants longest-first; keep selected dependencies together.
@@ -195,6 +197,8 @@ def run_parallel(root: Path, plan: dict, count: int) -> None:
         "schema": 1, "status": status, "source_sha": plan.get("source_sha"),
         "forge": plan["forge"], "solidcraft": plan["solidcraft"],
         "elapsed_seconds": elapsed, "workers": workers,
+        "requested_workers": count, "actual_workers": len(shards),
+        "environment": runtime_environment(),
         "models": sorted(measured, key=lambda m: order.get(m["id"], len(order))),
     }
     write_reports(root, report, performance)

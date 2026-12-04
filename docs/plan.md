@@ -4,6 +4,14 @@ This file contains unfinished work only.
 
 ## Now
 
+### #395 — Center Coupler composed native cutter (exp)
+
+Qualify current accepted S87 and replace four temporary revolves with a
+reusable public Cylinder + Cone cutter (Forge DEV #372). Both variants,
+full active regression, native counts and unchanged independent STEP gate.
+Keep #369 separate and the exact arc helper unchanged.
+
+
 ### #331 — Forge DEV catalog migration (exp only)
 
 Accepted S82 baseline (#380, merged 963bcb5a) pins Forge DEV

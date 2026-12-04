@@ -12,8 +12,8 @@ from forge import (
     ArcTo,
     Anchor,
     Axis,
-    AxisLine,
     Close,
+    Cone,
     Cylinder,
     Direction,
     Hole,
@@ -21,7 +21,6 @@ from forge import (
     Loft,
     Path2D,
     Plane,
-    Polygon2D,
     Rectangle2D,
     RoundedRectangle2D,
     Sketch,
@@ -312,6 +311,14 @@ class CenterCouplerGeometry:
             cadmath.round(arm_half_width_x_mm / 2 / REF_LANE_GRID_MM) * REF_LANE_GRID_MM
         )
 
+        # One reusable cylinder plus truncated cone, in the local +Y frame.
+        hole = Cylinder(
+            d=REF_D_MM, h=straight_depth_mm, axis=Axis.Y, anchor=Anchor.FRONT,
+        ) + Cone(
+            d=REF_D_MM, top_d=REF_TIP_D_MM, h=tip_height_mm,
+            axis=Axis.Y, anchor=Anchor.FRONT,
+        ).move(y=straight_depth_mm)
+
         for sign in (-1, 1):
             for axis, lane_mm in ((Axis.X, x_arm_lane_mm), (Axis.Z, z_arm_lane_mm)):
                 if axis is Axis.X:
@@ -327,16 +334,7 @@ class CenterCouplerGeometry:
                     spacing = (2 * lane_mm, REF_PITCH_MM)
                     reversed_axes = (False, sign < 0)
 
-                # A tapered blind hole is one genuine radial section.
-                with Sketch(f"Reference hole {axis.name} {sign:+d}", offset=z_mm) as sketch:
-                    Polygon2D([
-                        (0, -self.base_depth_mm),
-                        (REF_D_MM / 2, -self.base_depth_mm),
-                        (REF_D_MM / 2, -self.base_depth_mm + straight_depth_mm),
-                        (REF_TIP_D_MM / 2, -self.base_depth_mm + cut_depth_mm),
-                        (0, -self.base_depth_mm + cut_depth_mm),
-                    ]).move(x=x_mm)
-                bore = sketch.revolve(axis=AxisLine(Axis.Y, origin=(x_mm, 0, z_mm)))
+                bore = hole.move(x=x_mm, y=-self.base_depth_mm, z=z_mm)
                 body = body - bore
                 body = body.rectangular_pattern(
                     bore, count=count, spacing=spacing, plane=Plane.XZ,

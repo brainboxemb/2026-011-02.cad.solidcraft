@@ -1,0 +1,1819 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size_mm",
+        "expression": 80.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fit_mm",
+        "expression": 0.25,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall_mm",
+        "expression": 4.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_depth_mm",
+        "expression": 3.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "guide_depth_mm",
+        "expression": 6.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screw_x_mm",
+        "expression": 8.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screw_d_mm",
+        "expression": 3.4,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "key_height_mm",
+        "expression": 4.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded cross base",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "(size_mm / 2)"
+          ],
+          [
+            "(((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))",
+            "(size_mm / 2)"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))",
+          "(size_mm / 2)"
+        ],
+        "end": [
+          "((((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))",
+          "((size_mm / 2) + (-min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))"
+        ],
+        "through": [
+          "((((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + (0.7071067811865476 * min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))",
+          "((size_mm / 2) + (-0.2928932188134524 * min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))",
+            "((size_mm / 2) + (-min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))"
+          ],
+          [
+            "((12.6265625 mm + fit_mm) + wall_mm)",
+            "(((9.9909375 mm + fit_mm) + wall_mm) + min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm)))"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "((12.6265625 mm + fit_mm) + wall_mm)",
+          "(((9.9909375 mm + fit_mm) + wall_mm) + min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm)))"
+        ],
+        "end": [
+          "(((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm)))",
+          "((((9.9909375 mm + fit_mm) + wall_mm) + min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm))) + (-min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm))))"
+        ],
+        "through": [
+          "(((12.6265625 mm + fit_mm) + wall_mm) + (0.2928932188134524 * min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm))))",
+          "((((9.9909375 mm + fit_mm) + wall_mm) + min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm))) + (-0.7071067811865476 * min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm))))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm)))",
+            "((((9.9909375 mm + fit_mm) + wall_mm) + min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm))) + (-min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm))))"
+          ],
+          [
+            "((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))",
+            "((9.9909375 mm + fit_mm) + wall_mm)"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))",
+          "((9.9909375 mm + fit_mm) + wall_mm)"
+        ],
+        "end": [
+          "(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))",
+          "(((9.9909375 mm + fit_mm) + wall_mm) + (-min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))"
+        ],
+        "through": [
+          "(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + (0.7071067811865476 * min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))",
+          "(((9.9909375 mm + fit_mm) + wall_mm) + (-0.2928932188134524 * min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))",
+            "(((9.9909375 mm + fit_mm) + wall_mm) + (-min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))"
+          ],
+          [
+            "(size_mm / 2)",
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "l1",
+          "l2",
+          "a1",
+          "l3",
+          "a2",
+          "l4",
+          "a3",
+          "l5",
+          "l6"
+        ],
+        "line": "y"
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "l1",
+          "l2",
+          "a1",
+          "l3",
+          "a2",
+          "l4",
+          "a3",
+          "l5",
+          "l6"
+        ],
+        "line": "x"
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "l8",
+          "l9",
+          "a4",
+          "l10",
+          "a5",
+          "l11",
+          "a6",
+          "l12",
+          "l13"
+        ],
+        "line": "x"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 1
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 1,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "base_depth_mm",
+        "body_name": "Center",
+        "profiles": "all"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Guides",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(-(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + ((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))",
+          "(-(9.9909375 mm + fit_mm))"
+        ],
+        "end": [
+          "(-(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))",
+          "(-((((9.9909375 mm + fit_mm) + wall_mm) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))"
+        ],
+        "through": [
+          "((-(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + ((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))) - (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 + (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))",
+          "((-((9.9909375 mm + fit_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 - (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(-(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))",
+          "(-((((9.9909375 mm + fit_mm) + wall_mm) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))"
+        ],
+        "end": [
+          "(-((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))",
+          "(-((9.9909375 mm + fit_mm) + wall_mm))"
+        ],
+        "through": [
+          "((-((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))) - (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * sqrt(((1 - (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))",
+          "((-(((9.9909375 mm + fit_mm) + wall_mm) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))) - (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * sqrt(((1 + (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))",
+            "(-((9.9909375 mm + fit_mm) + wall_mm))"
+          ],
+          [
+            "((-((12.6265625 mm + fit_mm) + wall_mm)) - min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm)))",
+            "(-((9.9909375 mm + fit_mm) + wall_mm))"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "((-((12.6265625 mm + fit_mm) + wall_mm)) - min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm)))",
+          "(-((9.9909375 mm + fit_mm) + wall_mm))"
+        ],
+        "end": [
+          "(-((12.6265625 mm + fit_mm) + wall_mm))",
+          "((-((9.9909375 mm + fit_mm) + wall_mm)) - min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm)))"
+        ],
+        "through": [
+          "((-((12.6265625 mm + fit_mm) + wall_mm)) - (min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm)) * 0.2928932188134524))",
+          "((-((9.9909375 mm + fit_mm) + wall_mm)) - (min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm)) * 0.2928932188134524))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-((12.6265625 mm + fit_mm) + wall_mm))",
+            "((-((9.9909375 mm + fit_mm) + wall_mm)) - min(10 mm, (((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - 0.01 mm)))"
+          ],
+          [
+            "(-((12.6265625 mm + fit_mm) + wall_mm))",
+            "(-((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(-((12.6265625 mm + fit_mm) + wall_mm))",
+          "(-((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))))"
+        ],
+        "end": [
+          "(-((((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))",
+          "(-(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))"
+        ],
+        "through": [
+          "((-(((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))) - (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * sqrt(((1 + (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))",
+          "((-((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)))) - (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * sqrt(((1 - (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(-((((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))",
+          "(-(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))"
+        ],
+        "end": [
+          "(-(12.6265625 mm + fit_mm))",
+          "(-(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + ((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))"
+        ],
+        "through": [
+          "((-((12.6265625 mm + fit_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 - (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))",
+          "((-(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + ((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))) - (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 + (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-(12.6265625 mm + fit_mm))",
+            "(-(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + ((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))"
+          ],
+          [
+            "(-(12.6265625 mm + fit_mm))",
+            "(-(9.9909375 mm + 4.990625 mm))"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(-(12.6265625 mm + fit_mm))",
+          "(-(9.9909375 mm + 4.990625 mm))"
+        ],
+        "end": [
+          "(-(12.6265625 mm + 4.990625 mm))",
+          "(-(9.9909375 mm + fit_mm))"
+        ],
+        "through": [
+          "((-(12.6265625 mm + 4.990625 mm)) + ((4.990625 mm - fit_mm) * 0.7071067811865476))",
+          "((-(9.9909375 mm + 4.990625 mm)) + ((4.990625 mm - fit_mm) * 0.7071067811865476))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-(12.6265625 mm + 4.990625 mm))",
+            "(-(9.9909375 mm + fit_mm))"
+          ],
+          [
+            "(-(((size_mm / 2) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) + ((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))",
+            "(-(9.9909375 mm + fit_mm))"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "a1",
+          "a2",
+          "l1",
+          "a3",
+          "l2",
+          "a4",
+          "a5",
+          "l3",
+          "a6",
+          "l4"
+        ],
+        "line": "y"
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "a1",
+          "a2",
+          "l1",
+          "a3",
+          "l2",
+          "a4",
+          "a5",
+          "l3",
+          "a6",
+          "l4"
+        ],
+        "line": "x"
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "a7",
+          "a8",
+          "l6",
+          "a9",
+          "l7",
+          "a10",
+          "a11",
+          "l8",
+          "a12",
+          "l9"
+        ],
+        "line": "x"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "positive",
+        "operation": "join",
+        "distance": "guide_depth_mm",
+        "targets": [
+          "Center"
+        ],
+        "profiles": "all"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "((7 mm + 0.45 mm) * 2)",
+        "height": "guide_depth_mm",
+        "base": [
+          0.0,
+          "((-(-(guide_depth_mm * 0.5))) + (guide_depth_mm * -0.5))",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder3"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder3"
+        ],
+        "translate": [
+          "(-screw_x_mm)",
+          0.0,
+          "11 mm"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Center",
+        "tools": [
+          "Cylinder3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "((7 mm + 0.45 mm) * 2)",
+        "height": "guide_depth_mm",
+        "base": [
+          0.0,
+          "((-(-(guide_depth_mm * 0.5))) + (guide_depth_mm * -0.5))",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder6"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder6"
+        ],
+        "translate": [
+          "screw_x_mm",
+          0.0,
+          "(-11 mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Center",
+        "tools": [
+          "Cylinder6"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Center"
+        ],
+        "position": [
+          "(-screw_x_mm)",
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "diameter": "((4.25 mm + 0.45 mm) * 2)",
+        "depth": "0.9 mm"
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Center"
+        ],
+        "position": [
+          "(-screw_x_mm)",
+          "(-base_depth_mm)",
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "diameter": "(screw_d_mm + (2 * 0.4 mm))",
+        "depth": "0.2 mm"
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Center"
+        ],
+        "position": [
+          "(-screw_x_mm)",
+          "(-0.9 mm)",
+          0.0
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "diameter": "screw_d_mm",
+        "depth": "(base_depth_mm - 0.9 mm)"
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Center"
+        ],
+        "position": [
+          "screw_x_mm",
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "diameter": "((4.25 mm + 0.45 mm) * 2)",
+        "depth": "0.9 mm"
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Center"
+        ],
+        "position": [
+          "screw_x_mm",
+          "(-base_depth_mm)",
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "diameter": "(screw_d_mm + (2 * 0.4 mm))",
+        "depth": "0.2 mm"
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Center"
+        ],
+        "position": [
+          "screw_x_mm",
+          "(-0.9 mm)",
+          0.0
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "diameter": "screw_d_mm",
+        "depth": "(base_depth_mm - 0.9 mm)"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "(4.7 mm * 2)",
+        "height": "2.4 mm",
+        "base": [
+          0.0,
+          "((-(-(2.4 mm * 0.5))) + (2.4 mm * -0.5))",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder15"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "(1.05 mm * 2)",
+        "height": "2 mm",
+        "base": [
+          0.0,
+          "((-(-(2 mm * 0.5))) + (2 mm * -0.5))",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder16"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder16"
+        ],
+        "translate": [
+          0.0,
+          "2.4 mm",
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Cylinder15",
+        "tools": [
+          "Cylinder16"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder15"
+        ],
+        "copy": true,
+        "translate": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder15 (2)"
+        ],
+        "translate": [
+          "(-screw_x_mm)",
+          0.0,
+          "11 mm"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Center",
+        "tools": [
+          "Cylinder15 (2)"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder15"
+        ],
+        "translate": [
+          "screw_x_mm",
+          0.0,
+          "(-11 mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Center",
+        "tools": [
+          "Cylinder15"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Seam foot",
+        "plane": {
+          "origin": [
+            0,
+            "(-0.05 mm)",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          "(0 mm + ((-(2.8 mm - (2 * fit_mm)))) / 2)",
+          "(0 mm + ((-size_mm)) / 2)"
+        ],
+        "p1": [
+          "(0 mm + ((2.8 mm - (2 * fit_mm))) / 2)",
+          "(0 mm + (size_mm) / 2)"
+        ],
+        "radius": "min(1 mm, (((2.8 mm - (2 * fit_mm)) / 2) - 0.01 mm))"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 26
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Seam tip",
+        "plane": {
+          "origin": [
+            0,
+            "(-((-key_height_mm) - 0.05 mm))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          "(0 mm + ((-((2.8 mm - (2 * fit_mm)) - ((2 * 1.25 mm) * (min(key_height_mm, 12.5 mm) / 12.5 mm))))) / 2)",
+          "(0 mm + ((-size_mm)) / 2)"
+        ],
+        "p1": [
+          "(0 mm + (((2.8 mm - (2 * fit_mm)) - ((2 * 1.25 mm) * (min(key_height_mm, 12.5 mm) / 12.5 mm)))) / 2)",
+          "(0 mm + (size_mm) / 2)"
+        ],
+        "radius": "min(1 mm, ((((2.8 mm - (2 * fit_mm)) - ((2 * 1.25 mm) * (min(key_height_mm, 12.5 mm) / 12.5 mm))) / 2) - 0.01 mm))"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 27
+      }
+    },
+    {
+      "command": "solid.loft",
+      "params": {
+        "sections": [
+          {
+            "sketch": 26
+          },
+          {
+            "sketch": 27
+          }
+        ],
+        "operation": "join",
+        "targets": [
+          "Center"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rear reference marks",
+        "plane": {
+          "origin": [
+            0.0,
+            "(-base_depth_mm)",
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-(6 mm / 2))",
+            "(-(0.8 mm / 2))"
+          ],
+          [
+            "(-(0.8 mm / 2))",
+            "(-(0.8 mm / 2))"
+          ],
+          [
+            "(-(0.8 mm / 2))",
+            "(-(6 mm / 2))"
+          ],
+          [
+            "(0.8 mm / 2)",
+            "(-(6 mm / 2))"
+          ],
+          [
+            "(0.8 mm / 2)",
+            "(-(0.8 mm / 2))"
+          ],
+          [
+            "(6 mm / 2)",
+            "(-(0.8 mm / 2))"
+          ],
+          [
+            "(6 mm / 2)",
+            "(0.8 mm / 2)"
+          ],
+          [
+            "(0.8 mm / 2)",
+            "(0.8 mm / 2)"
+          ],
+          [
+            "(0.8 mm / 2)",
+            "(6 mm / 2)"
+          ],
+          [
+            "(-(0.8 mm / 2))",
+            "(6 mm / 2)"
+          ],
+          [
+            "(-(0.8 mm / 2))",
+            "(0.8 mm / 2)"
+          ],
+          [
+            "(-(6 mm / 2))",
+            "(0.8 mm / 2)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          "(-3 * (10 mm / 2))",
+          0
+        ],
+        "corner": [
+          "((-3 * (10 mm / 2)) + (0.8 mm) / 2)",
+          "(0 mm + (2.2 mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          "(-4 * (10 mm / 2))",
+          0
+        ],
+        "corner": [
+          "((-4 * (10 mm / 2)) + (0.8 mm) / 2)",
+          "(0 mm + (4 mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          "(-1 * (10 mm / 2))"
+        ],
+        "corner": [
+          "(0 mm + (2.2 mm) / 2)",
+          "((-1 * (10 mm / 2)) + (0.8 mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          "(-2 * (10 mm / 2))"
+        ],
+        "corner": [
+          "(0 mm + (4 mm) / 2)",
+          "((-2 * (10 mm / 2)) + (0.8 mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          "(3 * (10 mm / 2))",
+          0
+        ],
+        "corner": [
+          "((3 * (10 mm / 2)) + (0.8 mm) / 2)",
+          "(0 mm + (2.2 mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          "(4 * (10 mm / 2))",
+          0
+        ],
+        "corner": [
+          "((4 * (10 mm / 2)) + (0.8 mm) / 2)",
+          "(0 mm + (4 mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          "(1 * (10 mm / 2))"
+        ],
+        "corner": [
+          "(0 mm + (2.2 mm) / 2)",
+          "((1 * (10 mm / 2)) + (0.8 mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          "(2 * (10 mm / 2))"
+        ],
+        "corner": [
+          "(0 mm + (4 mm) / 2)",
+          "((2 * (10 mm / 2)) + (0.8 mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l13",
+          "l14",
+          "l15",
+          "l16"
+        ],
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - (0.8 mm / 2)) / (10 mm / 2))) - 3) / 2)) + 1)",
+        "spacing": "10 mm",
+        "count2": 1,
+        "dir": [
+          1,
+          0
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": true,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l19",
+          "l20",
+          "l21",
+          "l22"
+        ],
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - (0.8 mm / 2)) / (10 mm / 2))) - 4) / 2)) + 1)",
+        "spacing": "10 mm",
+        "count2": 1,
+        "dir": [
+          1,
+          0
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": true,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l25",
+          "l26",
+          "l27",
+          "l28"
+        ],
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - (0.8 mm / 2)) / (10 mm / 2))) - 1) / 2)) + 1)",
+        "spacing": "10 mm",
+        "count2": 1,
+        "dir": [
+          0,
+          1
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": true,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l31",
+          "l32",
+          "l33",
+          "l34"
+        ],
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - (0.8 mm / 2)) / (10 mm / 2))) - 2) / 2)) + 1)",
+        "spacing": "10 mm",
+        "count2": 1,
+        "dir": [
+          0,
+          1
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": true,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l37",
+          "l38",
+          "l39",
+          "l40"
+        ],
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - (0.8 mm / 2)) / (10 mm / 2))) - 3) / 2)) + 1)",
+        "spacing": "10 mm",
+        "count2": 1,
+        "dir": [
+          1,
+          0
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l43",
+          "l44",
+          "l45",
+          "l46"
+        ],
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - (0.8 mm / 2)) / (10 mm / 2))) - 4) / 2)) + 1)",
+        "spacing": "10 mm",
+        "count2": 1,
+        "dir": [
+          1,
+          0
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l49",
+          "l50",
+          "l51",
+          "l52"
+        ],
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - (0.8 mm / 2)) / (10 mm / 2))) - 1) / 2)) + 1)",
+        "spacing": "10 mm",
+        "count2": 1,
+        "dir": [
+          0,
+          1
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l55",
+          "l56",
+          "l57",
+          "l58"
+        ],
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - (0.8 mm / 2)) / (10 mm / 2))) - 2) / 2)) + 1)",
+        "spacing": "10 mm",
+        "count2": 1,
+        "dir": [
+          0,
+          1
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 29
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 29,
+        "direction": "negative",
+        "operation": "cut",
+        "distance": "0.4 mm",
+        "targets": [
+          "Center"
+        ],
+        "profiles": "all"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Reference hole X -1",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-2 * 10 mm)",
+            "(-base_depth_mm)"
+          ],
+          [
+            "((3 mm / 2) + (-2 * 10 mm))",
+            "(-base_depth_mm)"
+          ],
+          [
+            "((3 mm / 2) + (-2 * 10 mm))",
+            "((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))"
+          ],
+          [
+            "((2 mm / 2) + (-2 * 10 mm))",
+            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
+          ],
+          [
+            "(-2 * 10 mm)",
+            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 31,
+        "axis": {
+          "origin": [
+            "(-2 * 10 mm)",
+            0.0,
+            "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
+          ],
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Center"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 32
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": true,
+        "count1": "(floor(((((size_mm / 2) - 4 mm) - (3 mm / 2)) / 10 mm)) - 1)",
+        "spacing1": "10 mm",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "count2": 2,
+        "spacing2": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+        "dir2": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "features": [
+          "Revolve1"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Reference hole Z -1",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "(-2 * 10 mm)"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+            "(-base_depth_mm)"
+          ],
+          [
+            "((3 mm / 2) + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
+            "(-base_depth_mm)"
+          ],
+          [
+            "((3 mm / 2) + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
+            "((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))"
+          ],
+          [
+            "((2 mm / 2) + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
+            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
+          ],
+          [
+            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 34,
+        "axis": {
+          "origin": [
+            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+            0.0,
+            "(-2 * 10 mm)"
+          ],
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Center"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 35
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "count2": "(floor(((((size_mm / 2) - 4 mm) - (3 mm / 2)) / 10 mm)) - 1)",
+        "spacing2": "10 mm",
+        "dir2": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "alignment2": "right",
+        "reversed2": true,
+        "features": [
+          "Revolve2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Reference hole X +1",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(2 * 10 mm)",
+            "(-base_depth_mm)"
+          ],
+          [
+            "((3 mm / 2) + (2 * 10 mm))",
+            "(-base_depth_mm)"
+          ],
+          [
+            "((3 mm / 2) + (2 * 10 mm))",
+            "((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))"
+          ],
+          [
+            "((2 mm / 2) + (2 * 10 mm))",
+            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
+          ],
+          [
+            "(2 * 10 mm)",
+            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 37,
+        "axis": {
+          "origin": [
+            "(2 * 10 mm)",
+            0.0,
+            "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
+          ],
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Center"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 38
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": "(floor(((((size_mm / 2) - 4 mm) - (3 mm / 2)) / 10 mm)) - 1)",
+        "spacing1": "10 mm",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "count2": 2,
+        "spacing2": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+        "dir2": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "features": [
+          "Revolve3"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Reference hole Z +1",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "(2 * 10 mm)"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+            "(-base_depth_mm)"
+          ],
+          [
+            "((3 mm / 2) + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
+            "(-base_depth_mm)"
+          ],
+          [
+            "((3 mm / 2) + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
+            "((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))"
+          ],
+          [
+            "((2 mm / 2) + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
+            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
+          ],
+          [
+            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 40,
+        "axis": {
+          "origin": [
+            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+            0.0,
+            "(2 * 10 mm)"
+          ],
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Center"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 41
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "count2": "(floor(((((size_mm / 2) - 4 mm) - (3 mm / 2)) / 10 mm)) - 1)",
+        "spacing2": "10 mm",
+        "dir2": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "features": [
+          "Revolve4"
+        ]
+      }
+    }
+  ]
+}

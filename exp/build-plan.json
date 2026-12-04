@@ -1,14 +1,14 @@
 {
   "forge": {
     "repository": "brainboxemb/lib.py.cad.forge.DEV",
-    "snapshot": "step0078",
-    "version": "e402dc8c7adfc4d0448b8d6194b174804d0603b2"
+    "snapshot": "step0082",
+    "version": "1d27a6109fb659420ae7bffe3d06c7004fe9c839"
   },
   "models": [
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/bolted-flange/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -31,7 +31,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/bracket/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -54,7 +54,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/corner-bracket/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -118,7 +118,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/corner-bracket-chamfer/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -182,7 +182,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/corner-bracket-sharp/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -246,7 +246,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/csg-cube/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -271,7 +271,88 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
+      "commands": "models/hub75-frame-coupler-center/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "hub75-frame-coupler-center",
+      "native": {
+        "png": "models/hub75-frame-coupler-center/model.png",
+        "sc": "models/hub75-frame-coupler-center/model.sc",
+        "step": "models/hub75-frame-coupler-center/model.step",
+        "stl": "models/hub75-frame-coupler-center/model.stl"
+      },
+      "owner": "hub75-frame-coupler-center",
+      "priority": 20,
+      "root": "models/components/hub75_frame_coupler_center",
+      "snapshot": {
+        "camera": {
+          "distance": 150,
+          "fov": 0,
+          "pitch": 0.35,
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "yaw": -0.62
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 145,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "yaw": 0
+          },
+          "name": "front.png",
+          "path": "models/hub75-frame-coupler-center/front.png"
+        },
+        {
+          "camera": {
+            "distance": 145,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "yaw": 3.14
+          },
+          "name": "rear.png",
+          "path": "models/hub75-frame-coupler-center/rear.png"
+        },
+        {
+          "camera": {
+            "distance": 145,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "yaw": -1.57
+          },
+          "name": "side.png",
+          "path": "models/hub75-frame-coupler-center/side.png"
+        }
+      ],
+      "source": "models/components/hub75_frame_coupler_center/forge/model.py"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/mft-rail-corner-bracket/solidcraft.json",
       "dependencies": [
         "mounting-rail-m8"
@@ -324,7 +405,7 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/mft-rail-corner-insert/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -388,7 +469,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/plate/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -413,7 +494,7 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/simple-box/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -452,7 +533,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/simple-mft/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -475,7 +556,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a",
+      "built_source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db",
       "commands": "models/vent-plate/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -503,5 +584,5 @@
     "version": "0.54.1"
   },
   "source_ref": "exp",
-  "source_sha": "5c4c87b9b8345ab550a1e19232645655c2059e0a"
+  "source_sha": "963bcb5aae4b355243e7de8859c3e87b4b3f01db"
 }

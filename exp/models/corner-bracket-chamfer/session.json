@@ -20,7 +20,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"a7883d2510d779ac53f4c10631d84939-7\",\n  \"revision\": 1787745433637166\n}",
+            "text": "{\n  \"document_id\": \"0fbfe086002d1a868bfaf4bd5eee8460-7\",\n  \"revision\": 2578009396685812\n}",
             "type": "text"
           }
         ]
@@ -82,7 +82,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"a7883d2510d779ac53f4c10631d84939-8\",\n  \"revision\": 1787745433637168\n}",
+            "text": "{\n  \"document_id\": \"0fbfe086002d1a868bfaf4bd5eee8460-8\",\n  \"revision\": 2578009396685814\n}",
             "type": "text"
           }
         ]
@@ -861,7 +861,7 @@
             "plane": {
               "origin": [
                 0,
-                0,
+                -0.0,
                 0
               ],
               "x_dir": [
@@ -1012,7 +1012,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"feature\": 4,\n  \"ms\": 3.429807,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"feature\": 4,\n  \"ms\": 3.332166,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1048,7 +1048,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"constraints\": [\n    {\n      \"id\": \"k1\",\n      \"name\": \"Coincident\",\n      \"p\": 0,\n      \"q\": 6,\n      \"type\": \"coincident\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"p1\",\n      \"end_at\": [\n        60.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1\",\n      \"start\": \"l1.start\",\n      \"start_at\": [\n        0.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p2\",\n      \"end_at\": [\n        60.0,\n        12.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l2\",\n      \"start\": \"p1\",\n      \"start_at\": [\n        60.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p3\",\n      \"end_at\": [\n        -12.0,\n        12.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l3\",\n      \"start\": \"p2\",\n      \"start_at\": [\n        60.0,\n        12.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p4\",\n      \"end_at\": [\n        -12.0,\n        -60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l4\",\n      \"start\": \"p3\",\n      \"start_at\": [\n        -12.0,\n        12.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        0.0,\n        -60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l5\",\n      \"start\": \"p4\",\n      \"start_at\": [\n        -12.0,\n        -60.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l1.start\",\n      \"end_at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l6\",\n      \"start\": \"p5\",\n      \"start_at\": [\n        0.0,\n        -60.0\n      ],\n      \"type\": \"line\"\n    }\n  ],\n  \"dof\": 0,\n  \"failing\": [],\n  \"fully_constrained\": true,\n  \"id\": 3,\n  \"links\": [],\n  \"name\": \"Profile\",\n  \"planar_dof\": 0,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        60.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"horizontal_arm_length_mm\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        60.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        60.0,\n        12.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"horizontal_arm_length_mm\",\n        \"y\": \"arm_height_mm\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        60.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"at\": [\n        -12.0,\n        12.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(horizontal_arm_length_mm + (-(horizontal_arm_length_mm + arm_height_mm)))\",\n        \"y\": \"arm_height_mm\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        -12.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"at\": [\n        -12.0,\n        -60.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(horizontal_arm_length_mm + (-(horizontal_arm_length_mm + arm_height_mm)))\",\n        \"y\": \"(arm_height_mm + (-(arm_height_mm + vertical_arm_length_mm)))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        -12.0,\n        0.0,\n        -60.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        -60.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"((horizontal_arm_length_mm + (-(horizontal_arm_length_mm + arm_height_mm))) + arm_height_mm)\",\n        \"y\": \"(arm_height_mm + (-(arm_height_mm + vertical_arm_length_mm)))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        -60.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1.start\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 1584.0,\n      \"centroid_sketch\": [\n        10.363636363636363,\n        -10.363636363636363\n      ],\n      \"curves\": [\n        \"l1\",\n        \"l2\",\n        \"l3\",\n        \"l4\",\n        \"l5\",\n        \"l6\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": false,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  }\n}",
+            "text": "{\n  \"constraints\": [\n    {\n      \"id\": \"k1\",\n      \"name\": \"Coincident\",\n      \"p\": 0,\n      \"q\": 6,\n      \"type\": \"coincident\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"p1\",\n      \"end_at\": [\n        60.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1\",\n      \"start\": \"l1.start\",\n      \"start_at\": [\n        0.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p2\",\n      \"end_at\": [\n        60.0,\n        12.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l2\",\n      \"start\": \"p1\",\n      \"start_at\": [\n        60.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p3\",\n      \"end_at\": [\n        -12.0,\n        12.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l3\",\n      \"start\": \"p2\",\n      \"start_at\": [\n        60.0,\n        12.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p4\",\n      \"end_at\": [\n        -12.0,\n        -60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l4\",\n      \"start\": \"p3\",\n      \"start_at\": [\n        -12.0,\n        12.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        0.0,\n        -60.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l5\",\n      \"start\": \"p4\",\n      \"start_at\": [\n        -12.0,\n        -60.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l1.start\",\n      \"end_at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l6\",\n      \"start\": \"p5\",\n      \"start_at\": [\n        0.0,\n        -60.0\n      ],\n      \"type\": \"line\"\n    }\n  ],\n  \"dof\": 0,\n  \"failing\": [],\n  \"fully_constrained\": true,\n  \"id\": 3,\n  \"links\": [],\n  \"name\": \"Profile\",\n  \"planar_dof\": 0,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        60.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"horizontal_arm_length_mm\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        60.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        60.0,\n        12.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"horizontal_arm_length_mm\",\n        \"y\": \"arm_height_mm\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        60.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"at\": [\n        -12.0,\n        12.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(horizontal_arm_length_mm + (-(horizontal_arm_length_mm + arm_height_mm)))\",\n        \"y\": \"arm_height_mm\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        -12.0,\n        0.0,\n        12.0\n      ]\n    },\n    {\n      \"at\": [\n        -12.0,\n        -60.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"(horizontal_arm_length_mm + (-(horizontal_arm_length_mm + arm_height_mm)))\",\n        \"y\": \"(arm_height_mm + (-(arm_height_mm + vertical_arm_length_mm)))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        -12.0,\n        0.0,\n        -60.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        -60.0\n      ],\n      \"fixed\": true,\n      \"fixed_by\": {\n        \"x\": \"((horizontal_arm_length_mm + (-(horizontal_arm_length_mm + arm_height_mm))) + arm_height_mm)\",\n        \"y\": \"(arm_height_mm + (-(arm_height_mm + vertical_arm_length_mm)))\"\n      },\n      \"fully_constrained\": true,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        -60.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1.start\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 1584.0,\n      \"centroid_sketch\": [\n        10.363636363636363,\n        -10.363636363636363\n      ],\n      \"curves\": [\n        \"l1\",\n        \"l2\",\n        \"l3\",\n        \"l4\",\n        \"l5\",\n        \"l6\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": false,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  }\n}",
             "type": "text"
           }
         ]
@@ -1237,7 +1237,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 7.256606,\n  \"name\": \"inner_corner\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 7.018013,\n  \"name\": \"inner_corner\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1402,7 +1402,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 6,\n  \"ms\": 7.96438,\n  \"name\": \"outer_corner\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 6,\n  \"ms\": 7.780728,\n  \"name\": \"outer_corner\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1571,7 +1571,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 12.286686999999999,\n  \"name\": \"arm_ends\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 12.142659,\n  \"name\": \"arm_ends\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1788,7 +1788,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 51.548170999999996,\n  \"name\": \"side_bevel\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 51.681554,\n  \"name\": \"side_bevel\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1967,7 +1967,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 9,\n  \"ms\": 55.497601,\n  \"name\": \"print_relief\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 9,\n  \"ms\": 55.300256,\n  \"name\": \"print_relief\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2017,7 +2017,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 31.184172999999998,\n  \"name\": \"Hole1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 30.682147999999998,\n  \"name\": \"Hole1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2070,7 +2070,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 11,\n  \"ms\": 143.212637,\n  \"name\": \"Hole2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 11,\n  \"ms\": 140.13220800000002,\n  \"name\": \"Hole2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2120,7 +2120,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 12,\n  \"ms\": 48.024077999999996,\n  \"name\": \"Hole3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 12,\n  \"ms\": 47.284518999999996,\n  \"name\": \"Hole3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2170,7 +2170,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 13,\n  \"ms\": 60.982772999999995,\n  \"name\": \"Hole4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 13,\n  \"ms\": 61.129037,\n  \"name\": \"Hole4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2220,7 +2220,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 14,\n  \"ms\": 34.447227,\n  \"name\": \"Hole5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 14,\n  \"ms\": 35.024962,\n  \"name\": \"Hole5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2273,7 +2273,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 15,\n  \"ms\": 160.485944,\n  \"name\": \"Hole6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 15,\n  \"ms\": 157.36930700000002,\n  \"name\": \"Hole6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2323,7 +2323,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 16,\n  \"ms\": 59.668462999999996,\n  \"name\": \"Hole7\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 16,\n  \"ms\": 58.594992,\n  \"name\": \"Hole7\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2373,7 +2373,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 17,\n  \"ms\": 66.17214200000001,\n  \"name\": \"Hole8\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 17,\n  \"ms\": 65.646297,\n  \"name\": \"Hole8\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2423,7 +2423,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 18,\n  \"ms\": 41.628824,\n  \"name\": \"Hole9\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 18,\n  \"ms\": 39.268511,\n  \"name\": \"Hole9\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2476,7 +2476,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 19,\n  \"ms\": 272.372913,\n  \"name\": \"Hole10\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 19,\n  \"ms\": 260.728839,\n  \"name\": \"Hole10\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2526,7 +2526,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 20,\n  \"ms\": 57.510807,\n  \"name\": \"Hole11\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 20,\n  \"ms\": 54.973285,\n  \"name\": \"Hole11\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2576,7 +2576,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 21,\n  \"ms\": 77.937172,\n  \"name\": \"Hole12\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 21,\n  \"ms\": 76.377598,\n  \"name\": \"Hole12\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2626,7 +2626,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 22,\n  \"ms\": 44.416138000000004,\n  \"name\": \"Hole13\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 22,\n  \"ms\": 43.455154,\n  \"name\": \"Hole13\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2679,7 +2679,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 23,\n  \"ms\": 173.15344399999998,\n  \"name\": \"Hole14\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 23,\n  \"ms\": 169.77498599999998,\n  \"name\": \"Hole14\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2729,7 +2729,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 24,\n  \"ms\": 67.086702,\n  \"name\": \"Hole15\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 24,\n  \"ms\": 69.852315,\n  \"name\": \"Hole15\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2779,7 +2779,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 25,\n  \"ms\": 75.467725,\n  \"name\": \"Hole16\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"CornerBracket\"\n  ],\n  \"changed_bodies\": [\n    \"CornerBracket\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 25,\n  \"ms\": 74.836659,\n  \"name\": \"Hole16\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2870,7 +2870,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 996839,\n  \"name\": \"model\",\n  \"path\": \"/output/models/corner-bracket-chamfer/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 996836,\n  \"name\": \"model\",\n  \"path\": \"/output/models/corner-bracket-chamfer/model.sc\"\n}",
             "type": "text"
           }
         ]

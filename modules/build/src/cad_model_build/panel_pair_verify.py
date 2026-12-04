@@ -74,12 +74,13 @@ def near(a,b,tol):
     return math.isclose(a,b,abs_tol=tol,rel_tol=0)
 
 
-def verify(root,records,source,*,grid=False):
+def verify(root,records,source,*,grid=False,edit=False):
     out=root/"panel-detail-oracle"
     poses=grid_poses(source) if grid else source_poses(source)
     count=5 if grid else 2
-    prefix="panel-grid" if grid else "panel-pair"
-    tag="PANEL GRID" if grid else "PANEL PAIR"
+    assert not (grid and edit)
+    prefix="panel-pair-edit" if edit else ("panel-grid" if grid else "panel-pair")
+    tag="PANEL PAIR EDIT" if edit else ("PANEL GRID" if grid else "PANEL PAIR")
     expected=expected_world({**records,"housing":HOUSING},poses)
     assert len(expected)==8*count
     with SnapshotBatch(root) as batch:
@@ -131,6 +132,30 @@ def verify(root,records,source,*,grid=False):
         reset_document(engine,backend)
         query(backend,"doc.open",{"path":str(saved.resolve())})
         assert check("reopened")==before,"Native hierarchy identities or poses changed"
+        if edit:
+            from .parameter_verification import _parameter_table, verify_table
+            # The standalone independent retained source bore-state oracle
+            # (47447599028) measured 321748.10237949115 mm³ at diameter 3.2.
+            # Only the bore changes; envelope and all detail stations remain fixed.
+            parameter="hole_diameter_mm"
+            verify_table(_parameter_table(backend),{parameter:{"unit":"mm","value":3.0}},[])
+            changes=[]
+            for value,volume in ((3.2,321748.10237949115),(3.0,HOUSING["body"]["volume_mm3"])):
+                change=query(backend,"parameters.change",{"name":parameter,"expression":value})
+                assert not change["errors"] and (change["recomputed"]>0 or change.get("restored",0)>0),change
+                table=_parameter_table(backend)
+                verify_table(table,{parameter:{"unit":"mm","value":value}},[])
+                for row in expected:
+                    if row["label"].endswith("/housing"):
+                        row["volume_mm3"]=volume
+                assert check(f"bore-{value}")==before,"Shared geometry edit changed occurrence identity or pose"
+                report=query(backend,"inspect.interference",{"budget_s":120})
+                assert not report["unchecked"] and not report["budget_exceeded"] and not report["interferences"],report
+                changes.append({"value":value,"housing_volume_mm3":volume,"change":change,
+                                "table":table,"interference":report})
+                print(f"{tag} BORE {value} BOTH LINKED HOUSINGS QUALIFIED",flush=True)
+            (out/f"{prefix}-edits.json").write_text(json.dumps(changes,indent=2)+"\n")
+            engine.save(out/f"{prefix}-restored.sc")
         interference=query(backend,"inspect.interference",{"budget_s":120})
         (out/f"{prefix}-interference.json").write_text(json.dumps(interference,indent=2)+"\n")
         assert not interference["unchecked"] and not interference["budget_exceeded"]

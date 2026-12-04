@@ -43,6 +43,7 @@ def main():
     from .panel_pair_verify import verify as verify_pair
     verify_pair(root,records,source.with_name("panel_pair_probe.py"))
     verify_pair(root,records,source.with_name("panel_grid_probe.py"),grid=True)
+    verify_pair(root,records,source.with_name("panel_pair_edit_probe.py"),edit=True)
 
 if __name__=="__main__":
     main()

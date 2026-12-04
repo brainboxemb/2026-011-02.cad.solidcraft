@@ -7,7 +7,9 @@ variants:
   - id: hub75-frame-coupler-center-plain
     source: forge/variants/plain.py
 process: true
-artifacts: [stl]
+artifacts:
+  stl:
+    chord_mm: 0.04
 
 snapshot:
   camera:

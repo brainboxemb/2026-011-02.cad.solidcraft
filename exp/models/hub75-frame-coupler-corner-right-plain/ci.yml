@@ -11,7 +11,9 @@ variants:
   - id: hub75-frame-coupler-corner-right-patterned
     source: forge/right_patterned.py
 process: true
-artifacts: [stl]
+artifacts:
+  stl:
+    chord_mm: 0.04
 watch:
   - models/components/hub75_frame_coupler_center/forge/center_coupler.py
   - models/components/hub75_frame_coupler_edge_plain/forge/edge_geometry.py

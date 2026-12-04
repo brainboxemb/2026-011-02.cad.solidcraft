@@ -13,7 +13,6 @@ from forge import (
     Close,
     Cylinder,
     Direction,
-    Faces,
     Hole,
     LineTo,
     Loft,
@@ -92,7 +91,8 @@ with Sketch("Rounded cross base", plane=Plane.XZ) as sketch:
     sketch.mirror(quadrant, Axis.X)
     sketch.mirror(left, Axis.X)
 
-body = sketch.extrude(base_depth_mm, name="Center")
+base = sketch.extrude(base_depth_mm, name="Center")
+body = base
 
 # The original tangent guide contour, authored once and mirrored.
 _ix_mm = RIB_X_MM + fit_mm
@@ -117,11 +117,11 @@ _tz_mm = _oz_mm + _outer_r_mm * _c
 _ux_mm = _ox_mm + _outer_r_mm * _c
 
 # ArcTo needs a point on each exact circle. These half-angle terms only
-# translate the retained center/end arcs into Step0080's three-point API.
+# translate the retained center/end arcs into the three-point API.
 _hs = cadmath.sqrt((1 - _c) / 2)
 _hc = cadmath.sqrt((1 + _c) / 2)
 
-with Sketch("Guides", plane=body.face(Faces.BACK)) as sketch:
+with Sketch("Guides", plane=base.back) as sketch:
     guide = Path2D([
         Start(-_end_mm, -_iz_mm),
         ArcTo(
@@ -230,7 +230,7 @@ _tick_limit = cadmath.floor(
 _a = REF_CROSS_MM / 2
 _b = REF_WIDTH_MM / 2
 
-with Sketch("Rear reference marks", plane=body.face(Faces.FRONT)) as marks:
+with Sketch("Rear reference marks", plane=base.front) as marks:
     Polygon2D([
         (-_a, -_b), (-_b, -_b), (-_b, -_a), (_b, -_a),
         (_b, -_b), (_a, -_b), (_a, _b), (_b, _b),

@@ -1,4 +1,4 @@
-# Center Coupler — direct native modeling on accepted S80
+# Center Coupler — direct native modeling — S82 consumer qualification
 
 Retained source: uploaded hub75-screen-2panel-couplers-clamp(2).json / .sc,
 features 65–81, 145–146 and 153–155; active Medium. Preserve original
@@ -63,3 +63,15 @@ Combine, so it is not a patternable native feature. Retain one anchored
 Cylinder definition, place it on each of the two diagonal positions and
 subtract directly. Same finite cylinder geometry. No artificial overlap.
 The independently qualified rear reference feature patterns remain native.
+
+## S82 consumer qualification (Forge DEV #349 / #361)
+
+Accepted Forge DEV dev revision `1d27a6109fb659420ae7bffe3d06c7004fe9c839`,
+permanent qualification run 47321038582 passed. Retain the original cross as
+`base`, attach guides to `base.back` and rear reference marks to `base.front`.
+These are associative historical owner datums, not arbitrary native face picks
+on the final composite. All cuts still target the current `body`. The S80
+failure in run 47226543608 was FRONT ambiguity (three planar matches).
+No geometry, independent expectations, tolerances or saved edits changed in
+this retest. Keep owner process-disabled until exact-head native and full
+catalog regression plus independent reference qualification pass.

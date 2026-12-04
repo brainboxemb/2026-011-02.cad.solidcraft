@@ -38,6 +38,8 @@ def main():
                 evidence=out/f"{label}-comparison.json")
             verify_saved_parameters(saved=saved,batch=batch,contract=contract,evidence=out/f"{label}-parameters.json")
             print("PANEL DETAIL QUALIFIED "+label,flush=True)
+    from .panel_detail_assembly_verify import verify
+    verify(root,records,source.with_name("detail_assembly_probe.py"))
 
 if __name__=="__main__":
     main()

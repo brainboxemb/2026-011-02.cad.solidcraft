@@ -3,7 +3,7 @@
 The part origins are at each connector/mark center in XY and its bottom in Z.
 Panel station placement remains the responsibility of the owning panel assembly.
 """
-from forge import Anchor, Box, Polygon2D, Plane, Sketch
+from forge import Anchor, Box, Polygon2D, Plane, Sketch, component
 
 WHITE_INK = {"name":"Witte opdruk","density_g_cm3":1.2,"color":"#FFFFFF"}
 
@@ -34,3 +34,9 @@ class ArrowRightGeometry:
         with Sketch("Right orientation mark",plane=Plane.XY) as sketch:
             Polygon2D([(-9,-2),(-9,2),(2.5,2),(2.5,5),(9,0),(2.5,-5),(2.5,-2)])
         return sketch.extrude(0.10).with_material(**WHITE_INK)
+
+
+DataConnector = component(name="DataConnector")(DataConnectorGeometry)
+PowerConnector = component(name="PowerConnector")(PowerConnectorGeometry)
+ArrowDown = component(name="ArrowDown")(ArrowDownGeometry)
+ArrowRight = component(name="ArrowRight")(ArrowRightGeometry)

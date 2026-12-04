@@ -4,6 +4,7 @@ Small/Medium/Large share one symbolic geometry. Native configuration tables
 are separate future qualification work.
 """
 
+import math
 from typing import NamedTuple
 
 from forge import (
@@ -11,8 +12,8 @@ from forge import (
     ArcTo,
     Anchor,
     Axis,
-    AxisLine,
     Close,
+    Cone,
     Cylinder,
     Direction,
     Hole,
@@ -20,7 +21,6 @@ from forge import (
     Loft,
     Path2D,
     Plane,
-    Polygon2D,
     Rectangle2D,
     RoundedRectangle2D,
     Sketch,
@@ -299,10 +299,17 @@ class CenterCoupler:
         half_size_mm = self.size_mm / 2
         arm_half_width_x_mm = RIB_X_MM + self.fit_mm + self.wall_mm
         arm_half_width_z_mm = RIB_Z_MM + self.fit_mm + self.wall_mm
-        # Blind reference holes with genuinely tapered bottoms, source 153–155.
+        # Reusable cutter: cylinder followed by a truncated cone, opening at Y=0.
         cut_depth_mm = cadmath.min(REF_DEPTH_MM, self.base_depth_mm - REF_FLOOR_MM)
         tip_height_mm = cadmath.min(REF_TIP_HEIGHT_MM, cut_depth_mm)
         straight_depth_mm = cut_depth_mm - tip_height_mm
+        hole = Cylinder(
+            d=REF_D_MM, h=straight_depth_mm, axis=Axis.Y, anchor=Anchor.FRONT
+        ) + Cone(
+            d=REF_D_MM, top_d=REF_TIP_D_MM, h=tip_height_mm,
+            axis=Axis.Y, anchor=Anchor.FRONT,
+        ).move(y=straight_depth_mm)
+
         station_count = cadmath.floor(
             (half_size_mm - REF_MARGIN_MM - REF_D_MM / 2) / REF_PITCH_MM
         ) - 1
@@ -328,16 +335,7 @@ class CenterCoupler:
                     spacing = (2 * lane_mm, REF_PITCH_MM)
                     reversed_axes = (False, sign < 0)
 
-                # A tapered blind hole is one genuine radial section.
-                with Sketch(f"Reference hole {axis.name} {sign:+d}", offset=z_mm) as sketch:
-                    Polygon2D([
-                        (0, -self.base_depth_mm),
-                        (REF_D_MM / 2, -self.base_depth_mm),
-                        (REF_D_MM / 2, -self.base_depth_mm + straight_depth_mm),
-                        (REF_TIP_D_MM / 2, -self.base_depth_mm + cut_depth_mm),
-                        (0, -self.base_depth_mm + cut_depth_mm),
-                    ]).move(x=x_mm)
-                bore = sketch.revolve(axis=AxisLine(Axis.Y, origin=(x_mm, 0, z_mm)))
+                bore = hole.move(x=x_mm, y=-self.base_depth_mm, z=z_mm)
                 body = body - bore
                 body = body.rectangular_pattern(
                     bore, count=count, spacing=spacing, plane=Plane.XZ,
@@ -349,7 +347,7 @@ class CenterCoupler:
 
 # Exact symbolic geometry helpers. Keep the model construction above readable;
 # the mathematical derivations and circle-point calculations live here.
-DIAGONAL = 0.7071067811865476
+DIAGONAL = math.sqrt(0.5)
 
 
 class _TipPoints(NamedTuple):

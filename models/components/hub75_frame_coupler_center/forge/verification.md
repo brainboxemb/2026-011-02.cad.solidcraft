@@ -177,3 +177,12 @@ Use two centered Rectangle2D profiles for the central cross instead of a
 12-point orthogonal contour. Require the existing independent STEP surface,
 volume, saved size edits and native feature contracts to pass unchanged;
 the overlapping center must be removed exactly once, with no residual seam.
+
+Full catalog run 47334363044 passed the direct model and two centered
+rectangles, including the independent STEP, unchanged parameter/edit/color
+contracts and four native reference hole patterns. Following further maintainer
+review, define the exact reference cutter as Cylinder + Cone (truncated,
+not pointed) once and place it for each native pattern. DIAGONAL is
+math.sqrt(0.5), not a hardcoded decimal. Test the composed cutter before merge;
+no geometric tolerances or parameter contracts change. The native revolve
+count changes from four to zero by design.

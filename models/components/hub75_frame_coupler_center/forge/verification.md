@@ -217,3 +217,23 @@ position and count. Four native rectangular patterns, four direct cone cuts,
 four additional cylinder cuts, zero revolves. Both variants retain all saved
 edits, geometry, red appearance and original independent Medium STEP. The
 plain variant has no cones or patterns. No radius/mirror change (#369).
+
+Exact consumer CI 47362387280 and permanent exp 47363080324 passed; PR #396
+merged 36ea518859fa3211d3f2e53d456dc797207ef625. All 14 active variants,
+93 saved transactions and 98 build tests passed on S87 / SolidCraft 0.54.1.
+Both Center variants retain all eight parameters and all three saved size edits,
+closed single body and #B80D0A appearance. Patterned volumes (Medium/Small/Large/
+Medium) 17601.70693333087 / 6720.503010737893 / 40710.612822102936 /
+17601.70693333087 mm³; plain 17837.386443570183 / 6803.942698422327 /
+41058.94808746183 / 17837.386443570183 mm³. Independent pinned patterned
+Medium STEP comparison remains identical within 0.05 mm: maximum deviation
+0.011754595750344207 mm, zero surface area beyond tolerance, 0.25 mm spacing.
+Same face inventory (259); edge count 624 vs retained 608 due to separate
+primitive seam topology, not a geometric discrepancy.
+Published observed native requests prove all four patterns select two distinct
+native features (Cylinder5/Cone1 through Cylinder8/Cone4); both primitives
+are direct cuts on Center, no revolve, no tool bodies. Pattern count and
+cut depth remain symbolic. #372 closed after actual consumer acceptance.
+Native Path2D radius/mirror #369 remains a separately tracked improvement;
+the exact arc expansion is intentionally retained. Native configuration tables
+and the parked Edge/Corner family remain separate migration work.

@@ -52,3 +52,11 @@ inner radius bound. Use six native fillets on one half and one sketch mirror.
 Small changes to R8.8734375; Medium/Large unchanged. Retain all independent
 legacy geometry expectations and STEP to measure actual Small delta first.
 No physical design/reference acceptance yet; do not merge.
+
+Initial native diagnostic 47378940819 reached the saved Small edit without
+orientation errors. Observed volume 4219.6754252076935 vs legacy
+4262.864504388136 mm³ (delta -43.1890791804425). Keep this evidence separate
+from the independent corrected-source reference (temporary #413).
+The unchanged loft and tip wedge point-check utility still works without the
+removed stock helper. Expected explicit arcs = four in the two loft profiles
+plus six in the three tip wedges, and six native stock fillets.

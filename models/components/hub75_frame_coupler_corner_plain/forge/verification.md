@@ -46,3 +46,9 @@ manual stock expansion with twelve native fillets on the full stock contour;
 retain right whole-solid mirror. Keep legacy volume and STEP contracts first
 so the actual changed geometry is visible. No physical design/reference
 acceptance yet; do not merge.
+
+Initial native diagnostic 47378940819 reached Small without orientation
+errors on both sides, volume 5577.9618394673535 / 5577.961839467356 mm³ vs
+legacy 5672.531923970387 / 5672.531923970386. Do not copy measured volumes
+into the acceptance contract; wait for independent corrected source replay
+in temporary #413, then verify both Small and Large changes and STEP.

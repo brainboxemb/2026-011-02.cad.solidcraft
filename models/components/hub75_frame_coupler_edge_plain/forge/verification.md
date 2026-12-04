@@ -85,9 +85,10 @@ Default Medium STEP comparisons meet 0.05 mm / 0.05 mm³ at 0.25 mm spacing.
 | edge-rail-plain | 14890.093727430 | `341b162c8fc8f741ac790a44422250af3c8f0c6d` |
 | edge-rail-patterned | 14759.068141543 | `bdbc07b3752fc0a446618e7a4e935faf9f25573e` |
 
-**Integration gate:** these STEP fixtures must be transferred and pinned in each
-expected contract before merge. The temporary oracle/runtime/workflow must not
-be merged. Mesh acceptance at chord 0.04 mm passed on all twelve Medium artifacts
+All twelve original STEP fixtures were transferred byte-for-byte from artifact
+15876350604 using read-only transfer run 47401260268. Each is pinned in the
+corresponding native expected contract. The temporary oracle/runtime/workflow
+is excluded from this integration. Mesh acceptance at chord 0.04 mm passed on all twelve Medium artifacts
 in run 47400198294: zero welded topology defects, one component, maximum sampled
 surface deviation 0.039450 mm. Export warnings retained. All 24 Small/Large
 native edits returned one closed body, but the four Small Edge variants exceed

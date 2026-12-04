@@ -52,8 +52,9 @@ class CornerGeometry:
                                     cadmath.min(CORNER_OUT_MM-top, half+bottom))-0.01)
         with Sketch("Rounded Corner stock", plane=Plane.XZ, offset=self.base_depth_mm) as stock:
             Path2D(_stock(half, outside_x, arm_x, top, bottom, r, i))
-        body = stock.extrude(self.base_depth_mm+self.guide_depth_mm,
+        stock_body = stock.extrude(self.base_depth_mm+self.guide_depth_mm,
                              dir=Direction.NEGATIVE, name="Corner")
+        body = stock_body
         support_z = -EDGE_SCREW_IN_MM-BUSHING_Z_MM
         support = Cylinder(r=BUSHING_RADIUS_MM+BUSHING_GAP_MM+self.wall_mm,
                            h=self.base_depth_mm+self.guide_depth_mm,
@@ -62,7 +63,7 @@ class CornerGeometry:
         body = body - self._rib_clearance(inside_x, inside_top, inside_bottom)
         body = self._mounting_features(body, support_z)
         if self.reference_pattern:
-            body = cut_reference_marks(body, self.base_depth_mm, (
+            body = cut_reference_marks(body, stock_body.front, self.base_depth_mm, (
                 (Axis.X, -1, 4), (Axis.X, 1, 10),
                 (Axis.Y, -1, 10), (Axis.Y, 1, 4),
             ))

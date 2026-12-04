@@ -90,7 +90,7 @@ class EdgeCoupler:
         body = self._rounded_ends(body, stock_body, half, outer, inside_x, inside_top, inside_bottom)
         body = body + self._seam_guide()
         if self.reference_pattern:
-            body = cut_reference_marks(body, self.base_depth_mm, (
+            body = cut_reference_marks(body, stock_body.front, self.base_depth_mm, (
                 (Axis.X, -1, 10), (Axis.X, 1, 10),
                 (Axis.Y, -1, 10), (Axis.Y, 1, 2),
             ))

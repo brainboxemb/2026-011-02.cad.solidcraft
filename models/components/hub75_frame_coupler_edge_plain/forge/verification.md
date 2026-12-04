@@ -44,3 +44,52 @@ revolve's 0.025 mm air-side extension is intentionally not added to the
 counterbore depth. The six tangent wedges are applied together from the
 historical stock back datum inward to Y=0, avoiding disconnected temporary
 bodies. This exactly preserves source feature 138.
+
+## #411 native tangent-domain candidate (diagnostic)
+
+Subtract adjacent outer radius and provisional 0.25 mm straight gap from the
+inner radius bound. Use six native fillets on one half and one sketch mirror.
+Small changes to R8.8734375; Medium/Large unchanged. Retain all independent
+legacy geometry expectations and STEP to measure actual Small delta first.
+No physical design/reference acceptance yet; do not merge.
+
+Initial native diagnostic 47378940819 reached the saved Small edit without
+orientation errors. Observed volume 4219.6754252076935 vs legacy
+4262.864504388136 mm³ (delta -43.1890791804425). Keep this evidence separate
+from the independent corrected-source reference (temporary #413).
+The unchanged loft and tip wedge point-check utility still works without the
+removed stock helper. Expected explicit arcs = four in the two loft profiles
+plus six in the three tip wedges, and six native stock fillets.
+
+Independent source oracle run 47379851880 first reproduced the original
+Small volume, then replayed the same retained source expressions with only
+edge_cr corrected. Corrected volume 4219.6754252077 mm³, one closed body,
+unchanged bounds. Against the legacy Small STEP max deviation 0.4702413392
+mm, volume delta -43.18907918043624 mm³, so this is not identical within the
+original 0.05 mm tolerance. The draft candidate Small volume is now sourced
+from that independent reference, not the candidate output. Medium/Large
+and the pinned Medium STEP gate are unchanged. Physical fit and changed
+Small STEP acceptance still required; no merge.
+
+Focused run 47380224393 proved both Corner variants pass all saved edits
+and Medium STEP with native fillets. Edge stock half with native sketch
+mirror passes Medium and the first Small edit, but a subsequent saved
+transition is rejected by native tangent orientation constraints
+(k28,k29,k3,k4), despite positive signed tangent lengths. The draft next
+isolates a direct complete twelve-corner stock profile with no stock seam
+or mirror; three guide-tip mirrors remain. No geometry/reference/tolerance
+change relative to the corrected source. Do not infer a Forge bug before
+isolating direct and mirrored native replay on the valid contour.
+
+## #411 — qualified direct full contour
+
+Full 12-fillet stock contour without a stock seam or sketch mirror passed
+all saved edits in focused run 47380618238. Three guide-tip mirrors remain;
+the full contour has exactly the same geometry as the proposed corrected
+source. The separate valid mirrored-stock diagnostic is Forge DEV #403.
+Independent saved candidate Small STEP comparison in
+[47381244434](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47381244434)
+is identical within 0.05 mm, maximum 0.0114129067 mm, volume
+4219.675425169516 vs independent 4219.6754252077 mm³. Full 17-variant
+catalog run 47381468549 passed. Changed physical geometry remains draft
+pending acceptance; retain the legacy independent reference and tolerances.

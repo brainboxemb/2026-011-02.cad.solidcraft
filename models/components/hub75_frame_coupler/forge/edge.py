@@ -48,7 +48,14 @@ class EdgeCoupler:
         arm_x = inside_x + self.wall_mm
         top = inside_top + self.wall_mm
         bottom = inside_bottom - self.wall_mm
-        outer = cadmath.min(OUTER_RADIUS_MM, cadmath.min(arm_x, (top-bottom)/2)-0.01)
+        # The stock half-width is always greater than the half-height:
+        # RIB_X_MM > (EDGE_END_INNER_MM - EDGE_END_REAR_MM) / 2.
+        # Cancel the common fit and wall terms without freezing either.
+        outer = cadmath.min(
+            OUTER_RADIUS_MM,
+            (EDGE_END_INNER_MM - EDGE_END_REAR_MM) / 2
+            + self.fit_mm + self.wall_mm - 0.01,
+        )
         inner = cadmath.min(
             INNER_RADIUS_MM,
             cadmath.min(half-arm_x, half-cadmath.max(cadmath.abs(top), cadmath.abs(bottom)))-0.01,
@@ -190,7 +197,9 @@ def _tip_cut(half, wall, outer, radius, frame):
     # Normalize the sum of two unit radial directions, not lengths.
     dx = sin_start + sin_theta
     dy = cos_start + cos_theta
-    norm = cadmath.sqrt(dx * dx + dy * dy)
+    # Both radial directions have unit length, so |a+b|² = 2+2(a·b).
+    # Avoid duplicating the expanded expressions unnecessarily.
+    norm = cadmath.sqrt(2 + 2 * (sin_start * sin_theta + cos_start * cos_theta))
     outer_mid = (u + outer * (dx / norm),
                  wall - outer + outer * (dy / norm))
     tip_mid = (u + run + radius * cadmath.sqrt((1 + cos_theta) / 2),

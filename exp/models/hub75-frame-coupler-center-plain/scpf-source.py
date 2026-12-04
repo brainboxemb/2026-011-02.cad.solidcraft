@@ -1,15 +1,11 @@
-"""Center Coupler without rear reference pattern."""
-
+"""Standalone native component with locally bound root parameters."""
 from forge import component
-
-from models.components.hub75_frame_coupler_center.forge.center_coupler import (
-    CenterCouplerGeometry,
-    SOURCE_RED,
-)
+from models.components.hub75_frame_coupler_center.forge.component import CenterCouplerDefinition
+from models.components.hub75_frame_coupler_center.forge.center_coupler import SOURCE_RED
 
 
 @component
-class CenterCoupler(CenterCouplerGeometry):
+class CenterCoupler(CenterCouplerDefinition):
     pass
 
 

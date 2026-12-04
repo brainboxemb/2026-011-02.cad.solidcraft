@@ -55,10 +55,16 @@ class Hub75PanelHousing:
         q = h/2
         rib = self.rear_crossbar_mm*END_SCALE/2
         rail = self.rear_end_rail_mm*END_SCALE
-        with Sketch("Four rear electronics bays", plane=body.top) as bays:
-            for bottom,top in ((-h+rail,-q-rib),(-q+rib,-rib),(rib,q-rib),(q+rib,h-rail)):
+        # S87 cannot directly apply the detached four-profile cut and
+        # defers the composite top reference. Keep exact source loops, but
+        # use one finite tool per disconnected bay until those gates close.
+        for index,(bottom,top) in enumerate((
+            (-h+rail,-q-rib),(-q+rib,-rib),(rib,q-rib),(q+rib,h-rail),
+        ),1):
+            with Sketch(f"Rear electronics bay {index}", plane=Plane.XY,
+                        offset=self.depth_mm) as bay:
                 self._bay(bottom,top)
-        body = body - bays.extrude(self.depth_mm-self.front_depth_mm,dir=Direction.NEGATIVE)
+            body = body - bay.extrude(self.depth_mm-self.front_depth_mm,dir=Direction.NEGATIVE)
         # Reproduce the original alternating relief and mount-tube order.
         mounts = tuple((x,y) for x in (-self.mount_x_mm,self.mount_x_mm)
                        for y in (-self.mount_y_mm,0,self.mount_y_mm))

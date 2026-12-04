@@ -44,3 +44,25 @@ revolve's 0.025 mm air-side extension is intentionally not added to the
 counterbore depth. The six tangent wedges are applied together from the
 historical stock back datum inward to Y=0, avoiding disconnected temporary
 bodies. This exactly preserves source feature 138.
+
+## #414 — optional reference pattern qualification
+
+The create-time Boolean defaults to False; the plain entry is unchanged.
+The new patterned entry uses original fixed alternating 5 mm reference
+ticks and cross, applied from the stock.front rear face in one extrusion.
+Partial end ticks are clipped by the actual solid. Blind Ø3 mm holes taper
+to Ø2 mm over a 0.5 mm tip, with total depth limited by a 0.7 mm rear floor.
+Use native Cylinder + truncated Cone and native rectangular feature patterns.
+Original-source numeric replay is independent of the Forge candidate.
+
+All nine saved patterned rows compared against separate retained-source
+STEP files in run 47387067895; transfer run 47387565024 is green.
+Both preserve 0.05 mm surface/volume gates and 0.25 mm spacing.
+Source blob a33efc1531e6e14116bd667f584ff9bb5659c0a7. No radius design
+change or native configuration table/pin suppression in this integration.
+
+Edge reference holes 4/8/12 (S/M/L). Six native sketch arrays,
+three native feature arrays, three cones and zero revolves. Independent
+patterned volumes 4212.821856953138 / 11659.32703259724 /
+28291.908487150155 mm³. Maximum STEP surface deviation 0.011412907 mm.
+Medium pinned source STEP Git blob f3462cfac601dacc6374fcb7f5cd50f08127e913.

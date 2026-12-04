@@ -237,3 +237,49 @@ cut depth remain symbolic. #372 closed after actual consumer acceptance.
 Native Path2D radius/mirror #369 remains a separately tracked improvement;
 the exact arc expansion is intentionally retained. Native configuration tables
 and the parked Edge/Corner family remain separate migration work.
+
+## #408 — native radius candidate (diagnostic, not accepted)
+
+Forge DEV #369 was closed as invalid CAD input. Both base and guide outside
+contours must reserve the adjacent outer radius on the same straight segment.
+The candidate uses a provisional 0.25 mm tangent gap and three native Path2D
+fillets on the seed quadrant instead of manually expanded quarter circles.
+Guide tip tangent arcs and the half-wall guide radius protection are unchanged.
+Small changes from R10 to R8.8734375; Medium/Large retain R10.
+First diagnostic deliberately keeps all retained geometry expectations, including
+Small volumes, to expose the actual difference. Do not merge this diagnostic
+until independent Small reference/fit acceptance and complete qualification.
+No STEP fixture or tolerance has been changed. Continue on accepted S87 first;
+S89 contains regression evidence rather than production changes.
+
+Focused diagnostic CI 47378402780 reached the saved Small edit in both variants.
+The original volume assertion correctly failed. Observed plain 6694.43340582734
+and patterned 6610.993718142914 mm³, versus retained 6803.942698422333
+and 6720.503010737904 mm³ respectively. There was no orientation error.
+
+Independent analytic signed area correction for the four concave quarter
+circles is 4*(1-pi/4)*(8.8734375²-10²) mm². The same outside contour
+is used for the 2 mm base and 4 mm guide; all other cuts/additions remain
+unchanged. Thus the predicted volume delta is -109.50929275173766 mm³
+for either variant. The observed delta agrees within 0.0000002 mm³.
+The draft candidate Small volume assertions now use the retained values
+plus this analytic delta, not the measured output. Medium/Large and the
+pinned reference STEP, 0.05 mm surface and volume gates remain unchanged.
+This only allows the rest of the native regression to proceed; it is not
+acceptance of the physical geometry or a replacement of the legacy reference.
+
+## #408 — qualified implementation, pending design acceptance
+
+Focused run 47378680194 passed both Center variants and six saved edits.
+Independent corrected-source replay and saved-candidate STEP comparison
+[47381244434](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47381244434)
+([artifact](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47381244434/artifacts/15863108438))
+confirmed corrected Small volumes 6694.433405670594 / 6610.99371798616 mm³
+(plain/patterned), both maximum STEP surface deviation 0.0118203993 mm
+against the separate corrected source. Against legacy Small the change is
+0.4666374664 mm maximum, not identical at 0.05 mm. Unchanged Medium and
+Large, eight editable parameters, native three fillets, original Medium STEP
+and all tolerances remain qualified. Full 17-variant catalog run 47381463652
+passed. Keep the candidate draft until the provisional minimum 0.25 mm tangent
+gap and physical fit/design change are accepted; never substitute the
+corrected source for the historical STEP silently.

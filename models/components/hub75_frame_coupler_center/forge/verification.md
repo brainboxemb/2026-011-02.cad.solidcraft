@@ -192,3 +192,16 @@ Combine7 cannot be patterned or mirrored yet diagnostic. Recorded on
 Forge DEV #371. Test the public whole-tool body pattern before the cut;
 require the same independent geometry and edit contracts, not individual
 hole reconstruction or internal API access.
+
+## S85 public imported constants and two catalog variants
+
+Forge DEV #176 accepted in S85 f3fcb496 (immutable snapshot tree
+325727d80c58be90e32e46b7ea1f626f0bdec129). Restore the two thin variant
+entry points and a single shared geometry file with ordinary canonical
+numeric constants, no internal imports or explicit unit binder. Retain the
+qualified two-rectangle center mark, documented helpers and math.sqrt(0.5).
+Both composed-cutter pattern probes failed (47335112474 and 47336086761);
+Forge DEV #372 tracks them. Restore the exact public revolve cut geometry
+and native pattern until that issue is resolved. No changed independent
+geometry, appearance, parameter/edit contracts or tolerances. Full active
+catalog qualification required for the new Forge pin and both variants.

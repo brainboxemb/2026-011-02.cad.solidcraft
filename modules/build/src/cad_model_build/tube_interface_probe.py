@@ -199,6 +199,7 @@ def compare_candidates(root, plan):
         model_id = (f"hub75-frame-coupler-{family}-tube"
                     + ("-receiver" if interface == "receiver" else "")
                     + ("-patterned" if pattern == "patterned" else ""))
+        model_id += "-native-probe"
         if model_id not in models:
             continue
         row = models[model_id]

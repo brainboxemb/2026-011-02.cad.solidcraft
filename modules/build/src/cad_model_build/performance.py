@@ -1,6 +1,8 @@
 """Low-overhead wall-clock diagnostics, independent of geometry gates."""
 from contextlib import contextmanager
 from contextvars import ContextVar
+import os
+from pathlib import Path
 from time import perf_counter
 
 _active = ContextVar("native_profile", default=None)
@@ -65,3 +67,28 @@ def _timed(rows, name):
         raise
     finally:
         row["elapsed_seconds"] += perf_counter() - started
+
+
+def runtime_environment():
+    """Record comparable CPU and cgroup constraints when the platform exposes them."""
+    def read(path):
+        try:
+            return Path(path).read_text(encoding="utf-8").strip()
+        except OSError:
+            return None
+
+    affinity = None
+    if hasattr(os, "sched_getaffinity"):
+        try:
+            affinity = len(os.sched_getaffinity(0))
+        except OSError:
+            pass
+    cpuinfo = read("/proc/cpuinfo") or ""
+    model = next((line.split(":", 1)[1].strip() for line in cpuinfo.splitlines()
+                  if line.startswith("model name") and ":" in line), None)
+    return {
+        "logical_cpu_count": os.cpu_count(),
+        "cpu_affinity": affinity, "cpu_model": model,
+        "cgroup_cpu_max": read("/sys/fs/cgroup/cpu.max"),
+        "cgroup_memory_max": read("/sys/fs/cgroup/memory.max"),
+    }

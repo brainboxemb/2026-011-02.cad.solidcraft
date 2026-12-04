@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from time import perf_counter
 
-from .performance import ModelProfile, phase
+from .performance import ModelProfile, phase, runtime_environment
 
 
 _VERSION = re.compile(r"(?<!\d)(\d+\.\d+\.\d+)(?!\d)")
@@ -521,6 +521,9 @@ def run_snapshot_batch(output_root: Path, plan: dict, report_root: Path,
             "source_sha": plan.get("source_sha"),
             "forge": plan["forge"], "solidcraft": plan["solidcraft"],
             "elapsed_seconds": report["elapsed_seconds"],
+            "requested_workers": plan.get("execution", {}).get("native_workers", 1),
+            "actual_workers": 1,
+            "environment": runtime_environment(),
             "models": profiles,
         }
         write_reports(report_root, report, performance, log=bool(version_probes))

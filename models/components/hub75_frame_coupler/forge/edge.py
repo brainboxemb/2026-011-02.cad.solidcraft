@@ -177,8 +177,10 @@ def _rib_path(inside_x, top, bottom, r):
 def _tip_cut(half, wall, outer, radius, frame):
     """Two tangent circles; exact midpoints from normalized radial sums."""
     u = half-outer
-    run = cadmath.sqrt((outer-radius)**2-(outer-wall+radius)**2)
-    raw = cadmath.sqrt(outer**2-(outer-wall)**2)
+    center_distance = outer-radius
+    transverse = outer-wall+radius
+    run = cadmath.sqrt(center_distance*center_distance-transverse*transverse)
+    raw = cadmath.sqrt(outer*outer-(outer-wall)*(outer-wall))
     a = (u+run, 0)
     b = (u+raw, 0)
     c = (u+run*outer/(outer-radius),

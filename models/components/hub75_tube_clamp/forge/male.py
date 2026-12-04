@@ -31,13 +31,14 @@ class Hub75TubeClampMaleFree(FreeClampGeometry):
         body = body + dovetail.extrude(DOVE_RUN_MM, dir=Direction.NEGATIVE)
         middle = root+DOVE_GROOVE_FLAT_MM/2
         limit = groove+(h-n+0.1)
-        with Sketch("Paired 45 degree flank corrections", plane=Plane.XZ,
-                    offset=DOVE_RUN_MM/2+0.1) as correction:
-            for sign in (-1,1):
+        for sign, side in ((-1, "Lower"), (1, "Upper")):
+            with Sketch(f"{side} 45 degree flank correction", plane=Plane.XZ,
+                        offset=DOVE_RUN_MM/2+0.1) as correction:
                 Polygon2D([(x,sign*z) for x,z in (
                     (middle,n+0.05), (groove,n), (limit,h+0.1), (middle,h+0.1),
                 )])
-        return body - correction.extrude(DOVE_RUN_MM+0.2, dir=Direction.NEGATIVE)
+            body = body - correction.extrude(DOVE_RUN_MM+0.2, dir=Direction.NEGATIVE)
+        return body
 
 
 model = Hub75TubeClampMaleFree()

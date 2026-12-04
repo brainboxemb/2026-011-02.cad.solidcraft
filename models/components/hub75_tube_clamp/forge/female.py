@@ -42,8 +42,10 @@ class Hub75TubeClampFree(FreeClampGeometry):
         end_x = num(-slot_back+SLOT_DEPTH_MM)
         z = (mouth+floor)/2
         return body.chamfer(SLOT_ENTRY_CHAMFER_MM, edges=[
-            (flank_x,-DOVE_RUN_MM/2,z), (end_x,-DOVE_RUN_MM/2,0),
-            (flank_x,-DOVE_RUN_MM/2,-z),
+            tuple(num(v) for v in point) for point in (
+                (flank_x,-DOVE_RUN_MM/2,z), (end_x,-DOVE_RUN_MM/2,0),
+                (flank_x,-DOVE_RUN_MM/2,-z),
+            )
         ], name="Slot entry chamfer")
 
 

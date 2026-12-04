@@ -94,7 +94,7 @@ def audit_clamp_meshes(root, plan):
     with SnapshotBatch(root) as batch:
         engine, backend = batch.session("verify")
         for row in plan["models"]:
-            assert row["artifact_options"]["stl"]["chord_mm"] == .015
+            assert row["artifact_options"]["stl"]["chord_mm"] == .0125
             path = root / row["native"]["stl"]
             stats = mesh_stats(path)
             reset_document(engine, backend)
@@ -105,7 +105,7 @@ def audit_clamp_meshes(root, plan):
             # inspect the original generated artifact for all quality metrics.
             check_path = out / "mesh-warning-probe.stl"
             response = query(backend, "file.export", {
-                "path": str(check_path.resolve()), "format": "stl", "chord": .015,
+                "path": str(check_path.resolve()), "format": "stl", "chord": .0125,
             })
             check_path.unlink()
             imported = query(backend, "file.insert_mesh", {

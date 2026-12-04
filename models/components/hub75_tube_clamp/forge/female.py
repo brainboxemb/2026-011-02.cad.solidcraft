@@ -46,7 +46,7 @@ class Hub75TubeClampFree(FreeClampGeometry):
                 (flank_x,-DOVE_RUN_MM/2,z), (end_x,-DOVE_RUN_MM/2,0),
                 (flank_x,-DOVE_RUN_MM/2,-z),
             )
-        ], name="Slot entry chamfer")
+        ], tangent_chain=True, name="Slot entry chamfer")
 
 
 model = Hub75TubeClampFree()

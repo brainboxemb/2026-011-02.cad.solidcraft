@@ -48,6 +48,16 @@ jobs:
           PYTHONPATH: modules/ci/src
         run: python -m cad_model_ci
 
+      - name: Upload exploratory executor benchmark
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-executor-benchmark-${{ github.run_id }}
+          path: |
+            build/exp/native-benchmark.json
+            build/exp/native-benchmark-logs/
+          if-no-files-found: warn
+
       - name: Detect rolling test output
         id: test-output
         run: |

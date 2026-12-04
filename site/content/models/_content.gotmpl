@@ -97,6 +97,11 @@ Generic model page adapter.
         {{ if not $meta }}
           {{ errorf "%s: model.yml has no metadata for build variant %s" $modelRoot $slug }}
         {{ end }}
+        {{ range $key := slice "title" "tagline" "description" "parameters" "stages" }}
+          {{ if and (not (isset $meta $key)) (isset $rootMeta $key) }}
+            {{ $meta = merge $meta (dict $key (index $rootMeta $key)) }}
+          {{ end }}
+        {{ end }}
       {{ end }}
       {{ $entries = $entries | append (dict
         "slug" $slug

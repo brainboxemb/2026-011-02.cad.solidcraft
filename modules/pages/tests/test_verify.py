@@ -3,10 +3,38 @@ import json
 import tempfile
 import unittest
 
-from cad_model_pages.verify import PagesVerificationError, _extra_source_files, verify
+from cad_model_pages.verify import (
+    PagesVerificationError, _extra_source_files, _metadata_for_variant, verify,
+)
 
 
 class PagesVerifyTests(unittest.TestCase):
+    def test_variant_inherits_shared_presentation_without_copying_source_files(self):
+        path = Path("model.yml")
+        root = {
+            "title": "Family", "tagline": "Family tagline",
+            "description": "Shared description", "parameters": "80 mm",
+            "stages": ["Build"], "source_files": ["forge/shared.py"],
+            "variants": {
+                "plain": {"title": "Plain", "stages": [], "source_files": ["forge/plain.py"]},
+                "pattern": {"title": "Pattern", "parameters": "100 mm"},
+            },
+        }
+        plain = _metadata_for_variant(root, "plain", path)
+        self.assertEqual(plain["title"], "Plain")
+        self.assertEqual(plain["parameters"], "80 mm")
+        self.assertEqual(plain["description"], "Shared description")
+        self.assertEqual(plain["tagline"], "Family tagline")
+        self.assertEqual(plain["stages"], [])
+        self.assertEqual(plain["source_files"], ["forge/plain.py"])
+        pattern = _metadata_for_variant(root, "pattern", path)
+        self.assertEqual(pattern["parameters"], "100 mm")
+        self.assertEqual(pattern["stages"], ["Build"])
+        self.assertNotIn("source_files", pattern)
+        with self.assertRaises(PagesVerificationError):
+            _metadata_for_variant(root, "unknown", path)
+        self.assertNotIn("parameters", root["variants"]["plain"])
+
     def test_verifies_durable_build_links_without_page_copies(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

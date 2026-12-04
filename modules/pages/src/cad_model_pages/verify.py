@@ -50,7 +50,12 @@ def _metadata_for_variant(model: dict, variant_id: str, path: Path) -> dict:
         raise PagesVerificationError(
             f"{path}: no presentation metadata for build variant {variant_id!r}"
         )
-    return value
+    shared = {
+        key: model[key]
+        for key in ("title", "tagline", "description", "parameters", "stages")
+        if key in model
+    }
+    return {**shared, **value}
 
 
 def _extra_source_files(

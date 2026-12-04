@@ -318,8 +318,10 @@ physical owner once; the build plan expands all of its variants. Pages presents
 a multi-variant root as one physical owner with the variants underneath it.
 Existing variant detail URLs remain stable.
 
-Owner-level `title`, `tagline` and `description` are optional presentation
-metadata. `variant_groups` may group build-variant ids on the owner page:
+Owner-level `title`, `tagline`, `description`, `parameters` and `stages`
+are shared presentation defaults for variant pages. Explicit variant fields
+replace the corresponding default (including an explicitly empty stages list).
+Supplementary `source_files` retain their separate additive contract. `variant_groups` may group build-variant ids on the owner page:
 
 ```yaml
 title: Guide Rail

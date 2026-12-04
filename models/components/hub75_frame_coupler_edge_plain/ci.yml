@@ -1,0 +1,40 @@
+schema: 1
+id: hub75-frame-coupler-edge-plain
+builder: forge
+source: forge/model.py
+process: true
+artifacts: [stl]
+watch:
+  - models/components/hub75_frame_coupler_center/forge/center_coupler.py
+  - models/components/hub75_frame_coupler/reference/hub75-screen-2panel-couplers.json
+
+snapshot:
+  camera:
+    target: [0, 0, -18]
+    yaw: -0.62
+    pitch: 0.35
+    distance: 150
+    fov: 0
+
+snapshots:
+  - name: front.png
+    camera:
+      target: [0, 0, -18]
+      yaw: 0
+      pitch: 0
+      distance: 145
+      fov: 0
+  - name: rear.png
+    camera:
+      target: [0, 0, -18]
+      yaw: 3.14
+      pitch: 0
+      distance: 145
+      fov: 0
+  - name: side.png
+    camera:
+      target: [0, 0, -18]
+      yaw: -1.57
+      pitch: 0
+      distance: 145
+      fov: 0

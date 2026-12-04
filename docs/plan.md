@@ -98,6 +98,13 @@ passed CI 47131193892. Preserve this local frame in all integration work.
 Future Forge MFT assembly places bracket at negative total height; #291
 remains a nonblocking positioned-sketch follow-up.
 
+
+#398 — standard Edge plain geometry: independent retained component 85 reference
+and native S87 candidate pass (47373613271). Introduce a separate plain owner
+with its pinned source STEP and eight parameters; original nine-variant
+configured family stays parked and unchanged. Native configured Large panel-pin
+suppression, reference markings and tube interfaces remain separate work.
+
 ### #350 — CornerBracket on Forge DEV (exp)
 
 PR #364: class-based CornerBracket with shared named XZ Path2D, independent

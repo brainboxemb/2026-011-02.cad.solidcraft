@@ -20,6 +20,25 @@ def main():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     module.generate(args.plan.parent / "edge-reference")
+    from .runtime import run
+    run(args.plan)
+    from .snapshot_batch import SnapshotBatch
+    from .reference_verification import verify_saved_reference
+    import hashlib
+    row, = plan["models"]
+    root = args.plan.parent
+    reference = root / "edge-reference" / "medium-plain.step"
+    data = reference.read_bytes()
+    blob = hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+    with SnapshotBatch(root) as batch:
+        verify_saved_reference(
+            saved=root / row["native"]["sc"],
+            source=reference.with_name("unused.py"), batch=batch,
+            contract={"file": reference.name, "git_blob": blob,
+                      "tolerance_mm": 0.05, "volume_tolerance_mm3": 0.05,
+                      "spacing_mm": 0.25},
+            evidence=root / "edge-reference" / "candidate-comparison.json",
+        )
 
 if __name__ == "__main__":
     main()

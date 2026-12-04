@@ -61,6 +61,8 @@ def main():
     verify(root,default,source)
     from .panel_embedded_verify import verify as verify_embedded
     verify_embedded(root,source)
+    from .panel_frame_fit_probe import verify as verify_frame
+    verify_frame(root)
 
 
 if __name__=="__main__":

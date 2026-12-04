@@ -937,14 +937,14 @@
       "command": "sketch.rectangle.rounded",
       "params": {
         "p0": [
-          "(0 mm + ((-((2.8 mm - (2 * fit_mm)) - (2.5 mm * (min(key_height_mm, 12.5 mm) / 12.5 mm))))) / 2)",
+          "(0 mm + ((-((2.8 mm - (2 * fit_mm)) - (2.5 * (min(key_height_mm, 12.5 mm) / 12.5))))) / 2)",
           "(0 mm + ((-size_mm)) / 2)"
         ],
         "p1": [
-          "(0 mm + (((2.8 mm - (2 * fit_mm)) - (2.5 mm * (min(key_height_mm, 12.5 mm) / 12.5 mm)))) / 2)",
+          "(0 mm + (((2.8 mm - (2 * fit_mm)) - (2.5 * (min(key_height_mm, 12.5 mm) / 12.5)))) / 2)",
           "(0 mm + (size_mm) / 2)"
         ],
-        "radius": "min(1 mm, ((((2.8 mm - (2 * fit_mm)) - (2.5 mm * (min(key_height_mm, 12.5 mm) / 12.5 mm))) / 2) - 0.01 mm))"
+        "radius": "min(1 mm, ((((2.8 mm - (2 * fit_mm)) - (2.5 * (min(key_height_mm, 12.5 mm) / 12.5))) / 2) - 0.01 mm))"
       }
     },
     {
@@ -999,70 +999,40 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.center",
       "params": {
-        "points": [
-          [
-            -3.0,
-            -0.4
-          ],
-          [
-            -0.3999999999999999,
-            -0.4
-          ],
-          [
-            -0.3999999999999999,
-            -3.0
-          ],
-          [
-            0.40000000000000013,
-            -3.0
-          ],
-          [
-            0.40000000000000013,
-            -0.3999999999999999
-          ],
-          [
-            3.0,
-            -0.3999999999999999
-          ],
-          [
-            3.0,
-            0.40000000000000013
-          ],
-          [
-            0.3999999999999999,
-            0.40000000000000013
-          ],
-          [
-            0.3999999999999999,
-            3.0
-          ],
-          [
-            -0.40000000000000013,
-            3.0
-          ],
-          [
-            -0.40000000000000013,
-            0.3999999999999999
-          ],
-          [
-            -3.0,
-            0.3999999999999999
-          ]
+        "center": [
+          0,
+          0
         ],
-        "closed": true
+        "corner": [
+          3.0,
+          0.4
+        ]
       }
     },
     {
       "command": "sketch.rectangle.center",
       "params": {
         "center": [
-          "(-3 * (10 mm / 2))",
+          0,
           0
         ],
         "corner": [
-          "((-3 * (10 mm / 2)) + 0.4 mm)",
+          0.4,
+          3.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          -15.0,
+          0
+        ],
+        "corner": [
+          -14.6,
           1.1
         ]
       }
@@ -1071,11 +1041,11 @@
       "command": "sketch.rectangle.center",
       "params": {
         "center": [
-          "(-4 * (10 mm / 2))",
+          -20.0,
           0
         ],
         "corner": [
-          "((-4 * (10 mm / 2)) + 0.4 mm)",
+          -19.6,
           2.0
         ]
       }
@@ -1085,11 +1055,11 @@
       "params": {
         "center": [
           0,
-          "(-1 * (10 mm / 2))"
+          -5.0
         ],
         "corner": [
           1.1,
-          "((-1 * (10 mm / 2)) + 0.4 mm)"
+          -4.6
         ]
       }
     },
@@ -1098,11 +1068,11 @@
       "params": {
         "center": [
           0,
-          "(-2 * (10 mm / 2))"
+          -10.0
         ],
         "corner": [
           2.0,
-          "((-2 * (10 mm / 2)) + 0.4 mm)"
+          -9.6
         ]
       }
     },
@@ -1110,11 +1080,11 @@
       "command": "sketch.rectangle.center",
       "params": {
         "center": [
-          "(3 * (10 mm / 2))",
+          15.0,
           0
         ],
         "corner": [
-          "((3 * (10 mm / 2)) + 0.4 mm)",
+          15.4,
           1.1
         ]
       }
@@ -1123,11 +1093,11 @@
       "command": "sketch.rectangle.center",
       "params": {
         "center": [
-          "(4 * (10 mm / 2))",
+          20.0,
           0
         ],
         "corner": [
-          "((4 * (10 mm / 2)) + 0.4 mm)",
+          20.4,
           2.0
         ]
       }
@@ -1137,11 +1107,11 @@
       "params": {
         "center": [
           0,
-          "(1 * (10 mm / 2))"
+          5.0
         ],
         "corner": [
           1.1,
-          "((1 * (10 mm / 2)) + 0.4 mm)"
+          5.4
         ]
       }
     },
@@ -1150,11 +1120,11 @@
       "params": {
         "center": [
           0,
-          "(2 * (10 mm / 2))"
+          10.0
         ],
         "corner": [
           2.0,
-          "((2 * (10 mm / 2)) + 0.4 mm)"
+          10.4
         ]
       }
     },
@@ -1167,8 +1137,8 @@
           "l15",
           "l16"
         ],
-        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / (10 mm / 2))) - 3) / 2)) + 1)",
-        "spacing": "10 mm",
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / 5 mm)) - 3) / 2)) + 1)",
+        "spacing": 10,
         "count2": 1,
         "dir": [
           1,
@@ -1189,8 +1159,8 @@
           "l21",
           "l22"
         ],
-        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / (10 mm / 2))) - 4) / 2)) + 1)",
-        "spacing": "10 mm",
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / 5 mm)) - 4) / 2)) + 1)",
+        "spacing": 10,
         "count2": 1,
         "dir": [
           1,
@@ -1211,8 +1181,8 @@
           "l27",
           "l28"
         ],
-        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / (10 mm / 2))) - 1) / 2)) + 1)",
-        "spacing": "10 mm",
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / 5 mm)) - 1) / 2)) + 1)",
+        "spacing": 10,
         "count2": 1,
         "dir": [
           0,
@@ -1233,8 +1203,8 @@
           "l33",
           "l34"
         ],
-        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / (10 mm / 2))) - 2) / 2)) + 1)",
-        "spacing": "10 mm",
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / 5 mm)) - 2) / 2)) + 1)",
+        "spacing": 10,
         "count2": 1,
         "dir": [
           0,
@@ -1255,8 +1225,8 @@
           "l39",
           "l40"
         ],
-        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / (10 mm / 2))) - 3) / 2)) + 1)",
-        "spacing": "10 mm",
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / 5 mm)) - 3) / 2)) + 1)",
+        "spacing": 10,
         "count2": 1,
         "dir": [
           1,
@@ -1277,8 +1247,8 @@
           "l45",
           "l46"
         ],
-        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / (10 mm / 2))) - 4) / 2)) + 1)",
-        "spacing": "10 mm",
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / 5 mm)) - 4) / 2)) + 1)",
+        "spacing": 10,
         "count2": 1,
         "dir": [
           1,
@@ -1299,8 +1269,8 @@
           "l51",
           "l52"
         ],
-        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / (10 mm / 2))) - 1) / 2)) + 1)",
-        "spacing": "10 mm",
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / 5 mm)) - 1) / 2)) + 1)",
+        "spacing": 10,
         "count2": 1,
         "dir": [
           0,
@@ -1321,8 +1291,8 @@
           "l57",
           "l58"
         ],
-        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / (10 mm / 2))) - 2) / 2)) + 1)",
-        "spacing": "10 mm",
+        "count": "(floor(((floor(((((size_mm / 2) - 4 mm) - 0.4 mm) / 5 mm)) - 2) / 2)) + 1)",
+        "spacing": 10,
         "count2": 1,
         "dir": [
           0,
@@ -1386,23 +1356,23 @@
       "params": {
         "points": [
           [
-            "(-2 * 10 mm)",
+            -20,
             "(-base_depth_mm)"
           ],
           [
-            "(1.5 mm + (-2 * 10 mm))",
+            -18.5,
             "(-base_depth_mm)"
           ],
           [
-            "(1.5 mm + (-2 * 10 mm))",
+            -18.5,
             "((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))"
           ],
           [
-            "(1 mm + (-2 * 10 mm))",
+            -19.0,
             "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
           ],
           [
-            "(-2 * 10 mm)",
+            -20,
             "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
           ]
         ],
@@ -1419,7 +1389,7 @@
         "sketch": 31,
         "axis": {
           "origin": [
-            "(-2 * 10 mm)",
+            -20.0,
             0.0,
             "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
           ],
@@ -1448,7 +1418,7 @@
         "alignment": "right",
         "reversed": true,
         "count1": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "spacing1": "10 mm",
+        "spacing1": 10,
         "dir1": [
           1.0,
           0.0,
@@ -1476,7 +1446,7 @@
           "origin": [
             0,
             0,
-            "(-2 * 10 mm)"
+            -20.0
           ],
           "x_dir": [
             1,
@@ -1532,7 +1502,7 @@
           "origin": [
             "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
             0.0,
-            "(-2 * 10 mm)"
+            -20.0
           ],
           "dir": [
             0.0,
@@ -1566,7 +1536,7 @@
           0.0
         ],
         "count2": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "spacing2": "10 mm",
+        "spacing2": 10,
         "dir2": [
           0.0,
           0.0,
@@ -1608,23 +1578,23 @@
       "params": {
         "points": [
           [
-            "(2 * 10 mm)",
+            20,
             "(-base_depth_mm)"
           ],
           [
-            "(1.5 mm + (2 * 10 mm))",
+            21.5,
             "(-base_depth_mm)"
           ],
           [
-            "(1.5 mm + (2 * 10 mm))",
+            21.5,
             "((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))"
           ],
           [
-            "(1 mm + (2 * 10 mm))",
+            21.0,
             "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
           ],
           [
-            "(2 * 10 mm)",
+            20,
             "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
           ]
         ],
@@ -1641,7 +1611,7 @@
         "sketch": 37,
         "axis": {
           "origin": [
-            "(2 * 10 mm)",
+            20.0,
             0.0,
             "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
           ],
@@ -1670,7 +1640,7 @@
         "alignment": "right",
         "reversed": false,
         "count1": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "spacing1": "10 mm",
+        "spacing1": 10,
         "dir1": [
           1.0,
           0.0,
@@ -1698,7 +1668,7 @@
           "origin": [
             0,
             0,
-            "(2 * 10 mm)"
+            20.0
           ],
           "x_dir": [
             1,
@@ -1754,7 +1724,7 @@
           "origin": [
             "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
             0.0,
-            "(2 * 10 mm)"
+            20.0
           ],
           "dir": [
             0.0,
@@ -1788,7 +1758,7 @@
           0.0
         ],
         "count2": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "spacing2": "10 mm",
+        "spacing2": 10,
         "dir2": [
           0.0,
           0.0,

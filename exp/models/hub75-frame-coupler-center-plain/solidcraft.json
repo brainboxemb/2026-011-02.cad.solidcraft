@@ -937,14 +937,14 @@
       "command": "sketch.rectangle.rounded",
       "params": {
         "p0": [
-          "(0 mm + ((-((2.8 mm - (2 * fit_mm)) - (2.5 mm * (min(key_height_mm, 12.5 mm) / 12.5 mm))))) / 2)",
+          "(0 mm + ((-((2.8 mm - (2 * fit_mm)) - (2.5 * (min(key_height_mm, 12.5 mm) / 12.5))))) / 2)",
           "(0 mm + ((-size_mm)) / 2)"
         ],
         "p1": [
-          "(0 mm + (((2.8 mm - (2 * fit_mm)) - (2.5 mm * (min(key_height_mm, 12.5 mm) / 12.5 mm)))) / 2)",
+          "(0 mm + (((2.8 mm - (2 * fit_mm)) - (2.5 * (min(key_height_mm, 12.5 mm) / 12.5)))) / 2)",
           "(0 mm + (size_mm) / 2)"
         ],
-        "radius": "min(1 mm, ((((2.8 mm - (2 * fit_mm)) - (2.5 mm * (min(key_height_mm, 12.5 mm) / 12.5 mm))) / 2) - 0.01 mm))"
+        "radius": "min(1 mm, ((((2.8 mm - (2 * fit_mm)) - (2.5 * (min(key_height_mm, 12.5 mm) / 12.5))) / 2) - 0.01 mm))"
       }
     },
     {

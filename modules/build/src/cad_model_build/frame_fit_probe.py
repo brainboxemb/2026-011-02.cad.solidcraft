@@ -14,7 +14,9 @@ def main():
     spec=importlib.util.spec_from_file_location("frame_fit_source",source)
     module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module.generate(args.plan.parent/"frame-fit-oracle")
+    records=module.generate(args.plan.parent/"frame-fit-oracle")
+    from .frame_native_verify import verify
+    verify(args.plan.parent, records, source.parent, module.classify)
 
 if __name__=="__main__":
     main()

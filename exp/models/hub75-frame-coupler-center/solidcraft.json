@@ -1328,78 +1328,40 @@
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "Reference hole X -1",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            -20,
-            "(-base_depth_mm)"
-          ],
-          [
-            -18.5,
-            "(-base_depth_mm)"
-          ],
-          [
-            -18.5,
-            "((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))"
-          ],
-          [
-            -19.0,
-            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
-          ],
-          [
-            -20,
-            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
-          ]
+        "diameter": 3.0,
+        "height": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
+        "base": [
+          -20.0,
+          "(((-base_depth_mm) + (-(-((min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) * 0.5)))) + ((min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) * -0.5))",
+          "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
         ],
-        "closed": true
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "Center"
+        ]
       }
     },
     {
-      "command": "sketch.finish",
-      "params": {}
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 31
+      }
     },
     {
-      "command": "solid.revolve",
+      "command": "solid.cone",
       "params": {
-        "sketch": 31,
-        "axis": {
-          "origin": [
-            -20.0,
-            0.0,
-            "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
-          ],
-          "dir": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "angle": 360.0,
+        "diameter": 3.0,
+        "height": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
+        "top_diameter": 2,
+        "base": [
+          -20.0,
+          "((((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))) + (-(-((max(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) + (-min(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))) * 0.5)))) + (-((min(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) + max(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))) * 0.5)))",
+          "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
+        ],
+        "axis": "Y",
         "operation": "cut",
         "targets": [
           "Center"
@@ -1434,83 +1396,46 @@
         "alignment2": "right",
         "reversed2": false,
         "features": [
-          "Revolve1"
+          "Cylinder5",
+          "Cone1"
         ]
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "Reference hole Z -1",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            -20.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "(-base_depth_mm)"
-          ],
-          [
-            "(1.5 mm + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
-            "(-base_depth_mm)"
-          ],
-          [
-            "(1.5 mm + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
-            "((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))"
-          ],
-          [
-            "(1 mm + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
-            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
-          ],
-          [
-            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
-          ]
+        "diameter": 3.0,
+        "height": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
+        "base": [
+          "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+          "(((-base_depth_mm) + (-(-((min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) * 0.5)))) + ((min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) * -0.5))",
+          -20.0
         ],
-        "closed": true
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "Center"
+        ]
       }
     },
     {
-      "command": "sketch.finish",
-      "params": {}
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 34
+      }
     },
     {
-      "command": "solid.revolve",
+      "command": "solid.cone",
       "params": {
-        "sketch": 34,
-        "axis": {
-          "origin": [
-            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            0.0,
-            -20.0
-          ],
-          "dir": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "angle": 360.0,
+        "diameter": 3.0,
+        "height": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
+        "top_diameter": 2,
+        "base": [
+          "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+          "((((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))) + (-(-((max(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) + (-min(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))) * 0.5)))) + (-((min(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) + max(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))) * 0.5)))",
+          -20.0
+        ],
+        "axis": "Y",
         "operation": "cut",
         "targets": [
           "Center"
@@ -1545,83 +1470,46 @@
         "alignment2": "right",
         "reversed2": true,
         "features": [
-          "Revolve2"
+          "Cylinder6",
+          "Cone2"
         ]
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "Reference hole X +1",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            20,
-            "(-base_depth_mm)"
-          ],
-          [
-            21.5,
-            "(-base_depth_mm)"
-          ],
-          [
-            21.5,
-            "((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))"
-          ],
-          [
-            21.0,
-            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
-          ],
-          [
-            20,
-            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
-          ]
+        "diameter": 3.0,
+        "height": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
+        "base": [
+          20.0,
+          "(((-base_depth_mm) + (-(-((min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) * 0.5)))) + ((min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) * -0.5))",
+          "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
         ],
-        "closed": true
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "Center"
+        ]
       }
     },
     {
-      "command": "sketch.finish",
-      "params": {}
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 37
+      }
     },
     {
-      "command": "solid.revolve",
+      "command": "solid.cone",
       "params": {
-        "sketch": 37,
-        "axis": {
-          "origin": [
-            20.0,
-            0.0,
-            "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
-          ],
-          "dir": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "angle": 360.0,
+        "diameter": 3.0,
+        "height": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
+        "top_diameter": 2,
+        "base": [
+          20.0,
+          "((((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))) + (-(-((max(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) + (-min(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))) * 0.5)))) + (-((min(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) + max(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))) * 0.5)))",
+          "(-(round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))"
+        ],
+        "axis": "Y",
         "operation": "cut",
         "targets": [
           "Center"
@@ -1656,83 +1544,46 @@
         "alignment2": "right",
         "reversed2": false,
         "features": [
-          "Revolve3"
+          "Cylinder7",
+          "Cone3"
         ]
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "Reference hole Z +1",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            20.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "(-base_depth_mm)"
-          ],
-          [
-            "(1.5 mm + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
-            "(-base_depth_mm)"
-          ],
-          [
-            "(1.5 mm + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
-            "((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))"
-          ],
-          [
-            "(1 mm + (-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm)))",
-            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
-          ],
-          [
-            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "((-base_depth_mm) + min(2 mm, (base_depth_mm - 0.7 mm)))"
-          ]
+        "diameter": 3.0,
+        "height": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
+        "base": [
+          "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+          "(((-base_depth_mm) + (-(-((min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) * 0.5)))) + ((min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) * -0.5))",
+          20.0
         ],
-        "closed": true
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "Center"
+        ]
       }
     },
     {
-      "command": "sketch.finish",
-      "params": {}
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 40
+      }
     },
     {
-      "command": "solid.revolve",
+      "command": "solid.cone",
       "params": {
-        "sketch": 40,
-        "axis": {
-          "origin": [
-            "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            0.0,
-            20.0
-          ],
-          "dir": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "angle": 360.0,
+        "diameter": 3.0,
+        "height": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
+        "top_diameter": 2,
+        "base": [
+          "(-(round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
+          "((((-base_depth_mm) + (min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))) + (-(-((max(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) + (-min(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))))) * 0.5)))) + (-((min(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))) + max(0 mm, min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))) * 0.5)))",
+          20.0
+        ],
+        "axis": "Y",
         "operation": "cut",
         "targets": [
           "Center"
@@ -1767,7 +1618,8 @@
         "alignment2": "right",
         "reversed2": false,
         "features": [
-          "Revolve4"
+          "Cylinder8",
+          "Cone4"
         ]
       }
     },

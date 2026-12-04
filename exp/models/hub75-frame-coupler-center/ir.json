@@ -20276,60 +20276,30 @@
                                         },
                                         "right": {
                                           "geometry": {
-                                            "type": "revolve",
+                                            "type": "body_move",
                                             "source": {
-                                              "type": "sketch",
-                                              "name": "Reference hole X -1",
-                                              "plane": "XY",
-                                              "entities": [
-                                                {
-                                                  "type": "contour",
-                                                  "vertices": [
-                                                    {
-                                                      "point": [
-                                                        0,
-                                                        {
-                                                          "type": "negate",
-                                                          "operand": {
-                                                            "type": "parameter",
-                                                            "name": "base_depth_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 3.0
-                                                            }
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex1"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        1.5,
-                                                        {
-                                                          "type": "negate",
-                                                          "operand": {
-                                                            "type": "parameter",
-                                                            "name": "base_depth_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 3.0
-                                                            }
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex2"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        1.5,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "negate",
-                                                            "operand": {
+                                              "geometry": {
+                                                "type": "boolean",
+                                                "operation": "join",
+                                                "left": {
+                                                  "geometry": {
+                                                    "type": "cylinder",
+                                                    "diameter": 3.0,
+                                                    "height": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "function",
+                                                        "name": "min",
+                                                        "arguments": [
+                                                          {
+                                                            "type": "literal",
+                                                            "value": 2.0
+                                                          },
+                                                          {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
                                                               "type": "parameter",
                                                               "name": "base_depth_mm",
                                                               "unit": "mm",
@@ -20337,12 +20307,77 @@
                                                                 "type": "literal",
                                                                 "value": 3.0
                                                               }
+                                                            },
+                                                            "right": {
+                                                              "type": "literal",
+                                                              "value": 0.7
                                                             }
+                                                          }
+                                                        ]
+                                                      },
+                                                      "right": {
+                                                        "type": "function",
+                                                        "name": "min",
+                                                        "arguments": [
+                                                          {
+                                                            "type": "literal",
+                                                            "value": 0.5
                                                           },
-                                                          "right": {
-                                                            "type": "binary",
-                                                            "operator": "-",
-                                                            "left": {
+                                                          {
+                                                            "type": "function",
+                                                            "name": "min",
+                                                            "arguments": [
+                                                              {
+                                                                "type": "literal",
+                                                                "value": 2.0
+                                                              },
+                                                              {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "parameter",
+                                                                  "name": "base_depth_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 3.0
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "literal",
+                                                                  "value": 0.7
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    },
+                                                    "axis": "Y"
+                                                  },
+                                                  "position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "anchor": "front"
+                                                },
+                                                "right": {
+                                                  "geometry": {
+                                                    "type": "body_move",
+                                                    "source": {
+                                                      "geometry": {
+                                                        "type": "cone",
+                                                        "diameter": 3.0,
+                                                        "height": {
+                                                          "type": "function",
+                                                          "name": "min",
+                                                          "arguments": [
+                                                            {
+                                                              "type": "literal",
+                                                              "value": 0.5
+                                                            },
+                                                            {
                                                               "type": "function",
                                                               "name": "min",
                                                               "arguments": [
@@ -20368,177 +20403,120 @@
                                                                   }
                                                                 }
                                                               ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        "top_diameter": 2,
+                                                        "axis": "Y"
+                                                      },
+                                                      "position": [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                      ],
+                                                      "anchor": "front"
+                                                    },
+                                                    "offset": [
+                                                      0.0,
+                                                      {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "function",
+                                                          "name": "min",
+                                                          "arguments": [
+                                                            {
+                                                              "type": "literal",
+                                                              "value": 2.0
                                                             },
-                                                            "right": {
+                                                            {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "base_depth_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 3.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "literal",
+                                                                "value": 0.7
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "right": {
+                                                          "type": "function",
+                                                          "name": "min",
+                                                          "arguments": [
+                                                            {
+                                                              "type": "literal",
+                                                              "value": 0.5
+                                                            },
+                                                            {
                                                               "type": "function",
                                                               "name": "min",
                                                               "arguments": [
                                                                 {
                                                                   "type": "literal",
-                                                                  "value": 0.5
+                                                                  "value": 2.0
                                                                 },
                                                                 {
-                                                                  "type": "function",
-                                                                  "name": "min",
-                                                                  "arguments": [
-                                                                    {
+                                                                  "type": "binary",
+                                                                  "operator": "-",
+                                                                  "left": {
+                                                                    "type": "parameter",
+                                                                    "name": "base_depth_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
                                                                       "type": "literal",
-                                                                      "value": 2.0
-                                                                    },
-                                                                    {
-                                                                      "type": "binary",
-                                                                      "operator": "-",
-                                                                      "left": {
-                                                                        "type": "parameter",
-                                                                        "name": "base_depth_mm",
-                                                                        "unit": "mm",
-                                                                        "expression": {
-                                                                          "type": "literal",
-                                                                          "value": 3.0
-                                                                        }
-                                                                      },
-                                                                      "right": {
-                                                                        "type": "literal",
-                                                                        "value": 0.7
-                                                                      }
+                                                                      "value": 3.0
                                                                     }
-                                                                  ]
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "literal",
+                                                                    "value": 0.7
+                                                                  }
                                                                 }
                                                               ]
                                                             }
-                                                          }
+                                                          ]
                                                         }
-                                                      ],
-                                                      "name": "vertex3"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        1.0,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "negate",
-                                                            "operand": {
-                                                              "type": "parameter",
-                                                              "name": "base_depth_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 3.0
-                                                              }
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "function",
-                                                            "name": "min",
-                                                            "arguments": [
-                                                              {
-                                                                "type": "literal",
-                                                                "value": 2.0
-                                                              },
-                                                              {
-                                                                "type": "binary",
-                                                                "operator": "-",
-                                                                "left": {
-                                                                  "type": "parameter",
-                                                                  "name": "base_depth_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 3.0
-                                                                  }
-                                                                },
-                                                                "right": {
-                                                                  "type": "literal",
-                                                                  "value": 0.7
-                                                                }
-                                                              }
-                                                            ]
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex4"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        0,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "negate",
-                                                            "operand": {
-                                                              "type": "parameter",
-                                                              "name": "base_depth_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 3.0
-                                                              }
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "function",
-                                                            "name": "min",
-                                                            "arguments": [
-                                                              {
-                                                                "type": "literal",
-                                                                "value": 2.0
-                                                              },
-                                                              {
-                                                                "type": "binary",
-                                                                "operator": "-",
-                                                                "left": {
-                                                                  "type": "parameter",
-                                                                  "name": "base_depth_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 3.0
-                                                                  }
-                                                                },
-                                                                "right": {
-                                                                  "type": "literal",
-                                                                  "value": 0.7
-                                                                }
-                                                              }
-                                                            ]
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex5"
-                                                    }
-                                                  ],
-                                                  "segments": [
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line1"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line2"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line3"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line4"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line5"
-                                                    }
-                                                  ],
+                                                      },
+                                                      0.0
+                                                    ]
+                                                  },
                                                   "position": [
-                                                    -20,
-                                                    0
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
                                                   ]
                                                 }
-                                              ],
-                                              "offset": {
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ]
+                                            },
+                                            "offset": [
+                                              -20.0,
+                                              {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "parameter",
+                                                  "name": "base_depth_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 3.0
+                                                  }
+                                                }
+                                              },
+                                              {
                                                 "type": "negate",
                                                 "operand": {
                                                   "type": "binary",
@@ -20601,83 +20579,7 @@
                                                   }
                                                 }
                                               }
-                                            },
-                                            "axis": {
-                                              "origin": [
-                                                -20.0,
-                                                0.0,
-                                                {
-                                                  "type": "negate",
-                                                  "operand": {
-                                                    "type": "binary",
-                                                    "operator": "*",
-                                                    "left": {
-                                                      "type": "function",
-                                                      "name": "round",
-                                                      "arguments": [
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "/",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "/",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "binary",
-                                                                "operator": "+",
-                                                                "left": {
-                                                                  "type": "literal",
-                                                                  "value": 9.9909375
-                                                                },
-                                                                "right": {
-                                                                  "type": "parameter",
-                                                                  "name": "fit_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 0.25
-                                                                  }
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "parameter",
-                                                                "name": "wall_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 4.0
-                                                                }
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 2.0
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 2.5
-                                                          }
-                                                        }
-                                                      ]
-                                                    },
-                                                    "right": {
-                                                      "type": "literal",
-                                                      "value": 2.5
-                                                    }
-                                                  }
-                                                }
-                                              ],
-                                              "direction": [
-                                                0.0,
-                                                1.0,
-                                                0.0
-                                              ]
-                                            },
-                                            "angle": 360.0,
-                                            "sym": false
+                                            ]
                                           },
                                           "position": [
                                             0.0,
@@ -20853,60 +20755,30 @@
                                 },
                                 "right": {
                                   "geometry": {
-                                    "type": "revolve",
+                                    "type": "body_move",
                                     "source": {
-                                      "type": "sketch",
-                                      "name": "Reference hole Z -1",
-                                      "plane": "XY",
-                                      "entities": [
-                                        {
-                                          "type": "contour",
-                                          "vertices": [
-                                            {
-                                              "point": [
-                                                0,
-                                                {
-                                                  "type": "negate",
-                                                  "operand": {
-                                                    "type": "parameter",
-                                                    "name": "base_depth_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 3.0
-                                                    }
-                                                  }
-                                                }
-                                              ],
-                                              "name": "vertex1"
-                                            },
-                                            {
-                                              "point": [
-                                                1.5,
-                                                {
-                                                  "type": "negate",
-                                                  "operand": {
-                                                    "type": "parameter",
-                                                    "name": "base_depth_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 3.0
-                                                    }
-                                                  }
-                                                }
-                                              ],
-                                              "name": "vertex2"
-                                            },
-                                            {
-                                              "point": [
-                                                1.5,
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "negate",
-                                                    "operand": {
+                                      "geometry": {
+                                        "type": "boolean",
+                                        "operation": "join",
+                                        "left": {
+                                          "geometry": {
+                                            "type": "cylinder",
+                                            "diameter": 3.0,
+                                            "height": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "function",
+                                                "name": "min",
+                                                "arguments": [
+                                                  {
+                                                    "type": "literal",
+                                                    "value": 2.0
+                                                  },
+                                                  {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
                                                       "type": "parameter",
                                                       "name": "base_depth_mm",
                                                       "unit": "mm",
@@ -20914,12 +20786,77 @@
                                                         "type": "literal",
                                                         "value": 3.0
                                                       }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 0.7
                                                     }
+                                                  }
+                                                ]
+                                              },
+                                              "right": {
+                                                "type": "function",
+                                                "name": "min",
+                                                "arguments": [
+                                                  {
+                                                    "type": "literal",
+                                                    "value": 0.5
                                                   },
-                                                  "right": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
+                                                  {
+                                                    "type": "function",
+                                                    "name": "min",
+                                                    "arguments": [
+                                                      {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      },
+                                                      {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "base_depth_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 3.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "literal",
+                                                          "value": 0.7
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "axis": "Y"
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ],
+                                          "anchor": "front"
+                                        },
+                                        "right": {
+                                          "geometry": {
+                                            "type": "body_move",
+                                            "source": {
+                                              "geometry": {
+                                                "type": "cone",
+                                                "diameter": 3.0,
+                                                "height": {
+                                                  "type": "function",
+                                                  "name": "min",
+                                                  "arguments": [
+                                                    {
+                                                      "type": "literal",
+                                                      "value": 0.5
+                                                    },
+                                                    {
                                                       "type": "function",
                                                       "name": "min",
                                                       "arguments": [
@@ -20945,316 +20882,183 @@
                                                           }
                                                         }
                                                       ]
+                                                    }
+                                                  ]
+                                                },
+                                                "top_diameter": 2,
+                                                "axis": "Y"
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ],
+                                              "anchor": "front"
+                                            },
+                                            "offset": [
+                                              0.0,
+                                              {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "function",
+                                                  "name": "min",
+                                                  "arguments": [
+                                                    {
+                                                      "type": "literal",
+                                                      "value": 2.0
                                                     },
-                                                    "right": {
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "base_depth_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 0.7
+                                                      }
+                                                    }
+                                                  ]
+                                                },
+                                                "right": {
+                                                  "type": "function",
+                                                  "name": "min",
+                                                  "arguments": [
+                                                    {
+                                                      "type": "literal",
+                                                      "value": 0.5
+                                                    },
+                                                    {
                                                       "type": "function",
                                                       "name": "min",
                                                       "arguments": [
                                                         {
                                                           "type": "literal",
-                                                          "value": 0.5
+                                                          "value": 2.0
                                                         },
                                                         {
-                                                          "type": "function",
-                                                          "name": "min",
-                                                          "arguments": [
-                                                            {
-                                                              "type": "literal",
-                                                              "value": 2.0
-                                                            },
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "-",
-                                                              "left": {
-                                                                "type": "parameter",
-                                                                "name": "base_depth_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 3.0
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "literal",
-                                                                "value": 0.7
-                                                              }
-                                                            }
-                                                          ]
-                                                        }
-                                                      ]
-                                                    }
-                                                  }
-                                                }
-                                              ],
-                                              "name": "vertex3"
-                                            },
-                                            {
-                                              "point": [
-                                                1.0,
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "negate",
-                                                    "operand": {
-                                                      "type": "parameter",
-                                                      "name": "base_depth_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 3.0
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "function",
-                                                    "name": "min",
-                                                    "arguments": [
-                                                      {
-                                                        "type": "literal",
-                                                        "value": 2.0
-                                                      },
-                                                      {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "base_depth_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 3.0
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 0.7
-                                                        }
-                                                      }
-                                                    ]
-                                                  }
-                                                }
-                                              ],
-                                              "name": "vertex4"
-                                            },
-                                            {
-                                              "point": [
-                                                0,
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "negate",
-                                                    "operand": {
-                                                      "type": "parameter",
-                                                      "name": "base_depth_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 3.0
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "function",
-                                                    "name": "min",
-                                                    "arguments": [
-                                                      {
-                                                        "type": "literal",
-                                                        "value": 2.0
-                                                      },
-                                                      {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "base_depth_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 3.0
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 0.7
-                                                        }
-                                                      }
-                                                    ]
-                                                  }
-                                                }
-                                              ],
-                                              "name": "vertex5"
-                                            }
-                                          ],
-                                          "segments": [
-                                            {
-                                              "type": "line",
-                                              "name": "line1"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line2"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line3"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line4"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line5"
-                                            }
-                                          ],
-                                          "position": [
-                                            {
-                                              "type": "negate",
-                                              "operand": {
-                                                "type": "binary",
-                                                "operator": "*",
-                                                "left": {
-                                                  "type": "function",
-                                                  "name": "round",
-                                                  "arguments": [
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "/",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "/",
-                                                        "left": {
                                                           "type": "binary",
-                                                          "operator": "+",
+                                                          "operator": "-",
                                                           "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "literal",
-                                                              "value": 12.6265625
-                                                            },
-                                                            "right": {
-                                                              "type": "parameter",
-                                                              "name": "fit_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 0.25
-                                                              }
-                                                            }
-                                                          },
-                                                          "right": {
                                                             "type": "parameter",
-                                                            "name": "wall_mm",
+                                                            "name": "base_depth_mm",
                                                             "unit": "mm",
                                                             "expression": {
                                                               "type": "literal",
-                                                              "value": 4.0
+                                                              "value": 3.0
                                                             }
+                                                          },
+                                                          "right": {
+                                                            "type": "literal",
+                                                            "value": 0.7
                                                           }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 2.0
                                                         }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 2.5
-                                                      }
+                                                      ]
                                                     }
                                                   ]
+                                                }
+                                              },
+                                              0.0
+                                            ]
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "offset": [
+                                      {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "binary",
+                                          "operator": "*",
+                                          "left": {
+                                            "type": "function",
+                                            "name": "round",
+                                            "arguments": [
+                                              {
+                                                "type": "binary",
+                                                "operator": "/",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "/",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "literal",
+                                                        "value": 12.6265625
+                                                      },
+                                                      "right": {
+                                                        "type": "parameter",
+                                                        "name": "fit_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 0.25
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "wall_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 4.0
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 2.0
+                                                  }
                                                 },
                                                 "right": {
                                                   "type": "literal",
                                                   "value": 2.5
                                                 }
                                               }
-                                            },
-                                            0
-                                          ]
-                                        }
-                                      ],
-                                      "offset": -20.0
-                                    },
-                                    "axis": {
-                                      "origin": [
-                                        {
-                                          "type": "negate",
-                                          "operand": {
-                                            "type": "binary",
-                                            "operator": "*",
-                                            "left": {
-                                              "type": "function",
-                                              "name": "round",
-                                              "arguments": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "/",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "/",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "literal",
-                                                          "value": 12.6265625
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "fit_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 0.25
-                                                          }
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "parameter",
-                                                        "name": "wall_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 4.0
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "literal",
-                                                      "value": 2.0
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 2.5
-                                                  }
-                                                }
-                                              ]
-                                            },
-                                            "right": {
-                                              "type": "literal",
-                                              "value": 2.5
-                                            }
+                                            ]
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.5
                                           }
-                                        },
-                                        0.0,
-                                        -20.0
-                                      ],
-                                      "direction": [
-                                        0.0,
-                                        1.0,
-                                        0.0
-                                      ]
-                                    },
-                                    "angle": 360.0,
-                                    "sym": false
+                                        }
+                                      },
+                                      {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "parameter",
+                                          "name": "base_depth_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 3.0
+                                          }
+                                        }
+                                      },
+                                      -20.0
+                                    ]
                                   },
                                   "position": [
                                     0.0,
@@ -21429,60 +21233,30 @@
                         },
                         "right": {
                           "geometry": {
-                            "type": "revolve",
+                            "type": "body_move",
                             "source": {
-                              "type": "sketch",
-                              "name": "Reference hole X +1",
-                              "plane": "XY",
-                              "entities": [
-                                {
-                                  "type": "contour",
-                                  "vertices": [
-                                    {
-                                      "point": [
-                                        0,
-                                        {
-                                          "type": "negate",
-                                          "operand": {
-                                            "type": "parameter",
-                                            "name": "base_depth_mm",
-                                            "unit": "mm",
-                                            "expression": {
-                                              "type": "literal",
-                                              "value": 3.0
-                                            }
-                                          }
-                                        }
-                                      ],
-                                      "name": "vertex1"
-                                    },
-                                    {
-                                      "point": [
-                                        1.5,
-                                        {
-                                          "type": "negate",
-                                          "operand": {
-                                            "type": "parameter",
-                                            "name": "base_depth_mm",
-                                            "unit": "mm",
-                                            "expression": {
-                                              "type": "literal",
-                                              "value": 3.0
-                                            }
-                                          }
-                                        }
-                                      ],
-                                      "name": "vertex2"
-                                    },
-                                    {
-                                      "point": [
-                                        1.5,
-                                        {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "negate",
-                                            "operand": {
+                              "geometry": {
+                                "type": "boolean",
+                                "operation": "join",
+                                "left": {
+                                  "geometry": {
+                                    "type": "cylinder",
+                                    "diameter": 3.0,
+                                    "height": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "function",
+                                        "name": "min",
+                                        "arguments": [
+                                          {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          },
+                                          {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
                                               "type": "parameter",
                                               "name": "base_depth_mm",
                                               "unit": "mm",
@@ -21490,12 +21264,77 @@
                                                 "type": "literal",
                                                 "value": 3.0
                                               }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 0.7
                                             }
+                                          }
+                                        ]
+                                      },
+                                      "right": {
+                                        "type": "function",
+                                        "name": "min",
+                                        "arguments": [
+                                          {
+                                            "type": "literal",
+                                            "value": 0.5
                                           },
-                                          "right": {
-                                            "type": "binary",
-                                            "operator": "-",
-                                            "left": {
+                                          {
+                                            "type": "function",
+                                            "name": "min",
+                                            "arguments": [
+                                              {
+                                                "type": "literal",
+                                                "value": 2.0
+                                              },
+                                              {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "parameter",
+                                                  "name": "base_depth_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 3.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "literal",
+                                                  "value": 0.7
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "axis": "Y"
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "anchor": "front"
+                                },
+                                "right": {
+                                  "geometry": {
+                                    "type": "body_move",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "cone",
+                                        "diameter": 3.0,
+                                        "height": {
+                                          "type": "function",
+                                          "name": "min",
+                                          "arguments": [
+                                            {
+                                              "type": "literal",
+                                              "value": 0.5
+                                            },
+                                            {
                                               "type": "function",
                                               "name": "min",
                                               "arguments": [
@@ -21521,177 +21360,120 @@
                                                   }
                                                 }
                                               ]
+                                            }
+                                          ]
+                                        },
+                                        "top_diameter": 2,
+                                        "axis": "Y"
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "anchor": "front"
+                                    },
+                                    "offset": [
+                                      0.0,
+                                      {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "function",
+                                          "name": "min",
+                                          "arguments": [
+                                            {
+                                              "type": "literal",
+                                              "value": 2.0
                                             },
-                                            "right": {
+                                            {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "base_depth_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 3.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 0.7
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "right": {
+                                          "type": "function",
+                                          "name": "min",
+                                          "arguments": [
+                                            {
+                                              "type": "literal",
+                                              "value": 0.5
+                                            },
+                                            {
                                               "type": "function",
                                               "name": "min",
                                               "arguments": [
                                                 {
                                                   "type": "literal",
-                                                  "value": 0.5
+                                                  "value": 2.0
                                                 },
                                                 {
-                                                  "type": "function",
-                                                  "name": "min",
-                                                  "arguments": [
-                                                    {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "parameter",
+                                                    "name": "base_depth_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
                                                       "type": "literal",
-                                                      "value": 2.0
-                                                    },
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "parameter",
-                                                        "name": "base_depth_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 3.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 0.7
-                                                      }
+                                                      "value": 3.0
                                                     }
-                                                  ]
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 0.7
+                                                  }
                                                 }
                                               ]
                                             }
-                                          }
+                                          ]
                                         }
-                                      ],
-                                      "name": "vertex3"
-                                    },
-                                    {
-                                      "point": [
-                                        1.0,
-                                        {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "negate",
-                                            "operand": {
-                                              "type": "parameter",
-                                              "name": "base_depth_mm",
-                                              "unit": "mm",
-                                              "expression": {
-                                                "type": "literal",
-                                                "value": 3.0
-                                              }
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "function",
-                                            "name": "min",
-                                            "arguments": [
-                                              {
-                                                "type": "literal",
-                                                "value": 2.0
-                                              },
-                                              {
-                                                "type": "binary",
-                                                "operator": "-",
-                                                "left": {
-                                                  "type": "parameter",
-                                                  "name": "base_depth_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 3.0
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "literal",
-                                                  "value": 0.7
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      ],
-                                      "name": "vertex4"
-                                    },
-                                    {
-                                      "point": [
-                                        0,
-                                        {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "negate",
-                                            "operand": {
-                                              "type": "parameter",
-                                              "name": "base_depth_mm",
-                                              "unit": "mm",
-                                              "expression": {
-                                                "type": "literal",
-                                                "value": 3.0
-                                              }
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "function",
-                                            "name": "min",
-                                            "arguments": [
-                                              {
-                                                "type": "literal",
-                                                "value": 2.0
-                                              },
-                                              {
-                                                "type": "binary",
-                                                "operator": "-",
-                                                "left": {
-                                                  "type": "parameter",
-                                                  "name": "base_depth_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 3.0
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "literal",
-                                                  "value": 0.7
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      ],
-                                      "name": "vertex5"
-                                    }
-                                  ],
-                                  "segments": [
-                                    {
-                                      "type": "line",
-                                      "name": "line1"
-                                    },
-                                    {
-                                      "type": "line",
-                                      "name": "line2"
-                                    },
-                                    {
-                                      "type": "line",
-                                      "name": "line3"
-                                    },
-                                    {
-                                      "type": "line",
-                                      "name": "line4"
-                                    },
-                                    {
-                                      "type": "line",
-                                      "name": "line5"
-                                    }
-                                  ],
+                                      },
+                                      0.0
+                                    ]
+                                  },
                                   "position": [
-                                    20,
-                                    0
+                                    0.0,
+                                    0.0,
+                                    0.0
                                   ]
                                 }
-                              ],
-                              "offset": {
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "offset": [
+                              20.0,
+                              {
+                                "type": "negate",
+                                "operand": {
+                                  "type": "parameter",
+                                  "name": "base_depth_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 3.0
+                                  }
+                                }
+                              },
+                              {
                                 "type": "negate",
                                 "operand": {
                                   "type": "binary",
@@ -21754,83 +21536,7 @@
                                   }
                                 }
                               }
-                            },
-                            "axis": {
-                              "origin": [
-                                20.0,
-                                0.0,
-                                {
-                                  "type": "negate",
-                                  "operand": {
-                                    "type": "binary",
-                                    "operator": "*",
-                                    "left": {
-                                      "type": "function",
-                                      "name": "round",
-                                      "arguments": [
-                                        {
-                                          "type": "binary",
-                                          "operator": "/",
-                                          "left": {
-                                            "type": "binary",
-                                            "operator": "/",
-                                            "left": {
-                                              "type": "binary",
-                                              "operator": "+",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "literal",
-                                                  "value": 9.9909375
-                                                },
-                                                "right": {
-                                                  "type": "parameter",
-                                                  "name": "fit_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 0.25
-                                                  }
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "parameter",
-                                                "name": "wall_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 4.0
-                                                }
-                                              }
-                                            },
-                                            "right": {
-                                              "type": "literal",
-                                              "value": 2.0
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "literal",
-                                            "value": 2.5
-                                          }
-                                        }
-                                      ]
-                                    },
-                                    "right": {
-                                      "type": "literal",
-                                      "value": 2.5
-                                    }
-                                  }
-                                }
-                              ],
-                              "direction": [
-                                0.0,
-                                1.0,
-                                0.0
-                              ]
-                            },
-                            "angle": 360.0,
-                            "sym": false
+                            ]
                           },
                           "position": [
                             0.0,
@@ -22005,60 +21711,30 @@
                 },
                 "right": {
                   "geometry": {
-                    "type": "revolve",
+                    "type": "body_move",
                     "source": {
-                      "type": "sketch",
-                      "name": "Reference hole Z +1",
-                      "plane": "XY",
-                      "entities": [
-                        {
-                          "type": "contour",
-                          "vertices": [
-                            {
-                              "point": [
-                                0,
-                                {
-                                  "type": "negate",
-                                  "operand": {
-                                    "type": "parameter",
-                                    "name": "base_depth_mm",
-                                    "unit": "mm",
-                                    "expression": {
-                                      "type": "literal",
-                                      "value": 3.0
-                                    }
-                                  }
-                                }
-                              ],
-                              "name": "vertex1"
-                            },
-                            {
-                              "point": [
-                                1.5,
-                                {
-                                  "type": "negate",
-                                  "operand": {
-                                    "type": "parameter",
-                                    "name": "base_depth_mm",
-                                    "unit": "mm",
-                                    "expression": {
-                                      "type": "literal",
-                                      "value": 3.0
-                                    }
-                                  }
-                                }
-                              ],
-                              "name": "vertex2"
-                            },
-                            {
-                              "point": [
-                                1.5,
-                                {
-                                  "type": "binary",
-                                  "operator": "+",
-                                  "left": {
-                                    "type": "negate",
-                                    "operand": {
+                      "geometry": {
+                        "type": "boolean",
+                        "operation": "join",
+                        "left": {
+                          "geometry": {
+                            "type": "cylinder",
+                            "diameter": 3.0,
+                            "height": {
+                              "type": "binary",
+                              "operator": "-",
+                              "left": {
+                                "type": "function",
+                                "name": "min",
+                                "arguments": [
+                                  {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  },
+                                  {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
                                       "type": "parameter",
                                       "name": "base_depth_mm",
                                       "unit": "mm",
@@ -22066,12 +21742,77 @@
                                         "type": "literal",
                                         "value": 3.0
                                       }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 0.7
                                     }
+                                  }
+                                ]
+                              },
+                              "right": {
+                                "type": "function",
+                                "name": "min",
+                                "arguments": [
+                                  {
+                                    "type": "literal",
+                                    "value": 0.5
                                   },
-                                  "right": {
-                                    "type": "binary",
-                                    "operator": "-",
-                                    "left": {
+                                  {
+                                    "type": "function",
+                                    "name": "min",
+                                    "arguments": [
+                                      {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      },
+                                      {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "base_depth_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 3.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 0.7
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "axis": "Y"
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "anchor": "front"
+                        },
+                        "right": {
+                          "geometry": {
+                            "type": "body_move",
+                            "source": {
+                              "geometry": {
+                                "type": "cone",
+                                "diameter": 3.0,
+                                "height": {
+                                  "type": "function",
+                                  "name": "min",
+                                  "arguments": [
+                                    {
+                                      "type": "literal",
+                                      "value": 0.5
+                                    },
+                                    {
                                       "type": "function",
                                       "name": "min",
                                       "arguments": [
@@ -22097,316 +21838,183 @@
                                           }
                                         }
                                       ]
+                                    }
+                                  ]
+                                },
+                                "top_diameter": 2,
+                                "axis": "Y"
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "anchor": "front"
+                            },
+                            "offset": [
+                              0.0,
+                              {
+                                "type": "binary",
+                                "operator": "-",
+                                "left": {
+                                  "type": "function",
+                                  "name": "min",
+                                  "arguments": [
+                                    {
+                                      "type": "literal",
+                                      "value": 2.0
                                     },
-                                    "right": {
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "base_depth_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 3.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 0.7
+                                      }
+                                    }
+                                  ]
+                                },
+                                "right": {
+                                  "type": "function",
+                                  "name": "min",
+                                  "arguments": [
+                                    {
+                                      "type": "literal",
+                                      "value": 0.5
+                                    },
+                                    {
                                       "type": "function",
                                       "name": "min",
                                       "arguments": [
                                         {
                                           "type": "literal",
-                                          "value": 0.5
+                                          "value": 2.0
                                         },
                                         {
-                                          "type": "function",
-                                          "name": "min",
-                                          "arguments": [
-                                            {
-                                              "type": "literal",
-                                              "value": 2.0
-                                            },
-                                            {
-                                              "type": "binary",
-                                              "operator": "-",
-                                              "left": {
-                                                "type": "parameter",
-                                                "name": "base_depth_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 3.0
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "literal",
-                                                "value": 0.7
-                                              }
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  }
-                                }
-                              ],
-                              "name": "vertex3"
-                            },
-                            {
-                              "point": [
-                                1.0,
-                                {
-                                  "type": "binary",
-                                  "operator": "+",
-                                  "left": {
-                                    "type": "negate",
-                                    "operand": {
-                                      "type": "parameter",
-                                      "name": "base_depth_mm",
-                                      "unit": "mm",
-                                      "expression": {
-                                        "type": "literal",
-                                        "value": 3.0
-                                      }
-                                    }
-                                  },
-                                  "right": {
-                                    "type": "function",
-                                    "name": "min",
-                                    "arguments": [
-                                      {
-                                        "type": "literal",
-                                        "value": 2.0
-                                      },
-                                      {
-                                        "type": "binary",
-                                        "operator": "-",
-                                        "left": {
-                                          "type": "parameter",
-                                          "name": "base_depth_mm",
-                                          "unit": "mm",
-                                          "expression": {
-                                            "type": "literal",
-                                            "value": 3.0
-                                          }
-                                        },
-                                        "right": {
-                                          "type": "literal",
-                                          "value": 0.7
-                                        }
-                                      }
-                                    ]
-                                  }
-                                }
-                              ],
-                              "name": "vertex4"
-                            },
-                            {
-                              "point": [
-                                0,
-                                {
-                                  "type": "binary",
-                                  "operator": "+",
-                                  "left": {
-                                    "type": "negate",
-                                    "operand": {
-                                      "type": "parameter",
-                                      "name": "base_depth_mm",
-                                      "unit": "mm",
-                                      "expression": {
-                                        "type": "literal",
-                                        "value": 3.0
-                                      }
-                                    }
-                                  },
-                                  "right": {
-                                    "type": "function",
-                                    "name": "min",
-                                    "arguments": [
-                                      {
-                                        "type": "literal",
-                                        "value": 2.0
-                                      },
-                                      {
-                                        "type": "binary",
-                                        "operator": "-",
-                                        "left": {
-                                          "type": "parameter",
-                                          "name": "base_depth_mm",
-                                          "unit": "mm",
-                                          "expression": {
-                                            "type": "literal",
-                                            "value": 3.0
-                                          }
-                                        },
-                                        "right": {
-                                          "type": "literal",
-                                          "value": 0.7
-                                        }
-                                      }
-                                    ]
-                                  }
-                                }
-                              ],
-                              "name": "vertex5"
-                            }
-                          ],
-                          "segments": [
-                            {
-                              "type": "line",
-                              "name": "line1"
-                            },
-                            {
-                              "type": "line",
-                              "name": "line2"
-                            },
-                            {
-                              "type": "line",
-                              "name": "line3"
-                            },
-                            {
-                              "type": "line",
-                              "name": "line4"
-                            },
-                            {
-                              "type": "line",
-                              "name": "line5"
-                            }
-                          ],
-                          "position": [
-                            {
-                              "type": "negate",
-                              "operand": {
-                                "type": "binary",
-                                "operator": "*",
-                                "left": {
-                                  "type": "function",
-                                  "name": "round",
-                                  "arguments": [
-                                    {
-                                      "type": "binary",
-                                      "operator": "/",
-                                      "left": {
-                                        "type": "binary",
-                                        "operator": "/",
-                                        "left": {
                                           "type": "binary",
-                                          "operator": "+",
+                                          "operator": "-",
                                           "left": {
-                                            "type": "binary",
-                                            "operator": "+",
-                                            "left": {
-                                              "type": "literal",
-                                              "value": 12.6265625
-                                            },
-                                            "right": {
-                                              "type": "parameter",
-                                              "name": "fit_mm",
-                                              "unit": "mm",
-                                              "expression": {
-                                                "type": "literal",
-                                                "value": 0.25
-                                              }
-                                            }
-                                          },
-                                          "right": {
                                             "type": "parameter",
-                                            "name": "wall_mm",
+                                            "name": "base_depth_mm",
                                             "unit": "mm",
                                             "expression": {
                                               "type": "literal",
-                                              "value": 4.0
+                                              "value": 3.0
                                             }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 0.7
                                           }
-                                        },
-                                        "right": {
-                                          "type": "literal",
-                                          "value": 2.0
                                         }
-                                      },
-                                      "right": {
-                                        "type": "literal",
-                                        "value": 2.5
-                                      }
+                                      ]
                                     }
                                   ]
+                                }
+                              },
+                              0.0
+                            ]
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      {
+                        "type": "negate",
+                        "operand": {
+                          "type": "binary",
+                          "operator": "*",
+                          "left": {
+                            "type": "function",
+                            "name": "round",
+                            "arguments": [
+                              {
+                                "type": "binary",
+                                "operator": "/",
+                                "left": {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 12.6265625
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "fit_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 0.25
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "wall_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 4.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
                                 },
                                 "right": {
                                   "type": "literal",
                                   "value": 2.5
                                 }
                               }
-                            },
-                            0
-                          ]
-                        }
-                      ],
-                      "offset": 20.0
-                    },
-                    "axis": {
-                      "origin": [
-                        {
-                          "type": "negate",
-                          "operand": {
-                            "type": "binary",
-                            "operator": "*",
-                            "left": {
-                              "type": "function",
-                              "name": "round",
-                              "arguments": [
-                                {
-                                  "type": "binary",
-                                  "operator": "/",
-                                  "left": {
-                                    "type": "binary",
-                                    "operator": "/",
-                                    "left": {
-                                      "type": "binary",
-                                      "operator": "+",
-                                      "left": {
-                                        "type": "binary",
-                                        "operator": "+",
-                                        "left": {
-                                          "type": "literal",
-                                          "value": 12.6265625
-                                        },
-                                        "right": {
-                                          "type": "parameter",
-                                          "name": "fit_mm",
-                                          "unit": "mm",
-                                          "expression": {
-                                            "type": "literal",
-                                            "value": 0.25
-                                          }
-                                        }
-                                      },
-                                      "right": {
-                                        "type": "parameter",
-                                        "name": "wall_mm",
-                                        "unit": "mm",
-                                        "expression": {
-                                          "type": "literal",
-                                          "value": 4.0
-                                        }
-                                      }
-                                    },
-                                    "right": {
-                                      "type": "literal",
-                                      "value": 2.0
-                                    }
-                                  },
-                                  "right": {
-                                    "type": "literal",
-                                    "value": 2.5
-                                  }
-                                }
-                              ]
-                            },
-                            "right": {
-                              "type": "literal",
-                              "value": 2.5
-                            }
+                            ]
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 2.5
                           }
-                        },
-                        0.0,
-                        20.0
-                      ],
-                      "direction": [
-                        0.0,
-                        1.0,
-                        0.0
-                      ]
-                    },
-                    "angle": 360.0,
-                    "sym": false
+                        }
+                      },
+                      {
+                        "type": "negate",
+                        "operand": {
+                          "type": "parameter",
+                          "name": "base_depth_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 3.0
+                          }
+                        }
+                      },
+                      20.0
+                    ]
                   },
                   "position": [
                     0.0,

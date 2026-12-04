@@ -75,3 +75,15 @@ failure in run 47226543608 was FRONT ambiguity (three planar matches).
 No geometry, independent expectations, tolerances or saved edits changed in
 this retest. Keep owner process-disabled until exact-head native and full
 catalog regression plus independent reference qualification pass.
+
+Focused exact-source run 47322436190 (c3980f1) passed on S82. Native
+Medium / Small / Large / Medium volumes in mm³: 17601.70693333087,
+6720.503010737893, 40710.61282210294, 17601.70693333087. All bounds and
+one closed body passed, as did eight user parameters, three saved edits
+and all native command counts (six sketch mirrors, three extrusions,
+six holes, one loft, eight sketch patterns, four revolved cuts and four
+solid rectangular patterns). Native build/snapshot elapsed 10.26 s.
+This resolves the observed historical FRONT ambiguity in this consumer.
+Run the complete ten-owner active exp regression plus the parked Center
+candidate on S82. Independent matching reference STEP remains outstanding;
+do not activate or merge on the focused proof alone.

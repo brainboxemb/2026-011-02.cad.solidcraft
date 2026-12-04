@@ -117,7 +117,9 @@ class EdgeCoupler:
         for sign in (-1, 1):
             body = body - clearance.at(x=sign*self.screw_x_mm, z=support_z)
         for sign in (-1, 1):
-            body = body + mount.copy().at(sign*self.screw_x_mm, 0, -EDGE_SCREW_IN_MM)
+            # Keep the first Hole's authored Y=+0.025 entry and all
+            # coaxial offsets. Absolute at(..., y=0) shifts the entire stack.
+            body = body + mount.copy().move(x=sign*self.screw_x_mm, z=-EDGE_SCREW_IN_MM)
             placed = locator.copy() if sign < 0 else locator
             body = body + placed.move(x=sign*self.screw_x_mm, z=support_z)
         return body

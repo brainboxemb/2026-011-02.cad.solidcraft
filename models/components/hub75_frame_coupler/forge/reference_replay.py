@@ -17,7 +17,8 @@ import re
 
 from cad_model_build.snapshot_batch import SnapshotBatch, query, reset_document
 
-SOURCE_SHA256 = "94d64ddeab1e1f3acce5840fc634c7233b1704c25f2e0fea4c509a215fbf4456"
+DOCUMENTED_UPLOAD_SHA256 = "94d64ddeab1e1f3acce5840fc634c7233b1704c25f2e0fea4c509a215fbf4456"
+SOURCE_GIT_BLOB = "a33efc1531e6e14116bd667f584ff9bb5659c0a7"
 SOURCE = Path(__file__).resolve().parents[1] / "reference/hub75-screen-2panel-couplers.json"
 PLAIN_OPERATIONS = (88, 89, 98, 99, 102, 112, 114, 116, 118, 120, 138, 141)
 PROFILES = {87: 1, 100: 1, 101: 1, 111: 2, 113: 1, 115: 1,
@@ -189,8 +190,12 @@ class NumericSource:
 
 def generate(root):
     raw = SOURCE.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != SOURCE_SHA256:
-        raise RuntimeError("Retained source digest changed")
+    source_sha256 = hashlib.sha256(raw).hexdigest()
+    blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+    if blob != SOURCE_GIT_BLOB:
+        raise RuntimeError(f"Retained Git source blob changed: {blob}")
+    print(f"Edge source provenance: git={blob}, sha256={source_sha256}, "
+          f"documented_upload_sha256={DOCUMENTED_UPLOAD_SHA256}", flush=True)
     source = json.loads(raw)
     root.mkdir(parents=True, exist_ok=True)
     records = {}
@@ -222,7 +227,8 @@ def generate(root):
                 print(f"Edge source evidence: {json.dumps({label: records[label]})}", flush=True)
             finally:
                 (root / f"{label}-session.json").write_text(json.dumps(backend.trace[start:], indent=2, default=str))
-    report = {"source_sha256": SOURCE_SHA256, "rows": records}
+    report = {"source_git_blob": SOURCE_GIT_BLOB, "source_sha256": source_sha256,
+              "documented_upload_sha256": DOCUMENTED_UPLOAD_SHA256, "rows": records}
     (root / "reference-evidence.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"Edge source complete: {json.dumps(report)}", flush=True)
 

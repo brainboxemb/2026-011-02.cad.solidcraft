@@ -1,10 +1,12 @@
 """Temporary independent source replay of two HUB75 clamp interfaces."""
 import argparse
+from collections import Counter
 from dataclasses import asdict
 import hashlib
 import importlib.util
 import json
 import math
+import struct
 from pathlib import Path
 
 from .runtime import run
@@ -250,6 +252,195 @@ def verify_receiver_fit_edits(root, plan):
         print(f"Receiver fit edits passed: {label} (0.1 -> 0.3 -> 0.2 mm)", flush=True)
 
 
+def mesh_stats(path):
+    data = path.read_bytes()
+    if len(data) < 84:
+        raise ValueError(f"Truncated binary STL: {path}")
+    count = struct.unpack_from("<I", data, 80)[0]
+    if not count or len(data) != 84 + 50*count:
+        raise ValueError(f"Invalid binary STL length/count: {path}")
+    vertices = {}
+    parent = []
+    edge_count = Counter()
+    edge_sign = Counter()
+    facets = Counter()
+    exact_vertices = set()
+    degenerate = 0
+    area = 0.
+    volume = 0.
+    lo = [math.inf]*3
+    hi = [-math.inf]*3
+
+    def vertex_id(p):
+        key = tuple(round(v, 5) for v in p)
+        if key not in vertices:
+            vertices[key] = len(parent)
+            parent.append(len(parent))
+        return vertices[key]
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for rec in struct.iter_unpack("<12fH", memoryview(data)[84:]):
+        if not all(math.isfinite(v) for v in rec[:12]):
+            raise ValueError("Nonfinite STL coordinate or normal")
+        a, b, c = rec[3:6], rec[6:9], rec[9:12]
+        for p in (a, b, c):
+            exact_vertices.add(p)
+            for i, v in enumerate(p):
+                lo[i] = min(lo[i], v)
+                hi[i] = max(hi[i], v)
+        u = tuple(y-x for x,y in zip(a,b))
+        v = tuple(y-x for x,y in zip(a,c))
+        cross = (u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
+        da = math.sqrt(sum(x*x for x in cross))/2
+        area += da
+        volume += sum(x*y for x,y in zip(a,cross))/6
+        ids = tuple(vertex_id(p) for p in (a,b,c))
+        if da <= 1e-12 or len(set(ids)) != 3:
+            degenerate += 1
+            continue
+        facets[tuple(sorted(ids))] += 1
+        for i,j in zip(ids, ids[1:]+ids[:1]):
+            edge = (min(i,j),max(i,j))
+            edge_count[edge] += 1
+            edge_sign[edge] += 1 if i < j else -1
+            parent[root(j)] = root(i)
+    return {
+        "bytes": len(data), "triangles": count, "sha256": hashlib.sha256(data).hexdigest(),
+        "exact_vertices": len(exact_vertices), "welded_vertices_rounded_5dp": len(vertices),
+        "degenerate_triangles": degenerate, "duplicate_triangles": sum(n-1 for n in facets.values()),
+        "boundary_edges": sum(n==1 for n in edge_count.values()),
+        "nonmanifold_edges": sum(n>2 for n in edge_count.values()),
+        "inconsistent_winding_edges": sum(edge_count[e]==2 and s!=0 for e,s in edge_sign.items()),
+        "vertex_connected_components": len({root(i) for i in range(len(parent))}),
+        "minimum": lo, "maximum": hi, "area_mm2": area, "signed_volume_mm3": volume,
+    }
+
+
+
+def audit_tube_meshes(root, plan):
+    """Audit the actual configured STL, not a separately tuned approximation."""
+    out = root / "tube-interface-oracle"
+    records = []
+    with SnapshotBatch(root) as batch:
+        engine, backend = batch.session("verify")
+        for row in plan["models"]:
+            if not row["id"].endswith("-native-probe"):
+                continue
+            assert row["artifact_options"]["stl"]["chord_mm"] == .04
+            path = root / row["native"]["stl"]
+            stats = mesh_stats(path)
+            reset_document(engine, backend)
+            query(backend, "doc.open", {"path": str((root / row["native"]["sc"]).resolve())})
+            (cad,) = engine.measure()
+            assert cad.closed
+            # Re-export at identical settings to retain native tessellation warnings;
+            # inspect the original generated artifact for all quality metrics.
+            check_path = out / "mesh-warning-probe.stl"
+            response = query(backend, "file.export", {
+                "path": str(check_path.resolve()), "format": "stl", "chord": .04,
+            })
+            check_path.unlink()
+            imported = query(backend, "file.insert_mesh", {
+                "path": str(path.resolve()), "name": "TubeAuditMesh",
+                "units": "mm", "origin": False,
+            })
+            (name,) = imported["bodies"]
+            comparison = query(backend, "inspect.compare", {
+                "a": cad.name, "b": name, "tolerance": .05, "spacing": .25,
+                "max_points": 2000000, "measure_regions": False,
+            })
+            volume_error = 100*(stats["signed_volume_mm3"]-cad.volume_mm3)/cad.volume_mm3
+            bbox_error = max(abs(a-b) for a,b in zip(
+                stats["minimum"]+stats["maximum"], list(cad.minimum)+list(cad.maximum),
+                strict=True,
+            ))
+            defects = sum(stats[key] for key in (
+                "degenerate_triangles", "duplicate_triangles", "boundary_edges",
+                "nonmanifold_edges", "inconsistent_winding_edges",
+            ))
+            # Volume and bound thresholds are diagnostic mesh acceptance,
+            # not a change to the independent CAD/STEP tolerance.
+            passed = (not defects and stats["vertex_connected_components"] == 1
+                      and stats["signed_volume_mm3"] > 0
+                      and abs(volume_error) <= .1 and bbox_error <= .05
+                      and not response.get("skipped", [])
+                      and comparison["deviation"]["max_mm"] <= .05)
+            record = {"model": row["id"], "passed": passed, "mesh": stats,
+                      "cad": asdict(cad), "volume_error_percent": volume_error,
+                      "bbox_max_error_mm": bbox_error, "native_export": response,
+                      "surface_comparison": comparison}
+            records.append(record)
+            (out / "tube-mesh-audit.json").write_text(json.dumps(records, indent=2)+"\n")
+            print("TUBE MESH " + json.dumps({
+                "model": row["id"], "passed": passed, "bytes": stats["bytes"],
+                "triangles": stats["triangles"], "defects": defects,
+                "components": stats["vertex_connected_components"],
+                "max_surface_mm": comparison["deviation"]["max_mm"],
+                "volume_error_percent": volume_error, "bbox_max_error_mm": bbox_error,
+                "warnings": len(response.get("warnings", [])),
+            }), flush=True)
+    assert len(records) == 12, len(records)
+    return all(row["passed"] for row in records)
+
+
+def diagnose_size_edits(root, plan):
+    """Reopen Medium independently for each size; do not approve changed fit.
+
+    Existing #411 stock-radius domain and fixed Medium tube datums are
+    separately unresolved. Successful recomputation is not physical fit.
+    """
+    out = root / "tube-interface-oracle"
+    records = []
+    presets = {"small": (60, 2, 2, 4), "large": (100, 6, 4, 10)}
+    keys = ("size_mm", "wall_mm", "base_depth_mm", "guide_depth_mm")
+    with SnapshotBatch(root) as batch:
+        engine, backend = batch.session("verify")
+        for row in plan["models"]:
+            if not row["id"].endswith("-native-probe"):
+                continue
+            for size, values in presets.items():
+                record = {"model": row["id"], "size": size,
+                          "changes": dict(zip(keys, values, strict=True)),
+                          "fit_qualified": False}
+                try:
+                    reset_document(engine, backend)
+                    query(backend, "doc.open", {"path": str((root / row["native"]["sc"]).resolve())})
+                    changed = query(backend, "parameters.change", {"changes": record["changes"]})
+                    record["native_change"] = changed
+                    table = query(backend, "parameters.list", {"filter": "user"})
+                    observed = {p["name"]: p for p in table["parameters"]}
+                    record["parameters_match"] = all(
+                        not observed[k].get("error") and math.isclose(observed[k]["value"], v,
+                                                                      abs_tol=1e-8, rel_tol=0)
+                        for k, v in record["changes"].items()
+                    )
+                    bodies = engine.measure()
+                    record["bodies"] = [asdict(b) for b in bodies]
+                    record["recomputed_closed_body"] = (
+                        not changed["errors"] and
+                        (changed["recomputed"] > 0 or changed.get("restored", 0) > 0)
+                        and record["parameters_match"] and len(bodies) == 1 and bodies[0].closed
+                        and bodies[0].volume_mm3 > 0
+                    )
+                    if bodies and "-edge-" in row["id"]:
+                        record["edge_x_overhang_mm"] = max(
+                            0., -values[0]/2-bodies[0].minimum[0],
+                            bodies[0].maximum[0]-values[0]/2,
+                        )
+                except Exception as exc:
+                    record["recomputed_closed_body"] = False
+                    record["error"] = str(exc)
+                records.append(record)
+                (out / "tube-size-diagnostic.json").write_text(json.dumps(records, indent=2)+"\n")
+                print("TUBE SIZE " + json.dumps(record), flush=True)
+    assert len(records) == 24, len(records)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--plan", type=Path, required=True)
@@ -261,6 +452,9 @@ def main():
     for fit in (0.1, 0.3):
         generate(args.plan.parent / "tube-interface-oracle" / f"fit-{fit}", fit_override=fit)
     verify_receiver_fit_edits(args.plan.parent, plan)
+    mesh_ok = audit_tube_meshes(args.plan.parent, plan)
+    diagnose_size_edits(args.plan.parent, plan)
+    assert mesh_ok, "Tube STL mesh acceptance failed; see report"
 
 if __name__ == "__main__":
     main()

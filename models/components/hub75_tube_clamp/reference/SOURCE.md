@@ -155,3 +155,15 @@ feature immediately after import:
 That amendment exists before the eight Edge/Corner copies are created, so the
 catalog owner includes it as part of the production clamp geometry rather than
 leaving it assembly-local.
+
+## Forge DEV experimental migration (#427)
+
+The preceding legacy SCPF description and source configuration rows are
+retained as historical evidence. On exp, the native Forge implementation
+publishes **Free manufacturing geometry only** under the existing two model IDs.
+The legacy SCPF source files remain unchanged but are no longer selected by
+exp for this owner. Native source and saved-model edit verification derive
+bore = tube_d_mm - clamp_interference_mm, with only those two user parameters.
+The source's bore-only Installed row is not a physically validated deformation
+model; #281 and proposed change PR #282 remain separate, unapproved design work.
+No parked assembly is activated here.

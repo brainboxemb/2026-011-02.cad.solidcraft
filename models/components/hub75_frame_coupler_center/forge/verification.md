@@ -251,3 +251,19 @@ Small volumes, to expose the actual difference. Do not merge this diagnostic
 until independent Small reference/fit acceptance and complete qualification.
 No STEP fixture or tolerance has been changed. Continue on accepted S87 first;
 S89 contains regression evidence rather than production changes.
+
+Focused diagnostic CI 47378402780 reached the saved Small edit in both variants.
+The original volume assertion correctly failed. Observed plain 6694.43340582734
+and patterned 6610.993718142914 mm³, versus retained 6803.942698422333
+and 6720.503010737904 mm³ respectively. There was no orientation error.
+
+Independent analytic signed area correction for the four concave quarter
+circles is 4*(1-pi/4)*(8.8734375²-10²) mm². The same outside contour
+is used for the 2 mm base and 4 mm guide; all other cuts/additions remain
+unchanged. Thus the predicted volume delta is -109.50929275173766 mm³
+for either variant. The observed delta agrees within 0.0000002 mm³.
+The draft candidate Small volume assertions now use the retained values
+plus this analytic delta, not the measured output. Medium/Large and the
+pinned reference STEP, 0.05 mm surface and volume gates remain unchanged.
+This only allows the rest of the native regression to proceed; it is not
+acceptance of the physical geometry or a replacement of the legacy reference.

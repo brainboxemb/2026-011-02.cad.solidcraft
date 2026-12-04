@@ -17,6 +17,8 @@ def main():
     records=module.generate(args.plan.parent/"frame-fit-oracle")
     from .frame_native_verify import verify
     verify(args.plan.parent, records, source.parent, module.classify)
+    from .display_partial_verify import verify as verify_display
+    verify_display(args.plan.parent,records,source.parent)
 
 if __name__=="__main__":
     main()

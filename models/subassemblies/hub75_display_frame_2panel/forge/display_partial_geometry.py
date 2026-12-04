@@ -1,0 +1,13 @@
+"""Temporary partial native display; two right Corner instances omitted (#436)."""
+from models.subassemblies.hub75_display_frame_2panel.forge.mechanical_frame import MechanicalFrame
+from models.components.hub75_panel.forge.detailed_component import Hub75PanelDetailed
+
+
+class DisplayPartialGeometry:
+    receiver=False
+
+    def build(self):
+        MechanicalFrame(name="Mechanical",receiver=self.receiver)
+        left=Hub75PanelDetailed(name="PanelLeft")
+        left.at(x=-80,z=160,rotation=(90,0,0))
+        left.copy(name="PanelRight").at(x=80,z=160,rotation=(-90,0,180))

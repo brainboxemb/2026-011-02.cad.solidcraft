@@ -29,6 +29,8 @@ from forge import (
     cadmath,
 )
 
+from forge.frontend.parameters import bind_parameter
+
 from models.components.hub75_frame_coupler_center.forge.guide_geometry import (
     guide_wall_path,
 )
@@ -59,14 +61,17 @@ PIN_RADIUS_MM = 1.05
 PIN_HEIGHT_MM = 2
 
 # Tapered seam guide.
+# Imported geometry modules are not preprocessed by the Forge model loader.
+# Explicitly bind fixed length divisors until Forge DEV #176 covers imports.
+# Uppercase binding retains a dimensioned literal, not a user parameter.
 SEAM_WIDTH_MM = 2.8
-TAPER_LENGTH_MM = 12.5
+TAPER_LENGTH_MM = bind_parameter("TAPER_LENGTH_MM", 12.5)
 TAPER_INSET_MM = 1.25
 KEY_END_RADIUS_MM = 1
 SEAM_OVERLAP_MM = 0.05
 
 # Rear reference scale and blind-hole dimensions.
-REF_PITCH_MM = 10
+REF_PITCH_MM = bind_parameter("REF_PITCH_MM", 10)
 REF_MARGIN_MM = 4
 REF_WIDTH_MM = 0.8
 REF_MINOR_MM = 2.2
@@ -78,7 +83,7 @@ REF_TIP_D_MM = 2
 REF_DEPTH_MM = 2
 REF_TIP_HEIGHT_MM = 0.5
 REF_FLOOR_MM = 0.7
-REF_LANE_GRID_MM = 2.5
+REF_LANE_GRID_MM = bind_parameter("REF_LANE_GRID_MM", 2.5)
 
 SOURCE_RED = "#B80D0A"
 

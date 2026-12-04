@@ -1,0 +1,1403 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"1117844d851b3e6ab902deec0c62ec20-1\",\n  \"revision\": 649589928922199\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"1117844d851b3e6ab902deec0c62ec20-2\",\n  \"revision\": 649589928922201\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/hub75-frame-tube-10mm/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 2,\n  \"name\": \"model\",\n  \"path\": \"/output/models/hub75-frame-tube-10mm/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          180.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -180.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 4,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 10178.760197630934\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 10178.760197630934\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 1,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 360.0,\n      \"error\": null,\n      \"expression\": \"360\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 360.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 2,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 360.0,\n      \"error\": null,\n      \"expression\": \"360\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 360.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 360.0,\n      \"error\": null,\n      \"expression\": \"length_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"length_mm\"\n      ],\n      \"value\": 360.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 11309.733552923255,\n      \"centroid\": [\n        -4.126083660027073e-16,\n        -7.891134999801778e-16,\n        1.2313780922893298e-16\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"origin\": [\n          -180.0,\n          0.0,\n          0.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F4:side:c1\",\n      \"plane_normal\": null,\n      \"point\": [\n        -126.50028957294526,\n        3.8715479900871834,\n        -3.164034791283416\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 9047.786842338604,\n      \"centroid\": [\n        -3.816627385525015e-15,\n        -6.044067861367739e-16,\n        2.069569423303799e-14\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          1.0,\n          2.999519565323715e-32,\n          1.2246467991473532e-16\n        ],\n        \"origin\": [\n          -180.0,\n          0.0,\n          0.0\n        ],\n        \"radius\": 4.0\n      },\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F4:side:c2\",\n      \"plane_normal\": null,\n      \"point\": [\n        -162.4025846340977,\n        3.110684417667589,\n        -2.514685358783488\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 28.274333882308134,\n      \"centroid\": [\n        -180.0,\n        -4.3613679407882627e-16,\n        3.4890943526306104e-17\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F4:bottom\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -179.99999999999997,\n        -3.084811036532813,\n        -3.5122591943361883\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 28.27433388230814,\n      \"centroid\": [\n        179.99999999999997,\n        -4.884732093682855e-16,\n        -1.919001893946836e-15\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F4:top\",\n      \"plane_normal\": [\n        1.0,\n        -0.0,\n        -0.0\n      ],\n      \"point\": [\n        179.99999999999997,\n        -3.084811036532813,\n        -3.5122591943361883\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "rays": [
+              {
+                "origin": [
+                  181,
+                  0,
+                  0
+                ],
+                "dir": [
+                  -1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  -181,
+                  0,
+                  0
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "bodies": [
+              "Body1"
+            ],
+            "clouds": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    null,\n    null\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1944316429907042e-14,\n          -1.9670469121519527e-16,\n          -3.948681848698415e-14\n        ],\n        \"center_of_mass_mm\": [\n          -1.1944316429907042e-14,\n          -1.9670469121519527e-16,\n          -3.948681848698415e-14\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.55786245092918,\n            4.2365556880131257e-16,\n            5.4736786449553516e-14\n          ],\n          [\n            4.2365556880131257e-16,\n            297.0915785883869,\n            6.5054869131667775e-18\n          ],\n          [\n            5.4736786449553516e-14,\n            6.5054869131667775e-18,\n            297.0915785883869\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.55786245092918,\n            4.2365556880131257e-16,\n            5.4736786449553516e-14\n          ],\n          [\n            4.2365556880131257e-16,\n            297.0915785883869,\n            6.5054869131667775e-18\n          ],\n          [\n            5.4736786449553516e-14,\n            6.5054869131667775e-18,\n            297.0915785883869\n          ]\n        ],\n        \"mass_kg\": 0.027482652533603522\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 2.7,\n          \"mass_kg\": 0.027482652533603522,\n          \"material\": \"Aluminium\",\n          \"name\": \"Body1\",\n          \"volume_mm3\": 10178.760197630934\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1944316429907042e-14,\n          -1.9670469121519527e-16,\n          -3.948681848698415e-14\n        ],\n        \"center_of_mass_mm\": [\n          -1.1944316429907042e-14,\n          -1.9670469121519527e-16,\n          -3.948681848698415e-14\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.55786245092918,\n            4.2365556880131257e-16,\n            5.4736786449553516e-14\n          ],\n          [\n            4.2365556880131257e-16,\n            297.0915785883869,\n            6.5054869131667775e-18\n          ],\n          [\n            5.4736786449553516e-14,\n            6.5054869131667775e-18,\n            297.0915785883869\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.55786245092918,\n            4.2365556880131257e-16,\n            5.4736786449553516e-14\n          ],\n          [\n            4.2365556880131257e-16,\n            297.0915785883869,\n            6.5054869131667775e-18\n          ],\n          [\n            5.4736786449553516e-14,\n            6.5054869131667775e-18,\n            297.0915785883869\n          ]\n        ],\n        \"mass_kg\": 0.027482652533603522\n      },\n      \"name\": \"Hub75FrameTube10mm:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "Aluminium"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#c4c8cb\",\n    \"name\": \"Aluminium\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 2.7,\n  \"name\": \"Aluminium\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#c4c8cb\",\n      \"name\": \"Aluminium\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.7686274647712708,\n      0.7843137383460999,\n      0.7960784435272217\n    ],\n    \"faces\": [],\n    \"name\": \"Body1\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "length_mm",
+            "expression": 300
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 300.0,\n  \"errors\": [],\n  \"expression\": \"300\",\n  \"name\": \"length_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 300.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 1,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 300.0,\n      \"error\": null,\n      \"expression\": \"300\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 300.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 2,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 300.0,\n      \"error\": null,\n      \"expression\": \"300\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 300.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 300.0,\n      \"error\": null,\n      \"expression\": \"length_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"length_mm\"\n      ],\n      \"value\": 300.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          150.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -150.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 4,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 8482.300164692448\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 8482.300164692448\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 9424.777960769381,\n      \"centroid\": [\n        -5.545456439076372e-15,\n        -7.48884184294912e-16,\n        2.49885941660389e-16\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"origin\": [\n          -150.0,\n          0.0,\n          0.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F4:side:c1\",\n      \"plane_normal\": null,\n      \"point\": [\n        -135.49735123234362,\n        3.8920688476213754,\n        -3.13875772964006\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 7539.822368615503,\n      \"centroid\": [\n        -2.3518676862154115e-15,\n        -6.788697021888235e-16,\n        1.7656414562056323e-14\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          1.0,\n          2.999519565323715e-32,\n          1.2246467991473532e-16\n        ],\n        \"origin\": [\n          -150.0,\n          0.0,\n          0.0\n        ],\n        \"radius\": 4.0\n      },\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F4:side:c2\",\n      \"plane_normal\": null,\n      \"point\": [\n        60.40070208382957,\n        2.5308616156582606,\n        -3.0975376482599044\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 28.274333882308134,\n      \"centroid\": [\n        -149.99999999999997,\n        -4.3613679407882627e-16,\n        3.4890943526306104e-17\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F4:bottom\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -150.0,\n        -3.084811036532813,\n        -3.5122591943361883\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 28.27433388230814,\n      \"centroid\": [\n        150.0,\n        -4.884732093682855e-16,\n        -1.6398743457363868e-15\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F4:top\",\n      \"plane_normal\": [\n        1.0,\n        -0.0,\n        -0.0\n      ],\n      \"point\": [\n        150.0,\n        -3.084811036532813,\n        -3.5122591943361883\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "rays": [
+              {
+                "origin": [
+                  151,
+                  0,
+                  0
+                ],
+                "dir": [
+                  -1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  -151,
+                  0,
+                  0
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "bodies": [
+              "Body1"
+            ],
+            "clouds": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    null,\n    null\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          1.8627569419729377e-15,\n          1.3383503848413992e-16,\n          -3.2402377658490755e-14\n        ],\n        \"center_of_mass_mm\": [\n          1.8627569419729377e-15,\n          1.3383503848413992e-16,\n          -3.2402377658490755e-14\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.4664700793948094,\n            3.410784743386481e-16,\n            3.244817935039816e-14\n          ],\n          [\n            3.410784743386481e-16,\n            171.9998133747217,\n            -3.371393886975099e-17\n          ],\n          [\n            3.244817935039816e-14,\n            -3.371393886975099e-17,\n            171.9998133747217\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.4664700793948094,\n            3.410784743386481e-16,\n            3.244817935039816e-14\n          ],\n          [\n            3.410784743386481e-16,\n            171.9998133747217,\n            -3.371393886975099e-17\n          ],\n          [\n            3.244817935039816e-14,\n            -3.371393886975099e-17,\n            171.9998133747217\n          ]\n        ],\n        \"mass_kg\": 0.02290221044466961\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 2.7,\n          \"mass_kg\": 0.02290221044466961,\n          \"material\": \"Aluminium\",\n          \"name\": \"Body1\",\n          \"volume_mm3\": 8482.300164692448\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          1.8627569419729377e-15,\n          1.3383503848413992e-16,\n          -3.2402377658490755e-14\n        ],\n        \"center_of_mass_mm\": [\n          1.8627569419729377e-15,\n          1.3383503848413992e-16,\n          -3.2402377658490755e-14\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.4664700793948094,\n            3.410784743386481e-16,\n            3.244817935039816e-14\n          ],\n          [\n            3.410784743386481e-16,\n            171.9998133747217,\n            -3.371393886975099e-17\n          ],\n          [\n            3.244817935039816e-14,\n            -3.371393886975099e-17,\n            171.9998133747217\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.4664700793948094,\n            3.410784743386481e-16,\n            3.244817935039816e-14\n          ],\n          [\n            3.410784743386481e-16,\n            171.9998133747217,\n            -3.371393886975099e-17\n          ],\n          [\n            3.244817935039816e-14,\n            -3.371393886975099e-17,\n            171.9998133747217\n          ]\n        ],\n        \"mass_kg\": 0.02290221044466961\n      },\n      \"name\": \"Hub75FrameTube10mm:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "Aluminium"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#c4c8cb\",\n    \"name\": \"Aluminium\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 2.7,\n  \"name\": \"Aluminium\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#c4c8cb\",\n      \"name\": \"Aluminium\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.7686274647712708,\n      0.7843137383460999,\n      0.7960784435272217\n    ],\n    \"faces\": [],\n    \"name\": \"Body1\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "length_mm",
+            "expression": 500
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 500.0,\n  \"errors\": [],\n  \"expression\": \"500\",\n  \"name\": \"length_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 500.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 1,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 500.0,\n      \"error\": null,\n      \"expression\": \"500\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 500.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 2,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 500.0,\n      \"error\": null,\n      \"expression\": \"500\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 500.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 500.0,\n      \"error\": null,\n      \"expression\": \"length_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"length_mm\"\n      ],\n      \"value\": 500.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          250.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -250.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 4,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 14137.166941154075\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 14137.166941154075\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 15707.963267948966,\n      \"centroid\": [\n        1.0694808846790204e-15,\n        1.9495745293627975e-16,\n        2.2977128381775827e-16\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"origin\": [\n          -250.0,\n          0.0,\n          0.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F4:side:c1\",\n      \"plane_normal\": null,\n      \"point\": [\n        -125.50440795877208,\n        -3.8741667244508187,\n        3.1608277699295813\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 12566.370614359172,\n      \"centroid\": [\n        2.5251631999365677e-15,\n        2.7270834190491425e-16,\n        3.099359317275085e-14\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          1.0,\n          2.999519565323715e-32,\n          1.2246467991473532e-16\n        ],\n        \"origin\": [\n          -250.0,\n          0.0,\n          0.0\n        ],\n        \"radius\": 4.0\n      },\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F4:side:c2\",\n      \"plane_normal\": null,\n      \"point\": [\n        -200.4052221369662,\n        -3.100410833793063,\n        2.5273410259991893\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 28.274333882308134,\n      \"centroid\": [\n        -249.99999999999994,\n        -4.3613679407882627e-16,\n        3.4890943526306104e-17\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F4:bottom\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -250.0,\n        -3.084811036532813,\n        -3.5122591943361883\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 28.27433388230815,\n      \"centroid\": [\n        250.0,\n        -5.931460399472037e-16,\n        -1.0908653493499602e-13\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F4:top\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        250.0,\n        -2.8056253093771772,\n        -3.739049398269011\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "rays": [
+              {
+                "origin": [
+                  251,
+                  0,
+                  0
+                ],
+                "dir": [
+                  -1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  -251,
+                  0,
+                  0
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "bodies": [
+              "Body1"
+            ],
+            "clouds": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    null,\n    null\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -9.352364540717243e-15,\n          -2.6592823262538608e-16,\n          -5.398623864603042e-14\n        ],\n        \"center_of_mass_mm\": [\n          -9.352364540717243e-15,\n          -2.6592823262538608e-16,\n          -5.398623864603042e-14\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.7676540522144677,\n            6.847147515044075e-16,\n            1.7014672492919166e-13\n          ],\n          [\n            6.847147515044075e-16,\n            795.5994674660175,\n            -5.204137787661798e-17\n          ],\n          [\n            1.7014672492919166e-13,\n            -5.204137787661798e-17,\n            795.5994674660175\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.7676540522144677,\n            6.847147515044075e-16,\n            1.7014672492919166e-13\n          ],\n          [\n            6.847147515044075e-16,\n            795.5994674660175,\n            -5.204137787661798e-17\n          ],\n          [\n            1.7014672492919166e-13,\n            -5.204137787661798e-17,\n            795.5994674660175\n          ]\n        ],\n        \"mass_kg\": 0.038170350741116\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 2.7,\n          \"mass_kg\": 0.038170350741116,\n          \"material\": \"Aluminium\",\n          \"name\": \"Body1\",\n          \"volume_mm3\": 14137.166941154075\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -9.352364540717243e-15,\n          -2.6592823262538608e-16,\n          -5.398623864603042e-14\n        ],\n        \"center_of_mass_mm\": [\n          -9.352364540717243e-15,\n          -2.6592823262538608e-16,\n          -5.398623864603042e-14\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.7676540522144677,\n            6.847147515044075e-16,\n            1.7014672492919166e-13\n          ],\n          [\n            6.847147515044075e-16,\n            795.5994674660175,\n            -5.204137787661798e-17\n          ],\n          [\n            1.7014672492919166e-13,\n            -5.204137787661798e-17,\n            795.5994674660175\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.7676540522144677,\n            6.847147515044075e-16,\n            1.7014672492919166e-13\n          ],\n          [\n            6.847147515044075e-16,\n            795.5994674660175,\n            -5.204137787661798e-17\n          ],\n          [\n            1.7014672492919166e-13,\n            -5.204137787661798e-17,\n            795.5994674660175\n          ]\n        ],\n        \"mass_kg\": 0.038170350741116\n      },\n      \"name\": \"Hub75FrameTube10mm:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "Aluminium"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#c4c8cb\",\n    \"name\": \"Aluminium\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 2.7,\n  \"name\": \"Aluminium\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#c4c8cb\",\n      \"name\": \"Aluminium\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.7686274647712708,\n      0.7843137383460999,\n      0.7960784435272217\n    ],\n    \"faces\": [],\n    \"name\": \"Body1\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "length_mm",
+            "expression": 360
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 360.0,\n  \"errors\": [],\n  \"expression\": \"360\",\n  \"name\": \"length_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 360.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 1,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 360.0,\n      \"error\": null,\n      \"expression\": \"360\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 360.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 38,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 2,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 360.0,\n      \"error\": null,\n      \"expression\": \"360\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 360.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 360.0,\n      \"error\": null,\n      \"expression\": \"length_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"length_mm\"\n      ],\n      \"value\": 360.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 39,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          180.0,\n          5.0,\n          5.0\n        ],\n        \"min\": [\n          -180.0,\n          -5.0,\n          -5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 4,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 10178.760197630934\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 10178.760197630934\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 40,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 11309.733552923255,\n      \"centroid\": [\n        -4.126083660027073e-16,\n        -7.891134999801778e-16,\n        1.2313780922893298e-16\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"origin\": [\n          -180.0,\n          0.0,\n          0.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F4:side:c1\",\n      \"plane_normal\": null,\n      \"point\": [\n        -126.50028957294526,\n        3.8715479900871834,\n        -3.164034791283416\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 9047.786842338604,\n      \"centroid\": [\n        -3.816627385525015e-15,\n        -6.044067861367739e-16,\n        2.069569423303799e-14\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          1.0,\n          2.999519565323715e-32,\n          1.2246467991473532e-16\n        ],\n        \"origin\": [\n          -180.0,\n          0.0,\n          0.0\n        ],\n        \"radius\": 4.0\n      },\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F4:side:c2\",\n      \"plane_normal\": null,\n      \"point\": [\n        -162.4025846340977,\n        3.110684417667589,\n        -2.514685358783488\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 28.274333882308134,\n      \"centroid\": [\n        -180.0,\n        -4.3613679407882627e-16,\n        3.4890943526306104e-17\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F4:bottom\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -179.99999999999997,\n        -3.084811036532813,\n        -3.5122591943361883\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 28.27433388230814,\n      \"centroid\": [\n        179.99999999999997,\n        -4.884732093682855e-16,\n        -1.919001893946836e-15\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F4:top\",\n      \"plane_normal\": [\n        1.0,\n        -0.0,\n        -0.0\n      ],\n      \"point\": [\n        179.99999999999997,\n        -3.084811036532813,\n        -3.5122591943361883\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 41,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "rays": [
+              {
+                "origin": [
+                  181,
+                  0,
+                  0
+                ],
+                "dir": [
+                  -1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  -181,
+                  0,
+                  0
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "bodies": [
+              "Body1"
+            ],
+            "clouds": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 41,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    null,\n    null\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 42,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 42,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1944316429907042e-14,\n          -1.9670469121519527e-16,\n          -3.948681848698415e-14\n        ],\n        \"center_of_mass_mm\": [\n          -1.1944316429907042e-14,\n          -1.9670469121519527e-16,\n          -3.948681848698415e-14\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.55786245092918,\n            4.2365556880131257e-16,\n            5.4736786449553516e-14\n          ],\n          [\n            4.2365556880131257e-16,\n            297.0915785883869,\n            6.5054869131667775e-18\n          ],\n          [\n            5.4736786449553516e-14,\n            6.5054869131667775e-18,\n            297.0915785883869\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.55786245092918,\n            4.2365556880131257e-16,\n            5.4736786449553516e-14\n          ],\n          [\n            4.2365556880131257e-16,\n            297.0915785883869,\n            6.5054869131667775e-18\n          ],\n          [\n            5.4736786449553516e-14,\n            6.5054869131667775e-18,\n            297.0915785883869\n          ]\n        ],\n        \"mass_kg\": 0.027482652533603522\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 2.7,\n          \"mass_kg\": 0.027482652533603522,\n          \"material\": \"Aluminium\",\n          \"name\": \"Body1\",\n          \"volume_mm3\": 10178.760197630934\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1944316429907042e-14,\n          -1.9670469121519527e-16,\n          -3.948681848698415e-14\n        ],\n        \"center_of_mass_mm\": [\n          -1.1944316429907042e-14,\n          -1.9670469121519527e-16,\n          -3.948681848698415e-14\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            0.55786245092918,\n            4.2365556880131257e-16,\n            5.4736786449553516e-14\n          ],\n          [\n            4.2365556880131257e-16,\n            297.0915785883869,\n            6.5054869131667775e-18\n          ],\n          [\n            5.4736786449553516e-14,\n            6.5054869131667775e-18,\n            297.0915785883869\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            0.55786245092918,\n            4.2365556880131257e-16,\n            5.4736786449553516e-14\n          ],\n          [\n            4.2365556880131257e-16,\n            297.0915785883869,\n            6.5054869131667775e-18\n          ],\n          [\n            5.4736786449553516e-14,\n            6.5054869131667775e-18,\n            297.0915785883869\n          ]\n        ],\n        \"mass_kg\": 0.027482652533603522\n      },\n      \"name\": \"Hub75FrameTube10mm:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 43,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "Aluminium"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 43,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#c4c8cb\",\n    \"name\": \"Aluminium\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 2.7,\n  \"name\": \"Aluminium\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 44,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 44,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#c4c8cb\",\n      \"name\": \"Aluminium\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.7686274647712708,\n      0.7843137383460999,\n      0.7960784435272217\n    ],\n    \"faces\": [],\n    \"name\": \"Body1\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

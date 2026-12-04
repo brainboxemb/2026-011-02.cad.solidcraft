@@ -237,3 +237,17 @@ cut depth remain symbolic. #372 closed after actual consumer acceptance.
 Native Path2D radius/mirror #369 remains a separately tracked improvement;
 the exact arc expansion is intentionally retained. Native configuration tables
 and the parked Edge/Corner family remain separate migration work.
+
+## #408 — native radius candidate (diagnostic, not accepted)
+
+Forge DEV #369 was closed as invalid CAD input. Both base and guide outside
+contours must reserve the adjacent outer radius on the same straight segment.
+The candidate uses a provisional 0.25 mm tangent gap and three native Path2D
+fillets on the seed quadrant instead of manually expanded quarter circles.
+Guide tip tangent arcs and the half-wall guide radius protection are unchanged.
+Small changes from R10 to R8.8734375; Medium/Large retain R10.
+First diagnostic deliberately keeps all retained geometry expectations, including
+Small volumes, to expose the actual difference. Do not merge this diagnostic
+until independent Small reference/fit acceptance and complete qualification.
+No STEP fixture or tolerance has been changed. Continue on accepted S87 first;
+S89 contains regression evidence rather than production changes.

@@ -8,7 +8,6 @@ import math
 from typing import NamedTuple
 
 from forge import (
-    ArcBy,
     ArcTo,
     Anchor,
     Axis,
@@ -37,6 +36,7 @@ BAY_RADIUS_MM = 4.990625
 # Rounded base and tangent guide wall.
 OUTER_RADIUS_MM = 6
 INNER_RADIUS_MM = 10
+MIN_STRAIGHT_MM = 0.25  # Provisional minimum tangent length (#408).
 GUIDE_RADIUS_MM = 1.5
 GUIDE_MARGIN_MM = 0.05
 
@@ -127,16 +127,21 @@ class CenterCouplerGeometry:
         )
         inner_radius_mm = cadmath.min(
             INNER_RADIUS_MM,
-            half_size_mm - cadmath.max(arm_half_width_x_mm, arm_half_width_z_mm) - 0.01,
+            half_size_mm
+            - cadmath.max(arm_half_width_x_mm, arm_half_width_z_mm)
+            - outer_radius_mm
+            - MIN_STRAIGHT_MM,
         )
         with Sketch("Rounded cross base", plane=Plane.XZ) as sketch:
-            quadrant = Path2D(_rounded_cross_quadrant(
-                half_size_mm=half_size_mm,
-                arm_half_width_x_mm=arm_half_width_x_mm,
-                arm_half_width_z_mm=arm_half_width_z_mm,
-                outer_radius_mm=outer_radius_mm,
-                inner_radius_mm=inner_radius_mm,
-            ))
+            quadrant = Path2D([
+                Start(0, 0),
+                LineTo(0, half_size_mm),
+                LineTo(arm_half_width_x_mm, half_size_mm),
+                LineTo(arm_half_width_x_mm, arm_half_width_z_mm, radius=outer_radius_mm),
+                LineTo(half_size_mm, arm_half_width_z_mm, radius=inner_radius_mm),
+                LineTo(half_size_mm, 0, radius=outer_radius_mm),
+                Close(),
+            ])
             left = sketch.mirror(quadrant, Axis.Y)
             sketch.mirror(quadrant, Axis.X)
             sketch.mirror(left, Axis.X)
@@ -162,7 +167,10 @@ class CenterCouplerGeometry:
         )
         inner_radius_mm = cadmath.min(
             INNER_RADIUS_MM,
-            half_size_mm - cadmath.max(arm_half_width_x_mm, arm_half_width_z_mm) - 0.01,
+            half_size_mm
+            - cadmath.max(arm_half_width_x_mm, arm_half_width_z_mm)
+            - outer_radius_mm
+            - MIN_STRAIGHT_MM,
         )
         with Sketch("Guides", plane=base.back) as sketch:
             guide = Path2D(_guide_wall_path(
@@ -364,70 +372,6 @@ class _TipPoints(NamedTuple):
     contact: tuple
     outer_through: tuple
     outer_end: tuple
-
-
-def _rounded_cross_quadrant(
-    *,
-    half_size_mm,
-    arm_half_width_x_mm,
-    arm_half_width_z_mm,
-    outer_radius_mm,
-    inner_radius_mm,
-):
-    """Return one rounded quarter of the cross base as Path2D elements.
-
-    Sketch-local X points right and Z points up. Start at the center O,
-    follow the sharp theoretical outline O-A-B-C-D-E-O, and round B,
-    C and D. The other three quadrants are created by sketch mirroring
-    in the caller, not by this function.
-
-          Z
-          ^
-       A----------B   outer radius
-       |          |
-       |          |
-       |          C-----------D   outer radius
-       |          ^           |
-       |     inner radius     |
-       O----------------------E --> X
-
-    Args:
-        half_size_mm: Distance from O to either arm end, A or E.
-        arm_half_width_x_mm: X coordinate of B and C.
-        arm_half_width_z_mm: Z coordinate of C and D.
-        outer_radius_mm: Convex quarter-circle radius at B and D.
-        inner_radius_mm: Concave quarter-circle radius at C.
-
-    Returns:
-        Ordered Start, LineTo, ArcBy and Close elements for one closed
-        contour, retaining all symbolic dimensions.
-
-    Each corner is trimmed by its radius on both neighboring straight
-    segments. For a 90-degree circle the midpoint is at 45 degrees:
-    its projection from the circle center is r/sqrt(2). Relative to the
-    arc start, the convex midpoint is (r/sqrt(2), -r*(1-1/sqrt(2)));
-    the concave midpoint exchanges those two factors. Both arcs end at
-    displacement (r, -r). Thus all three arcs are exact circles and no
-    additional model parameters are required.
-
-    This radius-driven expansion uses public ArcBy until native corner
-    radius plus mirror supports saved size edits (Forge DEV #369).
-    """
-    outer = outer_radius_mm
-    inner = inner_radius_mm
-    inset = 1 - DIAGONAL
-    return [
-        Start(0, 0),
-        LineTo(0, half_size_mm),
-        LineTo(arm_half_width_x_mm - outer, half_size_mm),
-        ArcBy(through=(DIAGONAL * outer, -inset * outer), end=(outer, -outer)),
-        LineTo(arm_half_width_x_mm, arm_half_width_z_mm + inner),
-        ArcBy(through=(inset * inner, -DIAGONAL * inner), end=(inner, -inner)),
-        LineTo(half_size_mm - outer, arm_half_width_z_mm),
-        ArcBy(through=(DIAGONAL * outer, -inset * outer), end=(outer, -outer)),
-        LineTo(half_size_mm, 0),
-        Close(),
-    ]
 
 
 def _guide_wall_path(

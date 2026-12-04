@@ -42,6 +42,26 @@ def write_source(model: Path, relative: str) -> None:
 
 
 class BuildConfigTests(unittest.TestCase):
+    def test_native_workers_are_opt_in_and_dev_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            config = repo / "ci.yml"
+            config.write_text(PROJECT, encoding="utf-8")
+            self.assertEqual(load_project(repo).native_workers, 1)
+            config.write_text(PROJECT + "\nexecution:\n  native_workers: 3\n", encoding="utf-8")
+            with self.assertRaisesRegex(BuildConfigError, "requires Forge DEV"):
+                load_project(repo)
+            dev = PROJECT.replace("brainboxemb/lib.py.solidcraft.forge",
+                                  "brainboxemb/lib.py.cad.forge.DEV").replace(
+                "version: v0.14.0", "version: " + "a" * 40 + "\n    snapshot: step0085")
+            for workers in (1, 2, 3, 4):
+                config.write_text(dev + f"\nexecution:\n  native_workers: {workers}\n", encoding="utf-8")
+                self.assertEqual(load_project(repo).native_workers, workers)
+            for value in ("0", "5", "true", "'3'", "2.5"):
+                config.write_text(dev + f"\nexecution:\n  native_workers: {value}\n", encoding="utf-8")
+                with self.assertRaisesRegex(BuildConfigError, "native_workers"):
+                    load_project(repo)
+
     def test_single_source_is_one_variant_with_owner_id(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

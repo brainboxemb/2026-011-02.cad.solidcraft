@@ -464,53 +464,77 @@ def run(plan_path: Path) -> None:
         raise RuntimeError("build plan SolidCraft version differs from runtime contract")
 
     output_root = plan_path.parent
+    workers = plan.get("execution", {}).get("native_workers", 1)
+    if type(workers) is not int or not 1 <= workers <= 4:
+        raise RuntimeError("native worker count must be an integer from 1 to 4")
     if plan.get("forge", {}).get("snapshot"):
-        from .snapshot_batch import SnapshotBatch
+        if workers > 1:
+            from .native_parallel import run_parallel
 
-        batch = SnapshotBatch(output_root)
-        started = perf_counter()
-        completed = False
-        profiles = []
-        try:
-            with batch:
-                for row in plan.get("models", []):
-                    profile = ModelProfile()
-                    model_started = perf_counter()
-                    passed = False
-                    try:
-                        with profile.activate():
-                            _build_snapshot_one(output_root, row, batch)
-                        passed = True
-                    finally:
-                        profiles.append({
-                            "id": row["id"], "status": "passed" if passed else "failed",
-                            "elapsed_seconds": perf_counter() - model_started,
-                            **profile.report(),
-                        })
-            completed = True
-        finally:
-            report = {"status": "passed" if completed else "failed",
-                      "process_starts": batch.starts, "models": batch.models,
-                      "snapshot_cli_invocations": batch.snapshot_process_starts,
-                      "native_snapshots": batch.native_snapshots,
-                      "version_probe_invocations": 1,
-                      "elapsed_seconds": perf_counter() - started}
-            (output_root / "native-batch-sessions.json").write_text(
-                json.dumps(report, indent=2) + "\n", encoding="utf-8")
-            performance = {
-                "schema": 1, "status": report["status"],
-                "source_sha": plan.get("source_sha"),
-                "forge": plan["forge"], "solidcraft": plan["solidcraft"],
-                "elapsed_seconds": report["elapsed_seconds"],
-                "models": profiles,
-            }
-            (output_root / "performance.json").write_text(
-                json.dumps(performance, indent=2) + "\n", encoding="utf-8")
-            print(f"Native performance: {json.dumps(performance)}", flush=True)
-            print(f"Native batch sessions: {json.dumps(report)}", flush=True)
+            run_parallel(output_root, plan, workers)
+        else:
+            run_snapshot_batch(output_root, plan, output_root, version_probes=1)
     else:
+        if workers != 1:
+            raise RuntimeError("parallel native execution requires Forge DEV")
         for row in plan.get("models", []):
             _build_one(output_root, row)
+
+
+def run_snapshot_batch(output_root: Path, plan: dict, report_root: Path,
+                       *, version_probes: int) -> None:
+    """Execute a serial shard; retain one independent session pair per worker."""
+    from .snapshot_batch import SnapshotBatch
+
+    batch = SnapshotBatch(output_root)
+    started = perf_counter()
+    completed = False
+    profiles = []
+    try:
+        with batch:
+            for row in plan.get("models", []):
+                profile = ModelProfile()
+                model_started = perf_counter()
+                passed = False
+                try:
+                    with profile.activate():
+                        _build_snapshot_one(output_root, row, batch)
+                    batch.models[-1]["id"] = row["id"]
+                    passed = True
+                finally:
+                    profiles.append({
+                        "id": row["id"], "status": "passed" if passed else "failed",
+                        "elapsed_seconds": perf_counter() - model_started,
+                        **profile.report(),
+                    })
+        completed = True
+    finally:
+        report = {"status": "passed" if completed else "failed",
+                  "python_pid": os.getpid(),
+                  "process_starts": batch.starts, "models": batch.models,
+                  "snapshot_cli_invocations": batch.snapshot_process_starts,
+                  "native_snapshots": batch.native_snapshots,
+                  "version_probe_invocations": version_probes,
+                  "elapsed_seconds": perf_counter() - started}
+        performance = {
+            "schema": 1, "status": report["status"],
+            "source_sha": plan.get("source_sha"),
+            "forge": plan["forge"], "solidcraft": plan["solidcraft"],
+            "elapsed_seconds": report["elapsed_seconds"],
+            "models": profiles,
+        }
+        write_reports(report_root, report, performance, log=bool(version_probes))
+
+
+def write_reports(root: Path, report: dict, performance: dict, *, log=True) -> None:
+    """Keep the original report names and machine-readable CI evidence."""
+    (root / "native-batch-sessions.json").write_text(
+        json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (root / "performance.json").write_text(
+        json.dumps(performance, indent=2) + "\n", encoding="utf-8")
+    if log:
+        print(f"Native performance: {json.dumps(performance)}", flush=True)
+        print(f"Native batch sessions: {json.dumps(report)}", flush=True)
 
 
 def main(argv=None) -> int:

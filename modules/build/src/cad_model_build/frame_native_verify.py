@@ -27,6 +27,17 @@ def expected_placements(oracle):
     return result
 
 
+def native_classify(pair):
+    def kind(side):
+        part=pair.get(side+"_part") or {}
+        text=(str(pair.get(side))+" "+str(part)).lower()
+        if "hub75tubeclamp" in text: return "clamp"
+        if "hub75frametube" in text: return "tube"
+        if "coupler" in text or "edgetube" in text or "cornertube" in text: return "coupler"
+        return "unknown"
+    return "+".join(sorted((kind("a"),kind("b"))))
+
+
 def verify(root, records, sources, classifier):
     out=root/"frame-fit-oracle"
     with SnapshotBatch(root) as batch:
@@ -49,7 +60,11 @@ def verify(root, records, sources, classifier):
             (out/f"{family}-native-mass.json").write_text(json.dumps(mass,indent=2)+"\n")
             expected={k:v for k,v in expected_placements(oracle).items()
                       if not k.startswith("Coupler-Right-")}
-            observed={o["name"].split(":")[0]:o for o in mass["occurrences"] if o["bodies"]}
+            labels={c.occurrence:c.occurrence_name for c in result.created_components if c.bodies}
+            labels.update({c.occurrence:c.name for c in result.created_occurrences})
+            assert len(labels)==15 and all(labels.values()),labels
+            observed={labels[o["occurrence"]]:o for o in mass["occurrences"] if o["bodies"]}
+            (out/f"{family}-partial-result.json").write_text(json.dumps(asdict(result),indent=2)+"\n")
             print("FRAME PARTIAL INVENTORY "+json.dumps({"family":family,"labels":list(observed),
                 "components":{k:v["component"] for k,v in observed.items()},
                 "body_count":len(bodies)}),flush=True)
@@ -66,7 +81,7 @@ def verify(root, records, sources, classifier):
                 assert len(items)==count and len({o["component"] for o in items})==1,(prefixes,items)
             assert len({o["component"] for o in observed.values()})==5
             report=query(backend,"inspect.interference",{"budget_s":120})
-            summary=[{"a":p["a"],"b":p["b"],"kind":classifier(p),"volume_mm3":p["volume_mm3"]}
+            summary=[{"a":p["a"],"b":p["b"],"kind":native_classify(p),"volume_mm3":p["volume_mm3"]}
                      for p in report["interferences"]]
             (out/f"{family}-native-interference.json").write_text(json.dumps(report,indent=2)+"\n")
             print("FRAME PARTIAL FIT "+json.dumps({"family":family,"placements":len(observed),

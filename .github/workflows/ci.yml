@@ -69,6 +69,14 @@ jobs:
             build/*/native-batch-sessions.json
           if-no-files-found: error
 
+      - name: Upload independent Corner source oracle
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: corner-reference-${{ github.run_id }}
+          path: build/exp/corner-reference/
+          if-no-files-found: warn
+
       - name: Detect rolling test output
         id: test-output
         run: |

@@ -126,3 +126,18 @@ saved size edits (original #B80D0A retained each time), native command counts
 including one component creation and appearance assignment, and the same
 independent STEP result (0.011754595750344207 mm max deviation). Full active
 catalog regression required for the final source revision.
+
+## Radius-based base and optional reference pattern
+
+The three simple quarter-circle corners use existing Path2D radius intent
+at theoretical vertices. The exact two-circle tangent-point derivation lives
+in model-local guide_geometry.py and is shared by both arm tips. No Forge API
+extension is needed for these operations. The reusable component takes one
+ordinary create-time Boolean reference_pattern; it is not a native checkbox
+or configuration table. Both entry points share all other source geometry.
+The patterned Medium retains its original independent STEP. Plain Medium
+uses the independently retained original feature 65–81 volume; Small/Large
+plain volumes restore the analytically removed tick and blind-hole volumes
+from the already qualified source-based patterned expectations. Verify no
+reference sketch/solid patterns or revolves in the plain variant, and retain
+all native input, bounds, saved edit and color checks in both variants.

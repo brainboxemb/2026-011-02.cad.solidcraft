@@ -1,7 +1,11 @@
 schema: 1
 id: hub75-frame-coupler-center
 builder: forge
-source: forge/model.py
+variants:
+  - id: hub75-frame-coupler-center
+    source: forge/model.py
+  - id: hub75-frame-coupler-center-plain
+    source: forge/variants/plain.py
 process: true
 artifacts: [stl]
 

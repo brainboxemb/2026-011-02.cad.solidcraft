@@ -3,7 +3,10 @@ section: components
 group: display-frame
 priority: 25
 title: HUB75 Frame Coupler — Center
-tagline: Native parametric seam coupler (Forge DEV S82)
+tagline: Native parametric seam coupler (Forge DEV S83)
+source_files:
+  - forge/center_coupler.py
+  - forge/guide_geometry.py
 description: >
   Center member migrated independently from the parked Edge/Corner family.
   The Medium default has an 80 mm envelope, 4 mm wall, 3 mm base and 6 mm
@@ -11,11 +14,21 @@ description: >
   Medium and Large dimensions have been checked through saved parameter edits
   in catalog CI. Native rear reference marks and tapered blind holes follow the
   size; the Medium default matches the independent source STEP. Native
-  configuration tables are future work.
+  configuration tables are future work. A create-time Boolean selects the
+  complete rear measurement pattern or a plain rear surface. Both use the
+  same geometry class and original red appearance.
 parameters: 80 mm size; 4 mm wall; 3 mm base; 6 mm guide; Ø3.4 mounting bores
 stages:
   - Extrude the rounded cross and four mirrored guide regions
   - Cut two finite bushing clearances
   - Copy native mounting hole seats and two-cylinder locator stacks
   - Join the exact two-section rounded seam loft
-  - Cut patterned rear marks and tapered blind reference holes
+  - Optionally cut patterned rear marks and tapered blind reference holes
+
+variants:
+  hub75-frame-coupler-center:
+    title: HUB75 Center Coupler — Reference pattern
+    tagline: Rear reference marks and tapered blind holes
+  hub75-frame-coupler-center-plain:
+    title: HUB75 Center Coupler — Plain
+    tagline: Same mounting geometry, without rear reference markings or holes

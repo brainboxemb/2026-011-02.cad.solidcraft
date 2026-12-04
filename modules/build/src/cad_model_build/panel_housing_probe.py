@@ -57,6 +57,8 @@ def main():
             contract=reference,evidence=out/"comparison.json")
         verify_saved_parameters(saved=saved,batch=batch,contract=contract,evidence=out/"edits.json")
     print("PANEL HOUSING QUALIFIED",flush=True)
+    from .panel_full_verify import verify
+    verify(root,default,source)
 
 
 if __name__=="__main__":

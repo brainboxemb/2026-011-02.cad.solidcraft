@@ -31,8 +31,7 @@ CLEARANCE_SPAN_MM = 100
 DIAGONAL = math.sqrt(0.5)
 
 
-@component
-class EdgeCoupler:
+class EdgeGeometry:
     """T-shaped panel edge with two mounting seats and exact native lofts."""
 
     size_mm = 80
@@ -228,6 +227,11 @@ def _tip_cut(half, wall, outer, radius, frame):
         ArcTo(through=frame(*outer_mid), end=frame(*c)),
         ArcTo(through=frame(*tip_mid), end=frame(*a)), Close(),
     ]
+
+
+@component
+class EdgeCoupler(EdgeGeometry):
+    pass
 
 
 model = EdgeCoupler()

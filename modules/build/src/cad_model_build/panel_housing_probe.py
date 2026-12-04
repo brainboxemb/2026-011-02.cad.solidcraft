@@ -59,6 +59,8 @@ def main():
     print("PANEL HOUSING QUALIFIED",flush=True)
     from .panel_full_verify import verify
     verify(root,default,source)
+    from .panel_embedded_verify import verify as verify_embedded
+    verify_embedded(root,source)
 
 
 if __name__=="__main__":

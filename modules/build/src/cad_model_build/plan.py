@@ -124,6 +124,8 @@ def resolve_plan(
                             },
                         }
                         if model.stl_quality is not None
+                        else {"stl": {"chord_mm": model.stl_chord_mm}}
+                        if model.stl_chord_mm is not None
                         else {}
                     ),
                 }

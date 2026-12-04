@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from cad_model_build.runtime import _export_drawings, _export_stl, _snapshot
+from cad_model_build.runtime import _export_drawings, _export_stl, _snapshot, _stl_options
 
 
 class SnapshotRuntimeTests(unittest.TestCase):
@@ -320,6 +320,28 @@ class SnapshotRuntimeTests(unittest.TestCase):
                     work_dir=work,
                     replay_results=[],
                 )
+
+    @patch("cad_model_build.runtime.subprocess.run")
+    def test_stl_export_maps_chord_and_omits_quality(self, run):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "model.stl"
+            def fake_run(command, **kwargs):
+                target.write_bytes(b"native")
+            run.side_effect = fake_run
+            _export_stl(saved=root / "model.sc", target=target,
+                        artifact_options={"stl": {"chord_mm": 0.04}})
+            command = run.call_args.args[0]
+            self.assertNotIn("--quality", command)
+            self.assertEqual(command[command.index("--chord") + 1], "0.04")
+
+    def test_stl_options_reject_conflicts_and_invalid_native_range(self):
+        self.assertEqual(_stl_options({}), (None, None))
+        for value in (True, "0.04", float("nan"), 0.0001, 1001):
+            with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, "chord_mm"):
+                _stl_options({"stl": {"chord_mm": value}})
+        with self.assertRaisesRegex(RuntimeError, "mutually exclusive"):
+            _stl_options({"stl": {"quality": "fine", "chord_mm": 0.04}})
 
 if __name__ == "__main__":
     unittest.main()

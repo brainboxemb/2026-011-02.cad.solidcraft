@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 import re
+import math
 from typing import Any
 
 import yaml
@@ -58,6 +59,7 @@ class ModelConfig:
     artifacts: tuple[str, ...]
     snapshots: tuple[SnapshotSpec, ...]
     stl_quality: str | None = None
+    stl_chord_mm: float | None = None
     snapshot_camera: dict[str, object] | None = None
     priority: int = _DEFAULT_MODEL_PRIORITY
     dependencies: tuple[str, ...] = ()
@@ -177,7 +179,7 @@ def _snapshots(data: dict[str, Any], path: Path) -> tuple[SnapshotSpec, ...]:
 def _artifacts(
     data: dict[str, Any],
     path: Path,
-) -> tuple[tuple[str, ...], str | None]:
+) -> tuple[tuple[str, ...], str | None, float | None]:
     raw = data.get("artifacts", [])
     if raw is None:
         raw = []
@@ -200,7 +202,7 @@ def _artifacts(
             raise BuildConfigError(
                 f"unsupported artifact(s) {', '.join(unsupported)}: {path}"
             )
-        return tuple(raw), None
+        return tuple(raw), None, None
 
     # Extended, still tool-independent artifact intent:
     #
@@ -222,16 +224,17 @@ def _artifacts(
         )
 
     stl_quality = None
+    stl_chord_mm = None
     if "stl" in raw:
         options = raw["stl"]
         if options is None:
             options = {}
         if (
             not isinstance(options, dict)
-            or set(options) - {"quality"}
+            or set(options) - {"quality", "chord_mm"}
         ):
             raise BuildConfigError(
-                f"artifacts.stl may contain only quality: {path}"
+                f"artifacts.stl may contain only quality or chord_mm: {path}"
             )
         quality = options.get("quality")
         if quality is not None:
@@ -243,8 +246,15 @@ def _artifacts(
                     f"artifacts.stl.quality must be a non-empty quality name: {path}"
                 )
             stl_quality = quality
+        chord = options.get("chord_mm")
+        if chord is not None:
+            if type(chord) not in (int, float) or not math.isfinite(chord) or chord <= 0:
+                raise BuildConfigError(f"artifacts.stl.chord_mm must be finite and positive: {path}")
+            if stl_quality is not None:
+                raise BuildConfigError(f"artifacts.stl.quality and chord_mm are mutually exclusive: {path}")
+            stl_chord_mm = float(chord)
 
-    return tuple(raw), stl_quality
+    return tuple(raw), stl_quality, stl_chord_mm
 
 
 def _dependencies(
@@ -528,7 +538,7 @@ def discover_models(
                 )
             variant_ids.add(variant.id)
 
-        artifacts, stl_quality = _artifacts(data, path)
+        artifacts, stl_quality, stl_chord_mm = _artifacts(data, path)
 
         result.append(
             ModelConfig(
@@ -538,6 +548,7 @@ def discover_models(
                 artifacts=artifacts,
                 snapshots=_snapshots(data, path),
                 stl_quality=stl_quality,
+                stl_chord_mm=stl_chord_mm,
                 snapshot_camera=_primary_snapshot_camera(data, path),
                 priority=_resolved_priority(
                     model_root=model_root,

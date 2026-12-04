@@ -7,7 +7,9 @@ variants:
   - id: hub75-frame-coupler-edge-patterned
     source: forge/patterned.py
 process: true
-artifacts: [stl]
+artifacts:
+  stl:
+    chord_mm: 0.04
 watch:
   - models/components/hub75_frame_coupler_center/forge/center_coupler.py
   - models/components/hub75_frame_coupler/reference/hub75-screen-2panel-couplers.json

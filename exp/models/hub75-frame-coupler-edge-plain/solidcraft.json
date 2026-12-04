@@ -107,7 +107,7 @@
             "(size_mm / 2)"
           ],
           [
-            "(((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))",
+            "(((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))",
             "(size_mm / 2)"
           ]
         ],
@@ -118,16 +118,16 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          "(((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))",
+          "(((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))",
           "(size_mm / 2)"
         ],
         "end": [
-          "((((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))",
-          "((size_mm / 2) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+          "((((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))",
+          "((size_mm / 2) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
         ],
         "through": [
-          "((((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (0.7071067811865476 * min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))",
-          "((size_mm / 2) + (-0.2928932188134524 * min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+          "((((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (0.7071067811865476 * min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))",
+          "((size_mm / 2) + (-0.2928932188134524 * min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
         ],
         "connect": true
       }
@@ -137,12 +137,12 @@
       "params": {
         "points": [
           [
-            "((((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))",
-            "((size_mm / 2) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+            "((((12.6265625 mm + fit_mm) + wall_mm) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))",
+            "((size_mm / 2) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
           ],
           [
             "((12.6265625 mm + fit_mm) + wall_mm)",
-            "(((fit_mm - 1.395 mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm)))"
+            "(((fit_mm - 1.395 mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm)))"
           ]
         ],
         "closed": false
@@ -153,15 +153,15 @@
       "params": {
         "start": [
           "((12.6265625 mm + fit_mm) + wall_mm)",
-          "(((fit_mm - 1.395 mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm)))"
+          "(((fit_mm - 1.395 mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm)))"
         ],
         "end": [
-          "(((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm)))",
-          "((((fit_mm - 1.395 mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))))"
+          "(((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm)))",
+          "((((fit_mm - 1.395 mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))))"
         ],
         "through": [
-          "(((12.6265625 mm + fit_mm) + wall_mm) + (0.2928932188134524 * min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))))",
-          "((((fit_mm - 1.395 mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))) + (-0.7071067811865476 * min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))))"
+          "(((12.6265625 mm + fit_mm) + wall_mm) + (0.2928932188134524 * min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))))",
+          "((((fit_mm - 1.395 mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))) + (-0.7071067811865476 * min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))))"
         ],
         "connect": true
       }
@@ -171,11 +171,11 @@
       "params": {
         "points": [
           [
-            "(((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm)))",
-            "((((fit_mm - 1.395 mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))))"
+            "(((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm)))",
+            "((((fit_mm - 1.395 mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))))"
           ],
           [
-            "((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))",
+            "((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))",
             "((fit_mm - 1.395 mm) + wall_mm)"
           ]
         ],
@@ -186,16 +186,16 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          "((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))",
+          "((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))",
           "((fit_mm - 1.395 mm) + wall_mm)"
         ],
         "end": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))",
-          "(((fit_mm - 1.395 mm) + wall_mm) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))",
+          "(((fit_mm - 1.395 mm) + wall_mm) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
         ],
         "through": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (0.7071067811865476 * min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))",
-          "(((fit_mm - 1.395 mm) + wall_mm) + (-0.2928932188134524 * min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (0.7071067811865476 * min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))",
+          "(((fit_mm - 1.395 mm) + wall_mm) + (-0.2928932188134524 * min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
         ],
         "connect": true
       }
@@ -205,12 +205,12 @@
       "params": {
         "points": [
           [
-            "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))",
-            "(((fit_mm - 1.395 mm) + wall_mm) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+            "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))",
+            "(((fit_mm - 1.395 mm) + wall_mm) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
           ],
           [
             "(size_mm / 2)",
-            "((((-10.8852578125 mm) - fit_mm) - wall_mm) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))"
+            "(((-10.8852578125 mm - fit_mm) - wall_mm) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))"
           ]
         ],
         "closed": false
@@ -221,15 +221,15 @@
       "params": {
         "start": [
           "(size_mm / 2)",
-          "((((-10.8852578125 mm) - fit_mm) - wall_mm) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))"
+          "(((-10.8852578125 mm - fit_mm) - wall_mm) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))"
         ],
         "end": [
-          "((size_mm / 2) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))",
-          "(((((-10.8852578125 mm) - fit_mm) - wall_mm) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+          "((size_mm / 2) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))",
+          "((((-10.8852578125 mm - fit_mm) - wall_mm) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
         ],
         "through": [
-          "((size_mm / 2) + (-0.2928932188134524 * min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))",
-          "(((((-10.8852578125 mm) - fit_mm) - wall_mm) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (-0.7071067811865476 * min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+          "((size_mm / 2) + (-0.2928932188134524 * min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))",
+          "((((-10.8852578125 mm - fit_mm) - wall_mm) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (-0.7071067811865476 * min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
         ],
         "connect": true
       }
@@ -239,12 +239,12 @@
       "params": {
         "points": [
           [
-            "((size_mm / 2) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))",
-            "(((((-10.8852578125 mm) - fit_mm) - wall_mm) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+            "((size_mm / 2) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))",
+            "((((-10.8852578125 mm - fit_mm) - wall_mm) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
           ],
           [
-            "(((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm)))",
-            "(((-10.8852578125 mm) - fit_mm) - wall_mm)"
+            "(((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm)))",
+            "((-10.8852578125 mm - fit_mm) - wall_mm)"
           ]
         ],
         "closed": false
@@ -254,16 +254,16 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          "(((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm)))",
-          "(((-10.8852578125 mm) - fit_mm) - wall_mm)"
+          "(((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm)))",
+          "((-10.8852578125 mm - fit_mm) - wall_mm)"
         ],
         "end": [
-          "((((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))))",
-          "((((-10.8852578125 mm) - fit_mm) - wall_mm) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))))"
+          "((((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))))",
+          "(((-10.8852578125 mm - fit_mm) - wall_mm) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))))"
         ],
         "through": [
-          "((((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))) + (-0.7071067811865476 * min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))))",
-          "((((-10.8852578125 mm) - fit_mm) - wall_mm) + (-0.2928932188134524 * min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))))"
+          "((((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))) + (-0.7071067811865476 * min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))))",
+          "(((-10.8852578125 mm - fit_mm) - wall_mm) + (-0.2928932188134524 * min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))))"
         ],
         "connect": true
       }
@@ -273,12 +273,12 @@
       "params": {
         "points": [
           [
-            "((((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))))",
-            "((((-10.8852578125 mm) - fit_mm) - wall_mm) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs((((-10.8852578125 mm) - fit_mm) - wall_mm))))) - 0.01 mm))))"
+            "((((12.6265625 mm + fit_mm) + wall_mm) + min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))))",
+            "(((-10.8852578125 mm - fit_mm) - wall_mm) + (-min(10 mm, (min(((size_mm / 2) - ((12.6265625 mm + fit_mm) + wall_mm)), ((size_mm / 2) - max(abs(((fit_mm - 1.395 mm) + wall_mm)), abs(((-10.8852578125 mm - fit_mm) - wall_mm))))) - 0.01 mm))))"
           ],
           [
             "((12.6265625 mm + fit_mm) + wall_mm)",
-            "((-(size_mm / 2)) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))"
+            "((-(size_mm / 2)) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))"
           ]
         ],
         "closed": false
@@ -289,15 +289,15 @@
       "params": {
         "start": [
           "((12.6265625 mm + fit_mm) + wall_mm)",
-          "((-(size_mm / 2)) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))"
+          "((-(size_mm / 2)) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))"
         ],
         "end": [
-          "(((12.6265625 mm + fit_mm) + wall_mm) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))",
-          "(((-(size_mm / 2)) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+          "(((12.6265625 mm + fit_mm) + wall_mm) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))",
+          "(((-(size_mm / 2)) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
         ],
         "through": [
-          "(((12.6265625 mm + fit_mm) + wall_mm) + (-0.2928932188134524 * min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))",
-          "(((-(size_mm / 2)) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (-0.7071067811865476 * min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+          "(((12.6265625 mm + fit_mm) + wall_mm) + (-0.2928932188134524 * min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))",
+          "(((-(size_mm / 2)) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (-0.7071067811865476 * min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
         ],
         "connect": true
       }
@@ -307,8 +307,8 @@
       "params": {
         "points": [
           [
-            "(((12.6265625 mm + fit_mm) + wall_mm) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))",
-            "(((-(size_mm / 2)) + min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (-min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))"
+            "(((12.6265625 mm + fit_mm) + wall_mm) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))",
+            "(((-(size_mm / 2)) + min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (-min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))"
           ],
           [
             0,
@@ -428,7 +428,7 @@
         "translate": [
           "(-1 * screw_x_mm)",
           "(-base_depth_mm)",
-          "((-8 mm) - 11 mm)"
+          -19.0
         ]
       }
     },
@@ -467,7 +467,7 @@
         "translate": [
           "(1 * screw_x_mm)",
           "(-base_depth_mm)",
-          "((-8 mm) - 11 mm)"
+          -19.0
         ]
       }
     },
@@ -511,20 +511,20 @@
       "params": {
         "points": [
           [
-            "(-100 mm)",
+            -100,
             "(fit_mm - 1.395 mm)"
           ],
           [
-            "100 mm",
+            100,
             "(fit_mm - 1.395 mm)"
           ],
           [
-            "100 mm",
-            "((-10.8852578125 mm) - fit_mm)"
+            100,
+            "(-10.8852578125 mm - fit_mm)"
           ],
           [
             "((12.6265625 mm + fit_mm) + (4.990625 mm - fit_mm))",
-            "((-10.8852578125 mm) - fit_mm)"
+            "(-10.8852578125 mm - fit_mm)"
           ]
         ],
         "closed": false
@@ -535,15 +535,15 @@
       "params": {
         "start": [
           "((12.6265625 mm + fit_mm) + (4.990625 mm - fit_mm))",
-          "((-10.8852578125 mm) - fit_mm)"
+          "(-10.8852578125 mm - fit_mm)"
         ],
         "end": [
           "(((12.6265625 mm + fit_mm) + (4.990625 mm - fit_mm)) + (-(4.990625 mm - fit_mm)))",
-          "(((-10.8852578125 mm) - fit_mm) + (-(4.990625 mm - fit_mm)))"
+          "((-10.8852578125 mm - fit_mm) + (-(4.990625 mm - fit_mm)))"
         ],
         "through": [
           "(((12.6265625 mm + fit_mm) + (4.990625 mm - fit_mm)) + (-0.7071067811865476 * (4.990625 mm - fit_mm)))",
-          "(((-10.8852578125 mm) - fit_mm) + (-0.2928932188134524 * (4.990625 mm - fit_mm)))"
+          "((-10.8852578125 mm - fit_mm) + (-0.2928932188134524 * (4.990625 mm - fit_mm)))"
         ],
         "connect": true
       }
@@ -554,19 +554,19 @@
         "points": [
           [
             "(((12.6265625 mm + fit_mm) + (4.990625 mm - fit_mm)) + (-(4.990625 mm - fit_mm)))",
-            "(((-10.8852578125 mm) - fit_mm) + (-(4.990625 mm - fit_mm)))"
+            "((-10.8852578125 mm - fit_mm) + (-(4.990625 mm - fit_mm)))"
           ],
           [
             "(12.6265625 mm + fit_mm)",
-            "(-100 mm)"
+            -100
           ],
           [
             "(-(12.6265625 mm + fit_mm))",
-            "(-100 mm)"
+            -100
           ],
           [
             "(-(12.6265625 mm + fit_mm))",
-            "(((-10.8852578125 mm) - fit_mm) - (4.990625 mm - fit_mm))"
+            "((-10.8852578125 mm - fit_mm) - (4.990625 mm - fit_mm))"
           ]
         ],
         "closed": false
@@ -577,15 +577,15 @@
       "params": {
         "start": [
           "(-(12.6265625 mm + fit_mm))",
-          "(((-10.8852578125 mm) - fit_mm) - (4.990625 mm - fit_mm))"
+          "((-10.8852578125 mm - fit_mm) - (4.990625 mm - fit_mm))"
         ],
         "end": [
           "((-(12.6265625 mm + fit_mm)) + (-(4.990625 mm - fit_mm)))",
-          "((((-10.8852578125 mm) - fit_mm) - (4.990625 mm - fit_mm)) + (4.990625 mm - fit_mm))"
+          "(((-10.8852578125 mm - fit_mm) - (4.990625 mm - fit_mm)) + (4.990625 mm - fit_mm))"
         ],
         "through": [
           "((-(12.6265625 mm + fit_mm)) + (-0.2928932188134524 * (4.990625 mm - fit_mm)))",
-          "((((-10.8852578125 mm) - fit_mm) - (4.990625 mm - fit_mm)) + (0.7071067811865476 * (4.990625 mm - fit_mm)))"
+          "(((-10.8852578125 mm - fit_mm) - (4.990625 mm - fit_mm)) + (0.7071067811865476 * (4.990625 mm - fit_mm)))"
         ],
         "connect": true
       }
@@ -596,14 +596,14 @@
         "points": [
           [
             "((-(12.6265625 mm + fit_mm)) + (-(4.990625 mm - fit_mm)))",
-            "((((-10.8852578125 mm) - fit_mm) - (4.990625 mm - fit_mm)) + (4.990625 mm - fit_mm))"
+            "(((-10.8852578125 mm - fit_mm) - (4.990625 mm - fit_mm)) + (4.990625 mm - fit_mm))"
           ],
           [
-            "(-100 mm)",
-            "((-10.8852578125 mm) - fit_mm)"
+            -100,
+            "(-10.8852578125 mm - fit_mm)"
           ],
           [
-            "(-100 mm)",
+            -100,
             "(fit_mm - 1.395 mm)"
           ]
         ],
@@ -649,20 +649,20 @@
       "params": {
         "points": [
           [
-            "(-100 mm)",
+            -100,
             "((fit_mm - 1.395 mm) + (0.1 * min((guide_depth_mm + 0.05 mm), 12.5 mm)))"
           ],
           [
-            "100 mm",
+            100,
             "((fit_mm - 1.395 mm) + (0.1 * min((guide_depth_mm + 0.05 mm), 12.5 mm)))"
           ],
           [
-            "100 mm",
-            "((-10.8852578125 mm) - fit_mm)"
+            100,
+            "(-10.8852578125 mm - fit_mm)"
           ],
           [
             "((12.6265625 mm + fit_mm) + (4.990625 mm - fit_mm))",
-            "((-10.8852578125 mm) - fit_mm)"
+            "(-10.8852578125 mm - fit_mm)"
           ]
         ],
         "closed": false
@@ -673,15 +673,15 @@
       "params": {
         "start": [
           "((12.6265625 mm + fit_mm) + (4.990625 mm - fit_mm))",
-          "((-10.8852578125 mm) - fit_mm)"
+          "(-10.8852578125 mm - fit_mm)"
         ],
         "end": [
           "(((12.6265625 mm + fit_mm) + (4.990625 mm - fit_mm)) + (-(4.990625 mm - fit_mm)))",
-          "(((-10.8852578125 mm) - fit_mm) + (-(4.990625 mm - fit_mm)))"
+          "((-10.8852578125 mm - fit_mm) + (-(4.990625 mm - fit_mm)))"
         ],
         "through": [
           "(((12.6265625 mm + fit_mm) + (4.990625 mm - fit_mm)) + (-0.7071067811865476 * (4.990625 mm - fit_mm)))",
-          "(((-10.8852578125 mm) - fit_mm) + (-0.2928932188134524 * (4.990625 mm - fit_mm)))"
+          "((-10.8852578125 mm - fit_mm) + (-0.2928932188134524 * (4.990625 mm - fit_mm)))"
         ],
         "connect": true
       }
@@ -692,19 +692,19 @@
         "points": [
           [
             "(((12.6265625 mm + fit_mm) + (4.990625 mm - fit_mm)) + (-(4.990625 mm - fit_mm)))",
-            "(((-10.8852578125 mm) - fit_mm) + (-(4.990625 mm - fit_mm)))"
+            "((-10.8852578125 mm - fit_mm) + (-(4.990625 mm - fit_mm)))"
           ],
           [
             "(12.6265625 mm + fit_mm)",
-            "(-100 mm)"
+            -100
           ],
           [
             "(-(12.6265625 mm + fit_mm))",
-            "(-100 mm)"
+            -100
           ],
           [
             "(-(12.6265625 mm + fit_mm))",
-            "(((-10.8852578125 mm) - fit_mm) - (4.990625 mm - fit_mm))"
+            "((-10.8852578125 mm - fit_mm) - (4.990625 mm - fit_mm))"
           ]
         ],
         "closed": false
@@ -715,15 +715,15 @@
       "params": {
         "start": [
           "(-(12.6265625 mm + fit_mm))",
-          "(((-10.8852578125 mm) - fit_mm) - (4.990625 mm - fit_mm))"
+          "((-10.8852578125 mm - fit_mm) - (4.990625 mm - fit_mm))"
         ],
         "end": [
           "((-(12.6265625 mm + fit_mm)) + (-(4.990625 mm - fit_mm)))",
-          "((((-10.8852578125 mm) - fit_mm) - (4.990625 mm - fit_mm)) + (4.990625 mm - fit_mm))"
+          "(((-10.8852578125 mm - fit_mm) - (4.990625 mm - fit_mm)) + (4.990625 mm - fit_mm))"
         ],
         "through": [
           "((-(12.6265625 mm + fit_mm)) + (-0.2928932188134524 * (4.990625 mm - fit_mm)))",
-          "((((-10.8852578125 mm) - fit_mm) - (4.990625 mm - fit_mm)) + (0.7071067811865476 * (4.990625 mm - fit_mm)))"
+          "(((-10.8852578125 mm - fit_mm) - (4.990625 mm - fit_mm)) + (0.7071067811865476 * (4.990625 mm - fit_mm)))"
         ],
         "connect": true
       }
@@ -734,14 +734,14 @@
         "points": [
           [
             "((-(12.6265625 mm + fit_mm)) + (-(4.990625 mm - fit_mm)))",
-            "((((-10.8852578125 mm) - fit_mm) - (4.990625 mm - fit_mm)) + (4.990625 mm - fit_mm))"
+            "(((-10.8852578125 mm - fit_mm) - (4.990625 mm - fit_mm)) + (4.990625 mm - fit_mm))"
           ],
           [
-            "(-100 mm)",
-            "((-10.8852578125 mm) - fit_mm)"
+            -100,
+            "(-10.8852578125 mm - fit_mm)"
           ],
           [
-            "(-100 mm)",
+            -100,
             "((fit_mm - 1.395 mm) + (0.1 * min((guide_depth_mm + 0.05 mm), 12.5 mm)))"
           ]
         ],
@@ -799,7 +799,7 @@
         "translate": [
           "(-1 * screw_x_mm)",
           0.0,
-          "((-8 mm) - 11 mm)"
+          -19.0
         ]
       }
     },
@@ -838,7 +838,7 @@
         "translate": [
           "(1 * screw_x_mm)",
           0.0,
-          "((-8 mm) - 11 mm)"
+          -19.0
         ]
       }
     },
@@ -862,7 +862,7 @@
         "position": [
           "(-1 * screw_x_mm)",
           0.0,
-          "(-8 mm)"
+          -8.0
         ],
         "direction": [
           0.0,
@@ -882,7 +882,7 @@
         "position": [
           "(-1 * screw_x_mm)",
           "(-base_depth_mm)",
-          "(-8 mm)"
+          -8.0
         ],
         "direction": [
           0.0,
@@ -902,7 +902,7 @@
         "position": [
           "(-1 * screw_x_mm)",
           -0.9,
-          "(-8 mm)"
+          -8.0
         ],
         "direction": [
           0.0,
@@ -968,7 +968,7 @@
         "translate": [
           "(-1 * screw_x_mm)",
           0.0,
-          "((-8 mm) - 11 mm)"
+          -19.0
         ]
       }
     },
@@ -992,7 +992,7 @@
         "position": [
           "(1 * screw_x_mm)",
           0.0,
-          "(-8 mm)"
+          -8.0
         ],
         "direction": [
           0.0,
@@ -1012,7 +1012,7 @@
         "position": [
           "(1 * screw_x_mm)",
           "(-base_depth_mm)",
-          "(-8 mm)"
+          -8.0
         ],
         "direction": [
           0.0,
@@ -1032,7 +1032,7 @@
         "position": [
           "(1 * screw_x_mm)",
           -0.9,
-          "(-8 mm)"
+          -8.0
         ],
         "direction": [
           0.0,
@@ -1052,7 +1052,7 @@
         "translate": [
           "(1 * screw_x_mm)",
           0.0,
-          "((-8 mm) - 11 mm)"
+          -19.0
         ]
       }
     },
@@ -1096,12 +1096,12 @@
       "params": {
         "points": [
           [
-            "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
-            "(-(((-10.8852578125 mm) - fit_mm) - 0 mm))"
+            "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
+            "(-((-10.8852578125 mm - fit_mm) - 0 mm))"
           ],
           [
-            "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))))))",
-            "(-(((-10.8852578125 mm) - fit_mm) - 0 mm))"
+            "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))))))",
+            "(-((-10.8852578125 mm - fit_mm) - 0 mm))"
           ]
         ],
         "closed": false
@@ -1111,16 +1111,16 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))))))",
-          "(-(((-10.8852578125 mm) - fit_mm) - 0 mm))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))))))",
+          "(-((-10.8852578125 mm - fit_mm) - 0 mm))"
         ],
         "end": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
-          "(-(((-10.8852578125 mm) - fit_mm) - ((wall_mm - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
+          "(-((-10.8852578125 mm - fit_mm) - ((wall_mm - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))"
         ],
         "through": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * ((sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))))) + sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))))",
-          "(-(((-10.8852578125 mm) - fit_mm) - ((wall_mm - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))))))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * ((sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))))) + sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))))",
+          "(-((-10.8852578125 mm - fit_mm) - ((wall_mm - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))))))"
         ],
         "connect": true
       }
@@ -1129,16 +1129,16 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
-          "(-(((-10.8852578125 mm) - fit_mm) - ((wall_mm - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
+          "(-((-10.8852578125 mm - fit_mm) - ((wall_mm - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))"
         ],
         "end": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
-          "(-(((-10.8852578125 mm) - fit_mm) - 0 mm))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
+          "(-((-10.8852578125 mm - fit_mm) - 0 mm))"
         ],
         "through": [
-          "((((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))",
-          "(-(((-10.8852578125 mm) - fit_mm) - (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) - (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))))"
+          "((((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))",
+          "(-((-10.8852578125 mm - fit_mm) - (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) - (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))))"
         ],
         "connect": true
       }
@@ -1149,11 +1149,11 @@
         "points": [
           [
             "((12.6265625 mm + fit_mm) + 0 mm)",
-            "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))"
+            "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))"
           ],
           [
             "((12.6265625 mm + fit_mm) + 0 mm)",
-            "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))))))"
+            "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))))))"
           ]
         ],
         "closed": false
@@ -1164,15 +1164,15 @@
       "params": {
         "start": [
           "((12.6265625 mm + fit_mm) + 0 mm)",
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))))))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))))))"
         ],
         "end": [
-          "((12.6265625 mm + fit_mm) + ((wall_mm - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))",
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))"
+          "((12.6265625 mm + fit_mm) + ((wall_mm - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))",
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))"
         ],
         "through": [
-          "((12.6265625 mm + fit_mm) + ((wall_mm - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))))))",
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * ((sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))))) + sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))))"
+          "((12.6265625 mm + fit_mm) + ((wall_mm - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))))))",
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * ((sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))))) + sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))))"
         ],
         "connect": true
       }
@@ -1181,16 +1181,16 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          "((12.6265625 mm + fit_mm) + ((wall_mm - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))",
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))"
+          "((12.6265625 mm + fit_mm) + ((wall_mm - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))",
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))"
         ],
         "end": [
           "((12.6265625 mm + fit_mm) + 0 mm)",
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))"
         ],
         "through": [
-          "((12.6265625 mm + fit_mm) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) - (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2)))))",
-          "((((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))"
+          "((12.6265625 mm + fit_mm) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) - (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2)))))",
+          "((((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))"
         ],
         "connect": true
       }
@@ -1200,11 +1200,11 @@
       "params": {
         "points": [
           [
-            "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
+            "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
             "(-((fit_mm - 1.395 mm) + 0 mm))"
           ],
           [
-            "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))))))",
+            "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))))))",
             "(-((fit_mm - 1.395 mm) + 0 mm))"
           ]
         ],
@@ -1215,16 +1215,16 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))))))))",
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))))))))",
           "(-((fit_mm - 1.395 mm) + 0 mm))"
         ],
         "end": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
-          "(-((fit_mm - 1.395 mm) + ((wall_mm - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
+          "(-((fit_mm - 1.395 mm) + ((wall_mm - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))"
         ],
         "through": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * ((sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))))) + sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))))",
-          "(-((fit_mm - 1.395 mm) + ((wall_mm - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))))))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * ((sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))))) + sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))))",
+          "(-((fit_mm - 1.395 mm) + ((wall_mm - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / sqrt((2 + (2 * ((sqrt((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)))))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))) + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) / min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))))))))"
         ],
         "connect": true
       }
@@ -1233,16 +1233,16 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
-          "(-((fit_mm - 1.395 mm) + ((wall_mm - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))"
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
+          "(-((fit_mm - 1.395 mm) + ((wall_mm - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))"
         ],
         "end": [
-          "(((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
+          "(((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))))))))",
           "(-((fit_mm - 1.395 mm) + 0 mm))"
         ],
         "through": [
-          "((((size_mm / 2) - min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 + (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))",
-          "(-((fit_mm - 1.395 mm) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) - (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 - (((min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((((10.8852578125 mm - 1.395 mm) / 2) + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))))"
+          "((((size_mm / 2) - min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm))) + ((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) * sqrt((1 - ((((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm)))) * (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))))))) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 + (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))",
+          "(-((fit_mm - 1.395 mm) + (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) - (min(1.5 mm, ((wall_mm / 2) - 0.05 mm)) * sqrt(((1 - (((min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - wall_mm) + min(1.5 mm, ((wall_mm / 2) - 0.05 mm))) / (min(6 mm, (((4.745128906250001 mm + fit_mm) + wall_mm) - 0.01 mm)) - min(1.5 mm, ((wall_mm / 2) - 0.05 mm))))) / 2))))))"
         ],
         "connect": true
       }

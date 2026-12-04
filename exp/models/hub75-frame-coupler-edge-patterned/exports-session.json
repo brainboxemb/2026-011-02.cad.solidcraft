@@ -1,0 +1,64 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 224,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-edge-patterned/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 224,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 420188,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/hub75-frame-coupler-edge-patterned/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 225,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-edge-patterned/model.stl",
+            "format": "stl"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 225,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 1447484,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-frame-coupler-edge-patterned/model.stl\",\n  \"warnings\": [\n    \"Edge: face 19: smallest angle 1.60\u00b0, short of the 25\u00b0 asked (stopped by: Narrow, Corner)\",\n    \"Edge: face 34: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 25.30\u00b0)\",\n    \"Edge: face 43: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 25.30\u00b0)\",\n    \"Edge: face 51: smallest angle 15.72\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Edge: face 54: smallest angle 15.72\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Edge: face 57: smallest angle 1.11\u00b0, short of the 25\u00b0 asked (stopped by: Narrow, Corner)\",\n    \"Edge: face 67: smallest angle 18.52\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Edge: face 70: smallest angle 18.52\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

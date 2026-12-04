@@ -1,0 +1,64 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 107,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-corner-left-patterned/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 107,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 297099,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-left-patterned/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 108,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-corner-left-patterned/model.stl",
+            "format": "stl"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 108,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 935584,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-left-patterned/model.stl\",\n  \"warnings\": [\n    \"Corner: face 27: smallest angle 7.33\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 31: smallest angle 7.33\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 39: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 25.30\u00b0)\",\n    \"Corner: face 46: smallest angle 18.52\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 49: smallest angle 18.53\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

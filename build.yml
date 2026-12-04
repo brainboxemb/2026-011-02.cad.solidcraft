@@ -1,5 +1,5 @@
 schema: 1
-branch: issue/406-corner-plain-qualified
-modules: [build, ci]
-models: all
-tasks: [test, build]
+branch: issue/416-stl-quality-probe
+modules: [build]
+models: [hub75-frame-coupler-center, hub75-frame-coupler-edge-plain, hub75-frame-coupler-corner-plain]
+tasks: [build]

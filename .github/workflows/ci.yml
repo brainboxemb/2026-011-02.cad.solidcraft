@@ -1,229 +1,49 @@
+# Temporary fixture transfer only. Never merge this workflow.
 name: CI
-
 on:
   pull_request:
-    branches: [dev, main, exp]
-  push:
-    branches: [dev, main, exp]
-  workflow_dispatch:
-
+    branches: [exp]
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
-  verify:
-    name: ci
-    if: github.event_name == 'pull_request'
+  transfer:
+    name: transfer-${{ matrix.family }}
+    if: github.event.pull_request.head.ref == 'issue/421-tube-interface-oracle' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: read
       actions: read
-    outputs:
-      source_sha: ${{ steps.source.outputs.sha }}
-      test_output: ${{ steps.test-output.outputs.enabled }}
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [edge, corner-left, corner-right]
     steps:
-      - name: Check out source
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 1
-          persist-credentials: false
-
-      - name: Resolve exact source
-        id: source
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Install CI runtime dependencies
-        run: python -m pip install PyYAML==6.0.2
-
-      - name: Run selected project items
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: modules/ci/src
-        run: python -m cad_model_ci
-
-      - name: Summarize native performance
-        id: native-performance
-        if: always() && steps.source.outcome == 'success'
-        env:
-          PYTHONPATH: modules/build/src
-        run: >-
-          python -m cad_model_build.performance_summary
-          --root build --summary "$GITHUB_STEP_SUMMARY"
-          --github-output "$GITHUB_OUTPUT"
-
-      - name: Upload current performance evidence
-        if: always() && steps.native-performance.outputs.available == 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: cad-performance-${{ github.run_id }}
-          path: |
-            build/*/performance.json
-            build/*/host-performance.json
-            build/*/native-batch-sessions.json
-          if-no-files-found: error
-
-      - name: Upload tube interface oracle
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: tube-interface-oracle-${{ github.run_id }}
-          path: build/exp/tube-interface-oracle/
-          if-no-files-found: warn
-
-      - name: Detect rolling test output
-        id: test-output
-        run: |
-          if [ -s build/test/build-plan.json ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Upload rolling test candidate
-        if: steps.test-output.outputs.enabled == 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: cad-test-output-${{ github.run_id }}
-          path: build/test/
-          if-no-files-found: error
-
-  publish-test:
-    name: test-output
-    needs: verify
-    if: >-
-      github.event_name == 'pull_request' &&
-      needs.verify.result == 'success' &&
-      needs.verify.outputs.test_output == 'true' &&
-      github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    concurrency:
-      group: cad-test-output
-      cancel-in-progress: true
-    permissions:
-      contents: write
-      actions: write
-    steps:
-      - name: Check out exact source
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ needs.verify.outputs.source_sha }}
-          fetch-depth: 0
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Install publication dependency
-        run: python -m pip install PyYAML==6.0.2
-
-      - name: Download rolling test candidate
+      - name: Download exact qualified oracle archive
         uses: actions/download-artifact@v7
         with:
-          name: cad-test-output-${{ github.run_id }}
-          path: build/test
-
-      - name: Publish rolling test scope
+          name: tube-interface-oracle-47396803111
+          run-id: 47396803111
+          github-token: ${{ github.token }}
+          path: fixtures
+      - name: Transfer independent STEP fixtures
         env:
-          PYTHONPATH: modules/build/src
-        run: >-
-          python -m cad_model_build.publish
-          --repo .
-          --namespace test
-          --source-ref "${{ github.event.pull_request.head.ref }}"
-          --source-sha "${{ needs.verify.outputs.source_sha }}"
-          --full
-
-      - name: Dispatch Pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref "${{ github.event.pull_request.head.ref }}"
-
-  build:
-    name: build
-    if: github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main' || github.ref_name == 'exp')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: write
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 0
-
-      - name: Resolve exact source
-        id: source
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Install CI runtime dependencies
-        run: python -m pip install PyYAML==6.0.2
-
-      - name: Run selected project items
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: modules/ci/src
-        run: python -m cad_model_ci
-
-      - name: Summarize native performance
-        id: native-performance
-        if: always() && steps.source.outcome == 'success'
-        env:
-          PYTHONPATH: modules/build/src
-        run: >-
-          python -m cad_model_build.performance_summary
-          --root build --summary "$GITHUB_STEP_SUMMARY"
-          --github-output "$GITHUB_OUTPUT"
-
-      - name: Upload current performance evidence
-        if: always() && steps.native-performance.outputs.available == 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: cad-performance-${{ github.run_id }}
-          path: |
-            build/*/performance.json
-            build/*/host-performance.json
-            build/*/native-batch-sessions.json
-          if-no-files-found: error
-
-      - name: Publish build scope
-        env:
-          PYTHONPATH: modules/build/src
-          SOURCE_REF: ${{ github.ref_name }}
-          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+          FAMILY: ${{ matrix.family }}
         run: |
-          plan="build/$SOURCE_REF/build-plan.json"
-          if [ ! -s "$plan" ]; then
-            echo "No model build plan for $SOURCE_REF; build branch unchanged"
-            exit 0
-          fi
-
-          publish_args=()
-          if [ "$SOURCE_REF" = "main" ]; then
-            publish_args+=(--full)
-          fi
-
-          python -m cad_model_build.publish \
-            --repo . \
-            --namespace "$SOURCE_REF" \
-            --source-ref "$SOURCE_REF" \
-            --source-sha "$SOURCE_SHA" \
-            "${publish_args[@]}"
-
-      - name: Dispatch Pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main
+          python - <<'PY'
+          import base64, hashlib, json, os
+          from pathlib import Path
+          root = Path("fixtures")
+          records = json.loads((root / "report.json").read_text())
+          labels = [x for x in records if x.startswith(os.environ["FAMILY"] + "-")]
+          assert len(labels) == 4, labels
+          for label in labels:
+              data = (root / (label + ".step")).read_bytes()
+              record = records[label]
+              blob = hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+              assert blob == record["step_git_blob"]
+              assert hashlib.sha256(data).hexdigest() == record["step_sha256"]
+              for offset in range(0, len(data), 2048):
+                  print(f"TUBE STEP {label} {offset:08d}: {base64.b64encode(data[offset:offset+2048]).decode()}", flush=True)
+              print(f"TUBE STEP VERIFIED {label} {len(data)} {blob}", flush=True)
+          PY

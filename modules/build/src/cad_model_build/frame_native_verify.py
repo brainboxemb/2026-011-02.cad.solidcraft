@@ -36,7 +36,13 @@ def verify(root, records, sources, classifier):
             reset_document(engine,backend)
             model=engine.load_file_model(source)
             (out/f"{family}-native-ir.json").write_text(json.dumps(model.to_dict(),indent=2)+"\n")
-            result=engine.execute(model)
+            try:
+                result=engine.execute(model)
+            except Exception:
+                trace=list(backend.trace)
+                (out/f"{family}-native-failure-trace.json").write_text(json.dumps(trace,indent=2)+"\n")
+                print("FRAME FAILED LAST RPC "+json.dumps(trace[-8:]),flush=True)
+                raise
             assert not result.simulated
             bodies=engine.measure()
             mass=query(backend,"assembly.mass_properties",{"every_placement":True})

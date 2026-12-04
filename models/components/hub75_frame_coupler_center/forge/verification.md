@@ -205,3 +205,15 @@ Forge DEV #372 tracks them. Restore the exact public revolve cut geometry
 and native pattern until that issue is resolved. No changed independent
 geometry, appearance, parameter/edit contracts or tolerances. Full active
 catalog qualification required for the new Forge pin and both variants.
+
+## S87 composed native cutter qualification (#395)
+
+Forge DEV #372 / S86 supports the selected public composed primitive cut,
+with one ordered two-feature native pattern per grid. Pin the latest qualified
+S87 source abb0397c27a4c86a462d7445e0deb053665ab5f3 (includes S86).
+Replace the four revolve profiles with one reusable cylinder + truncated cone
+before the grid loop, using the existing symbolic straight depth, tip depth,
+position and count. Four native rectangular patterns, four direct cone cuts,
+four additional cylinder cuts, zero revolves. Both variants retain all saved
+edits, geometry, red appearance and original independent Medium STEP. The
+plain variant has no cones or patterns. No radius/mirror change (#369).

@@ -77,6 +77,13 @@ def main():
                       "spacing_mm": 0.25},
             evidence=root / "edge-reference" / "candidate-comparison.json",
         )
+    # One-off transfer of the independently generated, verified STEP bytes
+    # to the normal Git reference fixture. Never merge this probe.
+    import base64
+    encoded = base64.b64encode(data).decode("ascii")
+    for start in range(0, len(encoded), 2048):
+        print(f"Edge STEP transfer {start:08d}: {encoded[start:start+2048]}", flush=True)
+    print(f"Edge STEP transfer complete: {len(data)} bytes; Git blob {blob}", flush=True)
 
 if __name__ == "__main__":
     main()

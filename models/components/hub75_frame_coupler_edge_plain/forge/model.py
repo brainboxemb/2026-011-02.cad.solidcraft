@@ -63,18 +63,21 @@ class EdgeCoupler:
             - outer - MIN_STRAIGHT_MM,
         )
         with Sketch("Rounded stock", plane=Plane.XZ, offset=self.base_depth_mm) as stock:
-            right = Path2D([
-                Start(0, half),
+            Path2D([
+                Start(-arm_x, half, radius=outer),
                 LineTo(arm_x, half),
                 LineTo(arm_x, top, radius=outer),
                 LineTo(half, top, radius=inner),
                 LineTo(half, bottom, radius=outer),
                 LineTo(arm_x, bottom, radius=outer),
                 LineTo(arm_x, -half, radius=inner),
-                LineTo(0, -half, radius=outer),
-                Close(),
+                LineTo(-arm_x, -half, radius=outer),
+                LineTo(-arm_x, bottom, radius=outer),
+                LineTo(-half, bottom, radius=inner),
+                LineTo(-half, top, radius=outer),
+                LineTo(-arm_x, top, radius=outer),
+                Close(radius=inner),
             ])
-            stock.mirror(right, Axis.Y)
         stock_body = stock.extrude(
             self.base_depth_mm + self.guide_depth_mm,
             dir=Direction.NEGATIVE, name="Edge",

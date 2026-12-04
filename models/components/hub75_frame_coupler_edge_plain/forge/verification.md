@@ -70,3 +70,13 @@ original 0.05 mm tolerance. The draft candidate Small volume is now sourced
 from that independent reference, not the candidate output. Medium/Large
 and the pinned Medium STEP gate are unchanged. Physical fit and changed
 Small STEP acceptance still required; no merge.
+
+Focused run 47380224393 proved both Corner variants pass all saved edits
+and Medium STEP with native fillets. Edge stock half with native sketch
+mirror passes Medium and the first Small edit, but a subsequent saved
+transition is rejected by native tangent orientation constraints
+(k28,k29,k3,k4), despite positive signed tangent lengths. The draft next
+isolates a direct complete twelve-corner stock profile with no stock seam
+or mirror; three guide-tip mirrors remain. No geometry/reference/tolerance
+change relative to the corrected source. Do not infer a Forge bug before
+isolating direct and mirrored native replay on the valid contour.

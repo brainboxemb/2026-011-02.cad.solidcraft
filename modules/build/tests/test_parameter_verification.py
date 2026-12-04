@@ -1,6 +1,6 @@
 import unittest
 
-from cad_model_build.parameter_verification import _edit_request, _verify_edit_result, verify_presentation, verify_table
+from cad_model_build.parameter_verification import _edit_request, _verify_edit_result, verify_appearance, verify_presentation, verify_table
 
 
 class ParameterVerificationTests(unittest.TestCase):
@@ -90,3 +90,10 @@ class ParameterVerificationTests(unittest.TestCase):
         ):
             with self.subTest(result=result), self.assertRaises(RuntimeError):
                 _verify_edit_result(result, {"size_mm": value}, self.expected)
+
+    def test_appearance_only_does_not_require_material(self):
+        expected = {"color": "#B80D0A"}
+        verify_appearance({"color": "#b80d0a"}, expected)
+        for actual in ({}, {"color": "#FFFFFF"}, None):
+            with self.assertRaisesRegex(RuntimeError, "Native appearance mismatch"):
+                verify_appearance(actual, expected)

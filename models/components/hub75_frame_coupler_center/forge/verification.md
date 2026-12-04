@@ -107,3 +107,16 @@ fixture and standalone replay helper are retained for audit only; no model-speci
 logic in the build module. Small and Large remain covered by independent volume,
 bounds and native saved edits, not full surface comparisons. Native configuration
 tables and Edge/Corner migration remain separate.
+
+## S83 readability and source appearance
+
+Keep the original eight public input names, geometry, native feature counts,
+independent STEP and all edit tolerances. The component follows the MFT
+standalone pattern: optional appearance at the consuming entry point, fixed
+panel-interface constants, short build orchestration, descriptive local
+names and sketch-local ASCII diagrams. The central reference cross uses a
+single orthogonal Path2D with relative directions, not overlapping rectangles.
+Original source component 63 has RGB (184, 13, 10), hex #B80D0A. Restore that
+appearance only; the retained source does not assign a physical coupler
+material. Verify the actual saved appearance before and after each size edit.
+MFT material/appearance contracts remain unchanged.

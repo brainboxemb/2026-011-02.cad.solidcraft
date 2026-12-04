@@ -109,18 +109,21 @@ def classify(pair):
     return "+".join(sorted((kind("a"),kind("b"))))
 
 
-def insert_panel(backend, path, label, matrix, expected_blob=None):
+def insert_panel(backend, out, path, label, matrix, expected_blob=None):
     raw=path.read_bytes()
     if expected_blob is not None:
         assert blob_id(raw)==expected_blob, path
-    result=query(backend,"file.insert_step",{"path":str(path.resolve()),
+    fixture=out/"fixtures"/(blob_id(raw)+".step")
+    fixture.parent.mkdir(exist_ok=True)
+    fixture.write_bytes(raw)
+    result=query(backend,"file.insert_step",{"path":str(fixture.resolve()),
         "name":label,"link":False,"matrix":matrix})
     assert result["content_sha256"]==hashlib.sha256(raw).hexdigest()
     assert len(result["bodies"])==1, result
     return {"label":label,"matrix":matrix,"reference_blob":blob_id(raw),"import":result}
 
 
-def add_panels(backend, document, panel_dir, interface, mode):
+def add_panels(backend, out, document, panel_dir, interface, mode):
     family={"rail":"female-slot","receiver":"male-dovetail"}[interface]
     housing=panel_dir/(f"embedded-{family}.step" if mode=="embedded" else "default.step")
     details=json.loads((panel_dir/"details/report.json").read_text())
@@ -135,10 +138,10 @@ def add_panels(backend, document, panel_dir, interface, mode):
         matrix=source_frame(o,[0,0,0])
         assert all(math.isclose(a,b,abs_tol=1e-8) for a,b in
                    zip([row[2] for row in matrix],[0,-1,0],strict=True))
-        imports.append(insert_panel(backend,housing,f"Panel-Housing-{side}",matrix))
+        imports.append(insert_panel(backend,out,housing,f"Panel-Housing-{side}",matrix))
         if mode=="detailed":
             for label,record in details.items():
-                imports.append(insert_panel(backend,panel_dir/"details"/f"{label}.step",
+                imports.append(insert_panel(backend,out,panel_dir/"details"/f"{label}.step",
                     f"Panel-Detail-{side}-{label}",source_frame(o,record["station"]),
                     record["step_git_blob"]))
     assert len(imports)==(16 if mode=="detailed" else 2)
@@ -195,7 +198,7 @@ def generate(out,panel_dir,mode):
                 imports.append(insert(backend,out,label,"hub75_tube_clamp",
                                       family+".expected.json",matrix))
             assert sorted(clamp_stations)==sorted((x,-6,z) for x in (-153,-20,20,153) for z in (-10,330))
-            imports.extend(add_panels(backend,document,panel_dir,interface,mode))
+            imports.extend(add_panels(backend,out,document,panel_dir,interface,mode))
             bodies=engine.measure()
             expected_count=33 if mode=="detailed" else 19
             assert len(bodies)==expected_count and all(body.closed for body in bodies), bodies

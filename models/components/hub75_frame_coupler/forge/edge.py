@@ -63,7 +63,7 @@ class EdgeCoupler:
         with Sketch("Rounded stock", plane=Plane.XZ, offset=self.base_depth_mm) as stock:
             right = Path2D(_stock_half(half, arm_x, top, bottom, outer, inner))
             stock.mirror(right, Axis.Y)
-        body = stock.extrude(
+        stock_body = stock.extrude(
             self.base_depth_mm + self.guide_depth_mm,
             dir=Direction.NEGATIVE, name="Edge",
         )
@@ -71,7 +71,7 @@ class EdgeCoupler:
         clip = Box(self.size_mm+2, self.base_depth_mm+self.guide_depth_mm+2,
                    half-top, anchor=Anchor.BOTTOM).at(
                        y=(self.guide_depth_mm-self.base_depth_mm)/2, z=top+1)
-        body = body - clip
+        body = stock_body - clip
         support_z = -EDGE_SCREW_IN_MM - BUSHING_Z_MM
         support = Cylinder(
             r=BUSHING_RADIUS_MM+BUSHING_GAP_MM+self.wall_mm,
@@ -82,7 +82,7 @@ class EdgeCoupler:
             body = body + support.at(x=sign*self.screw_x_mm, y=-self.base_depth_mm, z=support_z)
         body = body - self._rib_clearance(inside_x, inside_top, inside_bottom)
         body = self._mounting_features(body, support_z)
-        body = body - self._rounded_ends(half, outer, inside_x, inside_top, inside_bottom)
+        body = self._rounded_ends(body, stock_body, half, outer, inside_x, inside_top, inside_bottom)
         body = body + self._seam_guide()
         return body.with_appearance(SOURCE_RED)
 
@@ -122,18 +122,21 @@ class EdgeCoupler:
             body = body + placed.move(x=sign*self.screw_x_mm, z=support_z)
         return body
 
-    def _rounded_ends(self, half, outer, inside_x, inside_top, inside_bottom):
-        """Remove the six exact tangent wedges at the three arm ends."""
+    def _rounded_ends(self, body, stock_body, half, outer, inside_x, inside_top, inside_bottom):
+        """Cut six exact tangent wedges in one applied native extrusion."""
         radius = cadmath.min(GUIDE_RADIUS_MM, self.wall_mm/2-GUIDE_MARGIN_MM)
-        with Sketch("Rounded guide ends", plane=Plane.XZ) as ends:
+        # Historical stock back datum is at +guide_depth in Y. Its local
+        # vertical axis is -Z; cut inward to Y=0, not through the rear base.
+        # This is the same interval as source feature 138, traversed in reverse.
+        with Sketch("Rounded guide ends", plane=stock_body.back) as ends:
             for frame in (
-                lambda s, t: (s, inside_bottom-t),
-                lambda s, t: (inside_x+t, -s),
-                lambda s, t: (s, inside_top+t),
+                lambda s, t: (s, -(inside_bottom-t)),
+                lambda s, t: (inside_x+t, s),
+                lambda s, t: (s, -(inside_top+t)),
             ):
                 right = Path2D(_tip_cut(half, self.wall_mm, outer, radius, frame))
                 ends.mirror(right, Axis.Y)
-        return ends.extrude(self.guide_depth_mm, dir=Direction.NEGATIVE)
+        return body - ends.extrude(self.guide_depth_mm, dir=Direction.NEGATIVE)
 
     def _seam_guide(self):
         half = self.size_mm/2

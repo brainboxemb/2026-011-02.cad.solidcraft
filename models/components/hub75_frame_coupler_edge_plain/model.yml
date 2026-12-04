@@ -7,7 +7,7 @@ tagline: Native parametric straight edge coupler (Forge DEV S87)
 description: >
   Independently qualified plain straight Edge member of the HUB75 coupler
   family. The Medium default has an 80 mm envelope, 4 mm wall, 3 mm base and
-  6 mm guide. Eight editable parameters drive exact mirrored sketch geometry,
+  6 mm guide. Eight editable parameters drive exact native filleted stock and mirrored guide-end geometry,
   two finite mounting seats and the two native lofts. Small, Medium and Large
   plain geometry is tested through saved native parameter edits. The original
   configured Edge/Corner family remains parked: native configuration-table
@@ -15,7 +15,7 @@ description: >
   part of this plain model.
 parameters: 80 mm size; 4 mm wall; 3 mm base; 6 mm guide; 2 × Ø3.4 mounting bores
 stages:
-  - Extrude and clip the mirrored asymmetric rounded stock
+  - Extrude and clip the full twelve-fillet asymmetric rounded stock
   - Join the two cylindrical bushing supports
   - Cut the exact two-section tapered rib-clearance loft
   - Cut the two reusable three-step mounting seats and join stepped locators

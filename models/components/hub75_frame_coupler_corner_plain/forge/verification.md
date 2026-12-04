@@ -62,3 +62,15 @@ sides remain one closed body with unchanged bounds. Corrected Small volume
 0.6682999329 mm versus legacy STEP. The candidate saved edit contracts now
 use the independent corrected-source volumes. Medium pinned STEP and all
 tolerances are unchanged; changed-design physical fit acceptance pending.
+
+## #411 — qualified implementation, pending design acceptance
+
+Both sides pass all three saved parameter edits with twelve native stock
+fillets and two explicit loft arcs; the right remains one native solid
+mirror. Independent saved candidate STEP comparisons in
+[47381244434](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47381244434)
+are identical within 0.05 mm for all four changed states: Small left/right
+0.0118757457 mm, Large left 0.0114129067 mm and Large right
+0.0099237579 mm maximum. Independent corrected and historical STEP evidence
+are separate. Full 17-variant catalog run 47381468549 passed; no physical
+design acceptance or tolerance changes. Keep this candidate draft.

@@ -80,3 +80,16 @@ isolates a direct complete twelve-corner stock profile with no stock seam
 or mirror; three guide-tip mirrors remain. No geometry/reference/tolerance
 change relative to the corrected source. Do not infer a Forge bug before
 isolating direct and mirrored native replay on the valid contour.
+
+## #411 — qualified direct full contour
+
+Full 12-fillet stock contour without a stock seam or sketch mirror passed
+all saved edits in focused run 47380618238. Three guide-tip mirrors remain;
+the full contour has exactly the same geometry as the proposed corrected
+source. The separate valid mirrored-stock diagnostic is Forge DEV #403.
+Independent saved candidate Small STEP comparison in
+[47381244434](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47381244434)
+is identical within 0.05 mm, maximum 0.0114129067 mm, volume
+4219.675425169516 vs independent 4219.6754252077 mm³. Full 17-variant
+catalog run 47381468549 passed. Changed physical geometry remains draft
+pending acceptance; retain the legacy independent reference and tolerances.

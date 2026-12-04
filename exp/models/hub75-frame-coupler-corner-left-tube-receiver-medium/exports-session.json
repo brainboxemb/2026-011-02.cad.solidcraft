@@ -1,0 +1,65 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 163,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-corner-left-tube-receiver-medium/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 163,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 190824,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-left-tube-receiver-medium/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 164,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-corner-left-tube-receiver-medium/model.stl",
+            "format": "stl",
+            "chord": 0.04
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 164,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 445284,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-left-tube-receiver-medium/model.stl\",\n  \"warnings\": [\n    \"Corner: face 24: smallest angle 14.43\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 28: smallest angle 14.43\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 35: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 28.46\u00b0)\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,185 @@
+{
+  "status": "passed",
+  "reference_git_blob": "d7283bd0d6755fe575f3b4120cd5891cbc9fc608",
+  "reference_translation_mm": [
+    0,
+    0,
+    0
+  ],
+  "candidate": {
+    "name": "Corner",
+    "closed": true,
+    "volume_mm3": 11288.770235304117,
+    "minimum": [
+      -19.5,
+      -3.0000000000000004,
+      -40.0
+    ],
+    "maximum": [
+      40.0,
+      6.000000000000003,
+      19.5
+    ]
+  },
+  "reference": {
+    "name": "Retained",
+    "closed": true,
+    "volume_mm3": 11288.770235304117,
+    "minimum": [
+      -19.5,
+      -3.0,
+      -40.0
+    ],
+    "maximum": [
+      40.0,
+      6.000000000000065,
+      19.50000000000001
+    ]
+  },
+  "comparison": {
+    "a": {
+      "area_mm2": 6647.519812935643,
+      "bbox": {
+        "max": [
+          40.0,
+          6.000000000000003,
+          19.5
+        ],
+        "min": [
+          -19.5,
+          -3.0000000000000004,
+          -40.0
+        ]
+      },
+      "center_of_mass": [
+        6.861394019131913,
+        0.6666149405935599,
+        -8.644503123275536
+      ],
+      "closed": true,
+      "edges": 178,
+      "face_types": {
+        "cylinder": 23,
+        "plane": 45
+      },
+      "faces": 68,
+      "kernel": {
+        "edges": 178,
+        "faces": 68,
+        "shells": 1,
+        "vertices": 117
+      },
+      "measured_by": "smlib",
+      "name": "Corner",
+      "notes": [],
+      "vertices": 117,
+      "volume_mm3": 11288.770235304117
+    },
+    "b": {
+      "area_mm2": 6647.519815646537,
+      "bbox": {
+        "max": [
+          40.0,
+          6.000000000000065,
+          19.50000000000001
+        ],
+        "min": [
+          -19.5,
+          -3.0,
+          -40.0
+        ]
+      },
+      "center_of_mass": [
+        6.861394019131917,
+        0.666614940593559,
+        -8.644503123275518
+      ],
+      "closed": true,
+      "edges": 178,
+      "face_types": {
+        "cylinder": 23,
+        "plane": 45
+      },
+      "faces": 68,
+      "kernel": {
+        "edges": 181,
+        "faces": 69,
+        "shells": 1,
+        "vertices": 119
+      },
+      "measured_by": "smlib",
+      "name": "Retained",
+      "notes": [],
+      "vertices": 117,
+      "volume_mm3": 11288.770235304117
+    },
+    "deviation": {
+      "a_to_b": {
+        "area_beyond_mm2": 0.0,
+        "area_mm2": 6647.004145593162,
+        "at": [
+          14.267232089470454,
+          5.812499999999999,
+          -23.02794016051777
+        ],
+        "max_mm": 0.011412906722665851,
+        "mean_mm": 9.505380006913555e-05,
+        "points": 1162934
+      },
+      "b_to_a": {
+        "area_beyond_mm2": 0.0,
+        "area_mm2": 6646.958613171192,
+        "at": [
+          0.5238503600361861,
+          3.855172121982619,
+          12.446841226339327
+        ],
+        "max_mm": 0.011322969121847486,
+        "mean_mm": 9.502349448118576e-05,
+        "points": 1156155
+      },
+      "max_mm": 0.011412906722665851
+    },
+    "difference": {
+      "area_mm2": 2.7108935682917945e-06,
+      "bbox_max": [
+        0.0,
+        6.217248937900877e-14,
+        1.0658141036401503e-14
+      ],
+      "bbox_min": [
+        0.0,
+        4.440892098500626e-16,
+        0.0
+      ],
+      "center_of_mass": [
+        4.440892098500626e-15,
+        -8.881784197001252e-16,
+        1.7763568394002505e-14
+      ],
+      "center_of_mass_distance_mm": 1.833179602832606e-14,
+      "volume_mm3": 0.0,
+      "volume_percent": 0.0
+    },
+    "identical": true,
+    "only_in_a": {
+      "regions": 0,
+      "volume_mm3": 0.0
+    },
+    "only_in_b": {
+      "regions": 0,
+      "volume_mm3": 0.0
+    },
+    "regions": [],
+    "sampling": {
+      "chord_mm": 0.0125,
+      "spacing_mm": 0.25,
+      "triangles_a": 4618,
+      "triangles_b": 4588
+    },
+    "tolerance_mm": 0.05,
+    "unlisted_regions": 0,
+    "verdict": "identical within 0.05 mm (largest deviation 0.0114 mm)",
+    "warnings": []
+  }
+}

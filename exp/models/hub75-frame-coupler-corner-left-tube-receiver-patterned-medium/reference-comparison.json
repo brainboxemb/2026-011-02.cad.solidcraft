@@ -1,0 +1,187 @@
+{
+  "status": "passed",
+  "reference_git_blob": "409fb913b13bcc25a95b8bd14ec2b008bbb4af47",
+  "reference_translation_mm": [
+    0,
+    0,
+    0
+  ],
+  "candidate": {
+    "name": "Corner",
+    "closed": true,
+    "volume_mm3": 11075.537400568292,
+    "minimum": [
+      -19.5,
+      -3.000000000000001,
+      -40.0
+    ],
+    "maximum": [
+      40.0,
+      6.000000000000003,
+      19.5
+    ]
+  },
+  "reference": {
+    "name": "Retained",
+    "closed": true,
+    "volume_mm3": 11075.537400568286,
+    "minimum": [
+      -19.5,
+      -3.0000000000000004,
+      -40.0
+    ],
+    "maximum": [
+      40.0,
+      6.000000000000065,
+      19.50000000000001
+    ]
+  },
+  "comparison": {
+    "a": {
+      "area_mm2": 6702.793181467412,
+      "bbox": {
+        "max": [
+          40.0,
+          6.000000000000003,
+          19.5
+        ],
+        "min": [
+          -19.5,
+          -3.000000000000001,
+          -40.0
+        ]
+      },
+      "center_of_mass": [
+        6.815203080741419,
+        0.6924198428814519,
+        -8.842514155251434
+      ],
+      "closed": true,
+      "edges": 503,
+      "face_types": {
+        "cone": 4,
+        "cylinder": 27,
+        "plane": 168
+      },
+      "faces": 199,
+      "kernel": {
+        "edges": 503,
+        "faces": 199,
+        "shells": 1,
+        "vertices": 335
+      },
+      "measured_by": "smlib",
+      "name": "Corner",
+      "notes": [],
+      "vertices": 335,
+      "volume_mm3": 11075.537400568292
+    },
+    "b": {
+      "area_mm2": 6702.793184178309,
+      "bbox": {
+        "max": [
+          40.0,
+          6.000000000000065,
+          19.50000000000001
+        ],
+        "min": [
+          -19.5,
+          -3.0000000000000004,
+          -40.0
+        ]
+      },
+      "center_of_mass": [
+        6.815203080741418,
+        0.6924198428814522,
+        -8.84251415525142
+      ],
+      "closed": true,
+      "edges": 499,
+      "face_types": {
+        "cone": 4,
+        "cylinder": 27,
+        "plane": 168
+      },
+      "faces": 199,
+      "kernel": {
+        "edges": 502,
+        "faces": 200,
+        "shells": 1,
+        "vertices": 333
+      },
+      "measured_by": "smlib",
+      "name": "Retained",
+      "notes": [],
+      "vertices": 331,
+      "volume_mm3": 11075.537400568286
+    },
+    "deviation": {
+      "a_to_b": {
+        "area_beyond_mm2": 0.0,
+        "area_mm2": 6702.273721333645,
+        "at": [
+          14.267232089470454,
+          3.749999999999999,
+          -23.027940160517765
+        ],
+        "max_mm": 0.011412906722664361,
+        "mean_mm": 0.00011399045746168367,
+        "points": 1206145
+      },
+      "b_to_a": {
+        "area_beyond_mm2": 0.0,
+        "area_mm2": 6702.189697149162,
+        "at": [
+          13.477809797563037,
+          3.8551721135883317,
+          12.446841209755751
+        ],
+        "max_mm": 0.011322958868383052,
+        "mean_mm": 0.00011479760659934137,
+        "points": 1207129
+      },
+      "max_mm": 0.011412906722664361
+    },
+    "difference": {
+      "area_mm2": 2.7108972062706016e-06,
+      "bbox_max": [
+        0.0,
+        6.217248937900877e-14,
+        1.0658141036401503e-14
+      ],
+      "bbox_min": [
+        0.0,
+        4.440892098500626e-16,
+        0.0
+      ],
+      "center_of_mass": [
+        -8.881784197001252e-16,
+        3.3306690738754696e-16,
+        1.4210854715202004e-14
+      ],
+      "center_of_mass_distance_mm": 1.4242478232617972e-14,
+      "volume_mm3": -5.4569682106375694e-12,
+      "volume_percent": -4.9270459872742335e-14
+    },
+    "identical": true,
+    "only_in_a": {
+      "regions": 0,
+      "volume_mm3": 0.0
+    },
+    "only_in_b": {
+      "regions": 0,
+      "volume_mm3": 0.0
+    },
+    "regions": [],
+    "sampling": {
+      "chord_mm": 0.0125,
+      "spacing_mm": 0.25,
+      "triangles_a": 6168,
+      "triangles_b": 6098
+    },
+    "tolerance_mm": 0.05,
+    "unlisted_regions": 0,
+    "verdict": "identical within 0.05 mm (largest deviation 0.0114 mm)",
+    "warnings": []
+  }
+}

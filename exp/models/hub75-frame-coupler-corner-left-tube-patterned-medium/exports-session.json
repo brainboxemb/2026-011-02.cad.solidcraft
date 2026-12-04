@@ -1,0 +1,65 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 226,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-corner-left-tube-patterned-medium/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 226,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 371514,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-left-tube-patterned-medium/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 227,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-corner-left-tube-patterned-medium/model.stl",
+            "format": "stl",
+            "chord": 0.04
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 227,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 531884,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-frame-coupler-corner-left-tube-patterned-medium/model.stl\",\n  \"warnings\": [\n    \"Corner: face 26: smallest angle 14.43\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 30: smallest angle 14.43\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 37: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 28.46\u00b0)\",\n    \"Corner: face 45: smallest angle 18.52\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Corner: face 48: smallest angle 18.53\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

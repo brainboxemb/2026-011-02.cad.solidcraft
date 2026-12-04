@@ -23,6 +23,7 @@ BOTTOM_ROTATION = (-90,0,90)
 @component
 class MechanicalFrame:
     receiver = False
+    _partial_without_right = True  # Isolate #436, diagnostic only
 
     def build(self):
         edge_factory = EdgeTubeReceiver if self.receiver else EdgeTubeRail
@@ -34,6 +35,8 @@ class MechanicalFrame:
         edge.at(y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)
         edge.copy(name="Coupler-Edge-Bottom").at(y=COUPLER_Y_MM,rotation=(0,180,0))
         for right, label, x in ((False,"Left",-PANEL_PITCH_MM),(True,"Right",PANEL_PITCH_MM)):
+            if right and self._partial_without_right:
+                continue
             corner=corner_factory(right=right,reference_pattern=True,_feature_prefix=f"Corner {label} - ",name=f"Coupler-{label}-Top")
             corner.at(x=x,y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)
             corner.copy(name=f"Coupler-{label}-Bottom").at(x=-x,y=COUPLER_Y_MM,rotation=(0,180,0))

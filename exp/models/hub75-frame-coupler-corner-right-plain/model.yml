@@ -2,17 +2,17 @@ purpose: [example]
 section: components
 group: display-frame
 priority: 25
-title: HUB75 Frame Coupler — Corner Plain
+title: HUB75 Frame Coupler — Corner
 tagline: Native parametric handed corner couplers (Forge DEV S87)
 source_files:
   - forge/corner_geometry.py
 description: &corner_description >
-  Independently qualified left and right plain Corner members, with seven
+  Independently qualified left and right Corner members, with seven
   editable length parameters and one shared symbolic geometry class.
   The right is a native solid mirror of the left. Both match independently
   replayed retained source STEP files and pass saved Small, Large and
-  restored Medium parameter edits. Native configuration tables, optional
-  reference patterns, panel-pin suppression and tube interfaces remain
+  restored Medium parameter edits. The optional rear scale and tapered blind holes are independently
+  qualified. Native configuration tables, panel-pin suppression and tube interfaces remain
   separate work in the parked configured family.
 parameters: &corner_parameters 80 mm size; 4 mm wall; 3 mm base; 6 mm guide; Ø3.4 mounting bore
 stages: &corner_stages
@@ -20,6 +20,7 @@ stages: &corner_stages
   - Add the cylindrical bushing support
   - Cut the native two-section tapered rib-clearance loft
   - Cut the three-step mounting seat and add the stepped locator
+  - Optionally cut the rear measurement scale and tapered blind holes
   - Select handedness by native solid mirror for the right variant
 
 variants:
@@ -32,6 +33,18 @@ variants:
   hub75-frame-coupler-corner-right-plain:
     title: HUB75 Corner Coupler — Right Plain
     tagline: Native mirrored left geometry
+    description: *corner_description
+    parameters: *corner_parameters
+    stages: *corner_stages
+  hub75-frame-coupler-corner-left-patterned:
+    title: HUB75 Corner Coupler — Left Reference pattern
+    tagline: Left native mounting geometry with rear markings
+    description: *corner_description
+    parameters: *corner_parameters
+    stages: *corner_stages
+  hub75-frame-coupler-corner-right-patterned:
+    title: HUB75 Corner Coupler — Right Reference pattern
+    tagline: Native mirrored left geometry with rear markings
     description: *corner_description
     parameters: *corner_parameters
     stages: *corner_stages

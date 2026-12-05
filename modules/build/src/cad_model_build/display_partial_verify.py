@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from forge import ForgeError
 from .snapshot_batch import SnapshotBatch, query, reset_document
-from .frame_native_verify import close, expected_placements, native_classify
+from .frame_native_verify import close, expected_placements, native_classify, verify_presentation
 from .panel_pair_verify import HOUSING, expected_world, source_poses
 
 
@@ -109,6 +109,9 @@ def verify(root,records,sources,*,full=False,patterned=True):
                     "panel":len(panel_rows),"definitions":len({o["component"] for o in rows})}),flush=True)
                 assert len(bodies)==len(rows)==total_count and all(b["closed"] for b in bodies)
                 assert len(mechanical_rows)==len(observed)==mechanical_count and set(observed)==set(mechanical)
+                presentation=verify_presentation(backend, observed)
+                (out/f"{family}-display-{mode}-{stage}-presentation.json").write_text(json.dumps(presentation,indent=2)+"\n")
+                print(tag+" PRESENTATION "+json.dumps({"family":family,"stage":stage,"checked":len(presentation)}),flush=True)
                 assert len(panel_rows)==16
                 assert len({o["component"] for o in rows})==definition_count
                 for label,o in observed.items():

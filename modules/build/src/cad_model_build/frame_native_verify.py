@@ -11,6 +11,28 @@ def close(a,b,tol=1e-7):
     return math.isclose(a,b,abs_tol=tol,rel_tol=0)
 
 
+def verify_presentation(backend, observed):
+    """Independent retained color/material checks on every mechanical placement."""
+    evidence={}
+    for label, occurrence in observed.items():
+        if not label.startswith(("Coupler-", "Tube-")):
+            continue
+        (body,)=occurrence["bodies"]
+        look=query(backend,"appearance.list",{"body":body["name"]})
+        color=look["body"]["appearance"]["color"].upper()
+        if label.startswith("Coupler-"):
+            assert color=="#B80D0A",(label,look)
+        else:
+            assert color=="#C4C8CB",(label,look)
+            assert body["material"]=="Aluminium" and close(body["density_g_cm3"],2.70),(label,body)
+            assert close(body["mass_kg"],body["volume_mm3"]*2.70/1e6,1e-9),(label,body)
+        evidence[label]={"color":color,"material":body.get("material"),
+                         "density_g_cm3":body.get("density_g_cm3"),
+                         "mass_kg":body.get("mass_kg")}
+    assert len(evidence)==len(observed)-8
+    return evidence
+
+
 def expected_placements(oracle):
     result={}
     for item in oracle["imports"]:
@@ -80,6 +102,8 @@ def verify(root, records, sources, classifier):
                 items=[o for k,o in observed.items() if any(k.startswith(p) for p in prefixes)]
                 assert len(items)==count and len({o["component"] for o in items})==1,(prefixes,items)
             assert len({o["component"] for o in observed.values()})==5
+            presentation=verify_presentation(backend, observed)
+            (out/f"{family}-native-presentation.json").write_text(json.dumps(presentation,indent=2)+"\n")
             report=query(backend,"inspect.interference",{"budget_s":120})
             summary=[{"a":p["a"],"b":p["b"],"kind":native_classify(p),"volume_mm3":p["volume_mm3"]}
                      for p in report["interferences"]]
@@ -106,6 +130,8 @@ def verify(root, records, sources, classifier):
                 assert body["closed"] and close(body["volume_mm3"],wanted["volume"],.05),(label,body,wanted)
                 for key in ("origin","x","y","z"):
                     assert all(close(a,b) for a,b in zip(actual["frame"][key],wanted[key],strict=True)),(label,key,actual["frame"],wanted)
+            reopened_presentation=verify_presentation(backend, reopened)
+            assert reopened_presentation==presentation,(presentation,reopened_presentation)
             reopened_report=query(backend,"inspect.interference",{"budget_s":120})
             assert not reopened_report["unchecked"] and not reopened_report["budget_exceeded"]
             reopened_summary=[{"a":p["a"],"b":p["b"],"kind":native_classify(p),"volume_mm3":p["volume_mm3"]}

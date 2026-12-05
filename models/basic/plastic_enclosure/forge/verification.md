@@ -42,3 +42,17 @@ from the respective outside ends; therefore the centers must change
 from X=±30 to X=±32, not stay fixed at the initial numeric positions.
 Independent shell/rim/feature volume is checked before the axes. This is
 a test of the actual source intent, not an accepted literal-position model.
+
+Run 47575653858 on d7c7feea proves the in-plane limitation: native
+length 80→84 changes the independent total volume and outer bounds as
+expected, but both bore centers remain X=±30 instead of ±32. No edit
+acceptance or workaround. Concrete evidence added to existing Forge #210
+(comment 7446524574), whose native Point3 placement scope already covers
+this boundary. No new issue.
+
+Isolate orthogonal support association separately, so a failed length edit
+cannot hide valid height/wall behavior. This focused diagnostic checks
+height 30→32→30 and wall 2→3→2 on the original saved design; exact shell
+and rim volumes plus both inner and outer boss-cylinder areas and axial
+centers must follow the actual floor. This is diagnostic only; the length
+regression remains at d7c7feea and is required before activation.

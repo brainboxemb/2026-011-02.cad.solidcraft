@@ -2,7 +2,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 92,
+      "id": 342,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -15,12 +15,12 @@
   },
   {
     "response": {
-      "id": 92,
+      "id": 342,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"744f0d056ba4851aeaa091710f37a35a-11\",\n  \"revision\": 2638059294163935\n}",
+            "text": "{\n  \"document_id\": \"0d2d5f446eff2016afa371eaae46d79c-19\",\n  \"revision\": 3907777298229738\n}",
             "type": "text"
           }
         ]
@@ -30,7 +30,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 93,
+      "id": 343,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -43,7 +43,7 @@
   },
   {
     "response": {
-      "id": 93,
+      "id": 343,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -58,7 +58,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 94,
+      "id": 344,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -77,12 +77,12 @@
   },
   {
     "response": {
-      "id": 94,
+      "id": 344,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"744f0d056ba4851aeaa091710f37a35a-12\",\n  \"revision\": 2638059294163937\n}",
+            "text": "{\n  \"document_id\": \"0d2d5f446eff2016afa371eaae46d79c-20\",\n  \"revision\": 3907777298229740\n}",
             "type": "text"
           }
         ]
@@ -92,7 +92,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 95,
+      "id": 345,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -104,7 +104,7 @@
   },
   {
     "response": {
-      "id": 95,
+      "id": 345,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -119,7 +119,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 96,
+      "id": 346,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -134,7 +134,7 @@
   },
   {
     "response": {
-      "id": 96,
+      "id": 346,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -149,7 +149,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 97,
+      "id": 347,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -165,7 +165,7 @@
   },
   {
     "response": {
-      "id": 97,
+      "id": 347,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -180,7 +180,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 98,
+      "id": 348,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -195,7 +195,7 @@
   },
   {
     "response": {
-      "id": 98,
+      "id": 348,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -210,7 +210,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 99,
+      "id": 349,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -225,7 +225,7 @@
   },
   {
     "response": {
-      "id": 99,
+      "id": 349,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -240,7 +240,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 100,
+      "id": 350,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -258,7 +258,7 @@
   },
   {
     "response": {
-      "id": 100,
+      "id": 350,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -273,14 +273,14 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 101,
+      "id": 351,
       "method": "tools/call",
       "params": {
         "name": "execute",
         "arguments": {
           "command": "file.insert_step",
           "params": {
-            "path": "/output/reference-mow_1oad/production-reference.step",
+            "path": "/output/reference-nh0ohaq_/production-reference.step",
             "name": "ProductionReference",
             "link": false
           }
@@ -290,12 +290,12 @@
   },
   {
     "response": {
-      "id": 101,
+      "id": 351,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Retained\"\n  ],\n  \"component\": 29,\n  \"component_name\": \"ProductionReference\",\n  \"content_sha256\": \"bb80e18013f77c56cd23a63a1392ac092c5f2a79b86f8f72348924cb58c27e32\",\n  \"created_bodies\": [\n    \"Retained\"\n  ],\n  \"exporter\": \"SolidCraft\",\n  \"exporter_up\": \"z\",\n  \"feature\": 31,\n  \"name\": \"ProductionReference\",\n  \"occurrence\": 30,\n  \"path\": \"/output/reference-mow_1oad/production-reference.step\",\n  \"system\": \"SolidCraft\",\n  \"warnings\": []\n}",
+            "text": "{\n  \"bodies\": [\n    \"Retained\"\n  ],\n  \"component\": 29,\n  \"component_name\": \"ProductionReference\",\n  \"content_sha256\": \"bb80e18013f77c56cd23a63a1392ac092c5f2a79b86f8f72348924cb58c27e32\",\n  \"created_bodies\": [\n    \"Retained\"\n  ],\n  \"exporter\": \"SolidCraft\",\n  \"exporter_up\": \"z\",\n  \"feature\": 31,\n  \"name\": \"ProductionReference\",\n  \"occurrence\": 30,\n  \"path\": \"/output/reference-nh0ohaq_/production-reference.step\",\n  \"system\": \"SolidCraft\",\n  \"warnings\": []\n}",
             "type": "text"
           }
         ]
@@ -305,7 +305,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 102,
+      "id": 352,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -323,7 +323,7 @@
   },
   {
     "response": {
-      "id": 102,
+      "id": 352,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -338,7 +338,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 103,
+      "id": 353,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -357,7 +357,7 @@
   },
   {
     "response": {
-      "id": 103,
+      "id": 353,
       "jsonrpc": "2.0",
       "result": {
         "content": [

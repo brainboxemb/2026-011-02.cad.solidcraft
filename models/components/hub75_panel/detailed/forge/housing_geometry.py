@@ -38,7 +38,6 @@ class HousingGeometry:
     mount_x_mm = 72
     mount_y_mm = 152
     hole_diameter_mm = 3
-    material = None
 
     def build(self):
         # Straight front and exact two-section rear loft.
@@ -94,8 +93,6 @@ class HousingGeometry:
                     (half+5,self.depth_mm),(half+5,self.front_depth_mm),
                 )])
             body=body-trim.extrude(self.height_mm+2,dir=Direction.BOTH)
-        if self.material is not None:
-            body=body.with_material(**self.material)
         return body
 
     def _hole(self,diameter,depth,x,y,z):
@@ -125,5 +122,4 @@ class HousingGeometry:
         ])
 
 
-HOUSING_MATERIAL = {"name":"HUB75 housing", "density_g_cm3":1.20, "color":"#B8B8B8"}
 Hub75PanelHousing = component(name="Hub75PanelHousing")(HousingGeometry)

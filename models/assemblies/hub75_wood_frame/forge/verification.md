@@ -14,3 +14,16 @@ state must pass before activation. In particular the S100 shared CornerBracket
 must be compared against the cabinet's retained production STEP; no assumption
 of equivalence from standalone qualification. No geometry redesign or
 publication claim at this stage.
+
+Focused run 47565481144 constructed all 23 closed physical bodies (native
+5.98 s). The model-owned baseline and 20 edit/restore states derive from
+source dimensions, rectangular/trapezoidal area formulae, analytic rounded
+board volumes and quarter-turn transforms. The default corner bracket
+volume is the independently qualified standalone source reference, not the
+cabinet candidate. Test all original root parameters in the native table;
+the bracket width and corner-radius edits require separate independent
+bracket geometry expectations. The existing original cabinet STEP remains
+the acceptance source for baseline parity; add multi-body native comparison
+after #470's generic comparator is integrated. Preserve material assignment
+and five panel/eight bracket/two side/two horizontal and two vertical strip
+linked definitions. All modeled source interfaces must remain non-interfering.

@@ -24,7 +24,8 @@ LUG_BEVEL_X_MM = 1.2
 LUG_BEVEL_Y_MM = 1.75
 
 
-class MFTRailCornerInsertDefinition:
+@component
+class MFTRailCornerInsert:
 
     outer_radius_mm = 18
     body_height_mm = 26.6
@@ -117,7 +118,3 @@ class MFTRailCornerInsertDefinition:
         )
 
         return body
-
-
-
-MFTRailCornerInsert = component(name="MFTRailCornerInsert")(MFTRailCornerInsertDefinition)

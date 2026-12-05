@@ -11,9 +11,7 @@ HEIGHT_MM = 319.71
 DEPTH_MM = 14.50
 
 
-class Hub75PanelBasicDefinition:
+@component
+class Hub75PanelBasic:
     def build(self):
         return Box(WIDTH_MM, DEPTH_MM, HEIGHT_MM, anchor=Anchor.BOTTOM)
-
-
-Hub75PanelBasic = component(name="Hub75PanelBasic")(Hub75PanelBasicDefinition)

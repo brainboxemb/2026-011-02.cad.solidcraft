@@ -10,7 +10,8 @@ RAIL_HEIGHT_MM = 27
 RAIL_DEPTH_MM = 18
 
 
-class MFTRailCornerBracketDefinition:
+@component
+class MFTRailCornerBracket:
 
     arm_length_mm = 75
     wall_thickness_mm = 5
@@ -161,7 +162,3 @@ class MFTRailCornerBracketDefinition:
         )
 
         return body
-
-
-
-MFTRailCornerBracket = component(name="MFTRailCornerBracket")(MFTRailCornerBracketDefinition)

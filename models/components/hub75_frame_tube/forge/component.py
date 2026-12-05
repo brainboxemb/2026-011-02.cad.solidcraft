@@ -4,7 +4,8 @@ from forge import Circle2D, Direction, Plane, Sketch, component
 OUTER_DIAMETER_MM = 10
 WALL_MM = 1
 
-class Hub75FrameTube10mmDefinition:
+@component
+class Hub75FrameTube10mm:
     length_mm = 360
 
     def build(self):
@@ -14,6 +15,3 @@ class Hub75FrameTube10mmDefinition:
             Circle2D(d=inner_diameter_mm)
         body = sketch.extrude(self.length_mm, dir=Direction.BOTH)
         return body
-
-
-Hub75FrameTube10mm = component(name="Hub75FrameTube10mm")(Hub75FrameTube10mmDefinition)

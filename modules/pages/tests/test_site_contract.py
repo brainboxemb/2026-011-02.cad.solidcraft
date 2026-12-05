@@ -71,7 +71,8 @@ class SiteContractTests(unittest.TestCase):
         # Catch a broken published variant before the full site is assembled.
         for ci_path in sorted((ROOT / "models").rglob("ci.yml")):
             ci = yaml.safe_load(ci_path.read_text(encoding="utf-8"))
-            if not isinstance(ci, dict) or ci.get("process", True) is False:
+            if (not isinstance(ci, dict) or ci.get("kind") == "group"
+                    or ci.get("process", True) is False):
                 continue
             model_path = ci_path.with_name("model.yml")
             root = yaml.safe_load(model_path.read_text(encoding="utf-8"))

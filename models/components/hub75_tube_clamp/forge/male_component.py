@@ -8,7 +8,8 @@ from models.components.hub75_tube_clamp.forge.common import (
 DOVE_NECK_MM = DOVE_HEAD_MM-2*(DOVE_DEPTH_MM-DOVE_LAND_ROOT_MM-DOVE_LAND_HEAD_MM)
 
 
-class Hub75TubeClampMaleFreeDefinition(FreeClampGeometry):
+@component
+class Hub75TubeClampMaleFree(FreeClampGeometry):
     def build(self):
         body = self.ring()
         datum = self.dovetail_datum()
@@ -38,6 +39,3 @@ class Hub75TubeClampMaleFreeDefinition(FreeClampGeometry):
                 )])
             body = body - correction.extrude(DOVE_RUN_MM+0.2, dir=Direction.NEGATIVE)
         return body
-
-
-Hub75TubeClampMaleFree = component(name="Hub75TubeClampMaleFree")(Hub75TubeClampMaleFreeDefinition)

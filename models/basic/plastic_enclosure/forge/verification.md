@@ -71,3 +71,17 @@ planes at Y=19 and 20.5 mm. Original SCPF intent is Y.MAX−6; width 50→54
 must shift them to Y=21 and 22.5 mm. The independent edited volume and
 bounds remain checked; the edited state's bore check is omitted only in
 this isolated diagnostic, not accepted as complete parametric parity.
+
+Run 47576105089 / e19b0030 independently confirms the second in-plane
+limitation: after native width 50→54, total volume and outer bounds match,
+but the actual snap-arm planes remain Y=19/20.5 rather than Y=21/22.5 mm.
+Baseline, height/wall support, length and width experiments therefore
+separate native normal association (passes) from in-plane positioning
+(fails for both a boss and snap fit).
+
+The final pending consumer contract combines all eight edit/restore states,
+including the two bore centers, four bore/boss-cylinder walls, and both
+snap-arm planes. It deliberately expects the source-relative positions;
+it must remain red on S100 until actual associative support is available.
+No workaround, relaxed tolerance or static-only activation. The passing
+normal-support and exact STEP evidence remains available at 4ab932a0.

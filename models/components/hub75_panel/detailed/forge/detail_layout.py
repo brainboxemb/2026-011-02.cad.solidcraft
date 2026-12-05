@@ -1,37 +1,43 @@
-"""Temporary fixed-measured seven-occurrence check, without the housing.
-
-S87 Occurrence.at accepts numeric coordinates only; this deliberately has
-no editable assembly dimensions. Parameterized placement remains upstream.
-"""
+"""Source-derived connector and orientation-mark placement in the panel frame."""
 from models.components.hub75_panel.detailed.forge.details import (
     DataConnector, PowerConnector, ArrowDown, ArrowRight,
 )
 from models.components.hub75_panel.detailed.forge.materials import WHITE_INK
 
 
-WIDTH_MM = 159.7
-HEIGHT_MM = 319.71
-FRONT_DEPTH_MM = 2
-REAR_SIDE_RAIL_MM = 12.5
-REAR_END_RAIL_MM = 10.75
-REAR_CROSSBAR_MM = 20
+def place_details(*, width_mm, height_mm, front_depth_mm, rear_side_rail_mm,
+                  rear_end_rail_mm, rear_crossbar_mm):
+    # Each pair shares one definition. Copy before symbolic placement so both
+    # occurrence positions can retain their own editable native expressions.
+    data = DataConnector(name="data")
+    data_upper = data.copy(name="data_upper")
+    data.at(y=-113.5, z=front_depth_mm + 0.63)
+    data_upper.at(y=113.5, z=front_depth_mm + 0.63)
+
+    power = PowerConnector(name="power")
+    power.at(x=width_mm * (0.5 - 53 / 160),
+             y=height_mm * (128 / 320 - 0.5), z=front_depth_mm + 1)
+
+    arrow_x = width_mm / 2 - rear_side_rail_mm * 0.998125 - 21
+    lower_y = (
+        rear_end_rail_mm * 0.999094 + height_mm / 4
+        - rear_crossbar_mm * 0.999094 / 2
+    ) / 2 - height_mm / 2
+
+    down = ArrowDown(name="arrow_down").with_material(WHITE_INK)
+    down_lower = down.copy(name="arrow_down_lower")
+    down.at(x=-38, y=113.5, z=front_depth_mm)
+    down_lower.at(x=-38, y=lower_y, z=front_depth_mm)
+
+    right = ArrowRight(name="arrow_right").with_material(WHITE_INK)
+    right_lower = right.copy(name="arrow_right_lower")
+    right.at(x=arrow_x, y=height_mm / 8, z=front_depth_mm)
+    right_lower.at(x=arrow_x, y=lower_y, z=front_depth_mm)
 
 
 class PanelDetailsGeometry:
+    """Fixed-measured detail-only diagnostic, without housing."""
     def build(self):
-        data = DataConnector(name="data")
-        data.at(y=-113.5,z=FRONT_DEPTH_MM+0.63)
-        data.copy(name="data_upper").at(y=113.5,z=FRONT_DEPTH_MM+0.63)
-        PowerConnector(name="power").at(
-            x=WIDTH_MM*(0.5-53/160),y=HEIGHT_MM*(128/320-0.5),
-            z=FRONT_DEPTH_MM+1)
-        arrow_x=WIDTH_MM/2-REAR_SIDE_RAIL_MM*0.998125-21
-        lower=(REAR_END_RAIL_MM*0.999094+HEIGHT_MM/4-
-               REAR_CROSSBAR_MM*0.999094/2)/2-HEIGHT_MM/2
-        down=ArrowDown(name="arrow_down").with_material(WHITE_INK)
-        down.at(x=-38,y=113.5,z=FRONT_DEPTH_MM)
-        down.copy(name="arrow_down_lower").at(x=-38,y=lower,z=FRONT_DEPTH_MM)
-        right=ArrowRight(name="arrow_right").with_material(WHITE_INK)
-        right.at(x=arrow_x,y=HEIGHT_MM/8,z=FRONT_DEPTH_MM)
-        right.copy(name="arrow_right_lower").at(x=arrow_x,y=lower,z=FRONT_DEPTH_MM)
-
+        place_details(width_mm=159.7, height_mm=319.71, front_depth_mm=2,
+                      rear_side_rail_mm=12.5, rear_end_rail_mm=10.75,
+                      rear_crossbar_mm=20)

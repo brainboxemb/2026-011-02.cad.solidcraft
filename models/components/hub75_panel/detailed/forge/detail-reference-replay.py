@@ -16,11 +16,11 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 
-def generate(out):
+def generate(out, changes=None):
     raw=SOURCE.read_bytes()
     assert hashlib.sha256(raw).hexdigest()=="6ca80ad1c6c0e790ab7607097f5a6e9f2450c5b4f90406d94c76a66664ab3ce0"
     source=json.loads(raw)
-    model=module.NumericSource(source,{})
+    model=module.NumericSource(source,changes or {})
     out.mkdir(parents=True,exist_ok=True)
     records={}
 

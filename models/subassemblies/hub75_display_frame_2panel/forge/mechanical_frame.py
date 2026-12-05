@@ -29,37 +29,85 @@ class MechanicalFrame:
     _partial_without_right = True  # Partial control, diagnostic only
 
     def build(self):
-        edge_factory = EdgeTubeReceiver if self.receiver else EdgeTubeRail
-        corner_factory = CornerTubeReceiver if self.receiver else CornerTubeRail
-        clamp_factory = Hub75TubeClampMaleFree if self.receiver else Hub75TubeClampFree
-        center = CenterCoupler(reference_pattern=self._reference_pattern,
-                               name="Coupler-Center-Top")
+        # Center
+        center = CenterCoupler(
+            reference_pattern=self._reference_pattern,
+            name="Coupler-Center-Top",
+        )
         center.with_appearance(SOURCE_RED)
-        center.at(y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM/2)
-        edge = edge_factory(reference_pattern=self._reference_pattern,name="Coupler-Edge-Top")
+        center.at(y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM / 2)
+
+        # Edge
+        if self.receiver:
+            edge = EdgeTubeReceiver(
+                reference_pattern=self._reference_pattern,
+                name="Coupler-Edge-Top",
+            )
+        else:
+            edge = EdgeTubeRail(
+                reference_pattern=self._reference_pattern,
+                name="Coupler-Edge-Top",
+            )
         edge.with_appearance(SOURCE_RED)
-        edge.at(y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)
-        edge.copy(name="Coupler-Edge-Bottom").at(y=COUPLER_Y_MM,rotation=(0,180,0))
-        for right, label, x in ((False,"Left",-PANEL_PITCH_MM),(True,"Right",PANEL_PITCH_MM)):
-            if right and self._partial_without_right:
-                continue
-            corner=corner_factory(right=right,reference_pattern=self._reference_pattern,
-                name=f"Coupler-{label}-Top")
-            corner.with_appearance(SOURCE_RED)
-            corner.at(x=x,y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)
-            corner.copy(name=f"Coupler-{label}-Bottom").at(x=-x,y=COUPLER_Y_MM,rotation=(0,180,0))
-        tube=Hub75FrameTube10mm(name="Tube-Top")
+        edge.at(y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
+        edge.copy(name="Coupler-Edge-Bottom").at(
+            y=COUPLER_Y_MM, rotation=(0, 180, 0)
+        )
+
+        # Left corner: one definition, two placements.
+        if self.receiver:
+            left = CornerTubeReceiver(
+                right=False, reference_pattern=self._reference_pattern,
+                name="Coupler-Left-Top",
+            )
+        else:
+            left = CornerTubeRail(
+                right=False, reference_pattern=self._reference_pattern,
+                name="Coupler-Left-Top",
+            )
+        left.with_appearance(SOURCE_RED)
+        left.at(x=-PANEL_PITCH_MM, y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
+        left.copy(name="Coupler-Left-Bottom").at(
+            x=PANEL_PITCH_MM, y=COUPLER_Y_MM, rotation=(0, 180, 0)
+        )
+
+        # Right corner: a separate definition, not an occurrence of left.
+        # The partial-control omission is diagnostic-only.
+        if not self._partial_without_right:
+            if self.receiver:
+                right = CornerTubeReceiver(
+                    right=True, reference_pattern=self._reference_pattern,
+                    name="Coupler-Right-Top",
+                )
+            else:
+                right = CornerTubeRail(
+                    right=True, reference_pattern=self._reference_pattern,
+                    name="Coupler-Right-Top",
+                )
+            right.with_appearance(SOURCE_RED)
+            right.at(x=PANEL_PITCH_MM, y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
+            right.copy(name="Coupler-Right-Bottom").at(
+                x=-PANEL_PITCH_MM, y=COUPLER_Y_MM, rotation=(0, 180, 0)
+            )
+
+        # Tubes
+        tube = Hub75FrameTube10mm(name="Tube-Top")
         tube.with_material(ALUMINIUM)
-        tube.at(y=TUBE_Y_MM,z=TUBE_TOP_Z_MM)
-        tube.copy(name="Tube-Bottom").at(y=TUBE_Y_MM,z=TUBE_BOTTOM_Z_MM)
-        clamp=None
-        for side,z,rotation in (("Top",TUBE_TOP_Z_MM,TOP_ROTATION),
-                                ("Bottom",TUBE_BOTTOM_Z_MM,BOTTOM_ROTATION)):
-            for x in CLAMP_STATIONS_MM:
-                label=f"Clamp-{side}-{x:+g}"
-                if clamp is None:
-                    clamp=clamp_factory(name=label)
-                    occurrence=clamp
-                else:
-                    occurrence=clamp.copy(name=label)
-                occurrence.at(x=x,y=TUBE_Y_MM,z=z,rotation=rotation)
+        tube.at(y=TUBE_Y_MM, z=TUBE_TOP_Z_MM)
+        tube.copy(name="Tube-Bottom").at(y=TUBE_Y_MM, z=TUBE_BOTTOM_Z_MM)
+
+        # Eight identical clamp occurrences share one definition.
+        if self.receiver:
+            clamp = Hub75TubeClampMaleFree(name="Clamp-Top--153")
+        else:
+            clamp = Hub75TubeClampFree(name="Clamp-Top--153")
+        clamp.at(x=CLAMP_STATIONS_MM[0], y=TUBE_Y_MM,
+                 z=TUBE_TOP_Z_MM, rotation=TOP_ROTATION)
+        for x in CLAMP_STATIONS_MM[1:]:
+            clamp.copy(name=f"Clamp-Top-{x:+g}").at(
+                x=x, y=TUBE_Y_MM, z=TUBE_TOP_Z_MM, rotation=TOP_ROTATION
+            )
+        for x in CLAMP_STATIONS_MM:
+            clamp.copy(name=f"Clamp-Bottom-{x:+g}").at(
+                x=x, y=TUBE_Y_MM, z=TUBE_BOTTOM_Z_MM, rotation=BOTTOM_ROTATION
+            )

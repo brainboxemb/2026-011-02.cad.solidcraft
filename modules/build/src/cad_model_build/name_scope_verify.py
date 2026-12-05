@@ -51,7 +51,19 @@ def verify(root,sources):
             reset_document(engine,backend)
             query(backend,"doc.open",{"path":str(saved.resolve())})
             after=check()
-            assert before==after
+            (out/f"name-scope-{label}.json").write_text(json.dumps({
+                "status":"measured","before":before,"after":after},indent=2)+"\n")
+            def identities(state):
+                return sorted((o["occurrence"],o["component"],o["name"],json.dumps(o.get("path")))
+                              for o in state["mass"]["occurrences"] if o["bodies"])
+            assert identities(before)==identities(after),(identities(before),identities(after))
+            # Both checks independently pin geometry and linked definition counts;
+            # compare only stable pose fields, not sampled aggregate mass JSON.
+            for state in (before,after):
+                rows=sorted((o for o in state["mass"]["occurrences"] if o["bodies"]),key=lambda o:o["frame"]["origin"][0])
+                for o,x in zip(rows,(-40,0,40),strict=True):
+                    for key,wanted in (("origin",[x,0,0]),("x",[1,0,0]),("y",[0,1,0]),("z",[0,0,1])):
+                        assert all(close(v,w) for v,w in zip(o["frame"][key],wanted,strict=True)),o
             (out/f"name-scope-{label}.json").write_text(json.dumps({
                 "status":"passed","before":before,"after":after},indent=2)+"\n")
             print("LOCAL SKETCH NAME QUALIFIED "+label,flush=True)

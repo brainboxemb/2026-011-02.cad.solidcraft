@@ -45,3 +45,12 @@ Sampled deviation is measured, not assumed equal to the export chord.
 Free geometry only. Existing model IDs and historical SCPF sources remain.
 No Installed deformation, physical print test, or assembly interference
 acceptance is claimed. #281 / PR #282 remain gated; #426 is separate.
+
+## Consumer-owned material choice — #445
+
+Both Free clamp geometry definitions already have no material or appearance
+assignment. Keep concrete material unspecified, rather than assuming PETG/PLA
+or a density from the printable classification. Standalone entrypoints remain
+valid without material; supplementary source files expose both reusable
+geometries in Pages. Existing four saved edits per interface and retained STEP
+gates passed 47516129849. No physical Installed/elastic behavior is inferred.

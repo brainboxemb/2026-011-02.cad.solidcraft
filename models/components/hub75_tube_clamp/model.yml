@@ -19,6 +19,7 @@ variants:
       1 mm end stop and the original parent 0.14 mm slot-entry chamfer.
       The two editable lengths are tube_d_mm and clamp_interference_mm.
     parameters: Ø10 tube; 0.4 mm interference; derived Ø9.6 bore; 2 mm wall; 12 mm ring width; 16 mm slide run
+    source_files: [forge/female_component.py]
     stages:
       - Extrude the common four-arc ring profile
       - Join the rounded integrated slide back
@@ -32,6 +33,7 @@ variants:
       final active male geometry; suppressed female and trial features
       are excluded. Installed deformation is a separate design gate.
     parameters: Ø10 tube; 0.4 mm interference; derived Ø9.6 bore; 12 mm head; 10.8 mm neck; 16 mm dovetail run; 0.4 mm flat groove bottoms
+    source_files: [forge/male_component.py]
     stages:
       - Extrude the common four-arc ring profile
       - Join the final symmetric 14-segment male profile

@@ -4,9 +4,9 @@ This file contains unfinished work only.
 
 ## Now
 
-### #462 — simplify HUB75 panel authoring (maintainer approved)
+### Step0100 migration — maintainer approved
 
-Use a single `Hub75Panel` component, public `render_detail=RenderDetail.BASIC` / `DETAILED` (ordinary Python Enum, as already used by CornerBracket), thin creation wrappers, no material definitions. Keep exact source-derived geometry, datum and saved-edit contracts. First generalize the normal verifier to accept multiple bodies owned by one linked physical component; then collapse the model geometry and update independent expectations without numerical tolerance relaxation. Preserve accepted #460 on exp until the refactored panel passes full qualification on the accepted Forge pin. Coordinate #461 after #462, not vice versa. One model-owned enum; no upstream dependency or private Forge imports.
+Accepted Forge DEV S100 a9668ebd386b1858b1803d767fb71b290a026807, permanent run 47557561044 and extended 47558063234 green; immutable archive b17d46787812aecd44dfc4d9e02e8a6fe316f5cc has the identical tree e05974fe306bcf7d4a54667f64d76b35d68bd8d8. First qualify pin-only against all active models on exp, then reconcile Pi #458 (native annular extrusion pattern after shell, upstream #493) and HUB75 #461 with the public instance() and immutable presentation-variant API. Keep independent geometry and strict edit/reopen checks. No change to production branches or Forge DEV. No activation of unqualified Installed configurations.
 
 ### #331 — Forge DEV catalog migration (exp only)
 

@@ -9,7 +9,7 @@ from .snapshot_batch import SnapshotBatch, query, reset_document
 from .runtime import run
 
 
-def case(engine, backend, out, *, mirror, remove, collision, active='parent', explicit_parent=False):
+def case(engine, backend, out, *, mirror, remove, collision, active='parent', explicit_parent=False, legacy_order=False, flat=False):
     reset_document(engine, backend)
     calls = []
 
@@ -36,11 +36,12 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
             move_grounded=True, to_matrix=[[1,0,0,x],[0,1,0,0],[0,0,1,0],[0,0,0,1]])
 
     root = component("Display", 0, grounded=False)
-    parent = component("Mechanical", root["component"], grounded=False)
+    parent = component("Mechanical", root["component"], grounded=False) if not flat else root
     first = component("First", parent["component"])
     first_body = extrusion("Profile", [5,4], 3, "Corner")
     rpc("component.activate", component=parent["component"])
-    move(first["occurrence"], -40)
+    if not legacy_order:
+        move(first["occurrence"], -40)
     second = component("Second", parent["component"])
     seed = extrusion("Profile (2)", [6,3], 4,
                      "Corner" if collision else "SecondSeed")
@@ -58,7 +59,8 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
             rpc("solid.remove", bodies=[seed])
             names = {mirrored}
     rpc("component.activate", component=parent["component"])
-    move(second["occurrence"], 40)
+    if not legacy_order:
+        move(second["occurrence"], 40)
 
     def membership():
         tree = rpc("component.list")
@@ -75,12 +77,16 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
         rpc("component.activate", component=0)
     before = membership()
     assert owners_ok(before), before
-    copy_params = {"occurrence": second["occurrence"]}
+    copy_params = ({"component": second["component"]} if legacy_order
+                   else {"occurrence": second["occurrence"]})
     if explicit_parent:
         copy_params["parent"] = parent["component"]
     linked = rpc("occurrence.copy", **copy_params)
     immediate = membership()
     rpc("component.activate", component=parent["component"])
+    if legacy_order:
+        move(first["occurrence"], -40)
+        move(second["occurrence"], 40)
     move(linked["occurrence"], 80)
     rpc("component.activate", component=root["component"])
     rpc("component.activate", component=0)
@@ -113,6 +119,7 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
     reopened = check()
     report = {"mirror": mirror, "remove": remove, "collision": collision,
               "active_context": active, "explicit_parent": explicit_parent,
+              "legacy_order": legacy_order, "flat": flat,
               "parent": parent["component"], "child": second["component"],
               "expected_child_bodies": sorted(names), "copy": linked,
               "before": before, "immediate": immediate,
@@ -124,6 +131,7 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
     print("DIRECT COPY CONTROL "+json.dumps({
         "mirror": mirror, "remove": remove, "collision": collision,
         "active_context": active, "explicit_parent": explicit_parent,
+              "legacy_order": legacy_order, "flat": flat,
         "child": second["component"], "parent": parent["component"],
         "before": before, "after_copy": immediate,
         "immediate_ok": report["immediate_ok"],
@@ -142,17 +150,18 @@ def main():
     results = {}
     with SnapshotBatch(args.plan.parent) as batch:
         engine, backend = batch.session("build")
-        for label, mirror, remove, collision, active, explicit_parent in (
-            ("ordinary", False, False, False, "parent", False),
-            ("mirror-removed-parent", True, True, False, "parent", False),
-            ("mirror-removed-explicit-parent", True, True, False, "parent", True),
-            ("mirror-removed-active-child", True, True, False, "child", True),
-            ("mirror-removed-active-root", True, True, False, "root", True),
+        for label, mirror, legacy_order, flat in (
+            ("nested-dev-mirror", True, False, False),
+            ("nested-legacy-order-mirror", True, True, False),
+            ("flat-legacy-order-mirror", True, True, True),
+            ("nested-legacy-order-direct", False, True, False),
+            ("flat-legacy-order-direct", False, True, True),
         ):
             try:
                 results[label] = case(engine, backend, out/label,
-                    mirror=mirror, remove=remove, collision=collision,
-                    active=active, explicit_parent=explicit_parent)
+                    mirror=mirror, remove=mirror, collision=False,
+                    active="root" if legacy_order else "parent",
+                    legacy_order=legacy_order, flat=flat)
             except Exception as exc:
                 results[label] = False
                 print("DIRECT COPY ERROR "+json.dumps(

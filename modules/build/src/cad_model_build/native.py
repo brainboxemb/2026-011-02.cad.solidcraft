@@ -47,7 +47,7 @@ def run_native_batch(
         image,
         "python",
         "-m",
-        "cad_model_build.frame_fit_probe",
+        "cad_model_build.direct_copy_probe",
         "--plan",
         container_plan,
     ]

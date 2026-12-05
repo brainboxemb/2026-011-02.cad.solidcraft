@@ -1,0 +1,66 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        -40,
+        -25,
+        0
+      ],
+      "maximum": [
+        40,
+        25,
+        32
+      ],
+      "volume_mm3": 24703.81851564578
+    }
+  ],
+  "parameters": {
+    "length_mm": {
+      "unit": "mm",
+      "value": 80
+    },
+    "width_mm": {
+      "unit": "mm",
+      "value": 50
+    },
+    "height_mm": {
+      "unit": "mm",
+      "value": 30
+    },
+    "wall_mm": {
+      "unit": "mm",
+      "value": 2
+    }
+  },
+  "holes": {
+    "radius_mm": 1.25,
+    "centers": [
+      [
+        -30,
+        -15
+      ],
+      [
+        30,
+        15
+      ]
+    ]
+  },
+  "native_commands": {
+    "solid.box": 1,
+    "solid.shell": 1,
+    "plastic.lip": 1,
+    "plastic.snap_fit": 1,
+    "plastic.boss": 2,
+    "plastic.rest": 1
+  },
+  "reference_step": {
+    "file": "production-reference.step",
+    "git_blob": "6c3474b65b3d9c53359abd4927536806415b256d",
+    "tolerance_mm": 0.05,
+    "volume_tolerance_mm3": 0.05,
+    "spacing_mm": 0.25
+  }
+}

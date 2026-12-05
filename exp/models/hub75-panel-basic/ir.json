@@ -3,28 +3,39 @@
   "objects": [
     {
       "type": "component",
-      "name": "Hub75PanelBasic",
+      "name": "Hub75Panel",
       "objects": [
         {
           "geometry": {
             "type": "box",
             "length": 159.7,
-            "width": 14.5,
-            "height": 319.71
+            "width": 319.71,
+            "height": 14.5
           },
           "position": [
             0.0,
             0.0,
             0.0
           ],
-          "anchor": "bottom"
+          "anchor": "bottom",
+          "appearance": "#242B32"
         }
+      ]
+    },
+    {
+      "type": "placement",
+      "target": 0,
+      "operation": "at",
+      "xyz": [
+        0,
+        7.25,
+        159.855
       ],
-      "material": {
-        "name": "LED panel envelope",
-        "density_g_cm3": 1.2,
-        "color": "#242B32"
-      }
+      "rotation": [
+        90.0,
+        0.0,
+        0.0
+      ]
     }
   ]
 }

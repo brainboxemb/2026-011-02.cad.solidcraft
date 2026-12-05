@@ -1,0 +1,387 @@
+{
+  "identities": [
+    [
+      1,
+      2,
+      [
+        2
+      ]
+    ]
+  ],
+  "components": {
+    "active": 0,
+    "active_path": [],
+    "components": [
+      {
+        "bodies": [],
+        "children": [
+          {
+            "component": 1,
+            "grounded": true,
+            "id": 2,
+            "name": "Hub75Panel:1",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                7.25,
+                159.855,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "construction": [],
+        "features": [],
+        "id": 0,
+        "name": "model",
+        "occurrences": [],
+        "parent": null,
+        "sketches": []
+      },
+      {
+        "bodies": [
+          "Box"
+        ],
+        "children": [],
+        "construction": [],
+        "features": [
+          "Box1"
+        ],
+        "id": 1,
+        "name": "Hub75Panel",
+        "occurrences": [
+          {
+            "component": 1,
+            "grounded": true,
+            "id": 2,
+            "name": "Hub75Panel:1",
+            "parent": 0,
+            "transform": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                7.25,
+                159.855,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "parent": 0,
+        "sketches": []
+      }
+    ],
+    "pending_moves": []
+  },
+  "mass": {
+    "groups": [
+      {
+        "fixed": true,
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "frame_occurrence": 0,
+        "group": 0,
+        "mass": null,
+        "occurrences": [
+          0
+        ]
+      },
+      {
+        "fixed": true,
+        "frame": {
+          "origin": [
+            0.0,
+            7.25,
+            159.855
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "z": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "frame_occurrence": 2,
+        "group": 1,
+        "mass": {
+          "center_of_mass_local_mm": [
+            -9.932182921019356e-15,
+            0.0,
+            7.25
+          ],
+          "center_of_mass_mm": [
+            -9.932182921019356e-15,
+            0.0,
+            159.855
+          ],
+          "inertia_local_kg_mm2": [
+            [
+              8151.592260469779,
+              1.537799835205078e-13,
+              -4.805624485015869e-15
+            ],
+            [
+              1.537799835205078e-13,
+              2046.5058246813494,
+              -1.1113006621599192e-14
+            ],
+            [
+              -4.805624485015869e-15,
+              -1.1113006621599192e-14,
+              10164.632100829596
+            ]
+          ],
+          "inertia_world_kg_mm2": [
+            [
+              8151.592260469779,
+              4.805624485015869e-15,
+              1.537799835205078e-13
+            ],
+            [
+              4.805624485015869e-15,
+              10164.632100829596,
+              1.1113006621599192e-14
+            ],
+            [
+              1.537799835205078e-13,
+              1.1113006621599192e-14,
+              2046.5058246813494
+            ]
+          ],
+          "mass_kg": 0.955034035335
+        },
+        "occurrences": [
+          2
+        ]
+      }
+    ],
+    "occurrences": [
+      {
+        "bodies": [],
+        "component": 0,
+        "fixed": true,
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "group": 0,
+        "mass": null,
+        "name": "model",
+        "occurrence": 0,
+        "open_bodies_skipped": 0,
+        "path": []
+      },
+      {
+        "bodies": [
+          {
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "mass_kg": 0.955034035335,
+            "material": "Default",
+            "name": "Box",
+            "volume_mm3": 740336.4615
+          }
+        ],
+        "component": 1,
+        "fixed": true,
+        "frame": {
+          "origin": [
+            0.0,
+            7.25,
+            159.855
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "z": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "group": 1,
+        "mass": {
+          "center_of_mass_local_mm": [
+            -9.932182921019356e-15,
+            0.0,
+            7.25
+          ],
+          "center_of_mass_mm": [
+            -9.932182921019356e-15,
+            0.0,
+            159.855
+          ],
+          "inertia_local_kg_mm2": [
+            [
+              8151.592260469779,
+              1.537799835205078e-13,
+              -4.805624485015869e-15
+            ],
+            [
+              1.537799835205078e-13,
+              2046.5058246813494,
+              -1.1113006621599192e-14
+            ],
+            [
+              -4.805624485015869e-15,
+              -1.1113006621599192e-14,
+              10164.632100829596
+            ]
+          ],
+          "inertia_world_kg_mm2": [
+            [
+              8151.592260469779,
+              4.805624485015869e-15,
+              1.537799835205078e-13
+            ],
+            [
+              4.805624485015869e-15,
+              10164.632100829596,
+              1.1113006621599192e-14
+            ],
+            [
+              1.537799835205078e-13,
+              1.1113006621599192e-14,
+              2046.5058246813494
+            ]
+          ],
+          "mass_kg": 0.955034035335
+        },
+        "name": "Hub75Panel:1",
+        "occurrence": 2,
+        "open_bodies_skipped": 0,
+        "path": [
+          2
+        ]
+      }
+    ]
+  },
+  "interference": {
+    "boolean_ms": 0.0,
+    "budget_exceeded": false,
+    "budget_s": 120.0,
+    "checked": 1,
+    "count": 0,
+    "interferences": [],
+    "ms": 0.104,
+    "pairs_candidate": 0,
+    "pairs_cleared": 0,
+    "pairs_excluded": 0,
+    "pairs_intersected": 0,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [],
+    "tessellate_ms": 0.0,
+    "threads": 0,
+    "truncated": false,
+    "unchecked": []
+  },
+  "appearances": [],
+  "body_geometry": [
+    {
+      "name": "Box",
+      "closed": true,
+      "volume_mm3": 740336.4615,
+      "minimum": [
+        -79.85,
+        -7.25,
+        0.0
+      ],
+      "maximum": [
+        79.85,
+        7.25,
+        319.71
+      ]
+    }
+  ]
+}

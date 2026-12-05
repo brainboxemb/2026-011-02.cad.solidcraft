@@ -3,14 +3,6 @@
   "replayable": false,
   "commands": [
     {
-      "command": "material.list",
-      "params": {}
-    },
-    {
-      "command": "material.list",
-      "params": {}
-    },
-    {
       "command": "parameters.add",
       "params": {
         "name": "width_mm",
@@ -101,16 +93,8 @@
     {
       "command": "component.create",
       "params": {
-        "name": "Hub75PanelDetailed",
+        "name": "Hub75Panel",
         "parent": 0,
-        "activate": true
-      }
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "Hub75PanelHousing",
-        "parent": 1,
         "activate": true
       }
     },
@@ -167,13 +151,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 5
+        "sketch": 3
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 5,
+        "sketch": 3,
         "direction": "positive",
         "operation": "new",
         "distance": "front_depth_mm",
@@ -224,13 +208,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 7
+        "sketch": 5
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 7,
+        "sketch": 5,
         "direction": "positive",
         "operation": "join",
         "distance": "(depth_mm - front_depth_mm)",
@@ -943,13 +927,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 9
+        "sketch": 7
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 9,
+        "sketch": 7,
         "direction": "negative",
         "operation": "cut",
         "distance": "(depth_mm - front_depth_mm)",
@@ -2039,7 +2023,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 77,
+        "sketch": 75,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(height_mm + 2 mm)"
@@ -2111,7 +2095,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 80,
+        "sketch": 78,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(height_mm + 2 mm)"
@@ -2129,38 +2113,12 @@
       }
     },
     {
-      "command": "material.list",
-      "params": {}
-    },
-    {
-      "command": "material.create",
-      "params": {
-        "name": "HUB75 housing",
-        "density_g_cm3": 1.2,
-        "color": "#B8B8B8"
-      }
-    },
-    {
-      "command": "material.assign",
+      "command": "appearance.assign",
       "params": {
         "bodies": [
           "Box"
         ],
-        "material": "HUB75 housing"
-      }
-    },
-    {
-      "command": "component.activate",
-      "params": {
-        "component": 1
-      }
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "DataConnector",
-        "parent": 1,
-        "activate": true
+        "color": "#B8B8B8"
       }
     },
     {
@@ -2175,7 +2133,20 @@
           -4.75,
           0.0
         ],
-        "body_name": "Box"
+        "body_name": "Box74"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box74"
+        ],
+        "translate": [
+          0.0,
+          -113.5,
+          "(front_depth_mm + 0.63 mm)"
+        ]
       }
     },
     {
@@ -2184,29 +2155,104 @@
         "length": 21.762,
         "width": 5.89,
         "height": 0.8,
-        "operation": "cut",
+        "operation": "new",
         "corner": [
           -10.881,
           -2.945,
-          10.24
+          0.0
         ],
-        "targets": [
-          "Body3"
+        "body_name": "Box76"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box76"
+        ],
+        "translate": [
+          0.0,
+          -113.5,
+          "((front_depth_mm + 0.63 mm) + 10.24 mm)"
         ]
       }
     },
     {
-      "command": "component.activate",
+      "command": "solid.combine",
       "params": {
-        "component": 1
+        "operation": "cut",
+        "target": "Box74",
+        "tools": [
+          "Box76"
+        ],
+        "keep_tools": false
       }
     },
     {
-      "command": "component.create",
+      "command": "solid.box",
       "params": {
-        "name": "PowerConnector",
-        "parent": 1,
-        "activate": true
+        "length": 27.9,
+        "width": 9.5,
+        "height": 10.64,
+        "operation": "new",
+        "corner": [
+          -13.95,
+          -4.75,
+          0.0
+        ],
+        "body_name": "Box79"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box79"
+        ],
+        "translate": [
+          0.0,
+          113.5,
+          "(front_depth_mm + 0.63 mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 21.762,
+        "width": 5.89,
+        "height": 0.8,
+        "operation": "new",
+        "corner": [
+          -10.881,
+          -2.945,
+          0.0
+        ],
+        "body_name": "Box81"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box81"
+        ],
+        "translate": [
+          0.0,
+          113.5,
+          "((front_depth_mm + 0.63 mm) + 10.24 mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box79",
+        "tools": [
+          "Box81"
+        ],
+        "keep_tools": false
       }
     },
     {
@@ -2221,37 +2267,44 @@
           -10.0,
           0.0
         ],
-        "body_name": "Box"
+        "body_name": "Box84"
       }
     },
     {
-      "command": "component.activate",
+      "command": "solid.move",
       "params": {
-        "component": 1
-      }
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "ArrowDown",
-        "parent": 1,
-        "activate": true
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
+        "bodies": [
+          "Box84"
+        ],
+        "translate": [
+          "(width_mm * 0.16875)",
+          "(height_mm * -0.09999999999999998)",
+          "(front_depth_mm + 1 mm)"
+        ]
       }
     },
     {
       "command": "sketch.create",
       "params": {
-        "name": "Down orientation mark",
-        "plane": "XY"
+        "name": "Upper down mark",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "front_depth_mm"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
       }
     },
     {
@@ -2259,32 +2312,32 @@
       "params": {
         "points": [
           [
-            -1.68,
-            7.56
+            -39.68,
+            121.06
           ],
           [
-            1.68,
-            7.56
+            -36.32,
+            121.06
           ],
           [
-            1.68,
-            -2.1
+            -36.32,
+            111.4
           ],
           [
-            4.2,
-            -2.1
+            -33.8,
+            111.4
           ],
           [
-            0,
-            -7.56
+            -38,
+            105.94
           ],
           [
-            -4.2,
-            -2.1
+            -42.2,
+            111.4
           ],
           [
-            -1.68,
-            -2.1
+            -39.68,
+            111.4
           ]
         ],
         "closed": true
@@ -2297,61 +2350,43 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 92,
+        "sketch": 93,
         "direction": "positive",
         "operation": "new",
         "distance": 0.1
       }
     },
     {
-      "command": "material.list",
-      "params": {}
-    },
-    {
-      "command": "material.create",
+      "command": "appearance.assign",
       "params": {
-        "name": "Witte opdruk",
-        "density_g_cm3": 1.2,
+        "bodies": [
+          "Body3"
+        ],
         "color": "#FFFFFF"
       }
     },
     {
-      "command": "material.assign",
-      "params": {
-        "bodies": [
-          "Body5"
-        ],
-        "material": "Witte opdruk"
-      }
-    },
-    {
-      "command": "component.activate",
-      "params": {
-        "component": 1
-      }
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "ArrowRight",
-        "parent": 1,
-        "activate": true
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
       "command": "sketch.create",
       "params": {
-        "name": "Right orientation mark",
-        "plane": "XY"
+        "name": "Lower down mark",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "front_depth_mm"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
       }
     },
     {
@@ -2359,32 +2394,32 @@
       "params": {
         "points": [
           [
-            -9,
-            -2
+            -39.68,
+            "(7.56 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
           ],
           [
-            -9,
-            2
+            -36.32,
+            "(7.56 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
           ],
           [
-            2.5,
-            2
+            -36.32,
+            "(-2.1 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
           ],
           [
-            2.5,
-            5
+            -33.8,
+            "(-2.1 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
           ],
           [
-            9,
-            0
+            -38,
+            "(-7.56 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
           ],
           [
-            2.5,
-            -5
+            -42.2,
+            "(-2.1 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
           ],
           [
-            2.5,
-            -2
+            -39.68,
+            "(-2.1 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
           ]
         ],
         "closed": true
@@ -2397,35 +2432,183 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 96,
+        "sketch": 95,
         "direction": "positive",
         "operation": "new",
         "distance": 0.1
       }
     },
     {
-      "command": "material.list",
-      "params": {}
-    },
-    {
-      "command": "material.inspect",
+      "command": "appearance.assign",
       "params": {
-        "material": "Witte opdruk"
+        "bodies": [
+          "Body4"
+        ],
+        "color": "#FFFFFF"
       }
     },
     {
-      "command": "material.assign",
+      "command": "sketch.create",
+      "params": {
+        "name": "Upper right mark",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "front_depth_mm"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-9 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(-2 mm + (height_mm / 8))"
+          ],
+          [
+            "(-9 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(2 mm + (height_mm / 8))"
+          ],
+          [
+            "(2.5 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(2 mm + (height_mm / 8))"
+          ],
+          [
+            "(2.5 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(5 mm + (height_mm / 8))"
+          ],
+          [
+            "(9 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(height_mm / 8)"
+          ],
+          [
+            "(2.5 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(-5 mm + (height_mm / 8))"
+          ],
+          [
+            "(2.5 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(-2 mm + (height_mm / 8))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 97,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 0.1
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body5"
+        ],
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Lower right mark",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "front_depth_mm"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-9 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(-2 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
+          ],
+          [
+            "(-9 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(2 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
+          ],
+          [
+            "(2.5 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(2 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
+          ],
+          [
+            "(2.5 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(5 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
+          ],
+          [
+            "(9 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2))"
+          ],
+          [
+            "(2.5 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(-5 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
+          ],
+          [
+            "(2.5 mm + (((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm))",
+            "(-2 mm + (((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2)))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 99,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 0.1
+      }
+    },
+    {
+      "command": "appearance.assign",
       "params": {
         "bodies": [
           "Body6"
         ],
-        "material": "Witte opdruk"
-      }
-    },
-    {
-      "command": "component.activate",
-      "params": {
-        "component": 1
+        "color": "#FFFFFF"
       }
     },
     {
@@ -2433,277 +2616,6 @@
       "params": {
         "component": 0
       }
-    },
-    {
-      "command": "occurrence.copy",
-      "params": {
-        "occurrence": 84
-      }
-    },
-    {
-      "command": "occurrence.copy",
-      "params": {
-        "occurrence": 91
-      }
-    },
-    {
-      "command": "occurrence.copy",
-      "params": {
-        "occurrence": 95
-      }
-    },
-    {
-      "command": "component.list",
-      "params": {}
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 84,
-        "capture": true,
-        "move_grounded": true,
-        "matrix": [
-          [
-            1,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0,
-            -113.5
-          ],
-          [
-            0,
-            0,
-            1,
-            "(front_depth_mm + 0.63 mm)"
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ],
-        "space": "local"
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 98,
-        "capture": true,
-        "move_grounded": true,
-        "matrix": [
-          [
-            1,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0,
-            113.5
-          ],
-          [
-            0,
-            0,
-            1,
-            "(front_depth_mm + 0.63 mm)"
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ],
-        "space": "local"
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 88,
-        "capture": true,
-        "move_grounded": true,
-        "matrix": [
-          [
-            1,
-            0,
-            0,
-            "(width_mm * 0.16875)"
-          ],
-          [
-            0,
-            1,
-            0,
-            "(height_mm * -0.09999999999999998)"
-          ],
-          [
-            0,
-            0,
-            1,
-            "(front_depth_mm + 1 mm)"
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ],
-        "space": "local"
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 91,
-        "capture": true,
-        "move_grounded": true,
-        "matrix": [
-          [
-            1,
-            0,
-            0,
-            -38
-          ],
-          [
-            0,
-            1,
-            0,
-            113.5
-          ],
-          [
-            0,
-            0,
-            1,
-            "front_depth_mm"
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ],
-        "space": "local"
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 99,
-        "capture": true,
-        "move_grounded": true,
-        "matrix": [
-          [
-            1,
-            0,
-            0,
-            -38
-          ],
-          [
-            0,
-            1,
-            0,
-            "(((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2))"
-          ],
-          [
-            0,
-            0,
-            1,
-            "front_depth_mm"
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ],
-        "space": "local"
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 95,
-        "capture": true,
-        "move_grounded": true,
-        "matrix": [
-          [
-            1,
-            0,
-            0,
-            "(((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm)"
-          ],
-          [
-            0,
-            1,
-            0,
-            "(height_mm / 8)"
-          ],
-          [
-            0,
-            0,
-            1,
-            "front_depth_mm"
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ],
-        "space": "local"
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 100,
-        "capture": true,
-        "move_grounded": true,
-        "matrix": [
-          [
-            1,
-            0,
-            0,
-            "(((width_mm / 2) - (rear_side_rail_mm * 0.998125)) - 21 mm)"
-          ],
-          [
-            0,
-            1,
-            0,
-            "(((((rear_end_rail_mm * 0.999094) + (height_mm / 4)) - ((rear_crossbar_mm * 0.999094) / 2)) / 2) - (height_mm / 2))"
-          ],
-          [
-            0,
-            0,
-            1,
-            "front_depth_mm"
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ],
-        "space": "local"
-      }
-    },
-    {
-      "command": "component.list",
-      "params": {}
     },
     {
       "command": "component.list",
@@ -2730,25 +2642,25 @@
     {
       "command": "appearance.list",
       "params": {
+        "body": "Body3"
+      }
+    },
+    {
+      "command": "appearance.list",
+      "params": {
+        "body": "Body4"
+      }
+    },
+    {
+      "command": "appearance.list",
+      "params": {
         "body": "Body5"
       }
     },
     {
       "command": "appearance.list",
       "params": {
-        "body": "Body5 (Hub75PanelDetailed:1/ArrowDown:2)"
-      }
-    },
-    {
-      "command": "appearance.list",
-      "params": {
         "body": "Body6"
-      }
-    },
-    {
-      "command": "appearance.list",
-      "params": {
-        "body": "Body6 (Hub75PanelDetailed:1/ArrowRight:2)"
       }
     }
   ]

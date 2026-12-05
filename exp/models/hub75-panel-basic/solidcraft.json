@@ -3,13 +3,9 @@
   "replayable": false,
   "commands": [
     {
-      "command": "material.list",
-      "params": {}
-    },
-    {
       "command": "component.create",
       "params": {
-        "name": "Hub75PanelBasic",
+        "name": "Hub75Panel",
         "parent": 0,
         "activate": true
       }
@@ -18,42 +14,80 @@
       "command": "solid.box",
       "params": {
         "length": 159.7,
-        "width": 14.5,
-        "height": 319.71,
+        "width": 319.71,
+        "height": 14.5,
         "operation": "new",
         "corner": [
           -79.85,
-          -7.25,
+          -159.855,
           0.0
         ],
         "body_name": "Box"
       }
     },
     {
-      "command": "material.list",
-      "params": {}
-    },
-    {
-      "command": "material.create",
-      "params": {
-        "name": "LED panel envelope",
-        "density_g_cm3": 1.2,
-        "color": "#242B32"
-      }
-    },
-    {
-      "command": "material.assign",
+      "command": "appearance.assign",
       "params": {
         "bodies": [
           "Box"
         ],
-        "material": "LED panel envelope"
+        "color": "#242B32"
       }
     },
     {
       "command": "component.activate",
       "params": {
         "component": 0
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 2,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            7.25
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            159.855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "component.list",
+      "params": {}
+    },
+    {
+      "command": "assembly.mass_properties",
+      "params": {
+        "every_placement": true
+      }
+    },
+    {
+      "command": "inspect.interference",
+      "params": {
+        "budget_s": 120
       }
     }
   ]

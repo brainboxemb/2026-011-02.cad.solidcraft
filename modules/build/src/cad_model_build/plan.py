@@ -60,7 +60,10 @@ def resolve_plan(
     namespace: str,
     source_ref: str | None = None,
     forge_ref: str | None = None,
+    verification: str = "full",
 ) -> dict:
+    if verification not in ("baseline", "focused", "full"):
+        raise BuildConfigError("invalid verification mode")
     allowed = {
         project.stable_branch,
         project.development_branch,
@@ -85,6 +88,7 @@ def resolve_plan(
                 {
                     "id": variant.id,
                     "owner": model.id,
+                    "verification": verification,
                     **({"qualification_only": True} if variant.qualification_only else {}),
                     "priority": model.priority,
                     "dependencies": list(model.dependencies),
@@ -137,6 +141,7 @@ def resolve_plan(
         "namespace": namespace,
         "source_ref": source_ref or namespace,
         "source_sha": built_source_sha,
+        "verification": verification,
         **({"execution": {"native_workers": project.native_workers}}
            if project.forge.snapshot else {}),
         "forge": {

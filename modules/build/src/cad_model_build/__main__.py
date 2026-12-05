@@ -15,6 +15,7 @@ def main(argv=None) -> int:
     parser.add_argument("--source-ref")
     parser.add_argument("--model", action="append", default=[])
     parser.add_argument("--forge-ref")
+    parser.add_argument("--verification", choices=("baseline", "focused", "full"), default="full")
     args = parser.parse_args(argv)
 
     path = execute(
@@ -23,6 +24,7 @@ def main(argv=None) -> int:
         source_ref=args.source_ref,
         selected_ids=tuple(args.model),
         forge_ref=args.forge_ref,
+        verification=args.verification,
     )
     print(f"CAD build plan: {path}")
     return 0

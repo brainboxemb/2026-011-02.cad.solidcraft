@@ -116,6 +116,7 @@ def validate_worker(report: dict, profile: dict, plan: dict, rows: list[dict]) -
     """Require exact completed inventory, pin identity and one persistent role pair."""
     expected = [r["id"] for r in rows]
     if (report["status"] != "passed" or profile["status"] != "passed"
+            or profile.get("verification", "full") != plan.get("verification", "full")
             or profile["source_sha"] != plan.get("source_sha")
             or profile["forge"] != plan["forge"] or profile["solidcraft"] != plan["solidcraft"]
             or report["version_probe_invocations"] != 0
@@ -197,6 +198,7 @@ def run_parallel(root: Path, plan: dict, count: int) -> None:
         "schema": 1, "status": status, "source_sha": plan.get("source_sha"),
         "forge": plan["forge"], "solidcraft": plan["solidcraft"],
         "elapsed_seconds": elapsed, "workers": workers,
+        "verification": plan.get("verification", "full"),
         "requested_workers": count, "actual_workers": len(shards),
         "environment": runtime_environment(),
         "models": sorted(measured, key=lambda m: order.get(m["id"], len(order))),

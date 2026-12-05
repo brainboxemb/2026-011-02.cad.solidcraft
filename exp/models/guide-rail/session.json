@@ -1,0 +1,902 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"ecde18bf3368de17b3138f0a7924bd54-1\",\n  \"revision\": 3534238396129131\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"ecde18bf3368de17b3138f0a7924bd54-2\",\n  \"revision\": 3534238396129133\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"materials\": [\n    {\n      \"density_g_cm3\": 1.29,\n      \"name\": \"Default\"\n    },\n    {\n      \"density_g_cm3\": 7.85,\n      \"name\": \"Steel\"\n    },\n    {\n      \"density_g_cm3\": 8.0,\n      \"name\": \"Stainless Steel\"\n    },\n    {\n      \"density_g_cm3\": 2.7,\n      \"name\": \"Aluminum\"\n    },\n    {\n      \"density_g_cm3\": 8.5,\n      \"name\": \"Brass\"\n    },\n    {\n      \"density_g_cm3\": 8.96,\n      \"name\": \"Copper\"\n    },\n    {\n      \"density_g_cm3\": 4.43,\n      \"name\": \"Titanium\"\n    },\n    {\n      \"density_g_cm3\": 7.2,\n      \"name\": \"Cast Iron\"\n    },\n    {\n      \"density_g_cm3\": 1.06,\n      \"name\": \"ABS Plastic\"\n    },\n    {\n      \"density_g_cm3\": 1.24,\n      \"name\": \"PLA\"\n    },\n    {\n      \"density_g_cm3\": 1.14,\n      \"name\": \"Nylon\"\n    },\n    {\n      \"density_g_cm3\": 1.2,\n      \"name\": \"Polycarbonate\"\n    },\n    {\n      \"density_g_cm3\": 0.75,\n      \"name\": \"Oak\"\n    },\n    {\n      \"density_g_cm3\": 2.5,\n      \"name\": \"Glass\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "length_mm",
+            "expression": 600.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 600.0,\n  \"name\": \"length_mm\",\n  \"unit\": \"mm\",\n  \"value\": 600.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.create",
+          "params": {
+            "name": "GuideRail",
+            "parent": 0,
+            "activate": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 1,\n  \"grounded\": true,\n  \"name\": \"GuideRail\",\n  \"occurrence\": 2,\n  \"parent\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "timeline": "summary",
+            "bodies": false,
+            "measure": false,
+            "sketch_counts": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"600\",\n      \"model\": false,\n      \"name\": \"length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 600.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 4,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 2,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Guide rail cross-section",
+            "plane": {
+              "origin": [
+                0,
+                -0.0,
+                0
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ],
+              "y_dir": [
+                0,
+                0,
+                1
+              ]
+            },
+            "frame": "component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"frame\": \"component\",\n  \"name\": \"Guide rail cross-section\",\n  \"projected\": null,\n  \"sketch\": 3,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                16.052,
+                0.0
+              ],
+              [
+                16.052,
+                1.6
+              ],
+              [
+                48.207,
+                1.6
+              ],
+              [
+                48.207,
+                0.0
+              ],
+              [
+                51.969,
+                0.0
+              ],
+              [
+                51.969,
+                1.9
+              ],
+              [
+                50.063,
+                1.9
+              ],
+              [
+                50.063,
+                8.6
+              ],
+              [
+                62.303,
+                8.6
+              ],
+              [
+                62.303,
+                1.9
+              ],
+              [
+                60.397,
+                1.9
+              ],
+              [
+                60.397,
+                0.0
+              ],
+              [
+                64.159,
+                0.0
+              ],
+              [
+                64.159,
+                1.6
+              ],
+              [
+                85.228,
+                1.6
+              ],
+              [
+                85.228,
+                1.0
+              ],
+              [
+                87.084,
+                1.0
+              ],
+              [
+                87.084,
+                1.6
+              ],
+              [
+                165.941,
+                1.6
+              ],
+              [
+                167.144,
+                0.4
+              ],
+              [
+                167.144,
+                2.05
+              ],
+              [
+                184.2,
+                2.05
+              ],
+              [
+                184.2,
+                3.9
+              ],
+              [
+                153.099,
+                3.9
+              ],
+              [
+                153.099,
+                3.1
+              ],
+              [
+                140.909,
+                3.1
+              ],
+              [
+                140.909,
+                3.9
+              ],
+              [
+                129.572,
+                3.9
+              ],
+              [
+                129.572,
+                3.65
+              ],
+              [
+                117.382,
+                3.65
+              ],
+              [
+                117.382,
+                3.9
+              ],
+              [
+                112.517,
+                3.9
+              ],
+              [
+                112.517,
+                3.65
+              ],
+              [
+                75.245,
+                3.65
+              ],
+              [
+                75.245,
+                3.9
+              ],
+              [
+                63.708,
+                3.9
+              ],
+              [
+                63.708,
+                5.9
+              ],
+              [
+                64.209,
+                5.9
+              ],
+              [
+                64.209,
+                10.5
+              ],
+              [
+                48.157,
+                10.5
+              ],
+              [
+                48.157,
+                5.9
+              ],
+              [
+                48.658,
+                5.9
+              ],
+              [
+                48.658,
+                3.9
+              ],
+              [
+                35.265,
+                3.9
+              ],
+              [
+                35.265,
+                3.1
+              ],
+              [
+                23.075,
+                3.1
+              ],
+              [
+                23.075,
+                3.9
+              ],
+              [
+                16.052,
+                3.9
+              ],
+              [
+                16.052,
+                10.5
+              ],
+              [
+                12.29,
+                10.5
+              ],
+              [
+                12.29,
+                8.6
+              ],
+              [
+                14.447,
+                8.6
+              ],
+              [
+                14.447,
+                1.9
+              ],
+              [
+                1.605,
+                1.9
+              ],
+              [
+                1.605,
+                8.6
+              ],
+              [
+                3.762,
+                8.6
+              ],
+              [
+                3.762,
+                10.5
+              ],
+              [
+                0.0,
+                10.5
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k1\"\n    ],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\",\n      \"l5\",\n      \"l6\",\n      \"l7\",\n      \"l8\",\n      \"l9\",\n      \"l10\",\n      \"l11\",\n      \"l12\",\n      \"l13\",\n      \"l14\",\n      \"l15\",\n      \"l16\",\n      \"l17\",\n      \"l18\",\n      \"l19\",\n      \"l20\",\n      \"l21\",\n      \"l22\",\n      \"l23\",\n      \"l24\",\n      \"l25\",\n      \"l26\",\n      \"l27\",\n      \"l28\",\n      \"l29\",\n      \"l30\",\n      \"l31\",\n      \"l32\",\n      \"l33\",\n      \"l34\",\n      \"l35\",\n      \"l36\",\n      \"l37\",\n      \"l38\",\n      \"l39\",\n      \"l40\",\n      \"l41\",\n      \"l42\",\n      \"l43\",\n      \"l44\",\n      \"l45\",\n      \"l46\",\n      \"l47\",\n      \"l48\",\n      \"l49\",\n      \"l50\",\n      \"l51\",\n      \"l52\",\n      \"l53\",\n      \"l54\",\n      \"l55\",\n      \"l56\",\n      \"l57\",\n      \"l58\",\n      \"l59\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l1.start\",\n      \"l1.end\",\n      \"l2.end\",\n      \"l3.end\",\n      \"l4.end\",\n      \"l5.end\",\n      \"l6.end\",\n      \"l7.end\",\n      \"l8.end\",\n      \"l9.end\",\n      \"l10.end\",\n      \"l11.end\",\n      \"l12.end\",\n      \"l13.end\",\n      \"l14.end\",\n      \"l15.end\",\n      \"l16.end\",\n      \"l17.end\",\n      \"l18.end\",\n      \"l19.end\",\n      \"l20.end\",\n      \"l21.end\",\n      \"l22.end\",\n      \"l23.end\",\n      \"l24.end\",\n      \"l25.end\",\n      \"l26.end\",\n      \"l27.end\",\n      \"l28.end\",\n      \"l29.end\",\n      \"l30.end\",\n      \"l31.end\",\n      \"l32.end\",\n      \"l33.end\",\n      \"l34.end\",\n      \"l35.end\",\n      \"l36.end\",\n      \"l37.end\",\n      \"l38.end\",\n      \"l39.end\",\n      \"l40.end\",\n      \"l41.end\",\n      \"l42.end\",\n      \"l43.end\",\n      \"l44.end\",\n      \"l45.end\",\n      \"l46.end\",\n      \"l47.end\",\n      \"l48.end\",\n      \"l49.end\",\n      \"l50.end\",\n      \"l51.end\",\n      \"l52.end\",\n      \"l53.end\",\n      \"l54.end\",\n      \"l55.end\",\n      \"l56.end\",\n      \"l57.end\",\n      \"l58.end\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\",\n    \"l5\",\n    \"l6\",\n    \"l7\",\n    \"l8\",\n    \"l9\",\n    \"l10\",\n    \"l11\",\n    \"l12\",\n    \"l13\",\n    \"l14\",\n    \"l15\",\n    \"l16\",\n    \"l17\",\n    \"l18\",\n    \"l19\",\n    \"l20\",\n    \"l21\",\n    \"l22\",\n    \"l23\",\n    \"l24\",\n    \"l25\",\n    \"l26\",\n    \"l27\",\n    \"l28\",\n    \"l29\",\n    \"l30\",\n    \"l31\",\n    \"l32\",\n    \"l33\",\n    \"l34\",\n    \"l35\",\n    \"l36\",\n    \"l37\",\n    \"l38\",\n    \"l39\",\n    \"l40\",\n    \"l41\",\n    \"l42\",\n    \"l43\",\n    \"l44\",\n    \"l45\",\n    \"l46\",\n    \"l47\",\n    \"l48\",\n    \"l49\",\n    \"l50\",\n    \"l51\",\n    \"l52\",\n    \"l53\",\n    \"l54\",\n    \"l55\",\n    \"l56\",\n    \"l57\",\n    \"l58\",\n    \"l59\"\n  ],\n  \"sketch\": {\n    \"dof\": 116,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 3\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 3,
+            "direction": "symmetric",
+            "operation": "new",
+            "distance": "length_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 4,\n  \"ms\": 24.332100999999998,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"materials\": [\n    {\n      \"density_g_cm3\": 1.29,\n      \"name\": \"Default\"\n    },\n    {\n      \"density_g_cm3\": 7.85,\n      \"name\": \"Steel\"\n    },\n    {\n      \"density_g_cm3\": 8.0,\n      \"name\": \"Stainless Steel\"\n    },\n    {\n      \"density_g_cm3\": 2.7,\n      \"name\": \"Aluminum\"\n    },\n    {\n      \"density_g_cm3\": 8.5,\n      \"name\": \"Brass\"\n    },\n    {\n      \"density_g_cm3\": 8.96,\n      \"name\": \"Copper\"\n    },\n    {\n      \"density_g_cm3\": 4.43,\n      \"name\": \"Titanium\"\n    },\n    {\n      \"density_g_cm3\": 7.2,\n      \"name\": \"Cast Iron\"\n    },\n    {\n      \"density_g_cm3\": 1.06,\n      \"name\": \"ABS Plastic\"\n    },\n    {\n      \"density_g_cm3\": 1.24,\n      \"name\": \"PLA\"\n    },\n    {\n      \"density_g_cm3\": 1.14,\n      \"name\": \"Nylon\"\n    },\n    {\n      \"density_g_cm3\": 1.2,\n      \"name\": \"Polycarbonate\"\n    },\n    {\n      \"density_g_cm3\": 0.75,\n      \"name\": \"Oak\"\n    },\n    {\n      \"density_g_cm3\": 2.5,\n      \"name\": \"Glass\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.create",
+          "params": {
+            "name": "Aluminium",
+            "density_g_cm3": 2.7,
+            "color": "#C4C8CB"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#c4c8cb\",\n    \"name\": \"Aluminium\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 2.7,\n  \"name\": \"Aluminium\",\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.assign",
+          "params": {
+            "bodies": [
+              "Body1"
+            ],
+            "material": "Aluminium"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"material\": \"Aluminium\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.activate",
+          "params": {
+            "component": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          184.2,\n          300.0,\n          10.5\n        ],\n        \"min\": [\n          0.0,\n          -300.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 61,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 268064.22\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 268064.22\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/output/models/guide-rail/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 124079,\n  \"name\": \"model\",\n  \"path\": \"/output/models/guide-rail/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

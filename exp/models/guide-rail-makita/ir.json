@@ -1,0 +1,1154 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "GuideRail",
+      "objects": [
+        {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Guide rail cross-section",
+              "plane": "XZ",
+              "entities": [
+                {
+                  "type": "contour",
+                  "vertices": [
+                    {
+                      "point": [
+                        0.0,
+                        0.0
+                      ],
+                      "name": "vertex1"
+                    },
+                    {
+                      "point": [
+                        0.0,
+                        8.797
+                      ],
+                      "name": "vertex2"
+                    },
+                    {
+                      "point": [
+                        0.029,
+                        9.087
+                      ],
+                      "name": "vertex3"
+                    },
+                    {
+                      "point": [
+                        0.114,
+                        9.365
+                      ],
+                      "name": "vertex4"
+                    },
+                    {
+                      "point": [
+                        0.252,
+                        9.621
+                      ],
+                      "name": "vertex5"
+                    },
+                    {
+                      "point": [
+                        0.438,
+                        9.846
+                      ],
+                      "name": "vertex6"
+                    },
+                    {
+                      "point": [
+                        0.665,
+                        10.03
+                      ],
+                      "name": "vertex7"
+                    },
+                    {
+                      "point": [
+                        0.923,
+                        10.167
+                      ],
+                      "name": "vertex8"
+                    },
+                    {
+                      "point": [
+                        1.204,
+                        10.252
+                      ],
+                      "name": "vertex9"
+                    },
+                    {
+                      "point": [
+                        1.496,
+                        10.28
+                      ],
+                      "name": "vertex10"
+                    },
+                    {
+                      "point": [
+                        3.59,
+                        10.28
+                      ],
+                      "name": "vertex11"
+                    },
+                    {
+                      "point": [
+                        3.59,
+                        8.501
+                      ],
+                      "name": "vertex12"
+                    },
+                    {
+                      "point": [
+                        1.795,
+                        8.501
+                      ],
+                      "name": "vertex13"
+                    },
+                    {
+                      "point": [
+                        1.795,
+                        1.779
+                      ],
+                      "name": "vertex14"
+                    },
+                    {
+                      "point": [
+                        14.261,
+                        1.779
+                      ],
+                      "name": "vertex15"
+                    },
+                    {
+                      "point": [
+                        14.261,
+                        8.501
+                      ],
+                      "name": "vertex16"
+                    },
+                    {
+                      "point": [
+                        12.366,
+                        8.501
+                      ],
+                      "name": "vertex17"
+                    },
+                    {
+                      "point": [
+                        12.366,
+                        10.28
+                      ],
+                      "name": "vertex18"
+                    },
+                    {
+                      "point": [
+                        15.583,
+                        10.28
+                      ],
+                      "name": "vertex19"
+                    },
+                    {
+                      "point": [
+                        15.799,
+                        10.264
+                      ],
+                      "name": "vertex20"
+                    },
+                    {
+                      "point": [
+                        16.01,
+                        10.218
+                      ],
+                      "name": "vertex21"
+                    },
+                    {
+                      "point": [
+                        16.213,
+                        10.142
+                      ],
+                      "name": "vertex22"
+                    },
+                    {
+                      "point": [
+                        16.402,
+                        10.038
+                      ],
+                      "name": "vertex23"
+                    },
+                    {
+                      "point": [
+                        16.574,
+                        9.908
+                      ],
+                      "name": "vertex24"
+                    },
+                    {
+                      "point": [
+                        16.725,
+                        9.754
+                      ],
+                      "name": "vertex25"
+                    },
+                    {
+                      "point": [
+                        16.853,
+                        9.58
+                      ],
+                      "name": "vertex26"
+                    },
+                    {
+                      "point": [
+                        16.954,
+                        9.39
+                      ],
+                      "name": "vertex27"
+                    },
+                    {
+                      "point": [
+                        17.851,
+                        9.39
+                      ],
+                      "name": "vertex28"
+                    },
+                    {
+                      "point": [
+                        18.007,
+                        9.375
+                      ],
+                      "name": "vertex29"
+                    },
+                    {
+                      "point": [
+                        18.156,
+                        9.33
+                      ],
+                      "name": "vertex30"
+                    },
+                    {
+                      "point": [
+                        18.294,
+                        9.257
+                      ],
+                      "name": "vertex31"
+                    },
+                    {
+                      "point": [
+                        18.415,
+                        9.159
+                      ],
+                      "name": "vertex32"
+                    },
+                    {
+                      "point": [
+                        18.514,
+                        9.039
+                      ],
+                      "name": "vertex33"
+                    },
+                    {
+                      "point": [
+                        18.588,
+                        8.902
+                      ],
+                      "name": "vertex34"
+                    },
+                    {
+                      "point": [
+                        18.634,
+                        8.754
+                      ],
+                      "name": "vertex35"
+                    },
+                    {
+                      "point": [
+                        18.649,
+                        8.6
+                      ],
+                      "name": "vertex36"
+                    },
+                    {
+                      "point": [
+                        18.649,
+                        7.413
+                      ],
+                      "name": "vertex37"
+                    },
+                    {
+                      "point": [
+                        18.634,
+                        7.259
+                      ],
+                      "name": "vertex38"
+                    },
+                    {
+                      "point": [
+                        18.588,
+                        7.111
+                      ],
+                      "name": "vertex39"
+                    },
+                    {
+                      "point": [
+                        18.514,
+                        6.974
+                      ],
+                      "name": "vertex40"
+                    },
+                    {
+                      "point": [
+                        18.415,
+                        6.854
+                      ],
+                      "name": "vertex41"
+                    },
+                    {
+                      "point": [
+                        18.294,
+                        6.756
+                      ],
+                      "name": "vertex42"
+                    },
+                    {
+                      "point": [
+                        18.156,
+                        6.683
+                      ],
+                      "name": "vertex43"
+                    },
+                    {
+                      "point": [
+                        18.007,
+                        6.638
+                      ],
+                      "name": "vertex44"
+                    },
+                    {
+                      "point": [
+                        17.851,
+                        6.623
+                      ],
+                      "name": "vertex45"
+                    },
+                    {
+                      "point": [
+                        16.255,
+                        6.623
+                      ],
+                      "name": "vertex46"
+                    },
+                    {
+                      "point": [
+                        16.255,
+                        3.954
+                      ],
+                      "name": "vertex47"
+                    },
+                    {
+                      "point": [
+                        23.735,
+                        3.954
+                      ],
+                      "name": "vertex48"
+                    },
+                    {
+                      "point": [
+                        23.735,
+                        2.965
+                      ],
+                      "name": "vertex49"
+                    },
+                    {
+                      "point": [
+                        45.675,
+                        2.965
+                      ],
+                      "name": "vertex50"
+                    },
+                    {
+                      "point": [
+                        45.675,
+                        3.954
+                      ],
+                      "name": "vertex51"
+                    },
+                    {
+                      "point": [
+                        48.467,
+                        3.954
+                      ],
+                      "name": "vertex52"
+                    },
+                    {
+                      "point": [
+                        48.467,
+                        8.797
+                      ],
+                      "name": "vertex53"
+                    },
+                    {
+                      "point": [
+                        48.496,
+                        9.087
+                      ],
+                      "name": "vertex54"
+                    },
+                    {
+                      "point": [
+                        48.581,
+                        9.365
+                      ],
+                      "name": "vertex55"
+                    },
+                    {
+                      "point": [
+                        48.719,
+                        9.621
+                      ],
+                      "name": "vertex56"
+                    },
+                    {
+                      "point": [
+                        48.905,
+                        9.846
+                      ],
+                      "name": "vertex57"
+                    },
+                    {
+                      "point": [
+                        49.132,
+                        10.03
+                      ],
+                      "name": "vertex58"
+                    },
+                    {
+                      "point": [
+                        49.391,
+                        10.167
+                      ],
+                      "name": "vertex59"
+                    },
+                    {
+                      "point": [
+                        49.671,
+                        10.252
+                      ],
+                      "name": "vertex60"
+                    },
+                    {
+                      "point": [
+                        49.963,
+                        10.28
+                      ],
+                      "name": "vertex61"
+                    },
+                    {
+                      "point": [
+                        62.628,
+                        10.28
+                      ],
+                      "name": "vertex62"
+                    },
+                    {
+                      "point": [
+                        62.92,
+                        10.252
+                      ],
+                      "name": "vertex63"
+                    },
+                    {
+                      "point": [
+                        63.201,
+                        10.167
+                      ],
+                      "name": "vertex64"
+                    },
+                    {
+                      "point": [
+                        63.459,
+                        10.03
+                      ],
+                      "name": "vertex65"
+                    },
+                    {
+                      "point": [
+                        63.686,
+                        9.846
+                      ],
+                      "name": "vertex66"
+                    },
+                    {
+                      "point": [
+                        63.872,
+                        9.621
+                      ],
+                      "name": "vertex67"
+                    },
+                    {
+                      "point": [
+                        64.01,
+                        9.365
+                      ],
+                      "name": "vertex68"
+                    },
+                    {
+                      "point": [
+                        64.096,
+                        9.087
+                      ],
+                      "name": "vertex69"
+                    },
+                    {
+                      "point": [
+                        64.124,
+                        8.797
+                      ],
+                      "name": "vertex70"
+                    },
+                    {
+                      "point": [
+                        64.124,
+                        3.756
+                      ],
+                      "name": "vertex71"
+                    },
+                    {
+                      "point": [
+                        84.07,
+                        3.756
+                      ],
+                      "name": "vertex72"
+                    },
+                    {
+                      "point": [
+                        84.07,
+                        2.965
+                      ],
+                      "name": "vertex73"
+                    },
+                    {
+                      "point": [
+                        128.947,
+                        2.965
+                      ],
+                      "name": "vertex74"
+                    },
+                    {
+                      "point": [
+                        128.947,
+                        3.756
+                      ],
+                      "name": "vertex75"
+                    },
+                    {
+                      "point": [
+                        140.914,
+                        3.756
+                      ],
+                      "name": "vertex76"
+                    },
+                    {
+                      "point": [
+                        140.914,
+                        2.965
+                      ],
+                      "name": "vertex77"
+                    },
+                    {
+                      "point": [
+                        162.854,
+                        2.965
+                      ],
+                      "name": "vertex78"
+                    },
+                    {
+                      "point": [
+                        162.854,
+                        3.756
+                      ],
+                      "name": "vertex79"
+                    },
+                    {
+                      "point": [
+                        182.5,
+                        3.756
+                      ],
+                      "name": "vertex80"
+                    },
+                    {
+                      "point": [
+                        182.5,
+                        1.977
+                      ],
+                      "name": "vertex81"
+                    },
+                    {
+                      "point": [
+                        166.045,
+                        1.977
+                      ],
+                      "name": "vertex82"
+                    },
+                    {
+                      "point": [
+                        166.045,
+                        0.988
+                      ],
+                      "name": "vertex83"
+                    },
+                    {
+                      "point": [
+                        90.053,
+                        0.988
+                      ],
+                      "name": "vertex84"
+                    },
+                    {
+                      "point": [
+                        90.053,
+                        1.186
+                      ],
+                      "name": "vertex85"
+                    },
+                    {
+                      "point": [
+                        64.124,
+                        1.186
+                      ],
+                      "name": "vertex86"
+                    },
+                    {
+                      "point": [
+                        64.124,
+                        0.0
+                      ],
+                      "name": "vertex87"
+                    },
+                    {
+                      "point": [
+                        60.684,
+                        0.0
+                      ],
+                      "name": "vertex88"
+                    },
+                    {
+                      "point": [
+                        60.684,
+                        1.68
+                      ],
+                      "name": "vertex89"
+                    },
+                    {
+                      "point": [
+                        62.529,
+                        1.68
+                      ],
+                      "name": "vertex90"
+                    },
+                    {
+                      "point": [
+                        62.529,
+                        8.501
+                      ],
+                      "name": "vertex91"
+                    },
+                    {
+                      "point": [
+                        50.063,
+                        8.501
+                      ],
+                      "name": "vertex92"
+                    },
+                    {
+                      "point": [
+                        50.063,
+                        1.68
+                      ],
+                      "name": "vertex93"
+                    },
+                    {
+                      "point": [
+                        51.908,
+                        1.68
+                      ],
+                      "name": "vertex94"
+                    },
+                    {
+                      "point": [
+                        51.908,
+                        0.0
+                      ],
+                      "name": "vertex95"
+                    },
+                    {
+                      "point": [
+                        48.467,
+                        0.0
+                      ],
+                      "name": "vertex96"
+                    },
+                    {
+                      "point": [
+                        48.467,
+                        0.988
+                      ],
+                      "name": "vertex97"
+                    },
+                    {
+                      "point": [
+                        16.255,
+                        0.988
+                      ],
+                      "name": "vertex98"
+                    },
+                    {
+                      "point": [
+                        16.255,
+                        0.0
+                      ],
+                      "name": "vertex99"
+                    }
+                  ],
+                  "segments": [
+                    {
+                      "type": "line",
+                      "name": "line1"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line2"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line3"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line4"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line5"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line6"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line7"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line8"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line9"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line10"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line11"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line12"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line13"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line14"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line15"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line16"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line17"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line18"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line19"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line20"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line21"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line22"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line23"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line24"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line25"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line26"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line27"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line28"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line29"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line30"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line31"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line32"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line33"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line34"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line35"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line36"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line37"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line38"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line39"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line40"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line41"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line42"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line43"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line44"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line45"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line46"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line47"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line48"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line49"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line50"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line51"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line52"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line53"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line54"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line55"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line56"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line57"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line58"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line59"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line60"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line61"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line62"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line63"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line64"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line65"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line66"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line67"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line68"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line69"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line70"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line71"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line72"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line73"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line74"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line75"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line76"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line77"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line78"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line79"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line80"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line81"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line82"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line83"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line84"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line85"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line86"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line87"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line88"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line89"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line90"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line91"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line92"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line93"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line94"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line95"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line96"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line97"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line98"
+                    },
+                    {
+                      "type": "line",
+                      "name": "line99"
+                    }
+                  ],
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "distance": {
+              "type": "parameter",
+              "name": "length_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 600.0
+              }
+            },
+            "direction": "both"
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "name": "Aluminium",
+        "density_g_cm3": 2.7,
+        "color": "#C4C8CB"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 600.0
+      }
+    }
+  ]
+}

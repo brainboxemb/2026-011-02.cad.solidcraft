@@ -1,0 +1,1062 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"c3feda60d0e4afc33a035c67ea0c0218-1\",\n  \"revision\": 2640291770241716\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"c3feda60d0e4afc33a035c67ea0c0218-2\",\n  \"revision\": 2640291770241718\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"materials\": [\n    {\n      \"density_g_cm3\": 1.29,\n      \"name\": \"Default\"\n    },\n    {\n      \"density_g_cm3\": 7.85,\n      \"name\": \"Steel\"\n    },\n    {\n      \"density_g_cm3\": 8.0,\n      \"name\": \"Stainless Steel\"\n    },\n    {\n      \"density_g_cm3\": 2.7,\n      \"name\": \"Aluminum\"\n    },\n    {\n      \"density_g_cm3\": 8.5,\n      \"name\": \"Brass\"\n    },\n    {\n      \"density_g_cm3\": 8.96,\n      \"name\": \"Copper\"\n    },\n    {\n      \"density_g_cm3\": 4.43,\n      \"name\": \"Titanium\"\n    },\n    {\n      \"density_g_cm3\": 7.2,\n      \"name\": \"Cast Iron\"\n    },\n    {\n      \"density_g_cm3\": 1.06,\n      \"name\": \"ABS Plastic\"\n    },\n    {\n      \"density_g_cm3\": 1.24,\n      \"name\": \"PLA\"\n    },\n    {\n      \"density_g_cm3\": 1.14,\n      \"name\": \"Nylon\"\n    },\n    {\n      \"density_g_cm3\": 1.2,\n      \"name\": \"Polycarbonate\"\n    },\n    {\n      \"density_g_cm3\": 0.75,\n      \"name\": \"Oak\"\n    },\n    {\n      \"density_g_cm3\": 2.5,\n      \"name\": \"Glass\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "length_mm",
+            "expression": 600.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 600.0,\n  \"name\": \"length_mm\",\n  \"unit\": \"mm\",\n  \"value\": 600.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.create",
+          "params": {
+            "name": "GuideRail",
+            "parent": 0,
+            "activate": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 1,\n  \"grounded\": true,\n  \"name\": \"GuideRail\",\n  \"occurrence\": 2,\n  \"parent\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "timeline": "summary",
+            "bodies": false,
+            "measure": false,
+            "sketch_counts": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"600\",\n      \"model\": false,\n      \"name\": \"length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 600.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 4,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 2,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Guide rail cross-section",
+            "plane": {
+              "origin": [
+                0,
+                -0.0,
+                0
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ],
+              "y_dir": [
+                0,
+                0,
+                1
+              ]
+            },
+            "frame": "component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"frame\": \"component\",\n  \"name\": \"Guide rail cross-section\",\n  \"projected\": null,\n  \"sketch\": 3,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.797
+              ],
+              [
+                0.029,
+                9.087
+              ],
+              [
+                0.114,
+                9.365
+              ],
+              [
+                0.252,
+                9.621
+              ],
+              [
+                0.438,
+                9.846
+              ],
+              [
+                0.665,
+                10.03
+              ],
+              [
+                0.923,
+                10.167
+              ],
+              [
+                1.204,
+                10.252
+              ],
+              [
+                1.496,
+                10.28
+              ],
+              [
+                3.59,
+                10.28
+              ],
+              [
+                3.59,
+                8.501
+              ],
+              [
+                1.795,
+                8.501
+              ],
+              [
+                1.795,
+                1.779
+              ],
+              [
+                14.261,
+                1.779
+              ],
+              [
+                14.261,
+                8.501
+              ],
+              [
+                12.366,
+                8.501
+              ],
+              [
+                12.366,
+                10.28
+              ],
+              [
+                15.583,
+                10.28
+              ],
+              [
+                15.799,
+                10.264
+              ],
+              [
+                16.01,
+                10.218
+              ],
+              [
+                16.213,
+                10.142
+              ],
+              [
+                16.402,
+                10.038
+              ],
+              [
+                16.574,
+                9.908
+              ],
+              [
+                16.725,
+                9.754
+              ],
+              [
+                16.853,
+                9.58
+              ],
+              [
+                16.954,
+                9.39
+              ],
+              [
+                17.851,
+                9.39
+              ],
+              [
+                18.007,
+                9.375
+              ],
+              [
+                18.156,
+                9.33
+              ],
+              [
+                18.294,
+                9.257
+              ],
+              [
+                18.415,
+                9.159
+              ],
+              [
+                18.514,
+                9.039
+              ],
+              [
+                18.588,
+                8.902
+              ],
+              [
+                18.634,
+                8.754
+              ],
+              [
+                18.649,
+                8.6
+              ],
+              [
+                18.649,
+                7.413
+              ],
+              [
+                18.634,
+                7.259
+              ],
+              [
+                18.588,
+                7.111
+              ],
+              [
+                18.514,
+                6.974
+              ],
+              [
+                18.415,
+                6.854
+              ],
+              [
+                18.294,
+                6.756
+              ],
+              [
+                18.156,
+                6.683
+              ],
+              [
+                18.007,
+                6.638
+              ],
+              [
+                17.851,
+                6.623
+              ],
+              [
+                16.255,
+                6.623
+              ],
+              [
+                16.255,
+                3.954
+              ],
+              [
+                23.735,
+                3.954
+              ],
+              [
+                23.735,
+                2.965
+              ],
+              [
+                45.675,
+                2.965
+              ],
+              [
+                45.675,
+                3.954
+              ],
+              [
+                48.467,
+                3.954
+              ],
+              [
+                48.467,
+                8.797
+              ],
+              [
+                48.496,
+                9.087
+              ],
+              [
+                48.581,
+                9.365
+              ],
+              [
+                48.719,
+                9.621
+              ],
+              [
+                48.905,
+                9.846
+              ],
+              [
+                49.132,
+                10.03
+              ],
+              [
+                49.391,
+                10.167
+              ],
+              [
+                49.671,
+                10.252
+              ],
+              [
+                49.963,
+                10.28
+              ],
+              [
+                62.628,
+                10.28
+              ],
+              [
+                62.92,
+                10.252
+              ],
+              [
+                63.201,
+                10.167
+              ],
+              [
+                63.459,
+                10.03
+              ],
+              [
+                63.686,
+                9.846
+              ],
+              [
+                63.872,
+                9.621
+              ],
+              [
+                64.01,
+                9.365
+              ],
+              [
+                64.096,
+                9.087
+              ],
+              [
+                64.124,
+                8.797
+              ],
+              [
+                64.124,
+                3.756
+              ],
+              [
+                84.07,
+                3.756
+              ],
+              [
+                84.07,
+                2.965
+              ],
+              [
+                128.947,
+                2.965
+              ],
+              [
+                128.947,
+                3.756
+              ],
+              [
+                140.914,
+                3.756
+              ],
+              [
+                140.914,
+                2.965
+              ],
+              [
+                162.854,
+                2.965
+              ],
+              [
+                162.854,
+                3.756
+              ],
+              [
+                182.5,
+                3.756
+              ],
+              [
+                182.5,
+                1.977
+              ],
+              [
+                166.045,
+                1.977
+              ],
+              [
+                166.045,
+                0.988
+              ],
+              [
+                90.053,
+                0.988
+              ],
+              [
+                90.053,
+                1.186
+              ],
+              [
+                64.124,
+                1.186
+              ],
+              [
+                64.124,
+                0.0
+              ],
+              [
+                60.684,
+                0.0
+              ],
+              [
+                60.684,
+                1.68
+              ],
+              [
+                62.529,
+                1.68
+              ],
+              [
+                62.529,
+                8.501
+              ],
+              [
+                50.063,
+                8.501
+              ],
+              [
+                50.063,
+                1.68
+              ],
+              [
+                51.908,
+                1.68
+              ],
+              [
+                51.908,
+                0.0
+              ],
+              [
+                48.467,
+                0.0
+              ],
+              [
+                48.467,
+                0.988
+              ],
+              [
+                16.255,
+                0.988
+              ],
+              [
+                16.255,
+                0.0
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k1\"\n    ],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\",\n      \"l5\",\n      \"l6\",\n      \"l7\",\n      \"l8\",\n      \"l9\",\n      \"l10\",\n      \"l11\",\n      \"l12\",\n      \"l13\",\n      \"l14\",\n      \"l15\",\n      \"l16\",\n      \"l17\",\n      \"l18\",\n      \"l19\",\n      \"l20\",\n      \"l21\",\n      \"l22\",\n      \"l23\",\n      \"l24\",\n      \"l25\",\n      \"l26\",\n      \"l27\",\n      \"l28\",\n      \"l29\",\n      \"l30\",\n      \"l31\",\n      \"l32\",\n      \"l33\",\n      \"l34\",\n      \"l35\",\n      \"l36\",\n      \"l37\",\n      \"l38\",\n      \"l39\",\n      \"l40\",\n      \"l41\",\n      \"l42\",\n      \"l43\",\n      \"l44\",\n      \"l45\",\n      \"l46\",\n      \"l47\",\n      \"l48\",\n      \"l49\",\n      \"l50\",\n      \"l51\",\n      \"l52\",\n      \"l53\",\n      \"l54\",\n      \"l55\",\n      \"l56\",\n      \"l57\",\n      \"l58\",\n      \"l59\",\n      \"l60\",\n      \"l61\",\n      \"l62\",\n      \"l63\",\n      \"l64\",\n      \"l65\",\n      \"l66\",\n      \"l67\",\n      \"l68\",\n      \"l69\",\n      \"l70\",\n      \"l71\",\n      \"l72\",\n      \"l73\",\n      \"l74\",\n      \"l75\",\n      \"l76\",\n      \"l77\",\n      \"l78\",\n      \"l79\",\n      \"l80\",\n      \"l81\",\n      \"l82\",\n      \"l83\",\n      \"l84\",\n      \"l85\",\n      \"l86\",\n      \"l87\",\n      \"l88\",\n      \"l89\",\n      \"l90\",\n      \"l91\",\n      \"l92\",\n      \"l93\",\n      \"l94\",\n      \"l95\",\n      \"l96\",\n      \"l97\",\n      \"l98\",\n      \"l99\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l1.start\",\n      \"l1.end\",\n      \"l2.end\",\n      \"l3.end\",\n      \"l4.end\",\n      \"l5.end\",\n      \"l6.end\",\n      \"l7.end\",\n      \"l8.end\",\n      \"l9.end\",\n      \"l10.end\",\n      \"l11.end\",\n      \"l12.end\",\n      \"l13.end\",\n      \"l14.end\",\n      \"l15.end\",\n      \"l16.end\",\n      \"l17.end\",\n      \"l18.end\",\n      \"l19.end\",\n      \"l20.end\",\n      \"l21.end\",\n      \"l22.end\",\n      \"l23.end\",\n      \"l24.end\",\n      \"l25.end\",\n      \"l26.end\",\n      \"l27.end\",\n      \"l28.end\",\n      \"l29.end\",\n      \"l30.end\",\n      \"l31.end\",\n      \"l32.end\",\n      \"l33.end\",\n      \"l34.end\",\n      \"l35.end\",\n      \"l36.end\",\n      \"l37.end\",\n      \"l38.end\",\n      \"l39.end\",\n      \"l40.end\",\n      \"l41.end\",\n      \"l42.end\",\n      \"l43.end\",\n      \"l44.end\",\n      \"l45.end\",\n      \"l46.end\",\n      \"l47.end\",\n      \"l48.end\",\n      \"l49.end\",\n      \"l50.end\",\n      \"l51.end\",\n      \"l52.end\",\n      \"l53.end\",\n      \"l54.end\",\n      \"l55.end\",\n      \"l56.end\",\n      \"l57.end\",\n      \"l58.end\",\n      \"l59.end\",\n      \"l60.end\",\n      \"l61.end\",\n      \"l62.end\",\n      \"l63.end\",\n      \"l64.end\",\n      \"l65.end\",\n      \"l66.end\",\n      \"l67.end\",\n      \"l68.end\",\n      \"l69.end\",\n      \"l70.end\",\n      \"l71.end\",\n      \"l72.end\",\n      \"l73.end\",\n      \"l74.end\",\n      \"l75.end\",\n      \"l76.end\",\n      \"l77.end\",\n      \"l78.end\",\n      \"l79.end\",\n      \"l80.end\",\n      \"l81.end\",\n      \"l82.end\",\n      \"l83.end\",\n      \"l84.end\",\n      \"l85.end\",\n      \"l86.end\",\n      \"l87.end\",\n      \"l88.end\",\n      \"l89.end\",\n      \"l90.end\",\n      \"l91.end\",\n      \"l92.end\",\n      \"l93.end\",\n      \"l94.end\",\n      \"l95.end\",\n      \"l96.end\",\n      \"l97.end\",\n      \"l98.end\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\",\n    \"l5\",\n    \"l6\",\n    \"l7\",\n    \"l8\",\n    \"l9\",\n    \"l10\",\n    \"l11\",\n    \"l12\",\n    \"l13\",\n    \"l14\",\n    \"l15\",\n    \"l16\",\n    \"l17\",\n    \"l18\",\n    \"l19\",\n    \"l20\",\n    \"l21\",\n    \"l22\",\n    \"l23\",\n    \"l24\",\n    \"l25\",\n    \"l26\",\n    \"l27\",\n    \"l28\",\n    \"l29\",\n    \"l30\",\n    \"l31\",\n    \"l32\",\n    \"l33\",\n    \"l34\",\n    \"l35\",\n    \"l36\",\n    \"l37\",\n    \"l38\",\n    \"l39\",\n    \"l40\",\n    \"l41\",\n    \"l42\",\n    \"l43\",\n    \"l44\",\n    \"l45\",\n    \"l46\",\n    \"l47\",\n    \"l48\",\n    \"l49\",\n    \"l50\",\n    \"l51\",\n    \"l52\",\n    \"l53\",\n    \"l54\",\n    \"l55\",\n    \"l56\",\n    \"l57\",\n    \"l58\",\n    \"l59\",\n    \"l60\",\n    \"l61\",\n    \"l62\",\n    \"l63\",\n    \"l64\",\n    \"l65\",\n    \"l66\",\n    \"l67\",\n    \"l68\",\n    \"l69\",\n    \"l70\",\n    \"l71\",\n    \"l72\",\n    \"l73\",\n    \"l74\",\n    \"l75\",\n    \"l76\",\n    \"l77\",\n    \"l78\",\n    \"l79\",\n    \"l80\",\n    \"l81\",\n    \"l82\",\n    \"l83\",\n    \"l84\",\n    \"l85\",\n    \"l86\",\n    \"l87\",\n    \"l88\",\n    \"l89\",\n    \"l90\",\n    \"l91\",\n    \"l92\",\n    \"l93\",\n    \"l94\",\n    \"l95\",\n    \"l96\",\n    \"l97\",\n    \"l98\",\n    \"l99\"\n  ],\n  \"sketch\": {\n    \"dof\": 196,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 3\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 3,
+            "direction": "symmetric",
+            "operation": "new",
+            "distance": "length_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 4,\n  \"ms\": 41.64527,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"materials\": [\n    {\n      \"density_g_cm3\": 1.29,\n      \"name\": \"Default\"\n    },\n    {\n      \"density_g_cm3\": 7.85,\n      \"name\": \"Steel\"\n    },\n    {\n      \"density_g_cm3\": 8.0,\n      \"name\": \"Stainless Steel\"\n    },\n    {\n      \"density_g_cm3\": 2.7,\n      \"name\": \"Aluminum\"\n    },\n    {\n      \"density_g_cm3\": 8.5,\n      \"name\": \"Brass\"\n    },\n    {\n      \"density_g_cm3\": 8.96,\n      \"name\": \"Copper\"\n    },\n    {\n      \"density_g_cm3\": 4.43,\n      \"name\": \"Titanium\"\n    },\n    {\n      \"density_g_cm3\": 7.2,\n      \"name\": \"Cast Iron\"\n    },\n    {\n      \"density_g_cm3\": 1.06,\n      \"name\": \"ABS Plastic\"\n    },\n    {\n      \"density_g_cm3\": 1.24,\n      \"name\": \"PLA\"\n    },\n    {\n      \"density_g_cm3\": 1.14,\n      \"name\": \"Nylon\"\n    },\n    {\n      \"density_g_cm3\": 1.2,\n      \"name\": \"Polycarbonate\"\n    },\n    {\n      \"density_g_cm3\": 0.75,\n      \"name\": \"Oak\"\n    },\n    {\n      \"density_g_cm3\": 2.5,\n      \"name\": \"Glass\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.create",
+          "params": {
+            "name": "Aluminium",
+            "density_g_cm3": 2.7,
+            "color": "#C4C8CB"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#c4c8cb\",\n    \"name\": \"Aluminium\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 2.7,\n  \"name\": \"Aluminium\",\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.assign",
+          "params": {
+            "bodies": [
+              "Body1"
+            ],
+            "material": "Aluminium"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"material\": \"Aluminium\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.activate",
+          "params": {
+            "component": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          182.5,\n          300.0,\n          10.28\n        ],\n        \"min\": [\n          0.0,\n          -300.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 101,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 276769.0772999996\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 276769.0772999996\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/output/models/guide-rail-makita/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 117174,\n  \"name\": \"model\",\n  \"path\": \"/output/models/guide-rail-makita/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

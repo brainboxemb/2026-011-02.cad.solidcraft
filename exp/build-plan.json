@@ -270,6 +270,52 @@
       "source": "models/basic/csg_cube/forge/model.py"
     },
     {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "8174d3ab111245fe7840d97fdfa096716ad39a96",
+      "commands": "models/guide-rail/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "guide-rail",
+      "native": {
+        "png": "models/guide-rail/model.png",
+        "sc": "models/guide-rail/model.sc",
+        "step": "models/guide-rail/model.step",
+        "stl": null
+      },
+      "owner": "guide-rail",
+      "priority": 20,
+      "root": "models/components/guide_rail",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/components/guide_rail/forge/festool.py"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "8174d3ab111245fe7840d97fdfa096716ad39a96",
+      "commands": "models/guide-rail-makita/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "guide-rail-makita",
+      "native": {
+        "png": "models/guide-rail-makita/model.png",
+        "sc": "models/guide-rail-makita/model.sc",
+        "step": "models/guide-rail-makita/model.step",
+        "stl": null
+      },
+      "owner": "guide-rail",
+      "priority": 20,
+      "root": "models/components/guide_rail",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/components/guide_rail/forge/makita.py"
+    },
+    {
       "artifact_options": {
         "stl": {
           "chord_mm": 0.04
@@ -1765,5 +1811,5 @@
     "version": "0.54.1"
   },
   "source_ref": "exp",
-  "source_sha": "276ddd85c33cf1f5410b13eeef2b21cc87a5a71b"
+  "source_sha": "8174d3ab111245fe7840d97fdfa096716ad39a96"
 }

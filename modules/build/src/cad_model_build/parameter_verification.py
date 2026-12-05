@@ -12,6 +12,20 @@ from .performance import phase
 from .snapshot_batch import SnapshotBatch, query as _query, reset_document
 
 
+def verify_current_parameters(backend, measured: list[dict], contract: dict) -> dict:
+    """Check current native baseline, without mutation or serialization tests."""
+    report = {"parameters": _parameter_table(backend)}
+    verify_table(report["parameters"], contract["parameters"],
+                 contract.get("forbidden_parameters", []))
+    _verify_state_geometry(backend, measured, contract, contract, "baseline", report)
+    if "appearance" in contract:
+        report["appearance"] = _verify_appearance(backend, measured, contract["appearance"])
+    if "presentation" in contract:
+        report["presentation"] = _verify_presentation(backend, measured, contract["presentation"])
+    report["status"] = "passed"
+    return report
+
+
 def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict,
                             evidence: Path, assembly_before: dict | None = None) -> None:
     """Open the saved design in an independent persistent verification process."""

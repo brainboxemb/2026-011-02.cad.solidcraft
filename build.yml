@@ -1,5 +1,6 @@
 schema: 1
-branch: feature/hub75-wood-frame-native
-modules: all
-models: all
+branch: feature/394-async-qualification
+modules: [ci, build]
+models: [hub75-wood-frame]
 tasks: [test, build]
+verification: baseline

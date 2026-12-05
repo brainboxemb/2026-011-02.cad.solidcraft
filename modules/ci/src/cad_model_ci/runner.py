@@ -46,6 +46,7 @@ def build_models(
     models: tuple[CadModel, ...],
     source_ref: str = "dev",
     forge_ref: str | None = None,
+    verification: str = "full",
 ) -> None:
     if not models:
         return
@@ -61,6 +62,7 @@ def build_models(
         "--source-ref",
         source_ref,
     ]
+    command.extend(["--verification", verification])
     if forge_ref is not None:
         command.extend(["--forge-ref", forge_ref])
 
@@ -91,4 +93,5 @@ def execute(
             models=models,
             source_ref=selection.branch,
             forge_ref=selection.forge_ref,
+            verification=selection.verification or "full",
         )

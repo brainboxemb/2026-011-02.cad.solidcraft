@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import argparse
+from dataclasses import replace
 import os
 from pathlib import Path
 
@@ -84,7 +86,27 @@ def _output_namespace(project, branch: str, selection) -> str:
     return project.development_branch
 
 
-def main() -> None:
+def verification_mode(project, branch, selection, *, qualification=False):
+    """Only experimental Forge DEV uses the split build/qualification policy."""
+    if qualification:
+        return "full"
+    experimental = project.forge.snapshot and branch not in {
+        project.stable_branch, project.development_branch,
+    } and os.environ.get("GITHUB_BASE_REF", "") not in {
+        project.stable_branch, project.development_branch,
+    }
+    if not experimental:
+        if selection.verification == "baseline":
+            raise ValueError("baseline verification is restricted to Forge DEV exp")
+        return "full"
+    return selection.verification or "baseline"
+
+
+def main(argv=None) -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--qualification", action="store_true",
+                        help="full active catalog, independent of incremental baseline")
+    args = parser.parse_args(argv)
     repo = Path.cwd()
     project = load_project(repo)
     branch = current_branch(repo)
@@ -92,9 +114,13 @@ def main() -> None:
     modules = discover_modules(repo, project)
     models = discover_models(repo, project)
     selection = expand_model_dependents(
+        full_selection(branch) if args.qualification else
         _selection(repo, project, branch, modules, models),
         models,
     )
+
+    selection = replace(selection, verification=verification_mode(
+        project, branch, selection, qualification=args.qualification))
 
     execute(
         repo=repo,

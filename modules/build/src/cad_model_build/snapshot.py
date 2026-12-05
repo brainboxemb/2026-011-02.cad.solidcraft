@@ -11,14 +11,16 @@ from pathlib import Path
 from .measurements import verify_measurements
 from .assembly_verification import observe_assembly
 from .performance import phase
-from .parameter_verification import verify_saved_parameters
+from .parameter_verification import verify_current_parameters, verify_saved_parameters
 from .snapshot_batch import SnapshotBatch, reset_document
 from .reference_verification import verify_saved_reference
 
 
 def execute_model(*, source: Path, saved: Path, commands: Path,
-                  batch: SnapshotBatch) -> None:
+                  batch: SnapshotBatch, verification: str = "full") -> None:
     """Compile and execute once; persist per-document neutral and wire evidence."""
+    if verification not in ("baseline", "full"):
+        raise ValueError("invalid native verification mode")
     engine, backend = batch.session("build")
     trace_start = len(backend.trace)
     with phase("build_document_reset"):
@@ -43,10 +45,9 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
     print(f"Native measurements for {source}: {json.dumps(measured)}", flush=True)
     expectation = source.with_suffix(".expected.json")
     if expectation.is_file():
-        verify_measurements(measured, json.loads(expectation.read_text(encoding="utf-8")))
-        print(f"Native geometry verified: {expectation}", flush=True)
-    if expectation.is_file():
         contract = json.loads(expectation.read_text(encoding="utf-8"))
+        verify_measurements(measured, contract)
+        print(f"Native geometry verified: {expectation}", flush=True)
         assembly_before = None
         if "assembly" in contract:
             assembly_before = observe_assembly(
@@ -58,11 +59,16 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
             if "parameters" not in contract:
                 raise RuntimeError("Assembly contract requires explicit parameters (empty for fixed models)")
         if "parameters" in contract:
-            with phase("parameter_verification"):
-                verify_saved_parameters(saved=saved, batch=batch, contract=contract,
-                                        evidence=commands.with_name("parameter-verification.json"),
-                                        assembly_before=assembly_before)
-        if "reference_step" in contract:
+            if verification == "full":
+                with phase("parameter_verification"):
+                    verify_saved_parameters(saved=saved, batch=batch, contract=contract,
+                                            evidence=commands.with_name("parameter-verification.json"),
+                                            assembly_before=assembly_before)
+            else:
+                with phase("baseline_parameter_verification"):
+                    _write(commands.with_name("parameter-baseline.json"),
+                           verify_current_parameters(backend, measured, contract))
+        if verification == "full" and "reference_step" in contract:
             with phase("reference_verification"):
                 verify_saved_reference(saved=saved, source=source, batch=batch,
                                        contract=contract["reference_step"],
@@ -82,6 +88,12 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
             if counts[name] != count:
                 raise RuntimeError(f"Expected {count} native {name}, got {counts[name]}")
         print(f"Native command counts verified: {dict(counts)}", flush=True)
+    _write(commands.with_name("verification-scope.json"), {
+        "profile": verification,
+        "model_contract": expectation.is_file(),
+        "qualification": ("deferred" if verification == "baseline" else
+                          "performed" if expectation.is_file() else "no-contract"),
+    })
     _write(commands, {
         "format": "forge-dev-observed-native-commands",
         "replayable": False,

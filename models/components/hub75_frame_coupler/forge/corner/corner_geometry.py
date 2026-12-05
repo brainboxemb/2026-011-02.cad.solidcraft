@@ -3,14 +3,14 @@ import math
 
 from forge import (
     Anchor, ArcBy, ArcTo, Axis, Close, Cylinder, Direction, Hole,
-    LineTo, Loft, Path2D, Plane, Sketch, Start, Vector, cadmath,
+    LineTo, Loft, Path2D, Plane, Sketch, Start, Vector, cadmath, component,
 )
 from models.components.hub75_frame_coupler.forge.center.center_coupler import (
     RIB_X_MM, BAY_RADIUS_MM, OUTER_RADIUS_MM, INNER_RADIUS_MM,
     GUIDE_MARGIN_MM, BUSHING_Z_MM, BUSHING_RADIUS_MM, BUSHING_GAP_MM,
     RELIEF_RADIUS_MM, RELIEF_DEPTH_MM, TUBE_RADIUS_MM, TUBE_GAP_MM,
     TUBE_DEPTH_MM, PAD_RADIUS_MM, PAD_HEIGHT_MM, PIN_RADIUS_MM,
-    PIN_HEIGHT_MM, SEAM_WIDTH_MM, TAPER_LENGTH_MM, SOURCE_RED,
+    PIN_HEIGHT_MM, SEAM_WIDTH_MM, TAPER_LENGTH_MM,
 )
 from models.components.hub75_frame_coupler.forge.edge.edge_geometry import (
     EDGE_END_REAR_MM, EDGE_END_INNER_MM, EDGE_SCREW_IN_MM,
@@ -73,7 +73,7 @@ class CornerGeometry:
         body = self._tube_interface(body)
         if self.right:
             body = body.mirror(Plane.YZ)
-        return body.with_appearance(SOURCE_RED)
+        return body
 
     def _tube_interface(self, body):
         return body
@@ -151,3 +151,6 @@ def _relief(seam, inside_x, top, bottom, r):
         ArcBy(through=(-d*r, -q*r), end=(-r, -r)),
         LineTo(inside_x, -span), LineTo(seam, -span), Close(),
     ]
+
+
+CornerCoupler = component(name="CornerCoupler")(CornerGeometry)

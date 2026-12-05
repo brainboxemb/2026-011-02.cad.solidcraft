@@ -27,6 +27,7 @@ from forge import (
     Start,
     Vector,
     cadmath,
+    component,
 )
 
 # Fixed panel-interface dimensions from the retained SolidCraft design.
@@ -76,13 +77,12 @@ REF_TIP_HEIGHT_MM = 0.5
 REF_FLOOR_MM = 0.7
 REF_LANE_GRID_MM = 2.5
 
-SOURCE_RED = "#B80D0A"
 
 
-class CenterCouplerGeometry:
+@component
+class CenterCoupler:
     """Join four panel corners around the centered XZ mounting datum."""
 
-    appearance = None
     reference_pattern = True
 
     # Independent editable inputs; the remaining dimensions are derived.
@@ -104,8 +104,6 @@ class CenterCouplerGeometry:
         if self.reference_pattern:
             body = self._cut_reference_marks(body, base)
             body = self._cut_reference_holes(body)
-        if self.appearance is not None:
-            body = body.with_appearance(self.appearance)
         return body
 
     def _build_base(self):

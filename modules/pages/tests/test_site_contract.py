@@ -1,6 +1,10 @@
 from pathlib import Path
 import unittest
 
+import yaml
+
+from cad_model_pages.verify import _extra_source_files, _metadata_for_variant
+
 
 ROOT = Path(__file__).resolve().parents[3]
 SITE = ROOT / "site"
@@ -62,6 +66,24 @@ class SiteContractTests(unittest.TestCase):
         self.assertIn('index $build "drawings"', page)
         self.assertNotIn("simple-box", page)
         self.assertNotIn("simple-mft", page)
+
+    def test_active_catalog_metadata_and_supplementary_sources(self):
+        # Catch a broken published variant before the full site is assembled.
+        for ci_path in sorted((ROOT / "models").rglob("ci.yml")):
+            ci = yaml.safe_load(ci_path.read_text(encoding="utf-8"))
+            if (not isinstance(ci, dict) or ci.get("kind") == "group"
+                    or ci.get("process", True) is False):
+                continue
+            model_path = ci_path.with_name("model.yml")
+            root = yaml.safe_load(model_path.read_text(encoding="utf-8"))
+            for entry in ci.get("variants", [{"id": ci["id"]}]):
+                variant_id = entry["id"]
+                with self.subTest(model=ci_path.parent.name, variant=variant_id):
+                    variant = _metadata_for_variant(root, variant_id, model_path)
+                    for key in ("title", "parameters"):
+                        self.assertIsInstance(variant.get(key), str)
+                        self.assertTrue(variant[key].strip(), f"missing {key}")
+                    _extra_source_files(model_path, root, variant, variant_id)
 
     def test_supplementary_sources_are_metadata_driven(self):
         adapter = (SITE / "content/models/_content.gotmpl").read_text(

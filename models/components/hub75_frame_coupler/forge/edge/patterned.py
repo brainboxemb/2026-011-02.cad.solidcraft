@@ -1,11 +1,5 @@
 """Edge with opt-in rear reference pattern."""
-from forge import component
-from models.components.hub75_frame_coupler.forge.edge.edge_geometry import EdgeGeometry
+from models.components.hub75_frame_coupler.forge.appearance import SOURCE_RED
+from models.components.hub75_frame_coupler.forge.edge.edge_geometry import EdgeCoupler
 
-
-@component
-class EdgeCoupler(EdgeGeometry):
-    pass
-
-
-model = EdgeCoupler(reference_pattern=True)
+model = EdgeCoupler(reference_pattern=True).with_appearance(SOURCE_RED)

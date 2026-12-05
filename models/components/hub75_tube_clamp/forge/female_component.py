@@ -15,7 +15,8 @@ SLOT_ENTRY_EXTENSION_MM = 0.2
 SLOT_ENTRY_CHAMFER_MM = 0.14
 
 
-class Hub75TubeClampFreeDefinition(FreeClampGeometry):
+@component
+class Hub75TubeClampFree(FreeClampGeometry):
     def build(self):
         body = self.ring()
         slot_back = self.dovetail_datum()+DOVE_DEPTH_MM
@@ -46,6 +47,3 @@ class Hub75TubeClampFreeDefinition(FreeClampGeometry):
                 (flank_x,-DOVE_RUN_MM/2,-z),
             )
         ], tangent_chain=True, name="Slot entry chamfer")
-
-
-Hub75TubeClampFree = component(name="Hub75TubeClampFree")(Hub75TubeClampFreeDefinition)

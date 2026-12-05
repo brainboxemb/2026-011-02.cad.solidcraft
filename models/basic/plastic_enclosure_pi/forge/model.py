@@ -1,4 +1,4 @@
-"""Native parametric Raspberry Pi 4 enclosure, matching the retained source."""
+"""Native parametric Raspberry Pi 4 enclosure, restoring the intended ports and original floor ventilation."""
 
 from forge import (
     BOTTOM, Axis, Boss, Box, Direction, Edges, Faces, Rectangle2D, Sketch, Text2D, component,
@@ -17,7 +17,7 @@ class PlasticEnclosurePi:
     corner_radius_mm = 5
 
     CASE_ALLOWANCE_MM = 10
-    VENT_WIDTH_MM = 5
+    VENT_WIDTH_MM = 3
     VENT_LENGTH_MM = 28
     VENT_PITCH_MM = 7
     VENT_COUNT = 5
@@ -42,28 +42,28 @@ class PlasticEnclosurePi:
                 enclosure.face(Faces.INNER_BOTTOM), x=x, y=y
             )
 
-        # Preserve the measured production replay centers, not its misleading
-        # source offset comments. Use exact exterior shell faces.
+        # Original connector centers before SCPF Change0018 changed the
+        # rectangle origin from lower-left to center.
         with Sketch("Pi ports", plane=enclosure.face(Faces.OUTER_FRONT)) as ports:
-            for x,width in ((-36.3,10),(-20.5,8),(-7,8)):
-                Rectangle2D(width,4).move(x=x,y=7.5)
+            for x,width in ((-31.3,10),(-16.5,8),(-3,8)):
+                Rectangle2D(width,4).move(x=x,y=9.5)
         enclosure = enclosure - ports.extrude(-self.wall_mm)
 
         with Sketch("USB and Ethernet", plane=enclosure.face(Faces.OUTER_RIGHT)) as end_ports:
-            Rectangle2D(50,14).move(x=-25,y=8)
+            Rectangle2D(50,14).move(x=0,y=15)
         enclosure = enclosure - end_ports.extrude(-self.wall_mm)
 
-        # The exterior underside is a unique actual face. Its local Y is
-        # reversed relative to the original interior XY floor coordinates.
+        # Original SolidCraft saved design: five 28 x 3 mm slots, long
+        # axis X, repeated along Y. The underside reverses local Y.
         with Sketch("Floor vents", plane=enclosure.face(Faces.OUTER_BOTTOM)) as vents:
             seed = Rectangle2D(
-                self.VENT_WIDTH_MM, self.VENT_LENGTH_MM
-            ).move(x=-22, y=16.5)
+                self.VENT_LENGTH_MM, self.VENT_WIDTH_MM
+            ).move(x=-8, y=-14)
             vents.linear_pattern(
                 seed,
                 count=self.VENT_COUNT,
                 spacing=self.VENT_PITCH_MM,
-                direction=Axis.X,
+                direction=Axis.Y,
             )
         enclosure = enclosure - vents.extrude(
             self.wall_mm, dir=Direction.NEGATIVE

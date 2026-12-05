@@ -58,3 +58,23 @@ model.expected.json contract, with native history and material checks.
 Diagnostic source and trace remain available at 906bb689ef9229aef4f18df007292ac2a5276a25;
 no temporary CI/runtime hooks in the production candidate. Verify the complete
 active catalog on S95 before enabling this existing owner in exp.
+
+## Superseding geometry restoration (#448)
+
+The preceding qualification proved migration parity with the already-regressed
+SCPF output, not the original design intent. See restoration.md for the
+approved corrections and new independent native reference.
+
+## Restored geometry qualification — 2026-12-05
+
+Independent native diagnostic run 47521106617, exact source 1ca133af,
+passed all seven STEP comparisons (default, five cumulative edits, atomic
+restore), native material, command counts and saved parameters. Default
+max surface deviation 0.0000018093083182 mm; all edited states <=
+0.010657222249 mm (unchanged 0.05 mm tolerance); absolute volume delta
+< 0.00000000005 mm³. Nominal solid volume 23844.172022030103 mm³.
+New independent STEP blob f4da31253e08aed2ce2bd698beef67992d97cc4b
+was exported from corrected source replay before Forge execution; retained
+verbatim, verified by blob digest. Previous production STEP/replay remain
+historical evidence, not the current acceptance target. No diagnostic runner
+or workflow hooks remain in the integration candidate.

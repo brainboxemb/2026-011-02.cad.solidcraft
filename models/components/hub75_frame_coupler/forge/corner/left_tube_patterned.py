@@ -1,11 +1,5 @@
-"""Standalone native component with locally bound root parameters."""
-from forge import component
-from models.components.hub75_frame_coupler.forge.corner.tube_components import CornerTubeRailDefinition
+"""Standalone tube-interface Corner Coupler."""
+from models.components.hub75_frame_coupler.forge.appearance import SOURCE_RED
+from models.components.hub75_frame_coupler.forge.corner.tube_components import CornerTubeRail
 
-
-@component
-class CornerTubeRail(CornerTubeRailDefinition):
-    pass
-
-
-model = CornerTubeRail(right=False, reference_pattern=True)
+model = CornerTubeRail(right=False, reference_pattern=True).with_appearance(SOURCE_RED)

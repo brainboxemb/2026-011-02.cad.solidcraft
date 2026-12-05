@@ -10,6 +10,9 @@ description: >
   identical Ø10 mm outside / Ø8 mm inside geometry for both occurrences, so
   placement belongs to the assembly rather than to separate physical owners.
 parameters: 360 mm default length; Ø10 mm OD; Ø8 mm ID; 1 mm wall; editable length
+source_files:
+  - forge/component.py
+  - forge/materials.py
 stages:
   - Sketch both concentric Ø10 and Ø8 boundaries on the YZ plane
   - Extrude the annulus symmetrically along local X to the editable tube length

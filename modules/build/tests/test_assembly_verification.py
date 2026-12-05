@@ -2,7 +2,7 @@ import copy
 import unittest
 
 from cad_model_build.assembly_verification import verify_assembly, physical_assembly_change
-from cad_model_build.parameter_verification import _verify_edit_counters
+from cad_model_build.parameter_verification import _verify_edit_counters, _zero_counter_issue
 from cad_model_build.measurements import verify_measurements
 
 
@@ -106,3 +106,20 @@ class AssemblyVerificationTests(unittest.TestCase):
         for response in ({"recomputed": -1}, {"recomputed": True}, {"recomputed": 1, "restored": -1}):
             with self.subTest(response=response), self.assertRaises(RuntimeError):
                 _verify_edit_counters(response, physical_change=True)
+
+
+    def test_zero_counter_exception_requires_explicit_tracked_edit(self):
+        contract = {"assembly": self.contract}
+        edit = {"assembly": self.contract}
+        changed = {"recomputed": 0, "restored": 0}
+        self.assertIsNone(_zero_counter_issue(contract, edit))
+        with self.assertRaises(RuntimeError):
+            _verify_edit_counters(changed, physical_change=bool(_zero_counter_issue(contract, edit)))
+        edit["zero_counter_issue"] = "upstream#494"
+        self.assertEqual(_zero_counter_issue(contract, edit), "upstream#494")
+        _verify_edit_counters(changed, physical_change=bool(_zero_counter_issue(contract, edit)))
+        for invalid_contract, invalid_edit in (({}, edit), (contract, {"zero_counter_issue": "upstream#494"}),
+                                                (contract, {**edit, "zero_counter_issue": ""}),
+                                                (contract, {**edit, "zero_counter_issue": True})):
+            with self.subTest(edit=invalid_edit), self.assertRaises(RuntimeError):
+                _zero_counter_issue(invalid_contract, invalid_edit)

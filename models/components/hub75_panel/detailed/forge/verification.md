@@ -38,3 +38,13 @@ pass. The final candidate also verifies direct parent definition and retains
 separate variant camera framing (Basic unchanged, Detailed local XY/Z).
 Full active catalog regression required because shared verification/config
 modules changed. No geometry or numerical acceptance tolerance changes.
+
+Review of final head 3786bc2: full gate 47553025948 passed 28 variants,
+27 parameter contracts / 131 saved edits, 15 STEP comparisons, 115 build
+module tests and 28 Pages tests. Native wall 164.42 s; host 181.11 s.
+Only the two rail edits actually return zero counters. Narrow the proposed
+exception to those two edit rows, explicitly referencing Forge DEV #494.
+All other assembly edits now require nonzero native telemetry as before;
+future assembly contracts cannot opt in implicitly just by declaring
+geometry expectations. Geometry, identities, tolerances and reopen gates
+are unchanged. Requalify the new exact head before integration.

@@ -46,12 +46,13 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
         report["edits"] = []
         previous_assembly = report.get("before_assembly")
         for edit in edits:
+            zero_counter_issue = _zero_counter_issue(contract, edit)
             request, values = _edit_request(edit, expected)
             with phase("parameter_edit"):
                 changed = _query(backend, "parameters.change", request)
             report["change"] = changed
-            # Only fully verified assembly contracts may provide physical
-            # evidence in lieu of missing native recomputation telemetry.
+            # Assembly contracts may observe geometry before checking counters.
+            # Missing counters remain a failure unless the specific edit opts in.
             if "assembly" in contract:
                 _verify_edit_request_result(changed, values, expected)
             else:
@@ -83,10 +84,13 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
                         tolerance_mm3=contract["tolerance_mm3"],
                     )
                 )
-                _verify_edit_counters(changed, physical_change=observed_change)
+                _verify_edit_counters(
+                    changed, physical_change=bool(zero_counter_issue and observed_change),
+                )
                 report["after_edit_telemetry"] = {
                     "counter_discrepancy": not (changed["recomputed"] or changed.get("restored", 0)),
                     "independently_observed_physical_change": observed_change,
+                    "zero_counter_issue": zero_counter_issue,
                 }
                 if report["after_edit_telemetry"]["counter_discrepancy"]:
                     print(f"Native edit telemetry discrepancy: {changed}", flush=True)
@@ -155,6 +159,17 @@ def _edit_request(edit: dict, expected: dict) -> tuple[dict, dict]:
 def _verify_edit_request_result(changed: dict, values: dict, expected: dict) -> None:
     if changed["errors"] or not any(values[name] != expected[name]["value"] for name in values):
         raise RuntimeError(f"Native parameter edit failed: {changed}")
+
+
+def _zero_counter_issue(contract: dict, edit: dict) -> str | None:
+    """Require an explicit, tracked exception on a fully specified assembly edit."""
+    if "zero_counter_issue" not in edit:
+        return None
+    issue = edit["zero_counter_issue"]
+    if ("assembly" not in contract or "assembly" not in edit
+            or not isinstance(issue, str) or not issue.strip()):
+        raise RuntimeError("Zero-counter exception requires an explicit assembly edit and issue reference")
+    return issue
 
 
 def _verify_edit_counters(changed: dict, *, physical_change: bool = False) -> None:

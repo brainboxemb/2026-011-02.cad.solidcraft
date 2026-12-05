@@ -123,3 +123,60 @@ class AssemblyVerificationTests(unittest.TestCase):
                                                 (contract, {**edit, "zero_counter_issue": True})):
             with self.subTest(edit=invalid_edit), self.assertRaises(RuntimeError):
                 _zero_counter_issue(invalid_contract, invalid_edit)
+
+
+    def multi_body_fixture(self):
+        self.tree["components"][1]["bodies"].append("detail")
+        for index, row in enumerate(self.mass["occurrences"]):
+            x = row["frame"]["origin"][0]
+            name = f"detail-{index}"
+            detail = {"name": name, "closed": True, "volume_mm3": 2,
+                      "minimum": [x-1, 2, 0], "maximum": [x+1, 3, 1]}
+            self.bodies.append(detail)
+            row["bodies"].append({"name": name, "closed": True, "volume_mm3": 2})
+            p = self.contract["placements"][index]
+            p.pop("volume_mm3")
+            p["bodies"] = [dict(self.bodies[index]), dict(detail)]
+            p["no_children"] = True
+        self.interference["checked"] = 4
+
+    def test_multi_body_linked_component_does_not_need_child_components(self):
+        self.multi_body_fixture()
+        identities, matched = self.verify()
+        self.assertEqual(identities, [(1, 2, (2,)), (1, 3, (3,))])
+        self.assertEqual(len(matched), 4)
+        self.mass["occurrences"][0]["bodies"].reverse()
+        self.verify()
+        self.tree["components"][1]["children"] = [{"id": 9}]
+        with self.assertRaisesRegex(RuntimeError, "Unexpected child components"):
+            self.verify()
+
+    def test_multi_body_contract_rejects_misowned_detail_with_same_volume(self):
+        self.multi_body_fixture()
+        self.mass["occurrences"][0]["bodies"][1], self.mass["occurrences"][1]["bodies"][1] = (
+            self.mass["occurrences"][1]["bodies"][1], self.mass["occurrences"][0]["bodies"][1])
+        with self.assertRaisesRegex(RuntimeError, "native placement"):
+            self.verify()
+
+    def test_multi_body_contract_rejects_missing_bounds(self):
+        self.multi_body_fixture()
+        del self.contract["placements"][0]["bodies"][1]["minimum"]
+        with self.assertRaisesRegex(RuntimeError, "complete body geometry"):
+            self.verify()
+
+    def test_physical_change_checks_nonfirst_body_and_world_bounds(self):
+        self.multi_body_fixture()
+        identities, _ = self.verify()
+        before = {"identities": identities, "mass": self.mass, "body_geometry": self.bodies}
+        after = copy.deepcopy(before)
+        def observed():
+            return physical_assembly_change(before, after, tolerance_mm=0.0001, tolerance_mm3=0.05)
+        self.assertFalse(observed())
+        after["mass"]["occurrences"][0]["bodies"][1]["volume_mm3"] = 3
+        self.assertTrue(observed())
+        after = copy.deepcopy(before)
+        after["body_geometry"][2]["minimum"][1] += 1
+        after["body_geometry"][2]["maximum"][1] += 1
+        self.assertTrue(observed())
+        after["mass"]["occurrences"][0]["bodies"][1]["name"] = "unexpected"
+        self.assertFalse(observed())

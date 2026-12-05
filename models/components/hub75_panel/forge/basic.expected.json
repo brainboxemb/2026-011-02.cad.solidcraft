@@ -53,12 +53,42 @@
       ]
     }
   ],
-  "presentation": {
-    "material": "LED panel envelope",
-    "density_g_cm3": 1.2,
-    "color": "#242B32"
-  },
   "native_commands": {
     "solid.box": 1
+  },
+  "appearance": {
+    "color": "#242B32"
+  },
+  "assembly": {
+    "placements": [
+      {
+        "definition": "Hub75Panel",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            0,
+            7.25,
+            159.855
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0,
+            1
+          ],
+          "z": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "volume_mm3": 740336.4615
+      }
+    ],
+    "contacts": []
   }
 }

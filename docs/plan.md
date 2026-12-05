@@ -18,20 +18,19 @@ components. No remaining HUB75 dependency on upstream #494.
 
 ### Current delivery order
 
-1. HUB75 display #461: five native Standard/Rail/Receiver and patterned
-   qualification cases passed S100 (47559475936, Pages 47559475952).
-   Squash 45d028a3 retains process:false by the original #430 scope;
-   permanent exp CI 47559750065 green; #430 closed. Do not equate Free fit geometry
-   with a qualified Installed assembly.
-2. HUB75 screen pair/five-panel #465: focused 47559328314 and reconciled
-   47559517627 green. One shared eight-body panel definition, two/five
-   physical instances, 16/40 bodies, zero contacts, exact retained world
-   poses, saved reopen. Full active gate 47559854838 passed 30 variants / 29 parameter contracts / 131 edits / 15 STEP comparisons. Squash 276ddd85 enables both owners; check permanent exp CI.
-3. Guide rail #466: both retained Festool and Makita profiles independently
-   passed 47559670250 and reconciled 47559973371. One editable length_mm,
-   original aluminium appearance/density, independent polygon area × length
-   and bounds, all six saved edits. Candidate enables the two variants after focused qualification; integrate after full 32-variant active regression; preserve the two canonical variant IDs and reference-only
-   warning (third-party original STEP absent).
+1. Activate the three existing HUB75 display frames on exp (maintainer-approved
+   #467). All five S100 cases passed #461, permanent 47559750065 green.
+   Keep the two patterned qualification cases internal; Free versus Installed
+   is a separate physical design question, not a publication restriction.
+   Full active catalog regression: expect 35 public variants plus 2 internal
+   cases. Check permanent build inventory and Pages after integration.
+2. GuideRail #466 and screen #465 are accepted, with 32 public variants
+   and 137 saved edits in final full run 47560336137. Check permanent
+   publication of #466 squash 8174d3ab before integrating #467.
+3. Next: qualify Sample Plate source geometry and its native feature pattern;
+   drawing parity is a separate capability, not a reason to block qualified
+   geometry. Retain the original drawing reference and document the limitation.
+
 4. Continue remaining catalog owners by actual source dependency, not by
    adding placeholder geometry. MFT assembly requires native MountingRailM8
    sheet metal (Forge #413). Hinge needs native revolute joint parity
@@ -47,9 +46,8 @@ components. No remaining HUB75 dependency on upstream #494.
    Reuse existing #17 for mechanically sourced rear/electrical integration.
 6. Wall Hook #348 / #349 and Sample Plate: retain source geometry and
    independent STEP references; native drawing parity remains separate.
-   Review the stale Wall Hook diagnostic before further work. Close #350
-   only after checking all existing CornerBracket variant and tip-view
-   evidence; do not infer acceptance from a green body-only test.
+   Review the stale Wall Hook diagnostic before further work. CornerBracket #350
+   closed after verifying all three published variants, 35 saved edits and six tip views.
 
 ### Scope and acceptance
 

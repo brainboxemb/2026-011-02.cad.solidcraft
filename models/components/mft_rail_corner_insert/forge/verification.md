@@ -110,3 +110,12 @@ mass preserved. Bracket: ten saved edits; insert: eight saved edits and
 historical STEP deviation 4.334e-13 mm. No geometry changes or extra native
 parameters. Generic application remains in build() until Forge DEV #314
 supports component-level assignment. Recheck on reconciled exp head.
+
+## S95 semantic join edge selection (Forge DEV #294)
+
+Use the accepted S94 public ordered named-operand join selector with
+Faces.RIGHT/BACK on CornerInsert and LipY/LipX. Remove the numeric mid-height
+picks only; retain all geometry, mirrored lips/lugs, material, independent
+translated STEP blob and eight saved edit contracts unchanged. Both exact
+concave cylindrical roots and all cap planes must still match. No coordinate
+fallback, no new model or variant. Run complete S95 catalog before integration.

@@ -23,7 +23,11 @@ Archived from the previous repository plan to keep the live plan restricted to u
   passed 39 native variants, 38 parameter contracts, 149 saved edits,
   17 independent STEP comparisons; original S60 edge-adjacency blocker
   resolved. Eight saved edits and retained drawing reference. Permanent
-  publication checked separately.
+  publication (47563380674) and exp Pages verified.
+- FlexBenchDog #469 squash c7d76180, exact full gate 47563546933 green:
+  40 total variants, 39 parameter contracts, 159 saved edits, 18 STEP
+  comparisons. Ten edits/restores and original STEP parity independently
+  passed; STL, underside snapshot and exp Pages present.
 - CornerBracket #350 closed after three public variants, 35 saved edits
   and six tip views were verified.
 

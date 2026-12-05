@@ -44,6 +44,8 @@ def main():
     verify_pair(root,records,source.with_name("panel_pair_probe.py"))
     verify_pair(root,records,source.with_name("panel_grid_probe.py"),grid=True)
     verify_pair(root,records,source.with_name("panel_pair_edit_probe.py"),edit=True)
+    from .cabinet_panel_verify import verify as verify_cabinet
+    verify_cabinet(root,source)
 
 if __name__=="__main__":
     main()

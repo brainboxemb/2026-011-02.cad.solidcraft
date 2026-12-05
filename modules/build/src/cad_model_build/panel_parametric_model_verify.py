@@ -83,34 +83,39 @@ def verify(root, source, default_details):
         assert check("default","reopened") == before
         previous = housings["default"]["parameters"]
         counter_failures = []
-        for state in ("depth","rail","bore","restored"):
+        # The preceding atomic matrix is preserved at cfb9612d. Independently
+        # verify each edit and its restoration without batching two inputs.
+        for step, state in enumerate(("depth","restored","rail","restored","bore","restored"), 1):
+            stage = f"{step}-{state}"
             values = housings[state]["parameters"]
             changes = {k+"_mm":v for k,v in values.items() if v != previous[k]}
-            response = query(backend,"parameters.change",{"changes":changes})
-            (out / f"{state}-change.json").write_text(json.dumps(response, indent=2)+"\n")
+            assert len(changes) == 1, changes
+            name, value = next(iter(changes.items()))
+            response = query(backend,"parameters.change",{"name":name,"expression":value})
+            (out / f"{stage}-change.json").write_text(json.dumps(response, indent=2)+"\n")
             print("FULL PANEL ROOT CHANGE " + json.dumps({"state":state, "response":response}), flush=True)
             assert not response["errors"], response
             # Observe the actual saved geometry and placement even when the native
             # recomputation counter is unexpectedly zero. The counter remains a
             # separate strict gate; don't hide a stale native document.
             try:
-                assert check(state,state) == before
+                assert check(state,stage) == before
             except Exception:
-                (out / f"{state}-failure.json").write_text(json.dumps({
+                (out / f"{stage}-failure.json").write_text(json.dumps({
                     "parameters": _parameter_table(backend),
                     "bodies": [asdict(body) for body in engine.measure()],
                     "mass": query(backend,"assembly.mass_properties",{"every_placement":True}),
                     "expected": records[state],
                 },indent=2)+"\n")
-                engine.save(out / f"{state}-failed.sc")
+                engine.save(out / f"{stage}-failed.sc")
                 raise
             if not (response["recomputed"]>0 or response.get("restored",0)>0):
-                counter_failures.append({"state": state, "response": response})
-            edited = out / f"{state}.sc"
+                counter_failures.append({"state": stage, "response": response})
+            edited = out / f"{stage}.sc"
             engine.save(edited)
             reset_document(engine,backend)
             query(backend,"doc.open",{"path":str(edited.resolve())})
-            assert check(state,f"{state}-reopened") == before
+            assert check(state,f"{stage}-reopened") == before
             previous = values
         engine.save(out / "restored.sc")
         reset_document(engine,backend)

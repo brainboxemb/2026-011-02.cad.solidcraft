@@ -73,3 +73,12 @@ default volume 35136.384483490474 mm³. Changing R4 to R5 gives
 Add four source-derived bracket edit/restore states, including the matching
 rounded board volumes and changed front/rear bracket poses. The full contract
 now covers all twelve original inputs (24 states); the owner stays parked.
+
+Run 47566758387 reproduced the same 2.66407057028 mm³ bracket volume
+increase on the first frame-thickness edit from a fresh reopened native
+assembly. Therefore it is not accumulated edit/restore history. Create
+an internal focused qualification of the actual CornerBrackets subassembly
+with eight linked occurrences and the same three root parameters. It uses
+the unchanged shared component and the original source placement formulae.
+The full 24-state cabinet contract is retained unchanged. This diagnostic
+is not an additional public model and cannot activate the cabinet.

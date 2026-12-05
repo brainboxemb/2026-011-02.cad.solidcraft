@@ -2,6 +2,9 @@ schema: 1
 id: hub75-wood-frame
 builder: forge
 source: forge/model.py
+qualifications:
+  - id: hub75-wood-frame-qualification-bracket-placement
+    source: forge/bracket_placement_probe.py
 process: false
 dependencies:
   - corner-bracket

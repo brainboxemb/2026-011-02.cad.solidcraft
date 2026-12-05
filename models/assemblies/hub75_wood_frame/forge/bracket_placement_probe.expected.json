@@ -1,0 +1,3180 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "unordered_bodies": true,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        -446,
+        0,
+        326
+      ],
+      "maximum": [
+        -374,
+        24,
+        398
+      ],
+      "volume_mm3": 35136.38448349045
+    },
+    {
+      "closed": true,
+      "minimum": [
+        -446,
+        76,
+        326
+      ],
+      "maximum": [
+        -374,
+        100,
+        398
+      ],
+      "volume_mm3": 35136.38448349045
+    },
+    {
+      "closed": true,
+      "minimum": [
+        374,
+        0,
+        326
+      ],
+      "maximum": [
+        446,
+        24,
+        398
+      ],
+      "volume_mm3": 35136.38448349045
+    },
+    {
+      "closed": true,
+      "minimum": [
+        374,
+        76,
+        326
+      ],
+      "maximum": [
+        446,
+        100,
+        398
+      ],
+      "volume_mm3": 35136.38448349045
+    },
+    {
+      "closed": true,
+      "minimum": [
+        374,
+        0,
+        -12
+      ],
+      "maximum": [
+        446,
+        24,
+        60
+      ],
+      "volume_mm3": 35136.38448349045
+    },
+    {
+      "closed": true,
+      "minimum": [
+        374,
+        76,
+        -12
+      ],
+      "maximum": [
+        446,
+        100,
+        60
+      ],
+      "volume_mm3": 35136.38448349045
+    },
+    {
+      "closed": true,
+      "minimum": [
+        -446,
+        0,
+        -12
+      ],
+      "maximum": [
+        -374,
+        24,
+        60
+      ],
+      "volume_mm3": 35136.38448349045
+    },
+    {
+      "closed": true,
+      "minimum": [
+        -446,
+        76,
+        -12
+      ],
+      "maximum": [
+        -374,
+        100,
+        60
+      ],
+      "volume_mm3": 35136.38448349045
+    }
+  ],
+  "assembly": {
+    "placements": [
+      {
+        "label": "TopLeft-Front",
+        "definition": "CornerBracket",
+        "definition_key": "bracket",
+        "parent_definition": "CornerBrackets",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            -434,
+            12,
+            386
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          -446,
+          0,
+          326
+        ],
+        "maximum": [
+          -374,
+          24,
+          398
+        ],
+        "volume_mm3": 35136.38448349045
+      },
+      {
+        "label": "TopLeft-Rear",
+        "definition": "CornerBracket",
+        "definition_key": "bracket",
+        "parent_definition": "CornerBrackets",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            -434,
+            88,
+            386
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          -446,
+          76,
+          326
+        ],
+        "maximum": [
+          -374,
+          100,
+          398
+        ],
+        "volume_mm3": 35136.38448349045
+      },
+      {
+        "label": "TopRight-Front",
+        "definition": "CornerBracket",
+        "definition_key": "bracket",
+        "parent_definition": "CornerBrackets",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            434,
+            12,
+            386
+          ],
+          "x": [
+            0,
+            0,
+            -1
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            1,
+            0,
+            0
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          374,
+          0,
+          326
+        ],
+        "maximum": [
+          446,
+          24,
+          398
+        ],
+        "volume_mm3": 35136.38448349045
+      },
+      {
+        "label": "TopRight-Rear",
+        "definition": "CornerBracket",
+        "definition_key": "bracket",
+        "parent_definition": "CornerBrackets",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            434,
+            88,
+            386
+          ],
+          "x": [
+            0,
+            0,
+            -1
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            1,
+            0,
+            0
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          374,
+          76,
+          326
+        ],
+        "maximum": [
+          446,
+          100,
+          398
+        ],
+        "volume_mm3": 35136.38448349045
+      },
+      {
+        "label": "BottomRight-Front",
+        "definition": "CornerBracket",
+        "definition_key": "bracket",
+        "parent_definition": "CornerBrackets",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            434,
+            12,
+            0
+          ],
+          "x": [
+            -1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          374,
+          0,
+          -12
+        ],
+        "maximum": [
+          446,
+          24,
+          60
+        ],
+        "volume_mm3": 35136.38448349045
+      },
+      {
+        "label": "BottomRight-Rear",
+        "definition": "CornerBracket",
+        "definition_key": "bracket",
+        "parent_definition": "CornerBrackets",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            434,
+            88,
+            0
+          ],
+          "x": [
+            -1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          374,
+          76,
+          -12
+        ],
+        "maximum": [
+          446,
+          100,
+          60
+        ],
+        "volume_mm3": 35136.38448349045
+      },
+      {
+        "label": "BottomLeft-Front",
+        "definition": "CornerBracket",
+        "definition_key": "bracket",
+        "parent_definition": "CornerBrackets",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            -434,
+            12,
+            0
+          ],
+          "x": [
+            0,
+            0,
+            1
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          -446,
+          0,
+          -12
+        ],
+        "maximum": [
+          -374,
+          24,
+          60
+        ],
+        "volume_mm3": 35136.38448349045
+      },
+      {
+        "label": "BottomLeft-Rear",
+        "definition": "CornerBracket",
+        "definition_key": "bracket",
+        "parent_definition": "CornerBrackets",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            -434,
+            88,
+            0
+          ],
+          "x": [
+            0,
+            0,
+            1
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          -446,
+          76,
+          -12
+        ],
+        "maximum": [
+          -374,
+          100,
+          60
+        ],
+        "volume_mm3": 35136.38448349045
+      }
+    ],
+    "contacts": []
+  },
+  "parameters": {
+    "frame_wood_thickness_mm": {
+      "unit": "mm",
+      "value": 12
+    },
+    "corner_radius_mm": {
+      "unit": "mm",
+      "value": 4
+    },
+    "bracket_width_mm": {
+      "unit": "mm",
+      "value": 24
+    }
+  },
+  "edits": [
+    {
+      "name": "frame_wood_thickness_mm",
+      "value": 13,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -447,
+            0,
+            328
+          ],
+          "maximum": [
+            -375,
+            24,
+            400
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -447,
+            76,
+            328
+          ],
+          "maximum": [
+            -375,
+            100,
+            400
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            375,
+            0,
+            328
+          ],
+          "maximum": [
+            447,
+            24,
+            400
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            375,
+            76,
+            328
+          ],
+          "maximum": [
+            447,
+            100,
+            400
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            375,
+            0,
+            -12
+          ],
+          "maximum": [
+            447,
+            24,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            375,
+            76,
+            -12
+          ],
+          "maximum": [
+            447,
+            100,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -447,
+            0,
+            -12
+          ],
+          "maximum": [
+            -375,
+            24,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -447,
+            76,
+            -12
+          ],
+          "maximum": [
+            -375,
+            100,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "TopLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -435,
+                12,
+                388
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -447,
+              0,
+              328
+            ],
+            "maximum": [
+              -375,
+              24,
+              400
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -435,
+                88,
+                388
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -447,
+              76,
+              328
+            ],
+            "maximum": [
+              -375,
+              100,
+              400
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                435,
+                12,
+                388
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              375,
+              0,
+              328
+            ],
+            "maximum": [
+              447,
+              24,
+              400
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                435,
+                88,
+                388
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              375,
+              76,
+              328
+            ],
+            "maximum": [
+              447,
+              100,
+              400
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                435,
+                12,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              375,
+              0,
+              -12
+            ],
+            "maximum": [
+              447,
+              24,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                435,
+                88,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              375,
+              76,
+              -12
+            ],
+            "maximum": [
+              447,
+              100,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -435,
+                12,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -447,
+              0,
+              -12
+            ],
+            "maximum": [
+              -375,
+              24,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -435,
+                88,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -447,
+              76,
+              -12
+            ],
+            "maximum": [
+              -375,
+              100,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          }
+        ],
+        "contacts": []
+      },
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494"
+    },
+    {
+      "name": "frame_wood_thickness_mm",
+      "value": 12,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            0,
+            326
+          ],
+          "maximum": [
+            -374,
+            24,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            76,
+            326
+          ],
+          "maximum": [
+            -374,
+            100,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            0,
+            326
+          ],
+          "maximum": [
+            446,
+            24,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            76,
+            326
+          ],
+          "maximum": [
+            446,
+            100,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            0,
+            -12
+          ],
+          "maximum": [
+            446,
+            24,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            76,
+            -12
+          ],
+          "maximum": [
+            446,
+            100,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            0,
+            -12
+          ],
+          "maximum": [
+            -374,
+            24,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            76,
+            -12
+          ],
+          "maximum": [
+            -374,
+            100,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "TopLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                12,
+                386
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              0,
+              326
+            ],
+            "maximum": [
+              -374,
+              24,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                88,
+                386
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              76,
+              326
+            ],
+            "maximum": [
+              -374,
+              100,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                12,
+                386
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              0,
+              326
+            ],
+            "maximum": [
+              446,
+              24,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                88,
+                386
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              76,
+              326
+            ],
+            "maximum": [
+              446,
+              100,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                12,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              0,
+              -12
+            ],
+            "maximum": [
+              446,
+              24,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                88,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              76,
+              -12
+            ],
+            "maximum": [
+              446,
+              100,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                12,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              0,
+              -12
+            ],
+            "maximum": [
+              -374,
+              24,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                88,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              76,
+              -12
+            ],
+            "maximum": [
+              -374,
+              100,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          }
+        ],
+        "contacts": []
+      },
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494"
+    },
+    {
+      "name": "corner_radius_mm",
+      "value": 5,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            0,
+            326
+          ],
+          "maximum": [
+            -374,
+            24,
+            398
+          ],
+          "volume_mm3": 35182.89299351899
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            76,
+            326
+          ],
+          "maximum": [
+            -374,
+            100,
+            398
+          ],
+          "volume_mm3": 35182.89299351899
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            0,
+            326
+          ],
+          "maximum": [
+            446,
+            24,
+            398
+          ],
+          "volume_mm3": 35182.89299351899
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            76,
+            326
+          ],
+          "maximum": [
+            446,
+            100,
+            398
+          ],
+          "volume_mm3": 35182.89299351899
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            0,
+            -12
+          ],
+          "maximum": [
+            446,
+            24,
+            60
+          ],
+          "volume_mm3": 35182.89299351899
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            76,
+            -12
+          ],
+          "maximum": [
+            446,
+            100,
+            60
+          ],
+          "volume_mm3": 35182.89299351899
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            0,
+            -12
+          ],
+          "maximum": [
+            -374,
+            24,
+            60
+          ],
+          "volume_mm3": 35182.89299351899
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            76,
+            -12
+          ],
+          "maximum": [
+            -374,
+            100,
+            60
+          ],
+          "volume_mm3": 35182.89299351899
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "TopLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                12,
+                386
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              0,
+              326
+            ],
+            "maximum": [
+              -374,
+              24,
+              398
+            ],
+            "volume_mm3": 35182.89299351899
+          },
+          {
+            "label": "TopLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                88,
+                386
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              76,
+              326
+            ],
+            "maximum": [
+              -374,
+              100,
+              398
+            ],
+            "volume_mm3": 35182.89299351899
+          },
+          {
+            "label": "TopRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                12,
+                386
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              0,
+              326
+            ],
+            "maximum": [
+              446,
+              24,
+              398
+            ],
+            "volume_mm3": 35182.89299351899
+          },
+          {
+            "label": "TopRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                88,
+                386
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              76,
+              326
+            ],
+            "maximum": [
+              446,
+              100,
+              398
+            ],
+            "volume_mm3": 35182.89299351899
+          },
+          {
+            "label": "BottomRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                12,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              0,
+              -12
+            ],
+            "maximum": [
+              446,
+              24,
+              60
+            ],
+            "volume_mm3": 35182.89299351899
+          },
+          {
+            "label": "BottomRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                88,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              76,
+              -12
+            ],
+            "maximum": [
+              446,
+              100,
+              60
+            ],
+            "volume_mm3": 35182.89299351899
+          },
+          {
+            "label": "BottomLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                12,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              0,
+              -12
+            ],
+            "maximum": [
+              -374,
+              24,
+              60
+            ],
+            "volume_mm3": 35182.89299351899
+          },
+          {
+            "label": "BottomLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                88,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              76,
+              -12
+            ],
+            "maximum": [
+              -374,
+              100,
+              60
+            ],
+            "volume_mm3": 35182.89299351899
+          }
+        ],
+        "contacts": []
+      },
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494"
+    },
+    {
+      "name": "corner_radius_mm",
+      "value": 4,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            0,
+            326
+          ],
+          "maximum": [
+            -374,
+            24,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            76,
+            326
+          ],
+          "maximum": [
+            -374,
+            100,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            0,
+            326
+          ],
+          "maximum": [
+            446,
+            24,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            76,
+            326
+          ],
+          "maximum": [
+            446,
+            100,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            0,
+            -12
+          ],
+          "maximum": [
+            446,
+            24,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            76,
+            -12
+          ],
+          "maximum": [
+            446,
+            100,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            0,
+            -12
+          ],
+          "maximum": [
+            -374,
+            24,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            76,
+            -12
+          ],
+          "maximum": [
+            -374,
+            100,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "TopLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                12,
+                386
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              0,
+              326
+            ],
+            "maximum": [
+              -374,
+              24,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                88,
+                386
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              76,
+              326
+            ],
+            "maximum": [
+              -374,
+              100,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                12,
+                386
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              0,
+              326
+            ],
+            "maximum": [
+              446,
+              24,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                88,
+                386
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              76,
+              326
+            ],
+            "maximum": [
+              446,
+              100,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                12,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              0,
+              -12
+            ],
+            "maximum": [
+              446,
+              24,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                88,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              76,
+              -12
+            ],
+            "maximum": [
+              446,
+              100,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                12,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              0,
+              -12
+            ],
+            "maximum": [
+              -374,
+              24,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                88,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              76,
+              -12
+            ],
+            "maximum": [
+              -374,
+              100,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          }
+        ],
+        "contacts": []
+      },
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494"
+    },
+    {
+      "name": "bracket_width_mm",
+      "value": 26,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            0,
+            326
+          ],
+          "maximum": [
+            -374,
+            26,
+            398
+          ],
+          "volume_mm3": 38256.53174226175
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            74,
+            326
+          ],
+          "maximum": [
+            -374,
+            100,
+            398
+          ],
+          "volume_mm3": 38256.53174226175
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            0,
+            326
+          ],
+          "maximum": [
+            446,
+            26,
+            398
+          ],
+          "volume_mm3": 38256.53174226175
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            74,
+            326
+          ],
+          "maximum": [
+            446,
+            100,
+            398
+          ],
+          "volume_mm3": 38256.53174226175
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            0,
+            -12
+          ],
+          "maximum": [
+            446,
+            26,
+            60
+          ],
+          "volume_mm3": 38256.53174226175
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            74,
+            -12
+          ],
+          "maximum": [
+            446,
+            100,
+            60
+          ],
+          "volume_mm3": 38256.53174226175
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            0,
+            -12
+          ],
+          "maximum": [
+            -374,
+            26,
+            60
+          ],
+          "volume_mm3": 38256.53174226175
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            74,
+            -12
+          ],
+          "maximum": [
+            -374,
+            100,
+            60
+          ],
+          "volume_mm3": 38256.53174226175
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "TopLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                13,
+                386
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              0,
+              326
+            ],
+            "maximum": [
+              -374,
+              26,
+              398
+            ],
+            "volume_mm3": 38256.53174226175
+          },
+          {
+            "label": "TopLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                87,
+                386
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              74,
+              326
+            ],
+            "maximum": [
+              -374,
+              100,
+              398
+            ],
+            "volume_mm3": 38256.53174226175
+          },
+          {
+            "label": "TopRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                13,
+                386
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              0,
+              326
+            ],
+            "maximum": [
+              446,
+              26,
+              398
+            ],
+            "volume_mm3": 38256.53174226175
+          },
+          {
+            "label": "TopRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                87,
+                386
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              74,
+              326
+            ],
+            "maximum": [
+              446,
+              100,
+              398
+            ],
+            "volume_mm3": 38256.53174226175
+          },
+          {
+            "label": "BottomRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                13,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              0,
+              -12
+            ],
+            "maximum": [
+              446,
+              26,
+              60
+            ],
+            "volume_mm3": 38256.53174226175
+          },
+          {
+            "label": "BottomRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                87,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              74,
+              -12
+            ],
+            "maximum": [
+              446,
+              100,
+              60
+            ],
+            "volume_mm3": 38256.53174226175
+          },
+          {
+            "label": "BottomLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                13,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              0,
+              -12
+            ],
+            "maximum": [
+              -374,
+              26,
+              60
+            ],
+            "volume_mm3": 38256.53174226175
+          },
+          {
+            "label": "BottomLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                87,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              74,
+              -12
+            ],
+            "maximum": [
+              -374,
+              100,
+              60
+            ],
+            "volume_mm3": 38256.53174226175
+          }
+        ],
+        "contacts": []
+      },
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494"
+    },
+    {
+      "name": "bracket_width_mm",
+      "value": 24,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            0,
+            326
+          ],
+          "maximum": [
+            -374,
+            24,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            76,
+            326
+          ],
+          "maximum": [
+            -374,
+            100,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            0,
+            326
+          ],
+          "maximum": [
+            446,
+            24,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            76,
+            326
+          ],
+          "maximum": [
+            446,
+            100,
+            398
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            0,
+            -12
+          ],
+          "maximum": [
+            446,
+            24,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            374,
+            76,
+            -12
+          ],
+          "maximum": [
+            446,
+            100,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            0,
+            -12
+          ],
+          "maximum": [
+            -374,
+            24,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -446,
+            76,
+            -12
+          ],
+          "maximum": [
+            -374,
+            100,
+            60
+          ],
+          "volume_mm3": 35136.38448349045
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "TopLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                12,
+                386
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              0,
+              326
+            ],
+            "maximum": [
+              -374,
+              24,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                88,
+                386
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              76,
+              326
+            ],
+            "maximum": [
+              -374,
+              100,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                12,
+                386
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              0,
+              326
+            ],
+            "maximum": [
+              446,
+              24,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "TopRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                88,
+                386
+              ],
+              "x": [
+                0,
+                0,
+                -1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              76,
+              326
+            ],
+            "maximum": [
+              446,
+              100,
+              398
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomRight-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                12,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              0,
+              -12
+            ],
+            "maximum": [
+              446,
+              24,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomRight-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                434,
+                88,
+                0
+              ],
+              "x": [
+                -1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              374,
+              76,
+              -12
+            ],
+            "maximum": [
+              446,
+              100,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomLeft-Front",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                12,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              0,
+              -12
+            ],
+            "maximum": [
+              -374,
+              24,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "BottomLeft-Rear",
+            "definition": "CornerBracket",
+            "definition_key": "bracket",
+            "parent_definition": "CornerBrackets",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -434,
+                88,
+                0
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -446,
+              76,
+              -12
+            ],
+            "maximum": [
+              -374,
+              100,
+              60
+            ],
+            "volume_mm3": 35136.38448349045
+          }
+        ],
+        "contacts": []
+      },
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494"
+    }
+  ]
+}

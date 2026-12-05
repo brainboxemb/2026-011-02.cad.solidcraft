@@ -1,6 +1,7 @@
 """Native integrated fit diagnostic, partial control and complete attempt."""
 from dataclasses import asdict
 from collections import Counter
+from contextlib import nullcontext
 from time import perf_counter
 import importlib.util
 import json
@@ -9,6 +10,7 @@ from forge import ForgeError
 from .snapshot_batch import SnapshotBatch, query, reset_document
 from .frame_native_verify import close, expected_placements, native_classify, verify_presentation
 from .panel_pair_verify import HOUSING, expected_world, source_poses
+from .mirror_owner_trace import observe_mirror_owners
 
 
 def verify(root,records,sources,*,full=False,patterned=True):
@@ -46,8 +48,11 @@ def verify(root,records,sources,*,full=False,patterned=True):
             (out/f"{family}-display-{mode}-ir.json").write_text(json.dumps(model.to_dict(),indent=2)+"\n")
             trace_start=len(backend.trace)
             started=perf_counter()
+            observer = (observe_mirror_owners(backend, out/f"{family}-display-{mode}-ownership-stages.json")
+                        if full else nullcontext())
             try:
-                result=engine.execute(model)
+                with observer:
+                    result=engine.execute(model)
             except ForgeError as exc:
                 trace=list(backend.trace)
                 (out/f"{family}-display-{mode}-failure-trace.json").write_text(json.dumps(trace,indent=2,default=str))
@@ -60,6 +65,7 @@ def verify(root,records,sources,*,full=False,patterned=True):
                 for row in backend.trace[trace_start:] if "request" in row
                 and "command" in row["request"].get("params",{}).get("arguments",{}))
             performance={"family":family,"patterned":patterned,"execute_seconds":elapsed,
+                         "ownership_observer_enabled":full,
                          "commands":dict(sorted(commands.items())),"total":sum(commands.values())}
             (out/f"{family}-display-{mode}-performance.json").write_text(json.dumps(performance,indent=2)+"\n")
             print("DISPLAY EXECUTE PERFORMANCE "+json.dumps(performance),flush=True)

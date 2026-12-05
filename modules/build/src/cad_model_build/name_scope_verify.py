@@ -4,6 +4,7 @@ import json
 from forge import ForgeError
 from .snapshot_batch import SnapshotBatch, query, reset_document
 from .frame_native_verify import close
+from .mirror_owner_trace import observe_mirror_owners
 
 
 def verify(root,sources):
@@ -119,7 +120,8 @@ def verify_nested_mirror_owner(root, sources):
         (out/"nested-mirror-ir.json").write_text(json.dumps(model.to_dict(),indent=2)+"\n")
         start=len(backend.trace)
         try:
-            result=engine.execute(model)
+            with observe_mirror_owners(backend, out/"nested-mirror-ownership-stages.json"):
+                result=engine.execute(model)
             assert not result.simulated
         finally:
             (out/"nested-mirror-trace.json").write_text(json.dumps(list(backend.trace[start:]),indent=2,default=str)+"\n")

@@ -86,8 +86,24 @@ def verify(root, source, default_details):
             values = housings[state]["parameters"]
             changes = {k+"_mm":v for k,v in values.items() if v != previous[k]}
             response = query(backend,"parameters.change",{"changes":changes})
-            assert not response["errors"] and (response["recomputed"]>0 or response.get("restored",0)>0), response
-            assert check(state,state) == before
+            (out / f"{state}-change.json").write_text(json.dumps(response, indent=2)+"\n")
+            print("FULL PANEL ROOT CHANGE " + json.dumps({"state":state, "response":response}), flush=True)
+            assert not response["errors"], response
+            # Observe the actual saved geometry and placement even when the native
+            # recomputation counter is unexpectedly zero. The counter remains a
+            # separate strict gate; don't hide a stale native document.
+            try:
+                assert check(state,state) == before
+            except Exception:
+                (out / f"{state}-failure.json").write_text(json.dumps({
+                    "parameters": _parameter_table(backend),
+                    "bodies": [asdict(body) for body in engine.measure()],
+                    "mass": query(backend,"assembly.mass_properties",{"every_placement":True}),
+                    "expected": records[state],
+                },indent=2)+"\n")
+                engine.save(out / f"{state}-failed.sc")
+                raise
+            assert response["recomputed"]>0 or response.get("restored",0)>0, response
             previous = values
         engine.save(out / "restored.sc")
         reset_document(engine,backend)

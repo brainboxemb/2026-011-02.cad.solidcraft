@@ -3,7 +3,7 @@ id: hub75-panel
 builder: forge
 variants:
   - id: hub75-panel
-    source: detailed/forge/model.py
+    source: forge/detailed.py
     snapshot:
       camera:
         target: [0, 0, 7.25]
@@ -12,7 +12,7 @@ variants:
         distance: 460
         fov: 0
   - id: hub75-panel-basic
-    source: basic/forge/model.py
+    source: forge/basic.py
 process: true
 
 snapshot:

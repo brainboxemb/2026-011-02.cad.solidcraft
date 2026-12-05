@@ -6,7 +6,7 @@ title: HUB75 Panel
 tagline: Measured detailed panel and lightweight cabinet envelope
 description: >
   Two source-derived representations of the same HUB75 panel: the detailed
-  v2 housing and linked rear details for mechanical assemblies, and the
+  v2 housing and rear details for mechanical assemblies, and the
   lightweight fixed clearance envelope used by the wooden cabinets.
 parameters: Detailed — eleven editable dimensions; Basic — fixed envelope
 stages:
@@ -21,20 +21,17 @@ variants:
       Detailed v2 panel in the original local XY/Z frame. The 159.70 × 319.71 mm
       panel housing has 14.50 mm nominal depth, a drafted rear perimeter,
       four electronics bays, mounting bores and locator pins. Two data connector
-      envelopes, one power envelope and four orientation marks are separate linked
-      occurrences. The connectors are mechanical envelopes, not electrical models.
+      envelopes, one power envelope and four orientation marks are ordinary bodies
+      owned directly by the same panel component. Connectors are mechanical envelopes,
+      not electrical models.
     parameters: Eleven editable housing dimensions; source-derived detail stations
     source_files:
-      - detailed/forge/detailed_component.py
-      - detailed/forge/housing_geometry.py
-      - detailed/forge/details.py
-      - detailed/forge/detail_layout.py
-      - detailed/forge/materials.py
+      - forge/component.py
     stages:
       - Build the measured tapered housing and four electronics bays
       - Add mounting supports, bores, trims and locator pins
       - Place two data connectors and one power connector
-      - Place four linked white orientation marks
+      - Add four white orientation marks
       - Verify native ownership, source poses, saved edits and interference
   hub75-panel-basic:
     title: HUB75 Panel — Basic envelope
@@ -45,13 +42,12 @@ variants:
       component is centered in X and Y and starts at Z=0. Unlike the separately
       retained detailed panel, it deliberately excludes rear electronics,
       mounting holes, locator pins, and connector details. It is not a
-      printable design or a physical weight prediction. The material and
-      appearance are preserved from the original simplified source model.
+      printable design or a physical weight prediction. Its original display
+      color is preserved without assigning a physical material.
     parameters: Fixed measured envelope; no editable native parameters
     source_files:
-      - basic/forge/component.py
-      - basic/forge/materials.py
+      - forge/component.py
     stages:
       - Build the measured rectangular envelope with bottom Z datum
-      - Apply the original material and appearance at component level
+      - Preserve the original display color
       - Reuse the same definition in cabinet panel grids

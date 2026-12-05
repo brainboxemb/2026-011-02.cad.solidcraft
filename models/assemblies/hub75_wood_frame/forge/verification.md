@@ -27,3 +27,12 @@ the acceptance source for baseline parity; add multi-body native comparison
 after #470's generic comparator is integrated. Preserve material assignment
 and five panel/eight bracket/two side/two horizontal and two vertical strip
 linked definitions. All modeled source interfaces must remain non-interfering.
+
+Run 47565670221 passed default and reopened assembly checks and the
+opening_width_mm=854 independent physical assembly expectations, then
+failed on zero recomputed/restored counters (existing Forge DEV #494).
+The next diagnostic uses the existing per-edit exception for all explicit
+assembly states to identify precisely which of the twenty changes report
+zero counters. Every edit still requires the source-derived physical
+change and save/reopen checks; narrow the exceptions to observed cases
+before activation. No generic gate relaxation.

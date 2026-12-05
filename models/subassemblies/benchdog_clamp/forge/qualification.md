@@ -19,3 +19,12 @@ placements. Extend the existing generic STEP verification with explicit
 body_count, unique world-bound/volume pairing, and one strict surface
 comparison per physical solid. Do not compare a fused assembly, reorder by
 name, or relax tolerances. The default single-body path remains intact.
+
+Focused run 47565071479 passed the generic multi-body STEP contract:
+six paired world-space solids, identical native surface comparisons,
+maximum deviation 3.881e-13 mm; maximum absolute volume difference
+7.276e-12 mm³. All eight edits/restores and reopened assembly checks
+remain green; focused native 11.93 s. The independent CadQuery reconstruction
+is reproducible from `reference/independent_oracle.py` (optional CadQuery,
+not a dependency of Forge or CI). Activate the original WIP model only after
+the full catalog gate; preserve the source camera metadata.

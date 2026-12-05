@@ -26,7 +26,7 @@ SOURCES = {
 }
 
 spec = importlib.util.spec_from_file_location("edge_numeric_source",
-    ROOT/"hub75_frame_coupler_edge_plain/forge/reference-replay.py")
+    ROOT/"hub75_frame_coupler/forge/edge/reference-replay.py")
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
@@ -128,10 +128,10 @@ def generate(out):
             imports=[]
             stem="tube_receiver_patterned" if interface=="receiver" else "tube_patterned"
             specs={
-                63:("Center", "hub75_frame_coupler_center","model.expected.json",[0,y,height/2]),
-                85:("Edge", "hub75_frame_coupler_edge_plain",stem+".expected.json",[0,y,height]),
-                90:("Left", "hub75_frame_coupler_corner_plain","left_"+stem+".expected.json",[-half,y,height]),
-                94:("Right", "hub75_frame_coupler_corner_plain","right_"+stem+".expected.json",[half,y,height]),
+                63:("Center", "hub75_frame_coupler","center/model.expected.json",[0,y,height/2]),
+                85:("Edge", "hub75_frame_coupler","edge/"+stem+".expected.json",[0,y,height]),
+                90:("Left", "hub75_frame_coupler","corner/left_"+stem+".expected.json",[-half,y,height]),
+                94:("Right", "hub75_frame_coupler","corner/right_"+stem+".expected.json",[half,y,height]),
             }
             for component,(name,owner,contract,datum) in specs.items():
                 occs=[o for o in document["occurrences"] if o["component"]==component]

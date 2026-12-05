@@ -1,9 +1,9 @@
 """Fixed-Medium native mechanical placement probe, not Installed geometry."""
 from forge import component
-from models.components.hub75_frame_coupler_center.forge.component import CenterCoupler
-from models.components.hub75_frame_coupler_center.forge.center_coupler import SOURCE_RED
-from models.components.hub75_frame_coupler_edge_plain.forge.tube_components import EdgeTubeRail, EdgeTubeReceiver
-from models.components.hub75_frame_coupler_corner_plain.forge.tube_components import CornerTubeRail, CornerTubeReceiver
+from models.components.hub75_frame_coupler.forge.center.component import CenterCoupler
+from models.components.hub75_frame_coupler.forge.center.center_coupler import SOURCE_RED
+from models.components.hub75_frame_coupler.forge.edge.tube_components import EdgeTubeRail, EdgeTubeReceiver
+from models.components.hub75_frame_coupler.forge.corner.tube_components import CornerTubeRail, CornerTubeReceiver
 from models.components.hub75_frame_tube.forge.component import ALUMINIUM, Hub75FrameTube10mm
 from models.components.hub75_tube_clamp.forge.female_component import Hub75TubeClampFree
 from models.components.hub75_tube_clamp.forge.male_component import Hub75TubeClampMaleFree
@@ -23,21 +23,23 @@ BOTTOM_ROTATION = (-90,0,90)
 @component
 class MechanicalFrame:
     receiver = False
+    # Select optional rear markings here, not as separate catalog products.
+    _reference_pattern = True  # Retained patterned reference qualification
     _partial_without_right = True  # Isolate #436, diagnostic only
 
     def build(self):
         edge_factory = EdgeTubeReceiver if self.receiver else EdgeTubeRail
         corner_factory = CornerTubeReceiver if self.receiver else CornerTubeRail
         clamp_factory = Hub75TubeClampMaleFree if self.receiver else Hub75TubeClampFree
-        CenterCoupler(reference_pattern=True, appearance=SOURCE_RED,
+        CenterCoupler(reference_pattern=self._reference_pattern, appearance=SOURCE_RED,
                       name="Coupler-Center-Top").at(y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM/2)
-        edge = edge_factory(reference_pattern=True,_feature_prefix="Edge - ",name="Coupler-Edge-Top")
+        edge = edge_factory(reference_pattern=self._reference_pattern,_feature_prefix="Edge - ",name="Coupler-Edge-Top")
         edge.at(y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)
         edge.copy(name="Coupler-Edge-Bottom").at(y=COUPLER_Y_MM,rotation=(0,180,0))
         for right, label, x in ((False,"Left",-PANEL_PITCH_MM),(True,"Right",PANEL_PITCH_MM)):
             if right and self._partial_without_right:
                 continue
-            corner=corner_factory(right=right,reference_pattern=True,_feature_prefix=f"Corner {label} - ",name=f"Coupler-{label}-Top")
+            corner=corner_factory(right=right,reference_pattern=self._reference_pattern,_feature_prefix=f"Corner {label} - ",name=f"Coupler-{label}-Top")
             corner.at(x=x,y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)
             corner.copy(name=f"Coupler-{label}-Bottom").at(x=-x,y=COUPLER_Y_MM,rotation=(0,180,0))
         tube=Hub75FrameTube10mm(material=ALUMINIUM,name="Tube-Top")

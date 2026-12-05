@@ -1,6 +1,6 @@
 """Temporary partial native display; two right Corner instances omitted (#436)."""
 from models.subassemblies.hub75_display_frame_2panel.forge.mechanical_frame import MechanicalFrame
-from models.components.hub75_panel.forge.detailed_component import Hub75PanelDetailed
+from models.components.hub75_panel.detailed.forge.detailed_component import Hub75PanelDetailed
 
 
 class DisplayPartialGeometry:

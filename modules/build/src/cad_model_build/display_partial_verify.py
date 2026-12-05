@@ -16,7 +16,7 @@ def verify(root,records,sources,*,full=False):
     total_count=mechanical_count+16
     definition_count=11 if full else 10
     out=root/"frame-fit-oracle"
-    source=Path("/workspace/models/components/hub75_panel/forge/detail-reference-replay.py")
+    source=Path("/workspace/models/components/hub75_panel/detailed/forge/detail-reference-replay.py")
     spec=importlib.util.spec_from_file_location("integrated_detail_oracle",source)
     module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

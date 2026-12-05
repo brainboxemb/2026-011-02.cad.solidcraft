@@ -17,7 +17,7 @@ SOURCE_FILES = {
 
 
 def source_poses(source):
-    base=source.parents[3]/"subassemblies/hub75_display_frame_2panel/reference"
+    base=source.parents[4]/"subassemblies/hub75_display_frame_2panel/reference"
     matrices=[]
     for filename,blob in SOURCE_FILES.items():
         raw=(base/filename).read_bytes()
@@ -34,7 +34,7 @@ def source_poses(source):
 def grid_poses(source):
     # Independent legacy source contract: pinned five-panel SCPF layout,
     # axis-angle rotations converted to row-vector world transforms.
-    legacy=source.parents[3]/"subassemblies/hub75_screen/scpf/model.py"
+    legacy=source.parents[4]/"subassemblies/hub75_screen/scpf/model.py"
     raw=legacy.read_bytes()
     assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()=="a55baa8f36f98e8aa47b95a1dd078282696edb92"
     poses=[]

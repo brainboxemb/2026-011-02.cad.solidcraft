@@ -120,3 +120,7 @@ one sketch pattern for the floor vents instead of three sketch patterns.
 All reference geometry, original five parameters, six saved edits, material
 and acceptance tolerances remain unchanged. The S97 sketch-pattern version
 above remains qualified until the complete new candidate passes.
+
+## S100 consumer requalification
+
+Accepted S100 a9668ebd contains the bounded #493 shell lineage repair. Requalify the actual Pi model (including subsequent OUTER_FRONT, OUTER_RIGHT, OUTER_BOTTOM and RIM_TOP operations) with the existing independent STEP and six saved-edit contracts. No tolerance or geometry changes; no new Forge dependency beyond the approved S100 pin migration #464.

@@ -134,6 +134,9 @@ variants:
     source: scpf/model.py
   - id: guide-rail-makita
     source: scpf/makita.py
+    snapshot:
+      camera:
+        yaw: -0.5
 """,
                 encoding="utf-8",
             )

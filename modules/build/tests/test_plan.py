@@ -143,6 +143,25 @@ class BuildPlanTests(unittest.TestCase):
 
 
     @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
+    def test_variant_camera_overrides_owner_camera(self, _source_sha):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            model = ModelConfig(
+                id="panel", root=repo / "models" / "panel",
+                variants=(
+                    ModelVariant("panel-detail", Path("forge/detail.py"), {"target": [0, 0, 7.25]}),
+                    ModelVariant("panel-basic", Path("forge/basic.py")),
+                ),
+                artifacts=(), snapshots=(), snapshot_camera={"target": [0, 0, 160]},
+            )
+            plan = resolve_plan(repo=repo, project=self.project(), models=(model,),
+                                selected_ids=("panel",), namespace="dev")
+            self.assertEqual(
+                {row["id"]: row["snapshot"]["camera"] for row in plan["models"]},
+                {"panel-basic": {"target": [0, 0, 160]}, "panel-detail": {"target": [0, 0, 7.25]}},
+            )
+
+    @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
     def test_selected_owners_are_ordered_by_priority_then_id(self, _source_sha):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

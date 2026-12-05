@@ -4,7 +4,13 @@ This file contains unfinished work only.
 
 ## Now
 
+### Step0100 migration — maintainer approved
+
+Accepted Forge DEV S100 a9668ebd386b1858b1803d767fb71b290a026807, permanent run 47557561044 and extended 47558063234 green; immutable archive b17d46787812aecd44dfc4d9e02e8a6fe316f5cc has the identical tree e05974fe306bcf7d4a54667f64d76b35d68bd8d8. First qualify pin-only against all active models on exp, then reconcile Pi #458 (native annular extrusion pattern after shell, upstream #493) and HUB75 #461 with the public instance() and immutable presentation-variant API. Keep independent geometry and strict edit/reopen checks. No change to production branches or Forge DEV. No activation of unqualified Installed configurations.
+
 ### #331 — Forge DEV catalog migration (exp only)
+
+Accepted Step0098 `3ae10e9d2c098ee1ea34cee33d9f3141cd362a55`, catalog #457 squash 192a6bf0, full candidate 47550824982 and permanent 47551156603 passed: 27 variants, 26 parameter contracts, 125 saved edits, 15 independent STEP comparisons. Step0099 candidate `2b3370586b79c9652eacb8a42074c186b431c8ee` (upstream permanent 47551523473 and archive f1b7eb3e). Full active catalog gate before integration. Full HUB75 Free diagnostic on S98 passes 33 bodies/11 definitions for four variants (47550917696); upstream S99 #491 and consumer #456 independently pass original interleaved model authoring without a CAD ordering workaround. Full detailed panel eleven-input source parity passes all four edited states and reopen (47551506239), but two atomic changes report zero native counters (#494); strict gate retained. Pi accepted sketch-pattern model unchanged; native applied pattern candidate #458 blocked by shell provenance (#493). No Installed or Small/Large activation.
 
 Current accepted exp baseline: Forge DEV Step0095
 `1597f3dd5772375eb880a06a366954407173b295`, SolidCraft 0.54.1 / runtime

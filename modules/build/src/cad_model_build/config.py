@@ -49,6 +49,7 @@ class SnapshotSpec:
 class ModelVariant:
     id: str
     source: Path
+    snapshot_camera: dict[str, object] | None = None
 
 
 @dataclass(frozen=True)
@@ -330,9 +331,10 @@ def _variant_list(
     result: list[ModelVariant] = []
     local_ids: set[str] = set()
     for index, item in enumerate(raw):
-        if not isinstance(item, dict) or set(item) != {"id", "source"}:
+        if (not isinstance(item, dict) or not {"id", "source"} <= set(item)
+                or set(item) - {"id", "source", "snapshot"}):
             raise BuildConfigError(
-                f"variants[{index}] must contain only id and source: {path}"
+                f"variants[{index}] must contain id and source, optionally snapshot: {path}"
             )
         variant_id = item.get("id")
         if not isinstance(variant_id, str) or not _ID.fullmatch(variant_id):
@@ -346,7 +348,7 @@ def _variant_list(
             raise BuildConfigError(
                 f"variant source does not exist: {model_root / source}"
             )
-        result.append(ModelVariant(variant_id, source))
+        result.append(ModelVariant(variant_id, source, _primary_snapshot_camera(item, path)))
 
     return tuple(result)
 

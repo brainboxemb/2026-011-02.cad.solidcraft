@@ -3,13 +3,13 @@ id: hub75-panel
 builder: forge
 variants:
   - id: hub75-panel-detail-data
-    source: forge/data_probe.py
+    source: detailed/forge/data_probe.py
   - id: hub75-panel-detail-power
-    source: forge/power_probe.py
+    source: detailed/forge/power_probe.py
   - id: hub75-panel-detail-arrow-down
-    source: forge/arrow_down_probe.py
+    source: detailed/forge/arrow_down_probe.py
   - id: hub75-panel-detail-arrow-right
-    source: forge/arrow_right_probe.py
+    source: detailed/forge/arrow_right_probe.py
 process: false
 snapshot:
   camera:

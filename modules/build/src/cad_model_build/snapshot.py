@@ -70,6 +70,13 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
             if counts[name] != count:
                 raise RuntimeError(f"Expected {count} native {name}, got {counts[name]}")
         print(f"Native command counts verified: {dict(counts)}", flush=True)
+    # Temporary focused PR diagnostic: removed before integration.
+    through = [entry["params"] for entry in observed
+               if entry["command"] == "solid.extrude"
+               and entry["params"].get("through_all") is True]
+    if len(through) != 1 or through[0].get("operation") != "cut" or "distance" in through[0]:
+        raise RuntimeError(f"Expected exactly one native through-all cut without distance: {through}")
+    print("PI FLOOR NATIVE THROUGH-ALL VERIFIED " + json.dumps(through[0]), flush=True)
     _write(commands, {
         "format": "forge-dev-observed-native-commands",
         "replayable": False,

@@ -56,3 +56,18 @@ height 30→32→30 and wall 2→3→2 on the original saved design; exact shell
 and rim volumes plus both inner and outer boss-cylinder areas and axial
 centers must follow the actual floor. This is diagnostic only; the length
 regression remains at d7c7feea and is required before activation.
+
+Focused support-normal run 47575963125 / 4ab932a0 passed all four
+height and wall edits/restores, strict native recomputation counters,
+both inner/outer cylindrical walls at both boss stations, and original
+STEP parity. Wall 2→3 moves all boss-cylinder axial centers Z=8→9,
+so the native support normal association is real. It does not imply
+in-plane offsets are associative.
+
+Width diagnostic isolates the native SnapFit rather than stopping on the
+already-known boss placement boundary. Exact old production STEP vertices
+335/337/358/366/377/924/939/962/973/1001 establish the two vertical arm
+planes at Y=19 and 20.5 mm. Original SCPF intent is Y.MAX−6; width 50→54
+must shift them to Y=21 and 22.5 mm. The independent edited volume and
+bounds remain checked; the edited state's bore check is omitted only in
+this isolated diagnostic, not accepted as complete parametric parity.

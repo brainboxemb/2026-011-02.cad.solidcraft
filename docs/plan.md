@@ -6,18 +6,27 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
+Maintainer correction: restore dev's four HUB75 component family directories
+in exp. The ten canonical Frame Coupler variant IDs use qualified plain
+sources (Medium tube variants); retain all patterned entry points, expectation
+JSON, STEP blobs and replay scripts under the same owner without separately
+publishing them. Basic panel belongs in hub75_panel/basic; detailed remains
+unqualified. No changes to build or Pages infrastructure or main/dev.
+Requalify the complete active catalog before integration; reconcile the open
+HUB75 diagnostic branches with the new paths after acceptance.
+
 Accepted S94 pin `20199281e7d68dc9833647116fd748861955ae89` via #437 at
 `a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a`; full PR run 47500027682 passed
 35 variants, 34 native parameter contracts / 140 edits and 24 independent
 STEP comparisons (max 0.012465336 mm). Keep diagnostic #431/#435/#436
 separate. S94 requalified linked panels and partial native display; full
 native frame still requires #435/#436 upstream confirmation. Fixed cabinet
-panel envelope reuse passed 47500240652; qualify a separate basic envelope
-owner without activating the detailed hub75-panel or cabinet owners.
+panel envelope reuse passed 47500240652 and #438. Restore it to the original
+hub75_panel/basic/forge directory; only the basic variant is active. Detailed
+panel and cabinet assemblies remain unqualified for publication.
 
 #406 plain Corner left/right independently pass S87 native saved edits and STEP
-comparisons (47376065042, 47376368809). Qualify the clean separate owner in
-full active catalog CI before activation. Native configuration/suppression
+comparisons (47376065042, 47376368809). Retain these contracts in the original Frame Coupler family. Native configuration/suppression
 upstream #399, original configured family, reference markings and tube
 interfaces remain unfinished. No main/dev changes.
 
@@ -27,7 +36,7 @@ v0.3.11. Eleven owners / thirteen variants passed regression 47322885957
 (90 saved edits); Center Coupler passed independent patterned STEP comparison
 47324050799 (0.011755 mm max deviation, tolerance 0.05 mm).
 Center enabled after final gate 47324768747; permanent exp CI passed.
-Retain the Edge/Corner family and other unqualified owners parked. Native configuration tables remain
+Retain the unqualified legacy configured Edge/Corner sources and other unqualified owners parked. Native configuration tables remain
 future work. No main/dev changes.
 
 S83 root-package migration: upstream #365, exact dev revision
@@ -115,9 +124,8 @@ remains a nonblocking positioned-sketch follow-up.
 
 
 #398 — standard Edge plain geometry: independent retained component 85 reference
-and native S87 candidate pass (47373613271). Introduce a separate plain owner
-with its pinned source STEP and eight parameters; original nine-variant
-configured family stays parked and unchanged. Native configured Large panel-pin
+and native S87 candidate pass (47373613271). Retain the plain default in the original family with its pinned source STEP
+and eight parameters; configured behavior stays unqualified. Native configured Large panel-pin
 suppression, reference markings and tube interfaces remain separate work.
 
 ### #350 — CornerBracket on Forge DEV (exp)

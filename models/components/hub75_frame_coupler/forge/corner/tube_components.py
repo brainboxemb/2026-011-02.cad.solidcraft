@@ -1,0 +1,24 @@
+"""Reusable native Corner tube-interface components."""
+from forge import component
+from models.components.hub75_frame_coupler.forge.corner.corner_geometry import CornerGeometry
+from models.components.hub75_frame_coupler.forge.edge.tube_interfaces import corner_tube_interface
+
+
+class CornerTubeRailDefinition(CornerGeometry):
+    def _tube_interface(self, body):
+        return corner_tube_interface(
+            body, receiver=False, fit_mm=0.2,
+        )
+
+
+class CornerTubeReceiverDefinition(CornerGeometry):
+    dovetail_fit_mm = 0.2
+
+    def _tube_interface(self, body):
+        return corner_tube_interface(
+            body, receiver=True, fit_mm=self.dovetail_fit_mm,
+        )
+
+
+CornerTubeRail = component(name="CornerTubeRail")(CornerTubeRailDefinition)
+CornerTubeReceiver = component(name="CornerTubeReceiver")(CornerTubeReceiverDefinition)

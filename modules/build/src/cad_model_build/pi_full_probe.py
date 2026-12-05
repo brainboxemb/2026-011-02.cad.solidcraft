@@ -57,6 +57,8 @@ def main():
             query(backend,"file.export_step",{"path":str((out/"candidate.step").resolve())})
         finally:
             (out/"session.json").write_text(json.dumps(backend.trace,indent=2,default=str)+"\n")
+    from .pi_stage_verify import verify as verify_stages
+    verify_stages(root,out,source,body.volume_mm3)
     with SnapshotBatch(root) as batch:
         verify_saved_reference(saved=out/"candidate.sc",source=source,batch=batch,
                                contract=contract,evidence=out/"comparison.json")

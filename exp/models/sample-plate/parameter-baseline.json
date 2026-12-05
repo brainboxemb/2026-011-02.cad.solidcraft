@@ -1,0 +1,372 @@
+{
+  "parameters": {
+    "user": {
+      "width_mm": {
+        "comment": "",
+        "display_value": 80.0,
+        "error": null,
+        "expression": "80",
+        "favorite": false,
+        "name": "width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d5",
+          "Feature:Base",
+          "Feature:Holes"
+        ],
+        "uses": [],
+        "value": 80.0
+      },
+      "depth_mm": {
+        "comment": "",
+        "display_value": 50.0,
+        "error": null,
+        "expression": "50",
+        "favorite": false,
+        "name": "depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Base"
+        ],
+        "uses": [],
+        "value": 50.0
+      },
+      "thickness_mm": {
+        "comment": "",
+        "display_value": 8.0,
+        "error": null,
+        "expression": "8",
+        "favorite": false,
+        "name": "thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1",
+          "d12",
+          "d13"
+        ],
+        "uses": [],
+        "value": 8.0
+      }
+    },
+    "all": {
+      "width_mm": {
+        "comment": "",
+        "display_value": 80.0,
+        "error": null,
+        "expression": "80",
+        "favorite": false,
+        "name": "width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d5",
+          "Feature:Base",
+          "Feature:Holes"
+        ],
+        "uses": [],
+        "value": 80.0
+      },
+      "depth_mm": {
+        "comment": "",
+        "display_value": 50.0,
+        "error": null,
+        "expression": "50",
+        "favorite": false,
+        "name": "depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Base"
+        ],
+        "uses": [],
+        "value": 50.0
+      },
+      "thickness_mm": {
+        "comment": "",
+        "display_value": 8.0,
+        "error": null,
+        "expression": "8",
+        "favorite": false,
+        "name": "thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1",
+          "d12",
+          "d13"
+        ],
+        "uses": [],
+        "value": 8.0
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 8.0,
+        "error": null,
+        "expression": "thickness_mm",
+        "favorite": false,
+        "feature": "Extrude1",
+        "input": "Distance",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm"
+        ],
+        "value": 8.0
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "feature": "Fillet1",
+        "input": "Radius",
+        "name": "d2",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 6.0
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Extrude2",
+        "input": "Distance",
+        "name": "d3",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "feature": "RectangularPattern1",
+        "input": "Quantity",
+        "name": "d4",
+        "source": "feature",
+        "unit": "",
+        "used_by": [],
+        "uses": [],
+        "value": 2.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 56.0,
+        "error": null,
+        "expression": "(width_mm - 24 mm)",
+        "favorite": false,
+        "feature": "RectangularPattern1",
+        "input": "Spacing",
+        "name": "d5",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "width_mm"
+        ],
+        "value": 56.0
+      },
+      "d6": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "feature": "RectangularPattern1",
+        "input": "Quantity 2",
+        "name": "d6",
+        "source": "feature",
+        "unit": "",
+        "used_by": [],
+        "uses": [],
+        "value": 1.0
+      },
+      "d7": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "feature": "RectangularPattern1",
+        "input": "Spacing 2",
+        "name": "d7",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.0
+      },
+      "d8": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "(24 mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Radius",
+        "name": "d8",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 12.0
+      },
+      "d9": {
+        "comment": "",
+        "display_value": 14.0,
+        "error": null,
+        "expression": "14",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Height",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 14.0
+      },
+      "d10": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "X distance",
+        "name": "d10",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d11": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Y distance",
+        "name": "d11",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d12": {
+        "comment": "",
+        "display_value": 8.0,
+        "error": null,
+        "expression": "thickness_mm",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Z distance",
+        "name": "d12",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm"
+        ],
+        "value": 8.0
+      },
+      "d13": {
+        "comment": "",
+        "display_value": -22.0,
+        "error": null,
+        "expression": "(-(thickness_mm + 14 mm))",
+        "favorite": false,
+        "feature": "Extrude3",
+        "input": "Distance",
+        "name": "d13",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm"
+        ],
+        "value": -22.0
+      }
+    }
+  },
+  "baseline_cylindrical_walls": [
+    {
+      "center_mm": [
+        -28,
+        0
+      ],
+      "radius_mm": 4,
+      "axis": "z",
+      "area_mm2": 201.06192982974673,
+      "axial_center_mm": 4.000000000000001,
+      "centroid_mm": [
+        -28.000000000000007,
+        -9.336783294120074e-17,
+        4.000000000000001
+      ]
+    },
+    {
+      "center_mm": [
+        28,
+        0
+      ],
+      "radius_mm": 4,
+      "axis": "z",
+      "area_mm2": 201.06192982974673,
+      "axial_center_mm": 4.000000000000001,
+      "centroid_mm": [
+        28.000000000000007,
+        -1.3516105340059526e-15,
+        4.000000000000001
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        0
+      ],
+      "radius_mm": 6,
+      "axis": "z",
+      "area_mm2": 829.3804605477053,
+      "axial_center_mm": 10.999999999999998,
+      "centroid_mm": [
+        -4.1389030706402384e-16,
+        5.432310280215313e-16,
+        10.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        0
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 1055.5751316061705,
+      "axial_center_mm": 15.00000000000001,
+      "centroid_mm": [
+        1.5372271558011924e-15,
+        1.577680502006487e-15,
+        15.00000000000001
+      ]
+    }
+  ],
+  "status": "passed"
+}

@@ -824,6 +824,131 @@
       "params": {
         "component": 0
       }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "CornerBracket"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              24,
+              0,
+              9.5
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              24,
+              0,
+              -0.8
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              0.8,
+              0,
+              -24
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "origin": [
+              -9.5,
+              0,
+              -24
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "origin": [
+              42,
+              0,
+              9.5
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              42,
+              0,
+              -0.8
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              0.8,
+              0,
+              -42
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "origin": [
+              -9.5,
+              0,
+              -42
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "bodies": [
+          "CornerBracket"
+        ],
+        "clouds": false
+      }
     }
   ]
 }

@@ -1,0 +1,546 @@
+{
+  "parameters": {
+    "user": {
+      "flange_diameter_mm": {
+        "comment": "",
+        "display_value": 100.0,
+        "error": null,
+        "expression": "100",
+        "favorite": false,
+        "name": "flange_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 100.0
+      },
+      "flange_thickness_mm": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "10",
+        "favorite": false,
+        "name": "flange_thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2"
+        ],
+        "uses": [],
+        "value": 10.0
+      },
+      "bolt_diameter_mm": {
+        "comment": "",
+        "display_value": 9.0,
+        "error": null,
+        "expression": "9",
+        "favorite": false,
+        "name": "bolt_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d3"
+        ],
+        "uses": [],
+        "value": 9.0
+      },
+      "bolt_circle_mm": {
+        "comment": "",
+        "display_value": 70.0,
+        "error": null,
+        "expression": "70",
+        "favorite": false,
+        "name": "bolt_circle_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:HolePoint2"
+        ],
+        "uses": [],
+        "value": 70.0
+      },
+      "bolt_count": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "name": "bolt_count",
+        "source": "user",
+        "unit": "",
+        "used_by": [
+          "d4"
+        ],
+        "uses": [],
+        "value": 6.0
+      },
+      "hub_diameter_mm": {
+        "comment": "",
+        "display_value": 44.0,
+        "error": null,
+        "expression": "44",
+        "favorite": false,
+        "name": "hub_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d6"
+        ],
+        "uses": [],
+        "value": 44.0
+      },
+      "hub_height_mm": {
+        "comment": "",
+        "display_value": 16.0,
+        "error": null,
+        "expression": "16",
+        "favorite": false,
+        "name": "hub_height_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d7"
+        ],
+        "uses": [],
+        "value": 16.0
+      },
+      "bore_diameter_mm": {
+        "comment": "",
+        "display_value": 24.0,
+        "error": null,
+        "expression": "24",
+        "favorite": false,
+        "name": "bore_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d8"
+        ],
+        "uses": [],
+        "value": 24.0
+      }
+    },
+    "all": {
+      "flange_diameter_mm": {
+        "comment": "",
+        "display_value": 100.0,
+        "error": null,
+        "expression": "100",
+        "favorite": false,
+        "name": "flange_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 100.0
+      },
+      "flange_thickness_mm": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "10",
+        "favorite": false,
+        "name": "flange_thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2"
+        ],
+        "uses": [],
+        "value": 10.0
+      },
+      "bolt_diameter_mm": {
+        "comment": "",
+        "display_value": 9.0,
+        "error": null,
+        "expression": "9",
+        "favorite": false,
+        "name": "bolt_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d3"
+        ],
+        "uses": [],
+        "value": 9.0
+      },
+      "bolt_circle_mm": {
+        "comment": "",
+        "display_value": 70.0,
+        "error": null,
+        "expression": "70",
+        "favorite": false,
+        "name": "bolt_circle_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:HolePoint2"
+        ],
+        "uses": [],
+        "value": 70.0
+      },
+      "bolt_count": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "name": "bolt_count",
+        "source": "user",
+        "unit": "",
+        "used_by": [
+          "d4"
+        ],
+        "uses": [],
+        "value": 6.0
+      },
+      "hub_diameter_mm": {
+        "comment": "",
+        "display_value": 44.0,
+        "error": null,
+        "expression": "44",
+        "favorite": false,
+        "name": "hub_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d6"
+        ],
+        "uses": [],
+        "value": 44.0
+      },
+      "hub_height_mm": {
+        "comment": "",
+        "display_value": 16.0,
+        "error": null,
+        "expression": "16",
+        "favorite": false,
+        "name": "hub_height_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d7"
+        ],
+        "uses": [],
+        "value": 16.0
+      },
+      "bore_diameter_mm": {
+        "comment": "",
+        "display_value": 24.0,
+        "error": null,
+        "expression": "24",
+        "favorite": false,
+        "name": "bore_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d8"
+        ],
+        "uses": [],
+        "value": 24.0
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 50.0,
+        "error": null,
+        "expression": "(flange_diameter_mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Radius",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "flange_diameter_mm"
+        ],
+        "value": 50.0
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "flange_thickness_mm",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Height",
+        "name": "d2",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "flange_thickness_mm"
+        ],
+        "value": 10.0
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 9.0,
+        "error": null,
+        "expression": "bolt_diameter_mm",
+        "favorite": false,
+        "feature": "Hole1",
+        "input": "Diameter",
+        "name": "d3",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_diameter_mm"
+        ],
+        "value": 9.0
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "bolt_count",
+        "favorite": false,
+        "feature": "CircularPattern1",
+        "input": "Quantity",
+        "name": "d4",
+        "source": "feature",
+        "unit": "",
+        "used_by": [],
+        "uses": [
+          "bolt_count"
+        ],
+        "value": 6.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 360.0,
+        "error": null,
+        "expression": "360",
+        "favorite": false,
+        "feature": "CircularPattern1",
+        "input": "Total angle",
+        "name": "d5",
+        "source": "feature",
+        "unit": "deg",
+        "used_by": [],
+        "uses": [],
+        "value": 360.0
+      },
+      "d6": {
+        "comment": "",
+        "display_value": 22.0,
+        "error": null,
+        "expression": "(hub_diameter_mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Radius",
+        "name": "d6",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hub_diameter_mm"
+        ],
+        "value": 22.0
+      },
+      "d7": {
+        "comment": "",
+        "display_value": 16.0,
+        "error": null,
+        "expression": "hub_height_mm",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Height",
+        "name": "d7",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hub_height_mm"
+        ],
+        "value": 16.0
+      },
+      "d8": {
+        "comment": "",
+        "display_value": 24.0,
+        "error": null,
+        "expression": "bore_diameter_mm",
+        "favorite": false,
+        "feature": "Hole2",
+        "input": "Diameter",
+        "name": "d8",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bore_diameter_mm"
+        ],
+        "value": 24.0
+      }
+    }
+  },
+  "baseline_holes": [
+    [
+      -34.999999999999986,
+      4.884981308350689e-15
+    ],
+    [
+      -17.500000000000007,
+      -30.310889132455337
+    ],
+    [
+      -17.49999999999999,
+      30.31088913245535
+    ],
+    [
+      17.499999999999975,
+      -30.310889132455358
+    ],
+    [
+      17.5,
+      30.31088913245535
+    ],
+    [
+      35.0,
+      8.43769498715119e-15
+    ]
+  ],
+  "baseline_cylindrical_walls": [
+    {
+      "center_mm": [
+        0,
+        0
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 1960.3538158400308,
+      "axial_center_mm": 13.000000000000002,
+      "centroid_mm": [
+        1.3388470108629397e-15,
+        -1.8918490370889365e-16,
+        13.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        0
+      ],
+      "radius_mm": 22,
+      "axis": "z",
+      "area_mm2": 2211.6812281272146,
+      "axial_center_mm": 18.000000000000025,
+      "centroid_mm": [
+        3.6040253891989696e-16,
+        -1.1841797707368043e-15,
+        18.000000000000025
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        0
+      ],
+      "radius_mm": 50,
+      "axis": "z",
+      "area_mm2": 3141.592653589793,
+      "axial_center_mm": 5.0,
+      "centroid_mm": [
+        -2.2457402682014595e-15,
+        -1.4488646891622323e-15,
+        5.0
+      ]
+    },
+    {
+      "center_mm": [
+        35,
+        0
+      ],
+      "radius_mm": 4.5,
+      "axis": "z",
+      "area_mm2": 282.74333882308133,
+      "axial_center_mm": 5.000000000000003,
+      "centroid_mm": [
+        35.000000000000014,
+        1.3658380133112806e-15,
+        5.000000000000003
+      ]
+    },
+    {
+      "center_mm": [
+        17.500000000000004,
+        30.31088913245535
+      ],
+      "radius_mm": 4.5,
+      "axis": "z",
+      "area_mm2": 282.7433388230811,
+      "axial_center_mm": 4.999999999999998,
+      "centroid_mm": [
+        17.5,
+        30.310889132455344,
+        4.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        -17.499999999999993,
+        30.310889132455355
+      ],
+      "radius_mm": 4.5,
+      "axis": "z",
+      "area_mm2": 282.743338823081,
+      "axial_center_mm": 5.0,
+      "centroid_mm": [
+        -17.499999999999996,
+        30.31088913245536,
+        5.0
+      ]
+    },
+    {
+      "center_mm": [
+        -35,
+        0
+      ],
+      "radius_mm": 4.5,
+      "axis": "z",
+      "area_mm2": 282.7433388230813,
+      "axial_center_mm": 5.0,
+      "centroid_mm": [
+        -34.999999999999986,
+        9.801152410335573e-15,
+        5.0
+      ]
+    },
+    {
+      "center_mm": [
+        -17.500000000000014,
+        -30.310889132455344
+      ],
+      "radius_mm": 4.5,
+      "axis": "z",
+      "area_mm2": 282.7433388230811,
+      "axial_center_mm": 5.0,
+      "centroid_mm": [
+        -17.5,
+        -30.310889132455337,
+        5.0
+      ]
+    },
+    {
+      "center_mm": [
+        17.500000000000004,
+        -30.31088913245535
+      ],
+      "radius_mm": 4.5,
+      "axis": "z",
+      "area_mm2": 282.74333882308076,
+      "axial_center_mm": 5.000000000000003,
+      "centroid_mm": [
+        17.49999999999999,
+        -30.310889132455376,
+        5.000000000000003
+      ]
+    }
+  ],
+  "status": "passed"
+}

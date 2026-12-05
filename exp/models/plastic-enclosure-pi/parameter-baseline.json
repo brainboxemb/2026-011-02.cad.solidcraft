@@ -1,0 +1,435 @@
+{
+  "parameters": {
+    "user": {
+      "board_width_mm": {
+        "comment": "",
+        "display_value": 85.0,
+        "error": null,
+        "expression": "85",
+        "favorite": false,
+        "name": "board_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 85.0
+      },
+      "board_depth_mm": {
+        "comment": "",
+        "display_value": 56.0,
+        "error": null,
+        "expression": "56",
+        "favorite": false,
+        "name": "board_depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2"
+        ],
+        "uses": [],
+        "value": 56.0
+      },
+      "height_mm": {
+        "comment": "",
+        "display_value": 24.0,
+        "error": null,
+        "expression": "24",
+        "favorite": false,
+        "name": "height_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d15",
+          "d3"
+        ],
+        "uses": [],
+        "value": 24.0
+      },
+      "corner_radius_mm": {
+        "comment": "",
+        "display_value": 5.0,
+        "error": null,
+        "expression": "5",
+        "favorite": false,
+        "name": "corner_radius_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d4"
+        ],
+        "uses": [],
+        "value": 5.0
+      },
+      "wall_mm": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "name": "wall_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12",
+          "d13",
+          "d15",
+          "d5"
+        ],
+        "uses": [],
+        "value": 2.0
+      }
+    },
+    "all": {
+      "board_width_mm": {
+        "comment": "",
+        "display_value": 85.0,
+        "error": null,
+        "expression": "85",
+        "favorite": false,
+        "name": "board_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 85.0
+      },
+      "board_depth_mm": {
+        "comment": "",
+        "display_value": 56.0,
+        "error": null,
+        "expression": "56",
+        "favorite": false,
+        "name": "board_depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2"
+        ],
+        "uses": [],
+        "value": 56.0
+      },
+      "height_mm": {
+        "comment": "",
+        "display_value": 24.0,
+        "error": null,
+        "expression": "24",
+        "favorite": false,
+        "name": "height_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d15",
+          "d3"
+        ],
+        "uses": [],
+        "value": 24.0
+      },
+      "corner_radius_mm": {
+        "comment": "",
+        "display_value": 5.0,
+        "error": null,
+        "expression": "5",
+        "favorite": false,
+        "name": "corner_radius_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d4"
+        ],
+        "uses": [],
+        "value": 5.0
+      },
+      "wall_mm": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "name": "wall_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12",
+          "d13",
+          "d15",
+          "d5"
+        ],
+        "uses": [],
+        "value": 2.0
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 95.0,
+        "error": null,
+        "expression": "(board_width_mm + 10 mm)",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Length",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "board_width_mm"
+        ],
+        "value": 95.0
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 66.0,
+        "error": null,
+        "expression": "(board_depth_mm + 10 mm)",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Width",
+        "name": "d2",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "board_depth_mm"
+        ],
+        "value": 66.0
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 24.0,
+        "error": null,
+        "expression": "height_mm",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Height",
+        "name": "d3",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "height_mm"
+        ],
+        "value": 24.0
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 5.0,
+        "error": null,
+        "expression": "corner_radius_mm",
+        "favorite": false,
+        "feature": "Fillet1",
+        "input": "Radius",
+        "name": "d4",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "corner_radius_mm"
+        ],
+        "value": 5.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "wall_mm",
+        "favorite": false,
+        "feature": "Shell1",
+        "input": "Thickness",
+        "name": "d5",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "wall_mm"
+        ],
+        "value": 2.0
+      },
+      "d6": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "feature": "Fillet2",
+        "input": "Radius",
+        "name": "d6",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.0
+      },
+      "d7": {
+        "comment": "",
+        "display_value": 4.0,
+        "error": null,
+        "expression": "4",
+        "favorite": false,
+        "feature": "Extrude1",
+        "input": "Distance",
+        "name": "d7",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 4.0
+      },
+      "d8": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "feature": "RectangularPattern1",
+        "input": "Quantity",
+        "name": "d8",
+        "source": "feature",
+        "unit": "",
+        "used_by": [],
+        "uses": [],
+        "value": 2.0
+      },
+      "d9": {
+        "comment": "",
+        "display_value": 58.0,
+        "error": null,
+        "expression": "58",
+        "favorite": false,
+        "feature": "RectangularPattern1",
+        "input": "Spacing",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 58.0
+      },
+      "d10": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "feature": "RectangularPattern1",
+        "input": "Quantity 2",
+        "name": "d10",
+        "source": "feature",
+        "unit": "",
+        "used_by": [],
+        "uses": [],
+        "value": 2.0
+      },
+      "d11": {
+        "comment": "",
+        "display_value": 49.0,
+        "error": null,
+        "expression": "49",
+        "favorite": false,
+        "feature": "RectangularPattern1",
+        "input": "Spacing 2",
+        "name": "d11",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 49.0
+      },
+      "d12": {
+        "comment": "",
+        "display_value": -2.0,
+        "error": null,
+        "expression": "(-wall_mm)",
+        "favorite": false,
+        "feature": "Extrude2",
+        "input": "Distance",
+        "name": "d12",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "wall_mm"
+        ],
+        "value": -2.0
+      },
+      "d13": {
+        "comment": "",
+        "display_value": -2.0,
+        "error": null,
+        "expression": "(-wall_mm)",
+        "favorite": false,
+        "feature": "Extrude3",
+        "input": "Distance",
+        "name": "d13",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "wall_mm"
+        ],
+        "value": -2.0
+      },
+      "d14": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Extrude4",
+        "input": "Distance",
+        "name": "d14",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d15": {
+        "comment": "",
+        "display_value": -22.6,
+        "error": null,
+        "expression": "(-((height_mm - wall_mm) + 0.6 mm))",
+        "favorite": false,
+        "feature": "Extrude5",
+        "input": "Distance",
+        "name": "d15",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "height_mm",
+          "wall_mm"
+        ],
+        "value": -22.6
+      }
+    }
+  },
+  "presentation": {
+    "body": {
+      "closed": true,
+      "density_g_cm3": 1.27,
+      "mass_kg": 0.03028209846797823,
+      "material": "PETG",
+      "name": "PlasticEnclosurePi",
+      "volume_mm3": 23844.172022030103
+    },
+    "definition": {
+      "appearance": {
+        "color": "#2a8696",
+        "name": "PETG",
+        "opacity": 1.0
+      },
+      "density_g_cm3": 1.27,
+      "name": "PETG",
+      "physical_card": null,
+      "user": true
+    },
+    "appearance": {
+      "color": "#2a8696",
+      "name": "PETG",
+      "opacity": 1.0
+    }
+  },
+  "status": "passed"
+}

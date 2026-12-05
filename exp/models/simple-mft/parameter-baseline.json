@@ -1,0 +1,1410 @@
+{
+  "parameters": {
+    "user": {
+      "width_mm": {
+        "comment": "",
+        "display_value": 805.0,
+        "error": null,
+        "expression": "805",
+        "favorite": false,
+        "name": "width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 805.0
+      },
+      "depth_mm": {
+        "comment": "",
+        "display_value": 555.0,
+        "error": null,
+        "expression": "555",
+        "favorite": false,
+        "name": "depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2"
+        ],
+        "uses": [],
+        "value": 555.0
+      },
+      "thickness_mm": {
+        "comment": "",
+        "display_value": 18.0,
+        "error": null,
+        "expression": "18",
+        "favorite": false,
+        "name": "thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d3"
+        ],
+        "uses": [],
+        "value": 18.0
+      },
+      "hole_diameter_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "hole_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d4"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "hole_pitch_mm": {
+        "comment": "",
+        "display_value": 76.0,
+        "error": null,
+        "expression": "76",
+        "favorite": false,
+        "name": "hole_pitch_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d10",
+          "d9",
+          "Feature:Dog holes",
+          "Feature:Clamp slots"
+        ],
+        "uses": [],
+        "value": 76.0
+      },
+      "corner_chamfer_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "corner_chamfer_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12"
+        ],
+        "uses": [],
+        "value": 20.0
+      }
+    },
+    "all": {
+      "width_mm": {
+        "comment": "",
+        "display_value": 805.0,
+        "error": null,
+        "expression": "805",
+        "favorite": false,
+        "name": "width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 805.0
+      },
+      "depth_mm": {
+        "comment": "",
+        "display_value": 555.0,
+        "error": null,
+        "expression": "555",
+        "favorite": false,
+        "name": "depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2"
+        ],
+        "uses": [],
+        "value": 555.0
+      },
+      "thickness_mm": {
+        "comment": "",
+        "display_value": 18.0,
+        "error": null,
+        "expression": "18",
+        "favorite": false,
+        "name": "thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d3"
+        ],
+        "uses": [],
+        "value": 18.0
+      },
+      "hole_diameter_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "hole_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d4"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "hole_pitch_mm": {
+        "comment": "",
+        "display_value": 76.0,
+        "error": null,
+        "expression": "76",
+        "favorite": false,
+        "name": "hole_pitch_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d10",
+          "d9",
+          "Feature:Dog holes",
+          "Feature:Clamp slots"
+        ],
+        "uses": [],
+        "value": 76.0
+      },
+      "corner_chamfer_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "corner_chamfer_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "hole_diameter_mm",
+        "favorite": false,
+        "name": "d4",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hole_diameter_mm"
+        ],
+        "value": 20.0
+      },
+      "d6": {
+        "comment": "",
+        "display_value": 80.0,
+        "error": null,
+        "expression": "80",
+        "favorite": false,
+        "name": "d6",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 80.0
+      },
+      "d7": {
+        "comment": "",
+        "display_value": 24.0,
+        "error": null,
+        "expression": "24",
+        "favorite": false,
+        "name": "d7",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 24.0
+      },
+      "d8": {
+        "comment": "",
+        "display_value": 45.0,
+        "error": null,
+        "expression": "45",
+        "favorite": false,
+        "name": "d8",
+        "source": "sketch",
+        "unit": "deg",
+        "used_by": [],
+        "uses": [],
+        "value": 45.0
+      },
+      "d9": {
+        "comment": "",
+        "display_value": 104.284271247,
+        "error": null,
+        "expression": "abs((28.2842712474619 mm + hole_pitch_mm))",
+        "favorite": false,
+        "name": "d9",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hole_pitch_mm"
+        ],
+        "value": 104.284271247
+      },
+      "d10": {
+        "comment": "",
+        "display_value": 104.284271247,
+        "error": null,
+        "expression": "abs((28.2842712474619 mm + hole_pitch_mm))",
+        "favorite": false,
+        "name": "d10",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hole_pitch_mm"
+        ],
+        "value": 104.284271247
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 805.0,
+        "error": null,
+        "expression": "width_mm",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Length",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "width_mm"
+        ],
+        "value": 805.0
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 555.0,
+        "error": null,
+        "expression": "depth_mm",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Width",
+        "name": "d2",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "depth_mm"
+        ],
+        "value": 555.0
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 18.0,
+        "error": null,
+        "expression": "thickness_mm",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Height",
+        "name": "d3",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm"
+        ],
+        "value": 18.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Extrude1",
+        "input": "Distance",
+        "name": "d5",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d11": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Extrude2",
+        "input": "Distance",
+        "name": "d11",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d12": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "corner_chamfer_mm",
+        "favorite": false,
+        "feature": "Chamfer1",
+        "input": "Distance",
+        "name": "d12",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "corner_chamfer_mm"
+        ],
+        "value": 20.0
+      }
+    }
+  },
+  "baseline_cylindrical_walls": [
+    {
+      "center_mm": [
+        -304,
+        -228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.000000000000005,
+      "centroid_mm": [
+        -304.0000000000002,
+        -228.00000000000006,
+        9.000000000000005
+      ]
+    },
+    {
+      "center_mm": [
+        -304,
+        -152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -304.00000000000017,
+        -152.00000000000003,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        -304,
+        -76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.973355292325,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -304.00000000000017,
+        -76.00000000000001,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        -304,
+        0
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -304.00000000000017,
+        -7.736406862550744e-17,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        -304,
+        76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923249,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -304.00000000000017,
+        76.00000000000001,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        -304,
+        152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -304.00000000000017,
+        152.00000000000003,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        -304,
+        228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.973355292325,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -304.0000000000001,
+        228.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        -228,
+        -152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -228.00000000000006,
+        -152.00000000000006,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        -228,
+        -76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -228.0,
+        -76.00000000000001,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        -228,
+        0
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.000000000000005,
+      "centroid_mm": [
+        -228.00000000000014,
+        -2.27708241987742e-14,
+        9.000000000000005
+      ]
+    },
+    {
+      "center_mm": [
+        -228,
+        76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.000000000000004,
+      "centroid_mm": [
+        -228.00000000000006,
+        75.99999999999999,
+        9.000000000000004
+      ]
+    },
+    {
+      "center_mm": [
+        -228,
+        152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.000000000000004,
+      "centroid_mm": [
+        -228.00000000000006,
+        152.0,
+        9.000000000000004
+      ]
+    },
+    {
+      "center_mm": [
+        -152,
+        -228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -152.0,
+        -228.00000000000003,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        -152,
+        -76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -152.0,
+        -76.00000000000001,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        -152,
+        0
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -152.0,
+        -4.641844117530442e-16,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        -152,
+        76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -152.0,
+        76.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        -152,
+        228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -152.00000000000009,
+        228.00000000000003,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        -76,
+        -228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 8.999999999999998,
+      "centroid_mm": [
+        -75.99999999999997,
+        -227.99999999999991,
+        8.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        -76,
+        -152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923258,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -76.00000000000001,
+        -152.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        -76,
+        0
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -76.0,
+        -4.641844117530442e-16,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        -76,
+        152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -76.00000000000001,
+        152.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        -76,
+        228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -76.00000000000006,
+        228.00000000000006,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        -228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 8.999999999999998,
+      "centroid_mm": [
+        3.104877954170369e-14,
+        -228.0,
+        8.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        -152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -5.157604575033824e-16,
+        -152.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        -76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -5.157604575033824e-16,
+        -76.00000000000001,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        0
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        -2.0630418300135296e-16,
+        -4.641844117530442e-16,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -5.157604575033824e-16,
+        76.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -5.157604575033824e-16,
+        152.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 8.999999999999996,
+      "centroid_mm": [
+        -2.8573129345687315e-14,
+        227.99999999999991,
+        8.999999999999996
+      ]
+    },
+    {
+      "center_mm": [
+        76,
+        -228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 8.999999999999998,
+      "centroid_mm": [
+        76.00000000000001,
+        -228.00000000000003,
+        8.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        76,
+        -152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        76.00000000000001,
+        -152.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        76,
+        0
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        76.00000000000001,
+        -4.641844117530442e-16,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        76,
+        152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        76.00000000000001,
+        152.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        76,
+        228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 8.999999999999996,
+      "centroid_mm": [
+        75.99999999999996,
+        227.99999999999997,
+        8.999999999999996
+      ]
+    },
+    {
+      "center_mm": [
+        152,
+        -228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        152.00000000000006,
+        -228.00000000000003,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        152,
+        -76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        152.00000000000003,
+        -76.00000000000001,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        152,
+        0
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        152.00000000000003,
+        -4.641844117530442e-16,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        152,
+        76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        152.00000000000003,
+        76.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        152,
+        228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        152.00000000000003,
+        228.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        228,
+        -152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        228.00000000000006,
+        -152.0,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        228,
+        -76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        228.00000000000006,
+        -75.99999999999997,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        228,
+        0
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        228.00000000000009,
+        2.2461367924272445e-14,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        228,
+        76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 8.999999999999998,
+      "centroid_mm": [
+        228.0,
+        76.00000000000001,
+        8.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        228,
+        152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        228.0,
+        152.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        304,
+        -228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        304.0,
+        -228.0,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        304,
+        -152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 8.999999999999998,
+      "centroid_mm": [
+        304.0,
+        -151.99999999999997,
+        8.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        304,
+        -76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 8.999999999999998,
+      "centroid_mm": [
+        304.0,
+        -76.0,
+        8.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        304,
+        0
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 8.999999999999998,
+      "centroid_mm": [
+        304.0,
+        -4.641844117530445e-16,
+        8.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        304,
+        76
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 8.999999999999998,
+      "centroid_mm": [
+        304.0,
+        76.0,
+        8.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        304,
+        152
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923256,
+      "axial_center_mm": 8.999999999999998,
+      "centroid_mm": [
+        304.0,
+        152.0,
+        8.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        304,
+        228
+      ],
+      "radius_mm": 10,
+      "axis": "z",
+      "area_mm2": 1130.9733552923253,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        303.9999999999999,
+        227.99999999999997,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        -76,
+        -76
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753961,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -70.87867965644034,
+        -70.87867965644035,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        -132.5685424949238,
+        -132.5685424949238
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753963,
+      "axial_center_mm": 9.000000000000004,
+      "centroid_mm": [
+        -137.68986283848344,
+        -137.6898628384834,
+        9.000000000000004
+      ]
+    },
+    {
+      "center_mm": [
+        -171.4314575050762,
+        -171.4314575050762
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753963,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -166.31013716151656,
+        -166.31013716151654,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        -228,
+        -228
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753916,
+      "axial_center_mm": 8.999999999999996,
+      "centroid_mm": [
+        -233.12132034355963,
+        -233.12132034355963,
+        8.999999999999996
+      ]
+    },
+    {
+      "center_mm": [
+        -76,
+        76
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753962,
+      "axial_center_mm": 8.999999999999998,
+      "centroid_mm": [
+        -70.87867965644034,
+        70.87867965644035,
+        8.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        -132.5685424949238,
+        132.5685424949238
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753961,
+      "axial_center_mm": 8.999999999999995,
+      "centroid_mm": [
+        -137.6898628384835,
+        137.68986283848344,
+        8.999999999999995
+      ]
+    },
+    {
+      "center_mm": [
+        -171.4314575050762,
+        171.4314575050762
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753941,
+      "axial_center_mm": 8.999999999999998,
+      "centroid_mm": [
+        -166.3101371615166,
+        166.3101371615166,
+        8.999999999999998
+      ]
+    },
+    {
+      "center_mm": [
+        -228,
+        228
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753934,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        -233.12132034355957,
+        233.1213203435596,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        76,
+        -76
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753961,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        70.87867965644034,
+        -70.87867965644034,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        132.5685424949238,
+        -132.5685424949238
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753963,
+      "axial_center_mm": 9.000000000000004,
+      "centroid_mm": [
+        137.6898628384834,
+        -137.68986283848344,
+        9.000000000000004
+      ]
+    },
+    {
+      "center_mm": [
+        171.4314575050762,
+        -171.4314575050762
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753963,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        166.31013716151656,
+        -166.31013716151654,
+        9.000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        228,
+        -228
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753914,
+      "axial_center_mm": 8.999999999999996,
+      "centroid_mm": [
+        233.1213203435597,
+        -233.1213203435596,
+        8.999999999999996
+      ]
+    },
+    {
+      "center_mm": [
+        76,
+        76
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753951,
+      "axial_center_mm": 9.0,
+      "centroid_mm": [
+        70.87867965644034,
+        70.87867965644035,
+        9.0
+      ]
+    },
+    {
+      "center_mm": [
+        132.5685424949238,
+        132.5685424949238
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753959,
+      "axial_center_mm": 9.000000000000005,
+      "centroid_mm": [
+        137.68986283885545,
+        137.68986283504523,
+        9.000000000000005
+      ]
+    },
+    {
+      "center_mm": [
+        171.4314575050762,
+        171.4314575050762
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753955,
+      "axial_center_mm": 8.999999999999996,
+      "centroid_mm": [
+        166.31013716151656,
+        166.31013716151654,
+        8.999999999999996
+      ]
+    },
+    {
+      "center_mm": [
+        228,
+        228
+      ],
+      "radius_mm": 12,
+      "axis": "z",
+      "area_mm2": 678.5840131753943,
+      "axial_center_mm": 9.000000000000002,
+      "centroid_mm": [
+        233.12132034355963,
+        233.12132034355963,
+        9.000000000000002
+      ]
+    }
+  ],
+  "presentation": {
+    "body": {
+      "closed": true,
+      "density_g_cm3": 0.7,
+      "mass_kg": 5.178269410394932,
+      "material": "MDF",
+      "name": "Box",
+      "volume_mm3": 7397527.729135618
+    },
+    "definition": {
+      "appearance": {
+        "color": "#c8a46a",
+        "name": "MDF",
+        "opacity": 1.0
+      },
+      "density_g_cm3": 0.7,
+      "name": "MDF",
+      "physical_card": null,
+      "user": true
+    },
+    "appearance": {
+      "color": "#c8a46a",
+      "name": "MDF",
+      "opacity": 1.0
+    }
+  },
+  "status": "passed"
+}

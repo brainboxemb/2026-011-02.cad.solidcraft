@@ -626,6 +626,173 @@
       "params": {
         "component": 0
       }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              6,
+              12.5,
+              19.5
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "origin": [
+              -1,
+              12.5,
+              19.5
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "origin": [
+              6,
+              62.5,
+              19.5
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "origin": [
+              -1,
+              62.5,
+              19.5
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "origin": [
+              12.5,
+              6,
+              19.5
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              12.5,
+              -1,
+              19.5
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              62.5,
+              6,
+              19.5
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              62.5,
+              -1,
+              19.5
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              20,
+              20,
+              34
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              20,
+              20,
+              29.5
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "bodies": [
+          "Body1"
+        ],
+        "clouds": false
+      }
+    },
+    {
+      "command": "assembly.mass_properties",
+      "params": {
+        "every_placement": true
+      }
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "appearance.list",
+      "params": {
+        "body": "Body1"
+      }
     }
   ]
 }

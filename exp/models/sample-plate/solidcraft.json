@@ -309,6 +309,107 @@
       "params": {
         "component": 0
       }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              -28,
+              0,
+              9
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              -28,
+              0,
+              -1
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              28,
+              0,
+              9
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              28,
+              0,
+              -1
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              0,
+              0,
+              23
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              0,
+              0,
+              -1
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "bodies": [
+          "Body1"
+        ],
+        "clouds": false
+      }
     }
   ]
 }

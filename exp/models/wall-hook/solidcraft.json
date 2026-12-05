@@ -718,6 +718,89 @@
         ],
         "color": "#FFD21A"
       }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "WallHook"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              6,
+              0,
+              47
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "origin": [
+              -0.7,
+              0,
+              47
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "origin": [
+              6,
+              0,
+              17
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "origin": [
+              -0.7,
+              0,
+              17
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "bodies": [
+          "WallHook"
+        ],
+        "clouds": false
+      }
+    },
+    {
+      "command": "appearance.list",
+      "params": {
+        "body": "WallHook"
+      }
     }
   ]
 }

@@ -1,0 +1,114 @@
+{
+  "parameters": {
+    "user": {
+      "length_mm": {
+        "comment": "",
+        "display_value": 360.0,
+        "error": null,
+        "expression": "360",
+        "favorite": false,
+        "name": "length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 360.0
+      }
+    },
+    "all": {
+      "length_mm": {
+        "comment": "",
+        "display_value": 360.0,
+        "error": null,
+        "expression": "360",
+        "favorite": false,
+        "name": "length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 360.0
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 360.0,
+        "error": null,
+        "expression": "length_mm",
+        "favorite": false,
+        "feature": "Extrude1",
+        "input": "Distance",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "length_mm"
+        ],
+        "value": 360.0
+      }
+    }
+  },
+  "baseline_cylindrical_walls": [
+    {
+      "center_mm": [
+        0,
+        0
+      ],
+      "radius_mm": 5,
+      "axis": "x",
+      "area_mm2": 11309.733552923255,
+      "axial_center_mm": -4.126083660027073e-16,
+      "centroid_mm": [
+        -4.126083660027073e-16,
+        -7.891134999801778e-16,
+        1.2313780922893298e-16
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        0
+      ],
+      "radius_mm": 4,
+      "axis": "x",
+      "area_mm2": 9047.786842338604,
+      "axial_center_mm": -3.816627385525015e-15,
+      "centroid_mm": [
+        -3.816627385525015e-15,
+        -6.044067861367739e-16,
+        2.069569423303799e-14
+      ]
+    }
+  ],
+  "presentation": {
+    "body": {
+      "closed": true,
+      "density_g_cm3": 2.7,
+      "mass_kg": 0.027482652533603522,
+      "material": "Aluminium",
+      "name": "Body1",
+      "volume_mm3": 10178.760197630934
+    },
+    "definition": {
+      "appearance": {
+        "color": "#c4c8cb",
+        "name": "Aluminium",
+        "opacity": 1.0
+      },
+      "density_g_cm3": 2.7,
+      "name": "Aluminium",
+      "physical_card": null,
+      "user": true
+    },
+    "appearance": {
+      "color": "#c4c8cb",
+      "name": "Aluminium",
+      "opacity": 1.0
+    }
+  },
+  "status": "passed"
+}

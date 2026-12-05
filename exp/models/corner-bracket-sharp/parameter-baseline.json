@@ -1,0 +1,1746 @@
+{
+  "parameters": {
+    "user": {
+      "horizontal_arm_length_mm": {
+        "comment": "",
+        "display_value": 60.0,
+        "error": null,
+        "expression": "60",
+        "favorite": false,
+        "name": "horizontal_arm_length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Profile"
+        ],
+        "uses": [],
+        "value": 60.0
+      },
+      "arm_height_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "arm_height_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d19",
+          "d29",
+          "d39",
+          "d9",
+          "Feature:Profile"
+        ],
+        "uses": [],
+        "value": 12.0
+      },
+      "vertical_arm_length_mm": {
+        "comment": "",
+        "display_value": 60.0,
+        "error": null,
+        "expression": "60",
+        "favorite": false,
+        "name": "vertical_arm_length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Profile"
+        ],
+        "uses": [],
+        "value": 60.0
+      },
+      "arm_width_mm": {
+        "comment": "",
+        "display_value": 24.0,
+        "error": null,
+        "expression": "24",
+        "favorite": false,
+        "name": "arm_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 24.0
+      },
+      "outer_corner_chamfer_mm": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "name": "outer_corner_chamfer_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2"
+        ],
+        "uses": [],
+        "value": 6.0
+      },
+      "arm_end_chamfer_mm": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "3",
+        "favorite": false,
+        "name": "arm_end_chamfer_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d3"
+        ],
+        "uses": [],
+        "value": 3.0
+      },
+      "side_edge_chamfer_mm": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "name": "side_edge_chamfer_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d4"
+        ],
+        "uses": [],
+        "value": 2.0
+      },
+      "elephant_foot_relief_mm": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "name": "elephant_foot_relief_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d5"
+        ],
+        "uses": [],
+        "value": 0.6
+      },
+      "head_diameter_mm": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "10",
+        "favorite": false,
+        "name": "head_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d10",
+          "d12",
+          "d16",
+          "d20",
+          "d22",
+          "d26",
+          "d30",
+          "d32",
+          "d36",
+          "d40",
+          "d42",
+          "d6"
+        ],
+        "uses": [],
+        "value": 10.0
+      },
+      "head_clearance_mm": {
+        "comment": "",
+        "display_value": 0.4,
+        "error": null,
+        "expression": "0.4",
+        "favorite": false,
+        "name": "head_clearance_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d10",
+          "d12",
+          "d16",
+          "d20",
+          "d22",
+          "d26",
+          "d30",
+          "d32",
+          "d36",
+          "d40",
+          "d42",
+          "d6"
+        ],
+        "uses": [],
+        "value": 0.4
+      },
+      "head_recess_mm": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "name": "head_recess_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d17",
+          "d19",
+          "d27",
+          "d29",
+          "d37",
+          "d39",
+          "d7",
+          "d9"
+        ],
+        "uses": [],
+        "value": 1.0
+      },
+      "material_thickness_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "material_thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 12.0
+      },
+      "bolt_offset_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "bolt_offset_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 12.0
+      },
+      "bolt_y_offset_mm": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "name": "bolt_y_offset_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "bolt_diameter_mm": {
+        "comment": "",
+        "display_value": 5.0,
+        "error": null,
+        "expression": "5",
+        "favorite": false,
+        "name": "bolt_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d14",
+          "d18",
+          "d24",
+          "d28",
+          "d34",
+          "d38",
+          "d44",
+          "d8"
+        ],
+        "uses": [],
+        "value": 5.0
+      },
+      "bolt_clearance_mm": {
+        "comment": "",
+        "display_value": 0.4,
+        "error": null,
+        "expression": "0.4",
+        "favorite": false,
+        "name": "bolt_clearance_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d14",
+          "d18",
+          "d24",
+          "d28",
+          "d34",
+          "d38",
+          "d44",
+          "d8"
+        ],
+        "uses": [],
+        "value": 0.4
+      },
+      "bolt_hole_edge_relief_mm": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "0.2",
+        "favorite": false,
+        "name": "bolt_hole_edge_relief_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12",
+          "d13",
+          "d14",
+          "d15",
+          "d22",
+          "d23",
+          "d24",
+          "d25",
+          "d32",
+          "d33",
+          "d34",
+          "d35",
+          "d42",
+          "d43",
+          "d44",
+          "d45"
+        ],
+        "uses": [],
+        "value": 0.2
+      },
+      "bolt_spacing_mm": {
+        "comment": "",
+        "display_value": 18.0,
+        "error": null,
+        "expression": "18",
+        "favorite": false,
+        "name": "bolt_spacing_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 18.0
+      }
+    },
+    "all": {
+      "horizontal_arm_length_mm": {
+        "comment": "",
+        "display_value": 60.0,
+        "error": null,
+        "expression": "60",
+        "favorite": false,
+        "name": "horizontal_arm_length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Profile"
+        ],
+        "uses": [],
+        "value": 60.0
+      },
+      "arm_height_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "arm_height_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d19",
+          "d29",
+          "d39",
+          "d9",
+          "Feature:Profile"
+        ],
+        "uses": [],
+        "value": 12.0
+      },
+      "vertical_arm_length_mm": {
+        "comment": "",
+        "display_value": 60.0,
+        "error": null,
+        "expression": "60",
+        "favorite": false,
+        "name": "vertical_arm_length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Profile"
+        ],
+        "uses": [],
+        "value": 60.0
+      },
+      "arm_width_mm": {
+        "comment": "",
+        "display_value": 24.0,
+        "error": null,
+        "expression": "24",
+        "favorite": false,
+        "name": "arm_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 24.0
+      },
+      "outer_corner_chamfer_mm": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "name": "outer_corner_chamfer_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2"
+        ],
+        "uses": [],
+        "value": 6.0
+      },
+      "arm_end_chamfer_mm": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "3",
+        "favorite": false,
+        "name": "arm_end_chamfer_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d3"
+        ],
+        "uses": [],
+        "value": 3.0
+      },
+      "side_edge_chamfer_mm": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "name": "side_edge_chamfer_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d4"
+        ],
+        "uses": [],
+        "value": 2.0
+      },
+      "elephant_foot_relief_mm": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "name": "elephant_foot_relief_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d5"
+        ],
+        "uses": [],
+        "value": 0.6
+      },
+      "head_diameter_mm": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "10",
+        "favorite": false,
+        "name": "head_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d10",
+          "d12",
+          "d16",
+          "d20",
+          "d22",
+          "d26",
+          "d30",
+          "d32",
+          "d36",
+          "d40",
+          "d42",
+          "d6"
+        ],
+        "uses": [],
+        "value": 10.0
+      },
+      "head_clearance_mm": {
+        "comment": "",
+        "display_value": 0.4,
+        "error": null,
+        "expression": "0.4",
+        "favorite": false,
+        "name": "head_clearance_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d10",
+          "d12",
+          "d16",
+          "d20",
+          "d22",
+          "d26",
+          "d30",
+          "d32",
+          "d36",
+          "d40",
+          "d42",
+          "d6"
+        ],
+        "uses": [],
+        "value": 0.4
+      },
+      "head_recess_mm": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "name": "head_recess_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d17",
+          "d19",
+          "d27",
+          "d29",
+          "d37",
+          "d39",
+          "d7",
+          "d9"
+        ],
+        "uses": [],
+        "value": 1.0
+      },
+      "material_thickness_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "material_thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 12.0
+      },
+      "bolt_offset_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "bolt_offset_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 12.0
+      },
+      "bolt_y_offset_mm": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "name": "bolt_y_offset_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "bolt_diameter_mm": {
+        "comment": "",
+        "display_value": 5.0,
+        "error": null,
+        "expression": "5",
+        "favorite": false,
+        "name": "bolt_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d14",
+          "d18",
+          "d24",
+          "d28",
+          "d34",
+          "d38",
+          "d44",
+          "d8"
+        ],
+        "uses": [],
+        "value": 5.0
+      },
+      "bolt_clearance_mm": {
+        "comment": "",
+        "display_value": 0.4,
+        "error": null,
+        "expression": "0.4",
+        "favorite": false,
+        "name": "bolt_clearance_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d14",
+          "d18",
+          "d24",
+          "d28",
+          "d34",
+          "d38",
+          "d44",
+          "d8"
+        ],
+        "uses": [],
+        "value": 0.4
+      },
+      "bolt_hole_edge_relief_mm": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "0.2",
+        "favorite": false,
+        "name": "bolt_hole_edge_relief_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12",
+          "d13",
+          "d14",
+          "d15",
+          "d22",
+          "d23",
+          "d24",
+          "d25",
+          "d32",
+          "d33",
+          "d34",
+          "d35",
+          "d42",
+          "d43",
+          "d44",
+          "d45"
+        ],
+        "uses": [],
+        "value": 0.2
+      },
+      "bolt_spacing_mm": {
+        "comment": "",
+        "display_value": 18.0,
+        "error": null,
+        "expression": "18",
+        "favorite": false,
+        "name": "bolt_spacing_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 18.0
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 24.0,
+        "error": null,
+        "expression": "arm_width_mm",
+        "favorite": false,
+        "feature": "Extrude1",
+        "input": "Distance",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "arm_width_mm"
+        ],
+        "value": 24.0
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "outer_corner_chamfer_mm",
+        "favorite": false,
+        "feature": "outer_corner",
+        "input": "Distance",
+        "name": "d2",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "outer_corner_chamfer_mm"
+        ],
+        "value": 6.0
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "arm_end_chamfer_mm",
+        "favorite": false,
+        "feature": "arm_ends",
+        "input": "Distance",
+        "name": "d3",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "arm_end_chamfer_mm"
+        ],
+        "value": 3.0
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "side_edge_chamfer_mm",
+        "favorite": false,
+        "feature": "side_bevel",
+        "input": "Distance",
+        "name": "d4",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "side_edge_chamfer_mm"
+        ],
+        "value": 2.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "elephant_foot_relief_mm",
+        "favorite": false,
+        "feature": "print_relief",
+        "input": "Distance",
+        "name": "d5",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "elephant_foot_relief_mm"
+        ],
+        "value": 0.6
+      },
+      "d6": {
+        "comment": "",
+        "display_value": 10.4,
+        "error": null,
+        "expression": "(head_diameter_mm + head_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole1",
+        "input": "Diameter",
+        "name": "d6",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm"
+        ],
+        "value": 10.4
+      },
+      "d7": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "head_recess_mm",
+        "favorite": false,
+        "feature": "Hole1",
+        "input": "Depth",
+        "name": "d7",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_recess_mm"
+        ],
+        "value": 1.0
+      },
+      "d8": {
+        "comment": "",
+        "display_value": 5.4,
+        "error": null,
+        "expression": "(bolt_diameter_mm + bolt_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole2",
+        "input": "Diameter",
+        "name": "d8",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_diameter_mm",
+          "bolt_clearance_mm"
+        ],
+        "value": 5.4
+      },
+      "d9": {
+        "comment": "",
+        "display_value": 11.0,
+        "error": null,
+        "expression": "(arm_height_mm - head_recess_mm)",
+        "favorite": false,
+        "feature": "Hole2",
+        "input": "Depth",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "arm_height_mm",
+          "head_recess_mm"
+        ],
+        "value": 11.0
+      },
+      "d10": {
+        "comment": "",
+        "display_value": 10.4,
+        "error": null,
+        "expression": "(head_diameter_mm + head_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole2",
+        "input": "Countersink diameter",
+        "name": "d10",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm"
+        ],
+        "value": 10.4
+      },
+      "d11": {
+        "comment": "",
+        "display_value": 90.0,
+        "error": null,
+        "expression": "90",
+        "favorite": false,
+        "feature": "Hole2",
+        "input": "Countersink angle",
+        "name": "d11",
+        "source": "feature",
+        "unit": "deg",
+        "used_by": [],
+        "uses": [],
+        "value": 90.0
+      },
+      "d12": {
+        "comment": "",
+        "display_value": 10.8,
+        "error": null,
+        "expression": "((head_diameter_mm + head_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
+        "favorite": false,
+        "feature": "Hole3",
+        "input": "Diameter",
+        "name": "d12",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm",
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 10.8
+      },
+      "d13": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "bolt_hole_edge_relief_mm",
+        "favorite": false,
+        "feature": "Hole3",
+        "input": "Depth",
+        "name": "d13",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 0.2
+      },
+      "d14": {
+        "comment": "",
+        "display_value": 5.8,
+        "error": null,
+        "expression": "((bolt_diameter_mm + bolt_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
+        "favorite": false,
+        "feature": "Hole4",
+        "input": "Diameter",
+        "name": "d14",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_diameter_mm",
+          "bolt_clearance_mm",
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 5.8
+      },
+      "d15": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "bolt_hole_edge_relief_mm",
+        "favorite": false,
+        "feature": "Hole4",
+        "input": "Depth",
+        "name": "d15",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 0.2
+      },
+      "d16": {
+        "comment": "",
+        "display_value": 10.4,
+        "error": null,
+        "expression": "(head_diameter_mm + head_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole5",
+        "input": "Diameter",
+        "name": "d16",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm"
+        ],
+        "value": 10.4
+      },
+      "d17": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "head_recess_mm",
+        "favorite": false,
+        "feature": "Hole5",
+        "input": "Depth",
+        "name": "d17",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_recess_mm"
+        ],
+        "value": 1.0
+      },
+      "d18": {
+        "comment": "",
+        "display_value": 5.4,
+        "error": null,
+        "expression": "(bolt_diameter_mm + bolt_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole6",
+        "input": "Diameter",
+        "name": "d18",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_diameter_mm",
+          "bolt_clearance_mm"
+        ],
+        "value": 5.4
+      },
+      "d19": {
+        "comment": "",
+        "display_value": 11.0,
+        "error": null,
+        "expression": "(arm_height_mm - head_recess_mm)",
+        "favorite": false,
+        "feature": "Hole6",
+        "input": "Depth",
+        "name": "d19",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "arm_height_mm",
+          "head_recess_mm"
+        ],
+        "value": 11.0
+      },
+      "d20": {
+        "comment": "",
+        "display_value": 10.4,
+        "error": null,
+        "expression": "(head_diameter_mm + head_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole6",
+        "input": "Countersink diameter",
+        "name": "d20",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm"
+        ],
+        "value": 10.4
+      },
+      "d21": {
+        "comment": "",
+        "display_value": 90.0,
+        "error": null,
+        "expression": "90",
+        "favorite": false,
+        "feature": "Hole6",
+        "input": "Countersink angle",
+        "name": "d21",
+        "source": "feature",
+        "unit": "deg",
+        "used_by": [],
+        "uses": [],
+        "value": 90.0
+      },
+      "d22": {
+        "comment": "",
+        "display_value": 10.8,
+        "error": null,
+        "expression": "((head_diameter_mm + head_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
+        "favorite": false,
+        "feature": "Hole7",
+        "input": "Diameter",
+        "name": "d22",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm",
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 10.8
+      },
+      "d23": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "bolt_hole_edge_relief_mm",
+        "favorite": false,
+        "feature": "Hole7",
+        "input": "Depth",
+        "name": "d23",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 0.2
+      },
+      "d24": {
+        "comment": "",
+        "display_value": 5.8,
+        "error": null,
+        "expression": "((bolt_diameter_mm + bolt_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
+        "favorite": false,
+        "feature": "Hole8",
+        "input": "Diameter",
+        "name": "d24",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_diameter_mm",
+          "bolt_clearance_mm",
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 5.8
+      },
+      "d25": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "bolt_hole_edge_relief_mm",
+        "favorite": false,
+        "feature": "Hole8",
+        "input": "Depth",
+        "name": "d25",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 0.2
+      },
+      "d26": {
+        "comment": "",
+        "display_value": 10.4,
+        "error": null,
+        "expression": "(head_diameter_mm + head_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole9",
+        "input": "Diameter",
+        "name": "d26",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm"
+        ],
+        "value": 10.4
+      },
+      "d27": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "head_recess_mm",
+        "favorite": false,
+        "feature": "Hole9",
+        "input": "Depth",
+        "name": "d27",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_recess_mm"
+        ],
+        "value": 1.0
+      },
+      "d28": {
+        "comment": "",
+        "display_value": 5.4,
+        "error": null,
+        "expression": "(bolt_diameter_mm + bolt_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole10",
+        "input": "Diameter",
+        "name": "d28",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_diameter_mm",
+          "bolt_clearance_mm"
+        ],
+        "value": 5.4
+      },
+      "d29": {
+        "comment": "",
+        "display_value": 11.0,
+        "error": null,
+        "expression": "(arm_height_mm - head_recess_mm)",
+        "favorite": false,
+        "feature": "Hole10",
+        "input": "Depth",
+        "name": "d29",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "arm_height_mm",
+          "head_recess_mm"
+        ],
+        "value": 11.0
+      },
+      "d30": {
+        "comment": "",
+        "display_value": 10.4,
+        "error": null,
+        "expression": "(head_diameter_mm + head_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole10",
+        "input": "Countersink diameter",
+        "name": "d30",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm"
+        ],
+        "value": 10.4
+      },
+      "d31": {
+        "comment": "",
+        "display_value": 90.0,
+        "error": null,
+        "expression": "90",
+        "favorite": false,
+        "feature": "Hole10",
+        "input": "Countersink angle",
+        "name": "d31",
+        "source": "feature",
+        "unit": "deg",
+        "used_by": [],
+        "uses": [],
+        "value": 90.0
+      },
+      "d32": {
+        "comment": "",
+        "display_value": 10.8,
+        "error": null,
+        "expression": "((head_diameter_mm + head_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
+        "favorite": false,
+        "feature": "Hole11",
+        "input": "Diameter",
+        "name": "d32",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm",
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 10.8
+      },
+      "d33": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "bolt_hole_edge_relief_mm",
+        "favorite": false,
+        "feature": "Hole11",
+        "input": "Depth",
+        "name": "d33",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 0.2
+      },
+      "d34": {
+        "comment": "",
+        "display_value": 5.8,
+        "error": null,
+        "expression": "((bolt_diameter_mm + bolt_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
+        "favorite": false,
+        "feature": "Hole12",
+        "input": "Diameter",
+        "name": "d34",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_diameter_mm",
+          "bolt_clearance_mm",
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 5.8
+      },
+      "d35": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "bolt_hole_edge_relief_mm",
+        "favorite": false,
+        "feature": "Hole12",
+        "input": "Depth",
+        "name": "d35",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 0.2
+      },
+      "d36": {
+        "comment": "",
+        "display_value": 10.4,
+        "error": null,
+        "expression": "(head_diameter_mm + head_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole13",
+        "input": "Diameter",
+        "name": "d36",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm"
+        ],
+        "value": 10.4
+      },
+      "d37": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "head_recess_mm",
+        "favorite": false,
+        "feature": "Hole13",
+        "input": "Depth",
+        "name": "d37",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_recess_mm"
+        ],
+        "value": 1.0
+      },
+      "d38": {
+        "comment": "",
+        "display_value": 5.4,
+        "error": null,
+        "expression": "(bolt_diameter_mm + bolt_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole14",
+        "input": "Diameter",
+        "name": "d38",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_diameter_mm",
+          "bolt_clearance_mm"
+        ],
+        "value": 5.4
+      },
+      "d39": {
+        "comment": "",
+        "display_value": 11.0,
+        "error": null,
+        "expression": "(arm_height_mm - head_recess_mm)",
+        "favorite": false,
+        "feature": "Hole14",
+        "input": "Depth",
+        "name": "d39",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "arm_height_mm",
+          "head_recess_mm"
+        ],
+        "value": 11.0
+      },
+      "d40": {
+        "comment": "",
+        "display_value": 10.4,
+        "error": null,
+        "expression": "(head_diameter_mm + head_clearance_mm)",
+        "favorite": false,
+        "feature": "Hole14",
+        "input": "Countersink diameter",
+        "name": "d40",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm"
+        ],
+        "value": 10.4
+      },
+      "d41": {
+        "comment": "",
+        "display_value": 90.0,
+        "error": null,
+        "expression": "90",
+        "favorite": false,
+        "feature": "Hole14",
+        "input": "Countersink angle",
+        "name": "d41",
+        "source": "feature",
+        "unit": "deg",
+        "used_by": [],
+        "uses": [],
+        "value": 90.0
+      },
+      "d42": {
+        "comment": "",
+        "display_value": 10.8,
+        "error": null,
+        "expression": "((head_diameter_mm + head_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
+        "favorite": false,
+        "feature": "Hole15",
+        "input": "Diameter",
+        "name": "d42",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "head_diameter_mm",
+          "head_clearance_mm",
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 10.8
+      },
+      "d43": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "bolt_hole_edge_relief_mm",
+        "favorite": false,
+        "feature": "Hole15",
+        "input": "Depth",
+        "name": "d43",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 0.2
+      },
+      "d44": {
+        "comment": "",
+        "display_value": 5.8,
+        "error": null,
+        "expression": "((bolt_diameter_mm + bolt_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
+        "favorite": false,
+        "feature": "Hole16",
+        "input": "Diameter",
+        "name": "d44",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_diameter_mm",
+          "bolt_clearance_mm",
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 5.8
+      },
+      "d45": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "bolt_hole_edge_relief_mm",
+        "favorite": false,
+        "feature": "Hole16",
+        "input": "Depth",
+        "name": "d45",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bolt_hole_edge_relief_mm"
+        ],
+        "value": 0.2
+      }
+    }
+  },
+  "baseline_cylindrical_walls": [
+    {
+      "center_mm": [
+        24,
+        0
+      ],
+      "radius_mm": 2.7,
+      "axis": "z",
+      "area_mm2": 140.80618273393048,
+      "axial_center_mm": 4.356025498231571,
+      "centroid_mm": [
+        24.005223400566486,
+        -0.0050816307464376835,
+        4.356025498231571
+      ]
+    },
+    {
+      "center_mm": [
+        24,
+        0
+      ],
+      "radius_mm": 2.9000000000000004,
+      "axis": "z",
+      "area_mm2": 3.6442474781641603,
+      "axial_center_mm": 0.1,
+      "centroid_mm": [
+        24.0,
+        -3.3728938008315537e-16,
+        0.1
+      ]
+    },
+    {
+      "center_mm": [
+        24,
+        0
+      ],
+      "radius_mm": 5.2,
+      "axis": "z",
+      "area_mm2": 26.138050877867123,
+      "axial_center_mm": 11.40001267368588,
+      "centroid_mm": [
+        23.999368741548828,
+        -0.0018862096015133964,
+        11.40001267368588
+      ]
+    },
+    {
+      "center_mm": [
+        24,
+        0
+      ],
+      "radius_mm": 5.4,
+      "axis": "z",
+      "area_mm2": 6.785840131753919,
+      "axial_center_mm": 11.899999999999999,
+      "centroid_mm": [
+        24.00000000000001,
+        5.483507648927687e-15,
+        11.899999999999999
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        -24
+      ],
+      "radius_mm": 2.7,
+      "axis": "x",
+      "area_mm2": 140.80618273392759,
+      "axial_center_mm": -4.35982919066052,
+      "centroid_mm": [
+        -4.35982919066052,
+        0.0007313545497297459,
+        -23.998744280473936
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        -24
+      ],
+      "radius_mm": 2.9000000000000004,
+      "axis": "x",
+      "area_mm2": 3.6442474781641594,
+      "axial_center_mm": -0.09999999999999995,
+      "centroid_mm": [
+        -0.09999999999999995,
+        7.665667729162619e-16,
+        -23.999999999999986
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        -24
+      ],
+      "radius_mm": 5.2,
+      "axis": "x",
+      "area_mm2": 26.138050877867112,
+      "axial_center_mm": -11.399538803502665,
+      "centroid_mm": [
+        -11.399538803502665,
+        0.0003699290571735749,
+        -23.998869095656108
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        -24
+      ],
+      "radius_mm": 5.4,
+      "axis": "x",
+      "area_mm2": 6.785840131753924,
+      "axial_center_mm": -11.899999999999995,
+      "centroid_mm": [
+        -11.899999999999995,
+        -4.281417383547147e-16,
+        -23.999999999999986
+      ]
+    },
+    {
+      "center_mm": [
+        42,
+        0
+      ],
+      "radius_mm": 2.7,
+      "axis": "z",
+      "area_mm2": 140.8061827339304,
+      "axial_center_mm": 4.35602549823157,
+      "centroid_mm": [
+        42.0052234005665,
+        -0.005081630746432928,
+        4.35602549823157
+      ]
+    },
+    {
+      "center_mm": [
+        42,
+        0
+      ],
+      "radius_mm": 2.9000000000000004,
+      "axis": "z",
+      "area_mm2": 3.644247478164159,
+      "axial_center_mm": 0.10000000000000002,
+      "centroid_mm": [
+        42.000000000000014,
+        -1.034865143436954e-15,
+        0.10000000000000002
+      ]
+    },
+    {
+      "center_mm": [
+        42,
+        0
+      ],
+      "radius_mm": 5.2,
+      "axis": "z",
+      "area_mm2": 26.138050877867116,
+      "axial_center_mm": 11.400012673685882,
+      "centroid_mm": [
+        41.99936874154882,
+        -0.0018862096015132852,
+        11.400012673685882
+      ]
+    },
+    {
+      "center_mm": [
+        42,
+        0
+      ],
+      "radius_mm": 5.4,
+      "axis": "z",
+      "area_mm2": 6.785840131753929,
+      "axial_center_mm": 11.899999999999995,
+      "centroid_mm": [
+        41.99999999999999,
+        -1.7125669534188588e-15,
+        11.899999999999995
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        -42
+      ],
+      "radius_mm": 2.7,
+      "axis": "x",
+      "area_mm2": 140.80618273392776,
+      "axial_center_mm": -4.359829190660523,
+      "centroid_mm": [
+        -4.359829190660523,
+        0.0007313545497366028,
+        -41.998744280473936
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        -42
+      ],
+      "radius_mm": 2.9000000000000004,
+      "axis": "x",
+      "area_mm2": 3.6442474781641607,
+      "axial_center_mm": -0.09999999999999996,
+      "centroid_mm": [
+        -0.09999999999999996,
+        7.972294438329127e-16,
+        -41.99999999999999
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        -42
+      ],
+      "radius_mm": 5.2,
+      "axis": "x",
+      "area_mm2": 26.138050877867165,
+      "axial_center_mm": -11.399538803502663,
+      "centroid_mm": [
+        -11.399538803502663,
+        0.000369929057173456,
+        -41.99886909565612
+      ]
+    },
+    {
+      "center_mm": [
+        0,
+        -42
+      ],
+      "radius_mm": 5.4,
+      "axis": "x",
+      "area_mm2": 6.785840131753929,
+      "axial_center_mm": -11.899999999999997,
+      "centroid_mm": [
+        -11.899999999999997,
+        8.398164867727087e-16,
+        -42.00000000000001
+      ]
+    }
+  ],
+  "baseline_conical_faces": [
+    {
+      "apex_mm": [
+        24,
+        0,
+        5.8
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "half_angle_deg": 45,
+      "area_mm2": 87.7469380286305
+    },
+    {
+      "apex_mm": [
+        -5.8,
+        0,
+        -24
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "half_angle_deg": 45,
+      "area_mm2": 87.746938028628
+    },
+    {
+      "apex_mm": [
+        42,
+        0,
+        5.8
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "half_angle_deg": 45,
+      "area_mm2": 87.74693802863057
+    },
+    {
+      "apex_mm": [
+        -5.8,
+        0,
+        -42
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "half_angle_deg": 45,
+      "area_mm2": 87.74693802862792
+    }
+  ],
+  "status": "passed"
+}

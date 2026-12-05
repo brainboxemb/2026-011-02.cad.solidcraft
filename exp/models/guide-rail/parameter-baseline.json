@@ -1,0 +1,82 @@
+{
+  "parameters": {
+    "user": {
+      "length_mm": {
+        "comment": "",
+        "display_value": 600.0,
+        "error": null,
+        "expression": "600",
+        "favorite": false,
+        "name": "length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 600.0
+      }
+    },
+    "all": {
+      "length_mm": {
+        "comment": "",
+        "display_value": 600.0,
+        "error": null,
+        "expression": "600",
+        "favorite": false,
+        "name": "length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 600.0
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 600.0,
+        "error": null,
+        "expression": "length_mm",
+        "favorite": false,
+        "feature": "Extrude1",
+        "input": "Distance",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "length_mm"
+        ],
+        "value": 600.0
+      }
+    }
+  },
+  "presentation": {
+    "body": {
+      "closed": true,
+      "density_g_cm3": 2.7,
+      "mass_kg": 0.723773394,
+      "material": "Aluminium",
+      "name": "Body1",
+      "volume_mm3": 268064.22
+    },
+    "definition": {
+      "appearance": {
+        "color": "#c4c8cb",
+        "name": "Aluminium",
+        "opacity": 1.0
+      },
+      "density_g_cm3": 2.7,
+      "name": "Aluminium",
+      "physical_card": null,
+      "user": true
+    },
+    "appearance": {
+      "color": "#c4c8cb",
+      "name": "Aluminium",
+      "opacity": 1.0
+    }
+  },
+  "status": "passed"
+}

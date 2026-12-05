@@ -1,0 +1,1728 @@
+{
+  "parameters": {
+    "user": {
+      "rail_inside_width_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "rail_inside_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1",
+          "d4"
+        ],
+        "uses": [],
+        "value": 12.0
+      },
+      "rail_clearance_mm": {
+        "comment": "",
+        "display_value": 0.3,
+        "error": null,
+        "expression": "0.3",
+        "favorite": false,
+        "name": "rail_clearance_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1",
+          "d10",
+          "d12",
+          "d15",
+          "d18",
+          "d26",
+          "d29",
+          "d3",
+          "d4",
+          "d6",
+          "d7",
+          "d9"
+        ],
+        "uses": [],
+        "value": 0.3
+      },
+      "rail_top_mm": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "name": "rail_top_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12",
+          "d15",
+          "d18",
+          "d23",
+          "d26",
+          "d29",
+          "d3",
+          "d34",
+          "d40",
+          "d45",
+          "d50",
+          "d55",
+          "d6",
+          "d60",
+          "d68",
+          "d9",
+          "Feature:Dummy rail profile"
+        ],
+        "uses": [],
+        "value": 6.0
+      },
+      "rail_opening_mm": {
+        "comment": "",
+        "display_value": 7.0,
+        "error": null,
+        "expression": "7",
+        "favorite": false,
+        "name": "rail_opening_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d10",
+          "d7"
+        ],
+        "uses": [],
+        "value": 7.0
+      },
+      "hinge_height_mm": {
+        "comment": "",
+        "display_value": 3.5,
+        "error": null,
+        "expression": "3.5",
+        "favorite": false,
+        "name": "hinge_height_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d15",
+          "d18",
+          "d23",
+          "d26",
+          "d29",
+          "d34",
+          "d40",
+          "d45",
+          "d50",
+          "d55",
+          "d60",
+          "d9"
+        ],
+        "uses": [],
+        "value": 3.5
+      },
+      "hinge_outer_radius_mm": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "3",
+        "favorite": false,
+        "name": "hinge_outer_radius_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d15",
+          "d18",
+          "d19",
+          "d26",
+          "d29",
+          "d41",
+          "d9"
+        ],
+        "uses": [],
+        "value": 3.0
+      },
+      "hinge_axial_clearance_mm": {
+        "comment": "",
+        "display_value": 0.25,
+        "error": null,
+        "expression": "0.25",
+        "favorite": false,
+        "name": "hinge_axial_clearance_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d14",
+          "d17",
+          "d20",
+          "d22",
+          "d25",
+          "d28"
+        ],
+        "uses": [],
+        "value": 0.25
+      },
+      "hinge_left_shift_mm": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "3",
+        "favorite": false,
+        "name": "hinge_left_shift_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d16",
+          "d21",
+          "d24",
+          "d27",
+          "d32",
+          "d38",
+          "d43",
+          "d48",
+          "d53",
+          "d58"
+        ],
+        "uses": [],
+        "value": 3.0
+      },
+      "pin_diameter_mm": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "3",
+        "favorite": false,
+        "name": "pin_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d30",
+          "d46",
+          "d51"
+        ],
+        "uses": [],
+        "value": 3.0
+      },
+      "profile_inside_width_mm": {
+        "comment": "",
+        "display_value": 12.55,
+        "error": null,
+        "expression": "12.55",
+        "favorite": false,
+        "name": "profile_inside_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d66",
+          "Feature:Dummy rail profile"
+        ],
+        "uses": [],
+        "value": 12.55
+      },
+      "profile_opening_mm": {
+        "comment": "",
+        "display_value": 8.3,
+        "error": null,
+        "expression": "8.3",
+        "favorite": false,
+        "name": "profile_opening_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Dummy rail profile"
+        ],
+        "uses": [],
+        "value": 8.3
+      },
+      "profile_length_mm": {
+        "comment": "",
+        "display_value": 40.0,
+        "error": null,
+        "expression": "40",
+        "favorite": false,
+        "name": "profile_length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d61"
+        ],
+        "uses": [],
+        "value": 40.0
+      },
+      "doghole_diameter_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "doghole_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d64",
+          "d66"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "benchdog_rail_clearance_mm": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "0.5",
+        "favorite": false,
+        "name": "benchdog_rail_clearance_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d66"
+        ],
+        "uses": [],
+        "value": 0.5
+      },
+      "benchdog_along_position_mm": {
+        "comment": "",
+        "display_value": 19.5,
+        "error": null,
+        "expression": "19.5",
+        "favorite": false,
+        "name": "benchdog_along_position_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d67"
+        ],
+        "uses": [],
+        "value": 19.5
+      }
+    },
+    "all": {
+      "rail_inside_width_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "rail_inside_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1",
+          "d4"
+        ],
+        "uses": [],
+        "value": 12.0
+      },
+      "rail_clearance_mm": {
+        "comment": "",
+        "display_value": 0.3,
+        "error": null,
+        "expression": "0.3",
+        "favorite": false,
+        "name": "rail_clearance_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1",
+          "d10",
+          "d12",
+          "d15",
+          "d18",
+          "d26",
+          "d29",
+          "d3",
+          "d4",
+          "d6",
+          "d7",
+          "d9"
+        ],
+        "uses": [],
+        "value": 0.3
+      },
+      "rail_top_mm": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "name": "rail_top_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12",
+          "d15",
+          "d18",
+          "d23",
+          "d26",
+          "d29",
+          "d3",
+          "d34",
+          "d40",
+          "d45",
+          "d50",
+          "d55",
+          "d6",
+          "d60",
+          "d68",
+          "d9",
+          "Feature:Dummy rail profile"
+        ],
+        "uses": [],
+        "value": 6.0
+      },
+      "rail_opening_mm": {
+        "comment": "",
+        "display_value": 7.0,
+        "error": null,
+        "expression": "7",
+        "favorite": false,
+        "name": "rail_opening_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d10",
+          "d7"
+        ],
+        "uses": [],
+        "value": 7.0
+      },
+      "hinge_height_mm": {
+        "comment": "",
+        "display_value": 3.5,
+        "error": null,
+        "expression": "3.5",
+        "favorite": false,
+        "name": "hinge_height_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d15",
+          "d18",
+          "d23",
+          "d26",
+          "d29",
+          "d34",
+          "d40",
+          "d45",
+          "d50",
+          "d55",
+          "d60",
+          "d9"
+        ],
+        "uses": [],
+        "value": 3.5
+      },
+      "hinge_outer_radius_mm": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "3",
+        "favorite": false,
+        "name": "hinge_outer_radius_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d15",
+          "d18",
+          "d19",
+          "d26",
+          "d29",
+          "d41",
+          "d9"
+        ],
+        "uses": [],
+        "value": 3.0
+      },
+      "hinge_axial_clearance_mm": {
+        "comment": "",
+        "display_value": 0.25,
+        "error": null,
+        "expression": "0.25",
+        "favorite": false,
+        "name": "hinge_axial_clearance_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d14",
+          "d17",
+          "d20",
+          "d22",
+          "d25",
+          "d28"
+        ],
+        "uses": [],
+        "value": 0.25
+      },
+      "hinge_left_shift_mm": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "3",
+        "favorite": false,
+        "name": "hinge_left_shift_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d16",
+          "d21",
+          "d24",
+          "d27",
+          "d32",
+          "d38",
+          "d43",
+          "d48",
+          "d53",
+          "d58"
+        ],
+        "uses": [],
+        "value": 3.0
+      },
+      "pin_diameter_mm": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "3",
+        "favorite": false,
+        "name": "pin_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d30",
+          "d46",
+          "d51"
+        ],
+        "uses": [],
+        "value": 3.0
+      },
+      "profile_inside_width_mm": {
+        "comment": "",
+        "display_value": 12.55,
+        "error": null,
+        "expression": "12.55",
+        "favorite": false,
+        "name": "profile_inside_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d66",
+          "Feature:Dummy rail profile"
+        ],
+        "uses": [],
+        "value": 12.55
+      },
+      "profile_opening_mm": {
+        "comment": "",
+        "display_value": 8.3,
+        "error": null,
+        "expression": "8.3",
+        "favorite": false,
+        "name": "profile_opening_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Dummy rail profile"
+        ],
+        "uses": [],
+        "value": 8.3
+      },
+      "profile_length_mm": {
+        "comment": "",
+        "display_value": 40.0,
+        "error": null,
+        "expression": "40",
+        "favorite": false,
+        "name": "profile_length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d61"
+        ],
+        "uses": [],
+        "value": 40.0
+      },
+      "doghole_diameter_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "doghole_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d64",
+          "d66"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "benchdog_rail_clearance_mm": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "0.5",
+        "favorite": false,
+        "name": "benchdog_rail_clearance_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d66"
+        ],
+        "uses": [],
+        "value": 0.5
+      },
+      "benchdog_along_position_mm": {
+        "comment": "",
+        "display_value": 19.5,
+        "error": null,
+        "expression": "19.5",
+        "favorite": false,
+        "name": "benchdog_along_position_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d67"
+        ],
+        "uses": [],
+        "value": 19.5
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 11.4,
+        "error": null,
+        "expression": "(rail_inside_width_mm - (2 * rail_clearance_mm))",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Length",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_inside_width_mm",
+          "rail_clearance_mm"
+        ],
+        "value": 11.4
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 16.0,
+        "error": null,
+        "expression": "16",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Width",
+        "name": "d2",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 16.0
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 5.8,
+        "error": null,
+        "expression": "(((rail_top_mm - 2 mm) - rail_clearance_mm) - ((rail_top_mm - 8.4 mm) + rail_clearance_mm))",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Height",
+        "name": "d3",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "rail_clearance_mm"
+        ],
+        "value": 5.8
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "(((((-rail_inside_width_mm) / 2) + rail_clearance_mm) + 2 mm) + ((rail_inside_width_mm - (2 * rail_clearance_mm)) / 2))",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "X distance",
+        "name": "d4",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_inside_width_mm",
+          "rail_clearance_mm"
+        ],
+        "value": 2.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Y distance",
+        "name": "d5",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d6": {
+        "comment": "",
+        "display_value": -2.1,
+        "error": null,
+        "expression": "((rail_top_mm - 8.4 mm) + rail_clearance_mm)",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Z distance",
+        "name": "d6",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "rail_clearance_mm"
+        ],
+        "value": -2.1
+      },
+      "d7": {
+        "comment": "",
+        "display_value": 6.4,
+        "error": null,
+        "expression": "(rail_opening_mm - (2 * rail_clearance_mm))",
+        "favorite": false,
+        "feature": "Box2",
+        "input": "Length",
+        "name": "d7",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_opening_mm",
+          "rail_clearance_mm"
+        ],
+        "value": 6.4
+      },
+      "d8": {
+        "comment": "",
+        "display_value": 16.0,
+        "error": null,
+        "expression": "16",
+        "favorite": false,
+        "feature": "Box2",
+        "input": "Width",
+        "name": "d8",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 16.0
+      },
+      "d9": {
+        "comment": "",
+        "display_value": 2.5,
+        "error": null,
+        "expression": "((((rail_top_mm + hinge_height_mm) - hinge_outer_radius_mm) - rail_clearance_mm) - ((rail_top_mm - 2 mm) - rail_clearance_mm))",
+        "favorite": false,
+        "feature": "Box2",
+        "input": "Height",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm",
+          "hinge_outer_radius_mm",
+          "rail_clearance_mm"
+        ],
+        "value": 2.5
+      },
+      "d10": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "(((((-rail_opening_mm) / 2) + rail_clearance_mm) + 2 mm) + ((rail_opening_mm - (2 * rail_clearance_mm)) / 2))",
+        "favorite": false,
+        "feature": "Move2",
+        "input": "X distance",
+        "name": "d10",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_opening_mm",
+          "rail_clearance_mm"
+        ],
+        "value": 2.0
+      },
+      "d11": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move2",
+        "input": "Y distance",
+        "name": "d11",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d12": {
+        "comment": "",
+        "display_value": 3.7,
+        "error": null,
+        "expression": "((rail_top_mm - 2 mm) - rail_clearance_mm)",
+        "favorite": false,
+        "feature": "Move2",
+        "input": "Z distance",
+        "name": "d12",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "rail_clearance_mm"
+        ],
+        "value": 3.7
+      },
+      "d13": {
+        "comment": "",
+        "display_value": 4.0,
+        "error": null,
+        "expression": "4",
+        "favorite": false,
+        "feature": "Box3",
+        "input": "Length",
+        "name": "d13",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 4.0
+      },
+      "d14": {
+        "comment": "",
+        "display_value": 7.5,
+        "error": null,
+        "expression": "((-2 * hinge_axial_clearance_mm) + 8 mm)",
+        "favorite": false,
+        "feature": "Box3",
+        "input": "Width",
+        "name": "d14",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_axial_clearance_mm"
+        ],
+        "value": 7.5
+      },
+      "d15": {
+        "comment": "",
+        "display_value": 3.3,
+        "error": null,
+        "expression": "((rail_top_mm + hinge_height_mm) - (((rail_top_mm + hinge_height_mm) - hinge_outer_radius_mm) - rail_clearance_mm))",
+        "favorite": false,
+        "feature": "Box3",
+        "input": "Height",
+        "name": "d15",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm",
+          "hinge_outer_radius_mm",
+          "rail_clearance_mm"
+        ],
+        "value": 3.3
+      },
+      "d16": {
+        "comment": "",
+        "display_value": -1.0,
+        "error": null,
+        "expression": "((-hinge_left_shift_mm) + 2 mm)",
+        "favorite": false,
+        "feature": "Move3",
+        "input": "X distance",
+        "name": "d16",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_left_shift_mm"
+        ],
+        "value": -1.0
+      },
+      "d17": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "((-4 mm + hinge_axial_clearance_mm) + (((-2 * hinge_axial_clearance_mm) + 8 mm) / 2))",
+        "favorite": false,
+        "feature": "Move3",
+        "input": "Y distance",
+        "name": "d17",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_axial_clearance_mm"
+        ],
+        "value": 0.0
+      },
+      "d18": {
+        "comment": "",
+        "display_value": 6.2,
+        "error": null,
+        "expression": "(((rail_top_mm + hinge_height_mm) - hinge_outer_radius_mm) - rail_clearance_mm)",
+        "favorite": false,
+        "feature": "Move3",
+        "input": "Z distance",
+        "name": "d18",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm",
+          "hinge_outer_radius_mm",
+          "rail_clearance_mm"
+        ],
+        "value": 6.2
+      },
+      "d19": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "((2 * hinge_outer_radius_mm)) / 2",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Radius",
+        "name": "d19",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_outer_radius_mm"
+        ],
+        "value": 3.0
+      },
+      "d20": {
+        "comment": "",
+        "display_value": 7.5,
+        "error": null,
+        "expression": "((-2 * hinge_axial_clearance_mm) + 8 mm)",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Height",
+        "name": "d20",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_axial_clearance_mm"
+        ],
+        "value": 7.5
+      },
+      "d21": {
+        "comment": "",
+        "display_value": -1.0,
+        "error": null,
+        "expression": "((-hinge_left_shift_mm) + 2 mm)",
+        "favorite": false,
+        "feature": "Move4",
+        "input": "X distance",
+        "name": "d21",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_left_shift_mm"
+        ],
+        "value": -1.0
+      },
+      "d22": {
+        "comment": "",
+        "display_value": -3.75,
+        "error": null,
+        "expression": "(-4 mm + hinge_axial_clearance_mm)",
+        "favorite": false,
+        "feature": "Move4",
+        "input": "Y distance",
+        "name": "d22",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_axial_clearance_mm"
+        ],
+        "value": -3.75
+      },
+      "d23": {
+        "comment": "",
+        "display_value": 9.5,
+        "error": null,
+        "expression": "(rail_top_mm + hinge_height_mm)",
+        "favorite": false,
+        "feature": "Move4",
+        "input": "Z distance",
+        "name": "d23",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm"
+        ],
+        "value": 9.5
+      },
+      "d24": {
+        "comment": "",
+        "display_value": 5.75,
+        "error": null,
+        "expression": "((-((-hinge_left_shift_mm) + 3.75 mm)) + 6.5 mm)",
+        "favorite": false,
+        "feature": "Box4",
+        "input": "Length",
+        "name": "d24",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_left_shift_mm"
+        ],
+        "value": 5.75
+      },
+      "d25": {
+        "comment": "",
+        "display_value": 7.5,
+        "error": null,
+        "expression": "((-2 * hinge_axial_clearance_mm) + 8 mm)",
+        "favorite": false,
+        "feature": "Box4",
+        "input": "Width",
+        "name": "d25",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_axial_clearance_mm"
+        ],
+        "value": 7.5
+      },
+      "d26": {
+        "comment": "",
+        "display_value": 5.3,
+        "error": null,
+        "expression": "(((rail_top_mm + hinge_height_mm) + 2 mm) - (((rail_top_mm + hinge_height_mm) - hinge_outer_radius_mm) - rail_clearance_mm))",
+        "favorite": false,
+        "feature": "Box4",
+        "input": "Height",
+        "name": "d26",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm",
+          "hinge_outer_radius_mm",
+          "rail_clearance_mm"
+        ],
+        "value": 5.3
+      },
+      "d27": {
+        "comment": "",
+        "display_value": 3.625,
+        "error": null,
+        "expression": "(((-hinge_left_shift_mm) + 3.75 mm) + (((-((-hinge_left_shift_mm) + 3.75 mm)) + 6.5 mm) / 2))",
+        "favorite": false,
+        "feature": "Move5",
+        "input": "X distance",
+        "name": "d27",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_left_shift_mm"
+        ],
+        "value": 3.625
+      },
+      "d28": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "((-4 mm + hinge_axial_clearance_mm) + (((-2 * hinge_axial_clearance_mm) + 8 mm) / 2))",
+        "favorite": false,
+        "feature": "Move5",
+        "input": "Y distance",
+        "name": "d28",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_axial_clearance_mm"
+        ],
+        "value": 0.0
+      },
+      "d29": {
+        "comment": "",
+        "display_value": 6.2,
+        "error": null,
+        "expression": "(((rail_top_mm + hinge_height_mm) - hinge_outer_radius_mm) - rail_clearance_mm)",
+        "favorite": false,
+        "feature": "Move5",
+        "input": "Z distance",
+        "name": "d29",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm",
+          "hinge_outer_radius_mm",
+          "rail_clearance_mm"
+        ],
+        "value": 6.2
+      },
+      "d30": {
+        "comment": "",
+        "display_value": 1.6,
+        "error": null,
+        "expression": "((pin_diameter_mm + 0.2 mm)) / 2",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Radius",
+        "name": "d30",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "pin_diameter_mm"
+        ],
+        "value": 1.6
+      },
+      "d31": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Height",
+        "name": "d31",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 20.0
+      },
+      "d32": {
+        "comment": "",
+        "display_value": -1.0,
+        "error": null,
+        "expression": "((-hinge_left_shift_mm) + 2 mm)",
+        "favorite": false,
+        "feature": "Move6",
+        "input": "X distance",
+        "name": "d32",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_left_shift_mm"
+        ],
+        "value": -1.0
+      },
+      "d33": {
+        "comment": "",
+        "display_value": -10.0,
+        "error": null,
+        "expression": "-10",
+        "favorite": false,
+        "feature": "Move6",
+        "input": "Y distance",
+        "name": "d33",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": -10.0
+      },
+      "d34": {
+        "comment": "",
+        "display_value": 9.5,
+        "error": null,
+        "expression": "(rail_top_mm + hinge_height_mm)",
+        "favorite": false,
+        "feature": "Move6",
+        "input": "Z distance",
+        "name": "d34",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm"
+        ],
+        "value": 9.5
+      },
+      "d35": {
+        "comment": "",
+        "display_value": 11.0,
+        "error": null,
+        "expression": "11",
+        "favorite": false,
+        "feature": "Box5",
+        "input": "Length",
+        "name": "d35",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 11.0
+      },
+      "d36": {
+        "comment": "",
+        "display_value": 4.0,
+        "error": null,
+        "expression": "4",
+        "favorite": false,
+        "feature": "Box5",
+        "input": "Width",
+        "name": "d36",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 4.0
+      },
+      "d37": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "3",
+        "favorite": false,
+        "feature": "Box5",
+        "input": "Height",
+        "name": "d37",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 3.0
+      },
+      "d38": {
+        "comment": "",
+        "display_value": -6.5,
+        "error": null,
+        "expression": "(((-hinge_left_shift_mm) - 9 mm) + 5.5 mm)",
+        "favorite": false,
+        "feature": "Move7",
+        "input": "X distance",
+        "name": "d38",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_left_shift_mm"
+        ],
+        "value": -6.5
+      },
+      "d39": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move7",
+        "input": "Y distance",
+        "name": "d39",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d40": {
+        "comment": "",
+        "display_value": 8.0,
+        "error": null,
+        "expression": "((rail_top_mm + hinge_height_mm) - 1.5 mm)",
+        "favorite": false,
+        "feature": "Move7",
+        "input": "Z distance",
+        "name": "d40",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm"
+        ],
+        "value": 8.0
+      },
+      "d41": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "((2 * hinge_outer_radius_mm)) / 2",
+        "favorite": false,
+        "feature": "Cylinder3",
+        "input": "Radius",
+        "name": "d41",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_outer_radius_mm"
+        ],
+        "value": 3.0
+      },
+      "d42": {
+        "comment": "",
+        "display_value": 4.0,
+        "error": null,
+        "expression": "4",
+        "favorite": false,
+        "feature": "Cylinder3",
+        "input": "Height",
+        "name": "d42",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 4.0
+      },
+      "d43": {
+        "comment": "",
+        "display_value": -1.0,
+        "error": null,
+        "expression": "((-hinge_left_shift_mm) + 2 mm)",
+        "favorite": false,
+        "feature": "Move8",
+        "input": "X distance",
+        "name": "d43",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_left_shift_mm"
+        ],
+        "value": -1.0
+      },
+      "d44": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move8",
+        "input": "Y distance",
+        "name": "d44",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d45": {
+        "comment": "",
+        "display_value": 9.5,
+        "error": null,
+        "expression": "(rail_top_mm + hinge_height_mm)",
+        "favorite": false,
+        "feature": "Move8",
+        "input": "Z distance",
+        "name": "d45",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm"
+        ],
+        "value": 9.5
+      },
+      "d46": {
+        "comment": "",
+        "display_value": 1.6,
+        "error": null,
+        "expression": "((pin_diameter_mm + 0.2 mm)) / 2",
+        "favorite": false,
+        "feature": "Cylinder4",
+        "input": "Radius",
+        "name": "d46",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "pin_diameter_mm"
+        ],
+        "value": 1.6
+      },
+      "d47": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "feature": "Cylinder4",
+        "input": "Height",
+        "name": "d47",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 20.0
+      },
+      "d48": {
+        "comment": "",
+        "display_value": -1.0,
+        "error": null,
+        "expression": "((-hinge_left_shift_mm) + 2 mm)",
+        "favorite": false,
+        "feature": "Move9",
+        "input": "X distance",
+        "name": "d48",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_left_shift_mm"
+        ],
+        "value": -1.0
+      },
+      "d49": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move9",
+        "input": "Y distance",
+        "name": "d49",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d50": {
+        "comment": "",
+        "display_value": 9.5,
+        "error": null,
+        "expression": "(rail_top_mm + hinge_height_mm)",
+        "favorite": false,
+        "feature": "Move9",
+        "input": "Z distance",
+        "name": "d50",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm"
+        ],
+        "value": 9.5
+      },
+      "d51": {
+        "comment": "",
+        "display_value": 1.5,
+        "error": null,
+        "expression": "(pin_diameter_mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder5",
+        "input": "Radius",
+        "name": "d51",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "pin_diameter_mm"
+        ],
+        "value": 1.5
+      },
+      "d52": {
+        "comment": "",
+        "display_value": 16.5,
+        "error": null,
+        "expression": "16.5",
+        "favorite": false,
+        "feature": "Cylinder5",
+        "input": "Height",
+        "name": "d52",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 16.5
+      },
+      "d53": {
+        "comment": "",
+        "display_value": -1.0,
+        "error": null,
+        "expression": "((-hinge_left_shift_mm) + 2 mm)",
+        "favorite": false,
+        "feature": "Move10",
+        "input": "X distance",
+        "name": "d53",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_left_shift_mm"
+        ],
+        "value": -1.0
+      },
+      "d54": {
+        "comment": "",
+        "display_value": -8.0,
+        "error": null,
+        "expression": "-8",
+        "favorite": false,
+        "feature": "Move10",
+        "input": "Y distance",
+        "name": "d54",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": -8.0
+      },
+      "d55": {
+        "comment": "",
+        "display_value": 9.5,
+        "error": null,
+        "expression": "(rail_top_mm + hinge_height_mm)",
+        "favorite": false,
+        "feature": "Move10",
+        "input": "Z distance",
+        "name": "d55",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm"
+        ],
+        "value": 9.5
+      },
+      "d56": {
+        "comment": "",
+        "display_value": 2.5,
+        "error": null,
+        "expression": "(5 mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder6",
+        "input": "Radius",
+        "name": "d56",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 2.5
+      },
+      "d57": {
+        "comment": "",
+        "display_value": 1.5,
+        "error": null,
+        "expression": "1.5",
+        "favorite": false,
+        "feature": "Cylinder6",
+        "input": "Height",
+        "name": "d57",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.5
+      },
+      "d58": {
+        "comment": "",
+        "display_value": -1.0,
+        "error": null,
+        "expression": "((-hinge_left_shift_mm) + 2 mm)",
+        "favorite": false,
+        "feature": "Move11",
+        "input": "X distance",
+        "name": "d58",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hinge_left_shift_mm"
+        ],
+        "value": -1.0
+      },
+      "d59": {
+        "comment": "",
+        "display_value": -9.5,
+        "error": null,
+        "expression": "-9.5",
+        "favorite": false,
+        "feature": "Move11",
+        "input": "Y distance",
+        "name": "d59",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": -9.5
+      },
+      "d60": {
+        "comment": "",
+        "display_value": 9.5,
+        "error": null,
+        "expression": "(rail_top_mm + hinge_height_mm)",
+        "favorite": false,
+        "feature": "Move11",
+        "input": "Z distance",
+        "name": "d60",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm",
+          "hinge_height_mm"
+        ],
+        "value": 9.5
+      },
+      "d61": {
+        "comment": "",
+        "display_value": 40.0,
+        "error": null,
+        "expression": "profile_length_mm",
+        "favorite": false,
+        "feature": "Extrude1",
+        "input": "Distance",
+        "name": "d61",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "profile_length_mm"
+        ],
+        "value": 40.0
+      },
+      "d62": {
+        "comment": "",
+        "display_value": 1.6,
+        "error": null,
+        "expression": "1.6",
+        "favorite": false,
+        "feature": "Fillet1",
+        "input": "Radius",
+        "name": "d62",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.6
+      },
+      "d63": {
+        "comment": "",
+        "display_value": 0.9,
+        "error": null,
+        "expression": "0.9",
+        "favorite": false,
+        "feature": "Fillet2",
+        "input": "Radius",
+        "name": "d63",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.9
+      },
+      "d64": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "(doghole_diameter_mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder7",
+        "input": "Radius",
+        "name": "d64",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "doghole_diameter_mm"
+        ],
+        "value": 10.0
+      },
+      "d65": {
+        "comment": "",
+        "display_value": 27.5,
+        "error": null,
+        "expression": "27.5",
+        "favorite": false,
+        "feature": "Cylinder7",
+        "input": "Height",
+        "name": "d65",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 27.5
+      },
+      "d66": {
+        "comment": "",
+        "display_value": -16.575,
+        "error": null,
+        "expression": "(((((-profile_inside_width_mm) / 2) - benchdog_rail_clearance_mm) - (doghole_diameter_mm / 2)) + 0.2 mm)",
+        "favorite": false,
+        "feature": "Move12",
+        "input": "X distance",
+        "name": "d66",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "profile_inside_width_mm",
+          "benchdog_rail_clearance_mm",
+          "doghole_diameter_mm"
+        ],
+        "value": -16.575
+      },
+      "d67": {
+        "comment": "",
+        "display_value": 19.5,
+        "error": null,
+        "expression": "benchdog_along_position_mm",
+        "favorite": false,
+        "feature": "Move12",
+        "input": "Y distance",
+        "name": "d67",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "benchdog_along_position_mm"
+        ],
+        "value": 19.5
+      },
+      "d68": {
+        "comment": "",
+        "display_value": -4.4,
+        "error": null,
+        "expression": "(rail_top_mm - 10.4 mm)",
+        "favorite": false,
+        "feature": "Move12",
+        "input": "Z distance",
+        "name": "d68",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rail_top_mm"
+        ],
+        "value": -4.4
+      }
+    }
+  },
+  "status": "passed"
+}

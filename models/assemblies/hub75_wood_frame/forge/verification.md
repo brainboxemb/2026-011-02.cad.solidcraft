@@ -102,3 +102,17 @@ these two subassemblies as a diagnostic, not as an accepted modeling
 workaround. On a geometry mismatch log changed native parameter rows to
 identify unintended cross-definition dependencies; the independent body
 contract and tolerances remain unchanged.
+
+Run 47567256266 passed all six edits/reopens in the same 13-body
+subassembly after reversing only the two sibling instance calls. This
+isolates a native order-dependent recomputation problem, not an incorrect
+cabinet equation or incomplete bracket modeling. Existing upstream #210
+has the exact evidence and source refs (comment 7445103521). No new issue.
+
+For diagnostic purposes only, run the complete original 23-body cabinet
+with the two sibling calls reversed and the full 24-state source-derived
+contract. This is not authorization to integrate an ordering workaround.
+The model stays process-disabled and the original source order is retained
+in commit 40fe1d78. The optional independent CadQuery bracket oracle below
+reproduces the source-derived bracket edit volumes and confirms rigid
+translations preserve volume.

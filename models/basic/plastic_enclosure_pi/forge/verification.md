@@ -79,7 +79,7 @@ verbatim, verified by blob digest. Previous production STEP/replay remain
 historical evidence, not the current acceptance target. No diagnostic runner
 or workflow hooks remain in the integration candidate.
 
-## Sketch-based mounting posts (#452; candidate)
+## Sketch-based mounting posts (#452; qualified)
 
 Use a sketch pattern before extrusion, not a feature pattern after extrusion
 (as in the recording). One inner-floor sketch, two concentric seed circles,
@@ -98,5 +98,14 @@ symbolic height and thickness. The letter outlines are within the opening
 and away from posts; qualify against the same source geometry and saved edits.
 The restored STEP, nominal and cumulative saved-edit expectations, material
 and tolerances remain unchanged. Require zero plastic.boss, five extrusions
-and three rectangular sketch patterns including ventilation. Qualification
-pending; no Forge pin change. Historical sections above retain provenance.
+and three rectangular sketch patterns including ventilation. Qualification passed; no Forge pin change. Historical sections above retain provenance.
+
+Final model source e348a923, CI run 47542648261: all 103 module tests,
+one closed body, volume 23844.172022030103 mm³, nominal STEP maximum surface
+deviation 0.0000018093083182089582 mm against the unchanged restored reference,
+all six saved parameter edits including restore, and native command-count
+contract passed. Native wall time 21.38 s (execute 2.16 s). The three fixed
+connector rectangles are explicitly authored without a Python loop. The
+engraving uses the unique rim face with depth height_mm - wall_mm + 0.6;
+all saved geometry checks passed. Explicit annular profile selection remains
+a known limitation of patterned concentric circles, not an API redesign.

@@ -1,0 +1,3208 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "BenchdogClamp",
+      "objects": [
+        {
+          "type": "component",
+          "name": "BenchdogClampSlide",
+          "objects": [
+            {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "boolean",
+                    "operation": "join",
+                    "left": {
+                      "geometry": {
+                        "type": "boolean",
+                        "operation": "join",
+                        "left": {
+                          "geometry": {
+                            "type": "boolean",
+                            "operation": "join",
+                            "left": {
+                              "geometry": {
+                                "type": "boolean",
+                                "operation": "join",
+                                "left": {
+                                  "geometry": {
+                                    "type": "body_move",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "box",
+                                        "length": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "rail_inside_width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "binary",
+                                            "operator": "*",
+                                            "left": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "rail_clearance_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.3
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "width": 16.0,
+                                        "height": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "rail_top_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 6.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 2.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "rail_clearance_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.3
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "rail_top_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 6.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 8.4
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "rail_clearance_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.3
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "anchor": "bottom"
+                                    },
+                                    "offset": [
+                                      {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "/",
+                                              "left": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "parameter",
+                                                  "name": "rail_inside_width_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 12.0
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 2.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "rail_clearance_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.3
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "rail_inside_width_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 12.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "literal",
+                                                "value": 2.0
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "rail_clearance_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 0.3
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      0.0,
+                                      {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "rail_top_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 6.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 8.4
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "rail_clearance_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.3
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "right": {
+                                  "geometry": {
+                                    "type": "body_move",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "box",
+                                        "length": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "rail_opening_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 7.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "binary",
+                                            "operator": "*",
+                                            "left": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "rail_clearance_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.3
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "width": 16.0,
+                                        "height": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "parameter",
+                                                  "name": "rail_top_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 6.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "hinge_height_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 3.5
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "hinge_outer_radius_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 3.0
+                                                }
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "rail_clearance_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.3
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "rail_top_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 6.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 2.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "rail_clearance_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.3
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "anchor": "bottom"
+                                    },
+                                    "offset": [
+                                      {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "/",
+                                              "left": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "parameter",
+                                                  "name": "rail_opening_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 7.0
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 2.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "rail_clearance_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 0.3
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "rail_opening_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 7.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "literal",
+                                                "value": 2.0
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "rail_clearance_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 0.3
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      0.0,
+                                      {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "rail_top_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 6.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "rail_clearance_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.3
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "right": {
+                              "geometry": {
+                                "type": "body_move",
+                                "source": {
+                                  "geometry": {
+                                    "type": "box",
+                                    "length": 4.0,
+                                    "width": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "*",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": -2.0
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "hinge_axial_clearance_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.25
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 8.0
+                                      }
+                                    },
+                                    "height": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "rail_top_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 6.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "hinge_height_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 3.5
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "rail_top_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 6.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "hinge_height_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 3.5
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "hinge_outer_radius_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 3.0
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "rail_clearance_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 0.3
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "anchor": "bottom"
+                                },
+                                "offset": [
+                                  {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "negate",
+                                      "operand": {
+                                        "type": "parameter",
+                                        "name": "hinge_left_shift_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 3.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": -4.0
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "hinge_axial_clearance_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 0.25
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "*",
+                                          "left": {
+                                            "type": "literal",
+                                            "value": -2.0
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "hinge_axial_clearance_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 0.25
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 8.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "rail_top_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 6.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "hinge_height_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 3.5
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "hinge_outer_radius_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 3.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "rail_clearance_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 0.3
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "right": {
+                          "geometry": {
+                            "type": "body_move",
+                            "source": {
+                              "geometry": {
+                                "type": "cylinder",
+                                "diameter": {
+                                  "type": "binary",
+                                  "operator": "*",
+                                  "left": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "hinge_outer_radius_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 3.0
+                                    }
+                                  }
+                                },
+                                "height": {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "*",
+                                    "left": {
+                                      "type": "literal",
+                                      "value": -2.0
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "hinge_axial_clearance_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 0.25
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 8.0
+                                  }
+                                },
+                                "axis": "Y"
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "anchor": "front"
+                            },
+                            "offset": [
+                              {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "parameter",
+                                    "name": "hinge_left_shift_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 3.0
+                                    }
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              },
+                              {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "literal",
+                                  "value": -4.0
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "hinge_axial_clearance_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 0.25
+                                  }
+                                }
+                              },
+                              {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "rail_top_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 6.0
+                                  }
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "hinge_height_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 3.5
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "body_move",
+                        "source": {
+                          "geometry": {
+                            "type": "box",
+                            "length": {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "negate",
+                                "operand": {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "parameter",
+                                      "name": "hinge_left_shift_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 3.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 3.75
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 6.5
+                              }
+                            },
+                            "width": {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "*",
+                                "left": {
+                                  "type": "literal",
+                                  "value": -2.0
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "hinge_axial_clearance_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 0.25
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 8.0
+                              }
+                            },
+                            "height": {
+                              "type": "binary",
+                              "operator": "-",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "rail_top_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 6.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "hinge_height_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 3.5
+                                    }
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              },
+                              "right": {
+                                "type": "binary",
+                                "operator": "-",
+                                "left": {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "rail_top_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 6.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "hinge_height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 3.5
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "hinge_outer_radius_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 3.0
+                                    }
+                                  }
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "rail_clearance_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 0.3
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "anchor": "bottom"
+                        },
+                        "offset": [
+                          {
+                            "type": "binary",
+                            "operator": "+",
+                            "left": {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "negate",
+                                "operand": {
+                                  "type": "parameter",
+                                  "name": "hinge_left_shift_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 3.0
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 3.75
+                              }
+                            },
+                            "right": {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "negate",
+                                      "operand": {
+                                        "type": "parameter",
+                                        "name": "hinge_left_shift_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 3.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 3.75
+                                    }
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 6.5
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            }
+                          },
+                          {
+                            "type": "binary",
+                            "operator": "+",
+                            "left": {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "literal",
+                                "value": -4.0
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "hinge_axial_clearance_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 0.25
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "binary",
+                                  "operator": "*",
+                                  "left": {
+                                    "type": "literal",
+                                    "value": -2.0
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "hinge_axial_clearance_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 0.25
+                                    }
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 8.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            }
+                          },
+                          {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "binary",
+                              "operator": "-",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "rail_top_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 6.0
+                                  }
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "hinge_height_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 3.5
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "hinge_outer_radius_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 3.0
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "parameter",
+                              "name": "rail_clearance_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 0.3
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "body_move",
+                    "source": {
+                      "geometry": {
+                        "type": "cylinder",
+                        "diameter": {
+                          "type": "binary",
+                          "operator": "+",
+                          "left": {
+                            "type": "parameter",
+                            "name": "pin_diameter_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 3.0
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 0.2
+                          }
+                        },
+                        "height": 20.0,
+                        "axis": "Y"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "anchor": "front"
+                    },
+                    "offset": [
+                      {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "negate",
+                          "operand": {
+                            "type": "parameter",
+                            "name": "hinge_left_shift_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 3.0
+                            }
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 2.0
+                        }
+                      },
+                      -10.0,
+                      {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "parameter",
+                          "name": "rail_top_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 6.0
+                          }
+                        },
+                        "right": {
+                          "type": "parameter",
+                          "name": "hinge_height_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 3.5
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "occurrence_name": "Slide"
+        },
+        {
+          "type": "placement",
+          "target": 0,
+          "operation": "at",
+          "xyz": [
+            0,
+            0,
+            {
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "negate",
+                "operand": {
+                  "type": "parameter",
+                  "name": "rail_top_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 6.0
+                  }
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 10.4
+              }
+            }
+          ]
+        },
+        {
+          "type": "component",
+          "name": "BenchdogClampHingeArm",
+          "objects": [
+            {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "boolean",
+                    "operation": "join",
+                    "left": {
+                      "geometry": {
+                        "type": "body_move",
+                        "source": {
+                          "geometry": {
+                            "type": "box",
+                            "length": 11.0,
+                            "width": 4.0,
+                            "height": 3.0
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "anchor": "bottom"
+                        },
+                        "offset": [
+                          {
+                            "type": "binary",
+                            "operator": "+",
+                            "left": {
+                              "type": "binary",
+                              "operator": "-",
+                              "left": {
+                                "type": "negate",
+                                "operand": {
+                                  "type": "parameter",
+                                  "name": "hinge_left_shift_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 3.0
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 9.0
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 5.5
+                            }
+                          },
+                          0.0,
+                          {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "parameter",
+                                "name": "rail_top_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 6.0
+                                }
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "hinge_height_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 3.5
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 1.5
+                            }
+                          }
+                        ]
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "body_move",
+                        "source": {
+                          "geometry": {
+                            "type": "cylinder",
+                            "diameter": {
+                              "type": "binary",
+                              "operator": "*",
+                              "left": {
+                                "type": "literal",
+                                "value": 2.0
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "hinge_outer_radius_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 3.0
+                                }
+                              }
+                            },
+                            "height": 4.0,
+                            "axis": "Y"
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "offset": [
+                          {
+                            "type": "binary",
+                            "operator": "+",
+                            "left": {
+                              "type": "negate",
+                              "operand": {
+                                "type": "parameter",
+                                "name": "hinge_left_shift_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 3.0
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 2.0
+                            }
+                          },
+                          0.0,
+                          {
+                            "type": "binary",
+                            "operator": "+",
+                            "left": {
+                              "type": "parameter",
+                              "name": "rail_top_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 6.0
+                              }
+                            },
+                            "right": {
+                              "type": "parameter",
+                              "name": "hinge_height_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 3.5
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "body_move",
+                    "source": {
+                      "geometry": {
+                        "type": "cylinder",
+                        "diameter": {
+                          "type": "binary",
+                          "operator": "+",
+                          "left": {
+                            "type": "parameter",
+                            "name": "pin_diameter_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 3.0
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 0.2
+                          }
+                        },
+                        "height": 20.0,
+                        "axis": "Y"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "negate",
+                          "operand": {
+                            "type": "parameter",
+                            "name": "hinge_left_shift_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 3.0
+                            }
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 2.0
+                        }
+                      },
+                      0.0,
+                      {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "parameter",
+                          "name": "rail_top_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 6.0
+                          }
+                        },
+                        "right": {
+                          "type": "parameter",
+                          "name": "hinge_height_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 3.5
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "occurrence_name": "LeftArm"
+        },
+        {
+          "type": "occurrence",
+          "source": 2,
+          "name": "RightArm"
+        },
+        {
+          "type": "placement",
+          "target": 2,
+          "operation": "at",
+          "xyz": [
+            0,
+            -6.0,
+            {
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "negate",
+                "operand": {
+                  "type": "parameter",
+                  "name": "rail_top_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 6.0
+                  }
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 10.4
+              }
+            }
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 3,
+          "operation": "at",
+          "xyz": [
+            0,
+            6.0,
+            {
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "negate",
+                "operand": {
+                  "type": "parameter",
+                  "name": "rail_top_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 6.0
+                  }
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 10.4
+              }
+            }
+          ]
+        },
+        {
+          "type": "component",
+          "name": "BenchdogClampHingePin",
+          "objects": [
+            {
+              "geometry": {
+                "type": "boolean",
+                "operation": "join",
+                "left": {
+                  "geometry": {
+                    "type": "body_move",
+                    "source": {
+                      "geometry": {
+                        "type": "cylinder",
+                        "diameter": {
+                          "type": "parameter",
+                          "name": "pin_diameter_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 3.0
+                          }
+                        },
+                        "height": 16.5,
+                        "axis": "Y"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "anchor": "front"
+                    },
+                    "offset": [
+                      {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "negate",
+                          "operand": {
+                            "type": "parameter",
+                            "name": "hinge_left_shift_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 3.0
+                            }
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 2.0
+                        }
+                      },
+                      -8.0,
+                      {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "parameter",
+                          "name": "rail_top_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 6.0
+                          }
+                        },
+                        "right": {
+                          "type": "parameter",
+                          "name": "hinge_height_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 3.5
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "body_move",
+                    "source": {
+                      "geometry": {
+                        "type": "cylinder",
+                        "diameter": 5.0,
+                        "height": 1.5,
+                        "axis": "Y"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "anchor": "front"
+                    },
+                    "offset": [
+                      {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "negate",
+                          "operand": {
+                            "type": "parameter",
+                            "name": "hinge_left_shift_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 3.0
+                            }
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 2.0
+                        }
+                      },
+                      -9.5,
+                      {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "parameter",
+                          "name": "rail_top_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 6.0
+                          }
+                        },
+                        "right": {
+                          "type": "parameter",
+                          "name": "hinge_height_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 3.5
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "occurrence_name": "Pin"
+        },
+        {
+          "type": "placement",
+          "target": 6,
+          "operation": "at",
+          "xyz": [
+            0,
+            0,
+            {
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "negate",
+                "operand": {
+                  "type": "parameter",
+                  "name": "rail_top_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 6.0
+                  }
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 10.4
+              }
+            }
+          ]
+        },
+        {
+          "type": "component",
+          "name": "BenchdogClampRailContext",
+          "objects": [
+            {
+              "geometry": {
+                "type": "edge_modifier",
+                "kind": "fillet",
+                "source": {
+                  "geometry": {
+                    "type": "edge_modifier",
+                    "kind": "fillet",
+                    "source": {
+                      "geometry": {
+                        "type": "extrude",
+                        "source": {
+                          "type": "sketch",
+                          "name": "Dummy rail profile",
+                          "plane": "XZ",
+                          "entities": [
+                            {
+                              "type": "contour",
+                              "vertices": [
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "profile_inside_width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.55
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 0.2
+                                      }
+                                    },
+                                    {
+                                      "type": "parameter",
+                                      "name": "rail_top_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 6.0
+                                      }
+                                    }
+                                  ],
+                                  "name": "l1"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "profile_opening_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 8.3
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    },
+                                    {
+                                      "type": "parameter",
+                                      "name": "rail_top_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 6.0
+                                      }
+                                    }
+                                  ],
+                                  "name": "l2"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "profile_opening_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 8.3
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  ],
+                                  "name": "l3"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "profile_inside_width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.55
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  ],
+                                  "name": "l4"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "profile_inside_width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.55
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 8.4
+                                      }
+                                    }
+                                  ],
+                                  "name": "l5"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "profile_inside_width_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 12.55
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 8.4
+                                      }
+                                    }
+                                  ],
+                                  "name": "l6"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "profile_inside_width_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 12.55
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  ],
+                                  "name": "l7"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "profile_opening_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 8.3
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  ],
+                                  "name": "l8"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "profile_opening_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 8.3
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "parameter",
+                                      "name": "rail_top_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 6.0
+                                      }
+                                    }
+                                  ],
+                                  "name": "l9"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "profile_inside_width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.55
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 1.8
+                                      }
+                                    },
+                                    {
+                                      "type": "parameter",
+                                      "name": "rail_top_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 6.0
+                                      }
+                                    }
+                                  ],
+                                  "name": "l10"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "profile_inside_width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.55
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 1.8
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 6.8
+                                      }
+                                    }
+                                  ],
+                                  "name": "l11"
+                                },
+                                {
+                                  "point": [
+                                    17.1,
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 6.8
+                                      }
+                                    }
+                                  ],
+                                  "name": "l12"
+                                },
+                                {
+                                  "point": [
+                                    17.1,
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 7.6
+                                      }
+                                    }
+                                  ],
+                                  "name": "l13"
+                                },
+                                {
+                                  "point": [
+                                    29.0,
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 7.6
+                                      }
+                                    }
+                                  ],
+                                  "name": "l14"
+                                },
+                                {
+                                  "point": [
+                                    29.0,
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 6.8
+                                      }
+                                    }
+                                  ],
+                                  "name": "l15"
+                                },
+                                {
+                                  "point": [
+                                    39.5,
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 6.8
+                                      }
+                                    }
+                                  ],
+                                  "name": "l16"
+                                },
+                                {
+                                  "point": [
+                                    39.5,
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 9.4
+                                      }
+                                    }
+                                  ],
+                                  "name": "l17"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "profile_inside_width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.55
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 1.8
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 9.4
+                                      }
+                                    }
+                                  ],
+                                  "name": "l18"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "profile_inside_width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.55
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 1.8
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 10.4
+                                      }
+                                    }
+                                  ],
+                                  "name": "l19"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "binary",
+                                          "operator": "/",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "profile_inside_width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.55
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 0.2
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rail_top_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 10.4
+                                      }
+                                    }
+                                  ],
+                                  "name": "l20"
+                                }
+                              ],
+                              "segments": [
+                                {
+                                  "type": "line",
+                                  "name": "l1"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l2"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l3"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l4"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l5"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l6"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l7"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l8"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l9"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l10"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l11"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l12"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l13"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l14"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l15"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l16"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l17"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l18"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l19"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "l20"
+                                }
+                              ],
+                              "position": [
+                                0,
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        "distance": {
+                          "type": "parameter",
+                          "name": "profile_length_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 40.0
+                          }
+                        },
+                        "direction": "both"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "size": 1.6,
+                    "edges": {
+                      "kind": "vertices",
+                      "faces": [],
+                      "points": [],
+                      "names": [
+                        "l1",
+                        "l10"
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "size": 0.9,
+                "edges": {
+                  "kind": "vertices",
+                  "faces": [],
+                  "points": [],
+                  "names": [
+                    "l20"
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "occurrence_name": "Rail"
+        },
+        {
+          "type": "placement",
+          "target": 8,
+          "operation": "at",
+          "xyz": [
+            0,
+            0,
+            {
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "negate",
+                "operand": {
+                  "type": "parameter",
+                  "name": "rail_top_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 6.0
+                  }
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 10.4
+              }
+            }
+          ]
+        },
+        {
+          "type": "component",
+          "name": "BenchdogClampDog",
+          "objects": [
+            {
+              "geometry": {
+                "type": "body_move",
+                "source": {
+                  "geometry": {
+                    "type": "cylinder",
+                    "diameter": {
+                      "type": "parameter",
+                      "name": "doghole_diameter_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 20.0
+                      }
+                    },
+                    "height": 27.5,
+                    "axis": "Z"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "anchor": "bottom"
+                },
+                "offset": [
+                  {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "binary",
+                      "operator": "-",
+                      "left": {
+                        "type": "binary",
+                        "operator": "-",
+                        "left": {
+                          "type": "binary",
+                          "operator": "/",
+                          "left": {
+                            "type": "negate",
+                            "operand": {
+                              "type": "parameter",
+                              "name": "profile_inside_width_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 12.55
+                              }
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 2.0
+                          }
+                        },
+                        "right": {
+                          "type": "parameter",
+                          "name": "benchdog_rail_clearance_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 0.5
+                          }
+                        }
+                      },
+                      "right": {
+                        "type": "binary",
+                        "operator": "/",
+                        "left": {
+                          "type": "parameter",
+                          "name": "doghole_diameter_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 20.0
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 2.0
+                        }
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 0.2
+                    }
+                  },
+                  {
+                    "type": "parameter",
+                    "name": "benchdog_along_position_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 19.5
+                    }
+                  },
+                  {
+                    "type": "binary",
+                    "operator": "-",
+                    "left": {
+                      "type": "parameter",
+                      "name": "rail_top_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 6.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 10.4
+                    }
+                  }
+                ]
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "occurrence_name": "Dog"
+        },
+        {
+          "type": "placement",
+          "target": 10,
+          "operation": "at",
+          "xyz": [
+            0,
+            0,
+            {
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "negate",
+                "operand": {
+                  "type": "parameter",
+                  "name": "rail_top_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 6.0
+                  }
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 10.4
+              }
+            }
+          ]
+        }
+      ],
+      "assembly": true
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "rail_inside_width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rail_clearance_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 0.3
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rail_top_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 6.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rail_opening_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 7.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hinge_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 3.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hinge_outer_radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 3.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hinge_axial_clearance_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 0.25
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hinge_left_shift_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 3.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "pin_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 3.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "profile_inside_width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.55
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "profile_opening_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 8.3
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "profile_length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 40.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "doghole_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "benchdog_rail_clearance_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 0.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "benchdog_along_position_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 19.5
+      }
+    }
+  ]
+}

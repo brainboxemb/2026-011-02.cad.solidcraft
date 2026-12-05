@@ -1,0 +1,1080 @@
+{
+  "status": "passed",
+  "reference_git_blob": "b19bf8839de51560490dda0939d15f320fcdd312",
+  "reference_translation_mm": [
+    0,
+    0,
+    0
+  ],
+  "body_count": 6,
+  "pairs": [
+    {
+      "candidate": {
+        "name": "Box",
+        "closed": true,
+        "volume_mm3": 1677.4719126812424,
+        "minimum": [
+          -4.000000000000001,
+          -8.0,
+          2.3
+        ],
+        "maximum": [
+          7.7,
+          8.0,
+          16.900000000000002
+        ]
+      },
+      "reference": {
+        "name": "BenchdogClampSlide",
+        "closed": true,
+        "volume_mm3": 1677.4719126812427,
+        "minimum": [
+          -4.000000000000001,
+          -8.0,
+          2.3
+        ],
+        "maximum": [
+          7.7,
+          8.0,
+          16.9
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 1102.6353882670983,
+          "bbox": {
+            "max": [
+              7.7,
+              8.0,
+              16.900000000000002
+            ],
+            "min": [
+              -4.000000000000001,
+              -8.0,
+              2.3
+            ]
+          },
+          "center_of_mass": [
+            1.9358332995332077,
+            -4.500942868663612e-16,
+            7.605582000831004
+          ],
+          "closed": true,
+          "edges": 50,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 18
+          },
+          "faces": 20,
+          "kernel": {
+            "edges": 53,
+            "faces": 21,
+            "shells": 1,
+            "vertices": 34
+          },
+          "measured_by": "smlib",
+          "name": "Box",
+          "notes": [],
+          "vertices": 32,
+          "volume_mm3": 1677.4719126812424
+        },
+        "b": {
+          "area_mm2": 1102.6353882670985,
+          "bbox": {
+            "max": [
+              7.7,
+              8.0,
+              16.9
+            ],
+            "min": [
+              -4.000000000000001,
+              -8.0,
+              2.3
+            ]
+          },
+          "center_of_mass": [
+            1.9358332995332082,
+            -2.25838955363307e-16,
+            7.605582000831004
+          ],
+          "closed": true,
+          "edges": 50,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 18
+          },
+          "faces": 20,
+          "kernel": {
+            "edges": 53,
+            "faces": 21,
+            "shells": 1,
+            "vertices": 34
+          },
+          "measured_by": "smlib",
+          "name": "BenchdogClampSlide",
+          "notes": [],
+          "vertices": 32,
+          "volume_mm3": 1677.4719126812427
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 1102.503654551084,
+            "at": [
+              -1.8384423027605155,
+              1.40625,
+              16.78045387134417
+            ],
+            "max_mm": 1.1042115452358874e-14,
+            "mean_mm": 8.325195040989773e-16,
+            "points": 185853
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 1102.5036545510782,
+            "at": [
+              -1.5037787221821108,
+              -2.2916666666666674,
+              16.856532731850518
+            ],
+            "max_mm": 1.0843872863719266e-14,
+            "mean_mm": 8.221256026087371e-16,
+            "points": 185784
+          },
+          "max_mm": 1.1042115452358874e-14
+        },
+        "difference": {
+          "area_mm2": 2.2737367544323206e-13,
+          "bbox_max": [
+            0.0,
+            0.0,
+            -3.552713678800501e-15
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            4.440892098500626e-16,
+            2.242553315030542e-16,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 4.974994271482106e-16,
+          "volume_mm3": 2.2737367544323206e-13,
+          "volume_percent": 1.3554544414386162e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 974,
+          "triangles_b": 978
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body1",
+        "closed": true,
+        "volume_mm3": 178.4894135668144,
+        "minimum": [
+          -12.0,
+          -8.0,
+          10.899999999999999
+        ],
+        "maximum": [
+          2.0000000000000004,
+          -4.0,
+          16.900000000000002
+        ]
+      },
+      "reference": {
+        "name": "BenchdogClampHingeArm",
+        "closed": true,
+        "volume_mm3": 178.48941356681433,
+        "minimum": [
+          -12.0,
+          -8.0,
+          10.9
+        ],
+        "maximum": [
+          2.000000000000001,
+          -4.0,
+          16.9
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 271.5043361303258,
+          "bbox": {
+            "max": [
+              2.0000000000000004,
+              -4.0,
+              16.900000000000002
+            ],
+            "min": [
+              -12.0,
+              -8.0,
+              10.899999999999999
+            ]
+          },
+          "center_of_mass": [
+            -4.790140751102663,
+            -6.0,
+            13.9
+          ],
+          "closed": true,
+          "edges": 15,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 5
+          },
+          "faces": 7,
+          "kernel": {
+            "edges": 18,
+            "faces": 8,
+            "shells": 1,
+            "vertices": 12
+          },
+          "measured_by": "smlib",
+          "name": "Body1",
+          "notes": [],
+          "vertices": 10,
+          "volume_mm3": 178.4894135668144
+        },
+        "b": {
+          "area_mm2": 271.5043361303259,
+          "bbox": {
+            "max": [
+              2.000000000000001,
+              -4.0,
+              16.9
+            ],
+            "min": [
+              -12.0,
+              -8.0,
+              10.9
+            ]
+          },
+          "center_of_mass": [
+            -4.790140751102666,
+            -6.0,
+            13.9
+          ],
+          "closed": true,
+          "edges": 15,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 5
+          },
+          "faces": 7,
+          "kernel": {
+            "edges": 18,
+            "faces": 8,
+            "shells": 1,
+            "vertices": 12
+          },
+          "measured_by": "smlib",
+          "name": "BenchdogClampHingeArm",
+          "notes": [],
+          "vertices": 10,
+          "volume_mm3": 178.48941356681433
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 271.2740872174549,
+            "at": [
+              -9.549438894978051,
+              -7.895833333333333,
+              12.4
+            ],
+            "max_mm": 2.6660151455011122e-14,
+            "mean_mm": 9.213626377332894e-16,
+            "points": 48831
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 271.274087217469,
+            "at": [
+              -9.549438894978051,
+              -7.895833333333333,
+              12.4
+            ],
+            "max_mm": 2.6660151455011122e-14,
+            "mean_mm": 8.918850701507338e-16,
+            "points": 48783
+          },
+          "max_mm": 2.6660151455011122e-14
+        },
+        "difference": {
+          "area_mm2": 1.1368683772161603e-13,
+          "bbox_max": [
+            4.440892098500626e-16,
+            0.0,
+            -3.552713678800501e-15
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            1.7763568394002505e-15
+          ],
+          "center_of_mass": [
+            -3.552713678800501e-15,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 3.552713678800501e-15,
+          "volume_mm3": -5.684341886080802e-14,
+          "volume_percent": -3.184694135348799e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 860,
+          "triangles_b": 858
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Cylinder",
+        "closed": true,
+        "volume_mm3": 146.08405839192548,
+        "minimum": [
+          -3.4999999999999996,
+          -9.500000000000002,
+          11.4
+        ],
+        "maximum": [
+          1.4999999999999996,
+          8.5,
+          16.400000000000002
+        ]
+      },
+      "reference": {
+        "name": "BenchdogClampHingePin",
+        "closed": true,
+        "volume_mm3": 146.0840583919255,
+        "minimum": [
+          -3.5000000000000013,
+          -9.500000000000002,
+          11.4
+        ],
+        "maximum": [
+          1.5000000000000002,
+          8.5,
+          16.400000000000002
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 218.34068942449065,
+          "bbox": {
+            "max": [
+              1.4999999999999996,
+              8.5,
+              16.400000000000002
+            ],
+            "min": [
+              -3.4999999999999996,
+              -9.500000000000002,
+              11.4
+            ]
+          },
+          "center_of_mass": [
+            -0.9999999999999999,
+            -1.5645161290322576,
+            13.9
+          ],
+          "closed": true,
+          "edges": 6,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 3
+          },
+          "faces": 5,
+          "kernel": {
+            "edges": 6,
+            "faces": 5,
+            "shells": 1,
+            "vertices": 4
+          },
+          "measured_by": "smlib",
+          "name": "Cylinder",
+          "notes": [],
+          "vertices": 4,
+          "volume_mm3": 146.08405839192548
+        },
+        "b": {
+          "area_mm2": 218.34068942449073,
+          "bbox": {
+            "max": [
+              1.5000000000000002,
+              8.5,
+              16.400000000000002
+            ],
+            "min": [
+              -3.5000000000000013,
+              -9.500000000000002,
+              11.4
+            ]
+          },
+          "center_of_mass": [
+            -1.0,
+            -1.5645161290322602,
+            13.9
+          ],
+          "closed": true,
+          "edges": 6,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 3
+          },
+          "faces": 5,
+          "kernel": {
+            "edges": 6,
+            "faces": 5,
+            "shells": 1,
+            "vertices": 4
+          },
+          "measured_by": "smlib",
+          "name": "BenchdogClampHingePin",
+          "notes": [],
+          "vertices": 4,
+          "volume_mm3": 146.0840583919255
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 217.92021002784992,
+            "at": [
+              -1.2695602469629677,
+              -1.7596153846153857,
+              15.374287784479295
+            ],
+            "max_mm": 9.272854936269104e-15,
+            "mean_mm": 9.848432639324231e-16,
+            "points": 44837
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 217.92021002785066,
+            "at": [
+              -1.2943399354784164,
+              -1.8125,
+              15.367283285855624
+            ],
+            "max_mm": 8.903960971090995e-15,
+            "mean_mm": 1.0236387054531213e-15,
+            "points": 44835
+          },
+          "max_mm": 9.272854936269104e-15
+        },
+        "difference": {
+          "area_mm2": 8.526512829121202e-14,
+          "bbox_max": [
+            6.661338147750939e-16,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            -1.7763568394002505e-15,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            -1.1102230246251565e-16,
+            -2.6645352591003757e-15,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 2.6668472207145996e-15,
+          "volume_mm3": 2.842170943040401e-14,
+          "volume_percent": 1.9455722782668095e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 1264,
+          "triangles_b": 1264
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body2",
+        "closed": true,
+        "volume_mm3": 5470.096444357876,
+        "minimum": [
+          -6.075,
+          -20.0,
+          0.0
+        ],
+        "maximum": [
+          39.5,
+          20.0,
+          10.4
+        ]
+      },
+      "reference": {
+        "name": "BenchdogClampRailContext",
+        "closed": true,
+        "volume_mm3": 5470.096444357877,
+        "minimum": [
+          -6.075,
+          -20.0,
+          0.0
+        ],
+        "maximum": [
+          39.5,
+          20.0,
+          10.4
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 5757.115419812256,
+          "bbox": {
+            "max": [
+              39.5,
+              20.0,
+              10.4
+            ],
+            "min": [
+              -6.075,
+              -20.0,
+              0.0
+            ]
+          },
+          "center_of_mass": [
+            13.292893391792195,
+            1.3320295147767527e-15,
+            3.174467770312076
+          ],
+          "closed": true,
+          "edges": 69,
+          "face_types": {
+            "cylinder": 3,
+            "plane": 22
+          },
+          "faces": 25,
+          "kernel": {
+            "edges": 69,
+            "faces": 25,
+            "shells": 1,
+            "vertices": 46
+          },
+          "measured_by": "smlib",
+          "name": "Body2",
+          "notes": [],
+          "vertices": 46,
+          "volume_mm3": 5470.096444357876
+        },
+        "b": {
+          "area_mm2": 5757.115419812257,
+          "bbox": {
+            "max": [
+              39.5,
+              20.0,
+              10.4
+            ],
+            "min": [
+              -6.075,
+              -20.0,
+              0.0
+            ]
+          },
+          "center_of_mass": [
+            13.292893391792191,
+            -1.2309577626223078e-15,
+            3.174467770312075
+          ],
+          "closed": true,
+          "edges": 69,
+          "face_types": {
+            "cylinder": 3,
+            "plane": 22
+          },
+          "faces": 25,
+          "kernel": {
+            "edges": 69,
+            "faces": 25,
+            "shells": 1,
+            "vertices": 46
+          },
+          "measured_by": "smlib",
+          "name": "BenchdogClampRailContext",
+          "notes": [],
+          "vertices": 46,
+          "volume_mm3": 5470.096444357877
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 5756.639161214865,
+            "at": [
+              -3.021875,
+              -12.272727272727272,
+              10.4
+            ],
+            "max_mm": 3.444509472802723e-13,
+            "mean_mm": 2.5361400427835843e-15,
+            "points": 969680
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 5756.639161216124,
+            "at": [
+              -2.7251953125000004,
+              -14.678030303030305,
+              10.4
+            ],
+            "max_mm": 3.8807019621113494e-13,
+            "mean_mm": 2.7058017116830876e-15,
+            "points": 969680
+          },
+          "max_mm": 3.8807019621113494e-13
+        },
+        "difference": {
+          "area_mm2": 9.094947017729282e-13,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            -3.552713678800501e-15,
+            -2.5629872773990605e-15,
+            -8.881784197001252e-16
+          ],
+          "center_of_mass_distance_mm": 4.469847779608009e-15,
+          "volume_mm3": 9.094947017729282e-13,
+          "volume_percent": 1.662666665979949e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 748,
+          "triangles_b": 748
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body3",
+        "closed": true,
+        "volume_mm3": 8639.379797371927,
+        "minimum": [
+          -26.575,
+          9.5,
+          0.0
+        ],
+        "maximum": [
+          -6.575000000000001,
+          29.499999999999996,
+          27.500000000000004
+        ]
+      },
+      "reference": {
+        "name": "BenchdogClampDog",
+        "closed": true,
+        "volume_mm3": 8639.379797371934,
+        "minimum": [
+          -26.575,
+          9.499999999999998,
+          0.0
+        ],
+        "maximum": [
+          -6.5749999999999975,
+          29.500000000000007,
+          27.500000000000004
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 2356.1944901923443,
+          "bbox": {
+            "max": [
+              -6.575000000000001,
+              29.499999999999996,
+              27.500000000000004
+            ],
+            "min": [
+              -26.575,
+              9.5,
+              0.0
+            ]
+          },
+          "center_of_mass": [
+            -16.574999999999996,
+            19.5,
+            13.749999999999998
+          ],
+          "closed": true,
+          "edges": 3,
+          "face_types": {
+            "cylinder": 1,
+            "plane": 2
+          },
+          "faces": 3,
+          "kernel": {
+            "edges": 3,
+            "faces": 3,
+            "shells": 1,
+            "vertices": 2
+          },
+          "measured_by": "smlib",
+          "name": "Body3",
+          "notes": [],
+          "vertices": 2,
+          "volume_mm3": 8639.379797371927
+        },
+        "b": {
+          "area_mm2": 2356.194490192345,
+          "bbox": {
+            "max": [
+              -6.5749999999999975,
+              29.500000000000007,
+              27.500000000000004
+            ],
+            "min": [
+              -26.575,
+              9.499999999999998,
+              0.0
+            ]
+          },
+          "center_of_mass": [
+            -16.575,
+            19.5,
+            13.75
+          ],
+          "closed": true,
+          "edges": 3,
+          "face_types": {
+            "cylinder": 1,
+            "plane": 2
+          },
+          "faces": 3,
+          "kernel": {
+            "edges": 3,
+            "faces": 3,
+            "shells": 1,
+            "vertices": 2
+          },
+          "measured_by": "smlib",
+          "name": "BenchdogClampDog",
+          "notes": [],
+          "vertices": 2,
+          "volume_mm3": 8639.379797371934
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 2355.1994332252207,
+            "at": [
+              -26.492127027642358,
+              18.229238759295075,
+              5.729166666666665
+            ],
+            "max_mm": 2.1628557899130955e-14,
+            "mean_mm": 3.227504329756877e-15,
+            "points": 452113
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 2355.199433225243,
+            "at": [
+              -25.412178027455052,
+              24.177238940110566,
+              5.565476190476189
+            ],
+            "max_mm": 2.3832327871173822e-14,
+            "mean_mm": 3.1117714962009593e-15,
+            "points": 452467
+          },
+          "max_mm": 2.3832327871173822e-14
+        },
+        "difference": {
+          "area_mm2": 4.547473508864641e-13,
+          "bbox_max": [
+            3.552713678800501e-15,
+            1.0658141036401503e-14,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            -1.7763568394002505e-15,
+            0.0
+          ],
+          "center_of_mass": [
+            -3.552713678800501e-15,
+            0.0,
+            1.7763568394002505e-15
+          ],
+          "center_of_mass_distance_mm": 3.972054645195637e-15,
+          "volume_mm3": 7.275957614183426e-12,
+          "volume_percent": 8.421851781995683e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 3048,
+          "triangles_b": 3052
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body1 (BenchdogClamp:1/BenchdogClampHingeArm:2)",
+        "closed": true,
+        "volume_mm3": 178.4894135668144,
+        "minimum": [
+          -12.0,
+          4.0,
+          10.899999999999999
+        ],
+        "maximum": [
+          2.0000000000000004,
+          8.0,
+          16.900000000000002
+        ]
+      },
+      "reference": {
+        "name": "BenchdogClampHingeArm (ProductionReference:1/BenchdogClampHingeArm:4)",
+        "closed": true,
+        "volume_mm3": 178.48941356681428,
+        "minimum": [
+          -12.0,
+          4.0,
+          10.9
+        ],
+        "maximum": [
+          2.000000000000001,
+          8.0,
+          16.9
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 271.5043361303258,
+          "bbox": {
+            "max": [
+              2.0000000000000004,
+              8.0,
+              16.900000000000002
+            ],
+            "min": [
+              -12.0,
+              4.0,
+              10.899999999999999
+            ]
+          },
+          "center_of_mass": [
+            -4.790140751102663,
+            6.0,
+            13.9
+          ],
+          "closed": true,
+          "edges": 15,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 5
+          },
+          "faces": 7,
+          "kernel": {
+            "edges": 18,
+            "faces": 8,
+            "shells": 1,
+            "vertices": 12
+          },
+          "measured_by": "smlib",
+          "name": "Body1 (BenchdogClamp:1/BenchdogClampHingeArm:2)",
+          "notes": [],
+          "vertices": 10,
+          "volume_mm3": 178.4894135668144
+        },
+        "b": {
+          "area_mm2": 271.5043361303259,
+          "bbox": {
+            "max": [
+              2.000000000000001,
+              8.0,
+              16.9
+            ],
+            "min": [
+              -12.0,
+              4.0,
+              10.9
+            ]
+          },
+          "center_of_mass": [
+            -4.790140751102666,
+            6.0,
+            13.9
+          ],
+          "closed": true,
+          "edges": 15,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 5
+          },
+          "faces": 7,
+          "kernel": {
+            "edges": 18,
+            "faces": 8,
+            "shells": 1,
+            "vertices": 12
+          },
+          "measured_by": "smlib",
+          "name": "BenchdogClampHingeArm (ProductionReference:1/BenchdogClampHingeArm:4)",
+          "notes": [],
+          "vertices": 10,
+          "volume_mm3": 178.48941356681428
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 271.27408721745485,
+            "at": [
+              -9.549438894978051,
+              4.104166666666667,
+              12.4
+            ],
+            "max_mm": 2.6660151455011122e-14,
+            "mean_mm": 9.039656304808426e-16,
+            "points": 48810
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 271.274087217469,
+            "at": [
+              -9.549438894978051,
+              4.104166666666667,
+              12.4
+            ],
+            "max_mm": 2.6660151455011122e-14,
+            "mean_mm": 8.903520294627577e-16,
+            "points": 48783
+          },
+          "max_mm": 2.6660151455011122e-14
+        },
+        "difference": {
+          "area_mm2": 1.1368683772161603e-13,
+          "bbox_max": [
+            4.440892098500626e-16,
+            0.0,
+            -3.552713678800501e-15
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            1.7763568394002505e-15
+          ],
+          "center_of_mass": [
+            -3.552713678800501e-15,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 3.552713678800501e-15,
+          "volume_mm3": -1.1368683772161603e-13,
+          "volume_percent": -6.369388270697598e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 860,
+          "triangles_b": 858
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    }
+  ]
+}

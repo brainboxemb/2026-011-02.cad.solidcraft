@@ -97,3 +97,61 @@ class ParameterVerificationTests(unittest.TestCase):
         for actual in ({}, {"color": "#FFFFFF"}, None):
             with self.assertRaisesRegex(RuntimeError, "Native appearance mismatch"):
                 verify_appearance(actual, expected)
+
+
+class CompactAssemblyEditTests(unittest.TestCase):
+    def setUp(self):
+        self.body = {"closed": True, "minimum": [0, 0, 0],
+                     "maximum": [2, 3, 4], "volume_mm3": 24}
+        self.placement = {
+            **self.body, "label": "Board", "definition": "Board",
+            "frame": {"origin": [0, 0, 0], "x": [1, 0, 0],
+                      "y": [0, 1, 0], "z": [0, 0, 1]},
+            "material": "Wood",
+        }
+        self.contract = {"bodies": [self.body],
+                         "assembly": {"placements": [self.placement], "contacts": []}}
+
+    def test_sparse_edit_preserves_unmentioned_invariants_and_baseline(self):
+        from cad_model_build.parameter_verification import expand_placement_edit
+
+        edit = {"name": "width_mm", "value": 4,
+                "placement_changes": {"Board": {"maximum": [4, 3, 4],
+                                                "volume_mm3": 48, "origin": [1, 0, 0]}}}
+        expanded = expand_placement_edit(self.contract, edit)
+        expected = {**self.body, "maximum": [4, 3, 4], "volume_mm3": 48}
+        self.assertEqual(expanded["bodies"], [expected])
+        self.assertEqual(expanded["assembly"]["placements"], [
+            {**self.placement, **expected,
+             "frame": {**self.placement["frame"], "origin": [1, 0, 0]}}
+        ])
+        self.assertEqual(self.placement["frame"]["origin"], [0, 0, 0])
+        self.assertEqual(self.body["volume_mm3"], 24)
+        restore = expand_placement_edit(self.contract, {"placement_changes": {}})
+        self.assertEqual(restore["bodies"], self.contract["bodies"])
+        self.assertEqual(restore["assembly"], self.contract["assembly"])
+
+    def test_legacy_and_explicit_telemetry_are_preserved(self):
+        from cad_model_build.parameter_verification import expand_placement_edit
+
+        legacy = {"bodies": [], "assembly": {}}
+        self.assertIs(expand_placement_edit(self.contract, legacy), legacy)
+        row = expand_placement_edit(self.contract, {
+            "placement_changes": {}, "zero_counter_issue": "forge#494"})
+        self.assertEqual(row["zero_counter_issue"], "forge#494")
+
+    def test_invalid_or_ambiguous_expectations_fail_closed(self):
+        from cad_model_build.parameter_verification import expand_placement_edit
+
+        for edit in (
+            {"placement_changes": {"Typo": {}}},
+            {"placement_changes": {"Board": {"material": "Other"}}},
+            {"placement_changes": {"Board": {"origin": [], "frame": {}}}},
+            {"placement_changes": {"Board": None}},
+            {"placement_changes": {}, "bodies": []},
+        ):
+            with self.subTest(edit=edit), self.assertRaises(RuntimeError):
+                expand_placement_edit(self.contract, edit)
+        self.contract["bodies"] = []
+        with self.assertRaisesRegex(RuntimeError, "baseline body/placement mismatch"):
+            expand_placement_edit(self.contract, {"placement_changes": {}})

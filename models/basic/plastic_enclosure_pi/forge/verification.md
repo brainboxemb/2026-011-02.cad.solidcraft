@@ -87,8 +87,11 @@ two 2 x 2 sketch patterns and one 4 mm join with default profile selection.
 Preserve the floor below each bore. The first attempt (ba10afdc, run
 47539609184) failed on ambiguous inner-floor shell lineage, plausibly at the
 later engraving after the post bores split the floor into separate faces.
-Use the parametric XY plane at wall_mm for engraving; it follows the actual
-floor height without selecting an arbitrary face. Verify this hypothesis in CI.
+Detached XY text at wall_mm (60b4e025, run 47542239982) is rejected:
+Text requires finite attached extrusion of one text entity. Try the unique
+opening rim plane with an inward cut ending 0.6 mm below the floor, retaining
+symbolic height and thickness. The letter outlines are within the opening
+and away from posts; qualify against the same source geometry and saved edits.
 The restored STEP, nominal and cumulative saved-edit expectations, material
 and tolerances remain unchanged. Require zero plastic.boss, five extrusions
 and three rectangular sketch patterns including ventilation. Qualification

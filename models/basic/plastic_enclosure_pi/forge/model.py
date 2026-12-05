@@ -1,7 +1,7 @@
 """Native parametric Raspberry Pi 4 enclosure, restoring the intended ports and original floor ventilation."""
 
 from forge import (
-    BOTTOM, Axis, Box, Circle2D, Edges, Faces, Plane, Rectangle2D, Sketch, Text2D, component,
+    BOTTOM, Axis, Box, Circle2D, Edges, Faces, Rectangle2D, Sketch, Text2D, component,
 )
 
 
@@ -71,11 +71,11 @@ class PlasticEnclosurePi:
             )
         enclosure = enclosure - vents.extrude(through_all=True)
 
-        # Engraving on the parametric inner-floor plane, independent of the
-        # disconnected floor regions inside the mounting post bores.
-        with Sketch("Pi 4 engraving", plane=Plane.XY, offset=self.wall_mm) as label:
+        # Engrave from the top opening to the inner floor. The rim plane
+        # stays unique when the annular posts divide the floor face.
+        with Sketch("Pi 4 engraving", plane=enclosure.face(Faces.RIM_TOP)) as label:
             Text2D("Pi 4",height=6,font="DejaVu Sans Bold").move(x=-9,y=18)
-        enclosure = enclosure - label.extrude(-0.6)
+        enclosure = enclosure - label.extrude(-(self.height_mm - self.wall_mm + 0.6))
 
         if self.material is not None:
             enclosure = enclosure.with_material(**self.material)

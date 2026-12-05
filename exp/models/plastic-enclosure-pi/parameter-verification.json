@@ -41,6 +41,7 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
+          "d11",
           "d3"
         ],
         "uses": [],
@@ -71,9 +72,10 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d19",
-          "d20",
-          "d5"
+          "d11",
+          "d5",
+          "d8",
+          "d9"
         ],
         "uses": [],
         "value": 2.0
@@ -120,6 +122,7 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
+          "d11",
           "d3"
         ],
         "uses": [],
@@ -150,9 +153,10 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d19",
-          "d20",
-          "d5"
+          "d11",
+          "d5",
+          "d8",
+          "d9"
         ],
         "uses": [],
         "value": 2.0
@@ -259,202 +263,20 @@
       },
       "d7": {
         "comment": "",
-        "display_value": 6.0,
+        "display_value": 4.0,
         "error": null,
-        "expression": "6",
+        "expression": "4",
         "favorite": false,
-        "feature": "Boss1",
-        "input": "Diameter",
+        "feature": "Extrude1",
+        "input": "Distance",
         "name": "d7",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 6.0
+        "value": 4.0
       },
       "d8": {
-        "comment": "",
-        "display_value": 4.0,
-        "error": null,
-        "expression": "4",
-        "favorite": false,
-        "feature": "Boss1",
-        "input": "Height",
-        "name": "d8",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 4.0
-      },
-      "d9": {
-        "comment": "",
-        "display_value": 2.5,
-        "error": null,
-        "expression": "2.5",
-        "favorite": false,
-        "feature": "Boss1",
-        "input": "Hole diameter",
-        "name": "d9",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 2.5
-      },
-      "d10": {
-        "comment": "",
-        "display_value": 6.0,
-        "error": null,
-        "expression": "6",
-        "favorite": false,
-        "feature": "Boss2",
-        "input": "Diameter",
-        "name": "d10",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 6.0
-      },
-      "d11": {
-        "comment": "",
-        "display_value": 4.0,
-        "error": null,
-        "expression": "4",
-        "favorite": false,
-        "feature": "Boss2",
-        "input": "Height",
-        "name": "d11",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 4.0
-      },
-      "d12": {
-        "comment": "",
-        "display_value": 2.5,
-        "error": null,
-        "expression": "2.5",
-        "favorite": false,
-        "feature": "Boss2",
-        "input": "Hole diameter",
-        "name": "d12",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 2.5
-      },
-      "d13": {
-        "comment": "",
-        "display_value": 6.0,
-        "error": null,
-        "expression": "6",
-        "favorite": false,
-        "feature": "Boss3",
-        "input": "Diameter",
-        "name": "d13",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 6.0
-      },
-      "d14": {
-        "comment": "",
-        "display_value": 4.0,
-        "error": null,
-        "expression": "4",
-        "favorite": false,
-        "feature": "Boss3",
-        "input": "Height",
-        "name": "d14",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 4.0
-      },
-      "d15": {
-        "comment": "",
-        "display_value": 2.5,
-        "error": null,
-        "expression": "2.5",
-        "favorite": false,
-        "feature": "Boss3",
-        "input": "Hole diameter",
-        "name": "d15",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 2.5
-      },
-      "d16": {
-        "comment": "",
-        "display_value": 6.0,
-        "error": null,
-        "expression": "6",
-        "favorite": false,
-        "feature": "Boss4",
-        "input": "Diameter",
-        "name": "d16",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 6.0
-      },
-      "d17": {
-        "comment": "",
-        "display_value": 4.0,
-        "error": null,
-        "expression": "4",
-        "favorite": false,
-        "feature": "Boss4",
-        "input": "Height",
-        "name": "d17",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 4.0
-      },
-      "d18": {
-        "comment": "",
-        "display_value": 2.5,
-        "error": null,
-        "expression": "2.5",
-        "favorite": false,
-        "feature": "Boss4",
-        "input": "Hole diameter",
-        "name": "d18",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 2.5
-      },
-      "d19": {
-        "comment": "",
-        "display_value": -2.0,
-        "error": null,
-        "expression": "(-wall_mm)",
-        "favorite": false,
-        "feature": "Extrude1",
-        "input": "Distance",
-        "name": "d19",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "wall_mm"
-        ],
-        "value": -2.0
-      },
-      "d20": {
         "comment": "",
         "display_value": -2.0,
         "error": null,
@@ -462,7 +284,7 @@
         "favorite": false,
         "feature": "Extrude2",
         "input": "Distance",
-        "name": "d20",
+        "name": "d8",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
@@ -471,35 +293,55 @@
         ],
         "value": -2.0
       },
-      "d21": {
+      "d9": {
+        "comment": "",
+        "display_value": -2.0,
+        "error": null,
+        "expression": "(-wall_mm)",
+        "favorite": false,
+        "feature": "Extrude3",
+        "input": "Distance",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "wall_mm"
+        ],
+        "value": -2.0
+      },
+      "d10": {
         "comment": "",
         "display_value": 0.0,
         "error": null,
         "expression": "0",
         "favorite": false,
-        "feature": "Extrude3",
+        "feature": "Extrude4",
         "input": "Distance",
-        "name": "d21",
+        "name": "d10",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 0.0
       },
-      "d22": {
+      "d11": {
         "comment": "",
-        "display_value": 0.6,
+        "display_value": -22.6,
         "error": null,
-        "expression": "0.6",
+        "expression": "(-((height_mm - wall_mm) + 0.6 mm))",
         "favorite": false,
-        "feature": "Extrude4",
+        "feature": "Extrude5",
         "input": "Distance",
-        "name": "d22",
+        "name": "d11",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
-        "uses": [],
-        "value": 0.6
+        "uses": [
+          "height_mm",
+          "wall_mm"
+        ],
+        "value": -22.6
       }
     }
   },
@@ -553,7 +395,7 @@
           "board_width_mm": 87.0
         },
         "errors": [],
-        "recomputed": 16,
+        "recomputed": 14,
         "restored": 0
       },
       "after": {
@@ -598,6 +440,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -628,9 +471,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.0
@@ -677,6 +521,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -707,9 +552,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.0
@@ -816,202 +662,20 @@
           },
           "d7": {
             "comment": "",
-            "display_value": 6.0,
+            "display_value": 4.0,
             "error": null,
-            "expression": "6",
+            "expression": "4",
             "favorite": false,
-            "feature": "Boss1",
-            "input": "Diameter",
+            "feature": "Extrude1",
+            "input": "Distance",
             "name": "d7",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
-            "value": 6.0
+            "value": 4.0
           },
           "d8": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Height",
-            "name": "d8",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d9": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Hole diameter",
-            "name": "d9",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d10": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Diameter",
-            "name": "d10",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d11": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Height",
-            "name": "d11",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d12": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Hole diameter",
-            "name": "d12",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d13": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Diameter",
-            "name": "d13",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d14": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Height",
-            "name": "d14",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d15": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Hole diameter",
-            "name": "d15",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d16": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Diameter",
-            "name": "d16",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d17": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Height",
-            "name": "d17",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d18": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Hole diameter",
-            "name": "d18",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d19": {
-            "comment": "",
-            "display_value": -2.0,
-            "error": null,
-            "expression": "(-wall_mm)",
-            "favorite": false,
-            "feature": "Extrude1",
-            "input": "Distance",
-            "name": "d19",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "wall_mm"
-            ],
-            "value": -2.0
-          },
-          "d20": {
             "comment": "",
             "display_value": -2.0,
             "error": null,
@@ -1019,7 +683,7 @@
             "favorite": false,
             "feature": "Extrude2",
             "input": "Distance",
-            "name": "d20",
+            "name": "d8",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
@@ -1028,35 +692,55 @@
             ],
             "value": -2.0
           },
-          "d21": {
+          "d9": {
+            "comment": "",
+            "display_value": -2.0,
+            "error": null,
+            "expression": "(-wall_mm)",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "wall_mm"
+            ],
+            "value": -2.0
+          },
+          "d10": {
             "comment": "",
             "display_value": 0.0,
             "error": null,
             "expression": "0",
             "favorite": false,
-            "feature": "Extrude3",
+            "feature": "Extrude4",
             "input": "Distance",
-            "name": "d21",
+            "name": "d10",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
             "value": 0.0
           },
-          "d22": {
+          "d11": {
             "comment": "",
-            "display_value": 0.6,
+            "display_value": -22.6,
             "error": null,
-            "expression": "0.6",
+            "expression": "(-((height_mm - wall_mm) + 0.6 mm))",
             "favorite": false,
-            "feature": "Extrude4",
+            "feature": "Extrude5",
             "input": "Distance",
-            "name": "d22",
+            "name": "d11",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
-            "uses": [],
-            "value": 0.6
+            "uses": [
+              "height_mm",
+              "wall_mm"
+            ],
+            "value": -22.6
           }
         }
       },
@@ -1110,7 +794,7 @@
           "board_depth_mm": 58.0
         },
         "errors": [],
-        "recomputed": 16,
+        "recomputed": 14,
         "restored": 0
       },
       "after": {
@@ -1155,6 +839,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -1185,9 +870,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.0
@@ -1234,6 +920,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -1264,9 +951,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.0
@@ -1373,202 +1061,20 @@
           },
           "d7": {
             "comment": "",
-            "display_value": 6.0,
+            "display_value": 4.0,
             "error": null,
-            "expression": "6",
+            "expression": "4",
             "favorite": false,
-            "feature": "Boss1",
-            "input": "Diameter",
+            "feature": "Extrude1",
+            "input": "Distance",
             "name": "d7",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
-            "value": 6.0
+            "value": 4.0
           },
           "d8": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Height",
-            "name": "d8",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d9": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Hole diameter",
-            "name": "d9",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d10": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Diameter",
-            "name": "d10",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d11": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Height",
-            "name": "d11",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d12": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Hole diameter",
-            "name": "d12",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d13": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Diameter",
-            "name": "d13",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d14": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Height",
-            "name": "d14",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d15": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Hole diameter",
-            "name": "d15",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d16": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Diameter",
-            "name": "d16",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d17": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Height",
-            "name": "d17",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d18": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Hole diameter",
-            "name": "d18",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d19": {
-            "comment": "",
-            "display_value": -2.0,
-            "error": null,
-            "expression": "(-wall_mm)",
-            "favorite": false,
-            "feature": "Extrude1",
-            "input": "Distance",
-            "name": "d19",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "wall_mm"
-            ],
-            "value": -2.0
-          },
-          "d20": {
             "comment": "",
             "display_value": -2.0,
             "error": null,
@@ -1576,7 +1082,7 @@
             "favorite": false,
             "feature": "Extrude2",
             "input": "Distance",
-            "name": "d20",
+            "name": "d8",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
@@ -1585,35 +1091,55 @@
             ],
             "value": -2.0
           },
-          "d21": {
+          "d9": {
+            "comment": "",
+            "display_value": -2.0,
+            "error": null,
+            "expression": "(-wall_mm)",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "wall_mm"
+            ],
+            "value": -2.0
+          },
+          "d10": {
             "comment": "",
             "display_value": 0.0,
             "error": null,
             "expression": "0",
             "favorite": false,
-            "feature": "Extrude3",
+            "feature": "Extrude4",
             "input": "Distance",
-            "name": "d21",
+            "name": "d10",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
             "value": 0.0
           },
-          "d22": {
+          "d11": {
             "comment": "",
-            "display_value": 0.6,
+            "display_value": -22.6,
             "error": null,
-            "expression": "0.6",
+            "expression": "(-((height_mm - wall_mm) + 0.6 mm))",
             "favorite": false,
-            "feature": "Extrude4",
+            "feature": "Extrude5",
             "input": "Distance",
-            "name": "d22",
+            "name": "d11",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
-            "uses": [],
-            "value": 0.6
+            "uses": [
+              "height_mm",
+              "wall_mm"
+            ],
+            "value": -22.6
           }
         }
       },
@@ -1667,7 +1193,7 @@
           "height_mm": 26.0
         },
         "errors": [],
-        "recomputed": 16,
+        "recomputed": 14,
         "restored": 0
       },
       "after": {
@@ -1712,6 +1238,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -1742,9 +1269,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.0
@@ -1791,6 +1319,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -1821,9 +1350,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.0
@@ -1930,202 +1460,20 @@
           },
           "d7": {
             "comment": "",
-            "display_value": 6.0,
+            "display_value": 4.0,
             "error": null,
-            "expression": "6",
+            "expression": "4",
             "favorite": false,
-            "feature": "Boss1",
-            "input": "Diameter",
+            "feature": "Extrude1",
+            "input": "Distance",
             "name": "d7",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
-            "value": 6.0
+            "value": 4.0
           },
           "d8": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Height",
-            "name": "d8",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d9": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Hole diameter",
-            "name": "d9",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d10": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Diameter",
-            "name": "d10",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d11": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Height",
-            "name": "d11",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d12": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Hole diameter",
-            "name": "d12",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d13": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Diameter",
-            "name": "d13",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d14": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Height",
-            "name": "d14",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d15": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Hole diameter",
-            "name": "d15",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d16": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Diameter",
-            "name": "d16",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d17": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Height",
-            "name": "d17",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d18": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Hole diameter",
-            "name": "d18",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d19": {
-            "comment": "",
-            "display_value": -2.0,
-            "error": null,
-            "expression": "(-wall_mm)",
-            "favorite": false,
-            "feature": "Extrude1",
-            "input": "Distance",
-            "name": "d19",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "wall_mm"
-            ],
-            "value": -2.0
-          },
-          "d20": {
             "comment": "",
             "display_value": -2.0,
             "error": null,
@@ -2133,7 +1481,7 @@
             "favorite": false,
             "feature": "Extrude2",
             "input": "Distance",
-            "name": "d20",
+            "name": "d8",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
@@ -2142,35 +1490,55 @@
             ],
             "value": -2.0
           },
-          "d21": {
+          "d9": {
+            "comment": "",
+            "display_value": -2.0,
+            "error": null,
+            "expression": "(-wall_mm)",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "wall_mm"
+            ],
+            "value": -2.0
+          },
+          "d10": {
             "comment": "",
             "display_value": 0.0,
             "error": null,
             "expression": "0",
             "favorite": false,
-            "feature": "Extrude3",
+            "feature": "Extrude4",
             "input": "Distance",
-            "name": "d21",
+            "name": "d10",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
             "value": 0.0
           },
-          "d22": {
+          "d11": {
             "comment": "",
-            "display_value": 0.6,
+            "display_value": -24.6,
             "error": null,
-            "expression": "0.6",
+            "expression": "(-((height_mm - wall_mm) + 0.6 mm))",
             "favorite": false,
-            "feature": "Extrude4",
+            "feature": "Extrude5",
             "input": "Distance",
-            "name": "d22",
+            "name": "d11",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
-            "uses": [],
-            "value": 0.6
+            "uses": [
+              "height_mm",
+              "wall_mm"
+            ],
+            "value": -24.6
           }
         }
       },
@@ -2224,7 +1592,7 @@
           "wall_mm": 2.2
         },
         "errors": [],
-        "recomputed": 14,
+        "recomputed": 12,
         "restored": 0
       },
       "after": {
@@ -2269,6 +1637,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -2299,9 +1668,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.2
@@ -2348,6 +1718,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -2378,9 +1749,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.2
@@ -2487,202 +1859,20 @@
           },
           "d7": {
             "comment": "",
-            "display_value": 6.0,
+            "display_value": 4.0,
             "error": null,
-            "expression": "6",
+            "expression": "4",
             "favorite": false,
-            "feature": "Boss1",
-            "input": "Diameter",
+            "feature": "Extrude1",
+            "input": "Distance",
             "name": "d7",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
-            "value": 6.0
+            "value": 4.0
           },
           "d8": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Height",
-            "name": "d8",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d9": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Hole diameter",
-            "name": "d9",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d10": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Diameter",
-            "name": "d10",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d11": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Height",
-            "name": "d11",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d12": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Hole diameter",
-            "name": "d12",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d13": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Diameter",
-            "name": "d13",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d14": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Height",
-            "name": "d14",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d15": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Hole diameter",
-            "name": "d15",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d16": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Diameter",
-            "name": "d16",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d17": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Height",
-            "name": "d17",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d18": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Hole diameter",
-            "name": "d18",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d19": {
-            "comment": "",
-            "display_value": -2.2,
-            "error": null,
-            "expression": "(-wall_mm)",
-            "favorite": false,
-            "feature": "Extrude1",
-            "input": "Distance",
-            "name": "d19",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "wall_mm"
-            ],
-            "value": -2.2
-          },
-          "d20": {
             "comment": "",
             "display_value": -2.2,
             "error": null,
@@ -2690,7 +1880,7 @@
             "favorite": false,
             "feature": "Extrude2",
             "input": "Distance",
-            "name": "d20",
+            "name": "d8",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
@@ -2699,35 +1889,55 @@
             ],
             "value": -2.2
           },
-          "d21": {
+          "d9": {
+            "comment": "",
+            "display_value": -2.2,
+            "error": null,
+            "expression": "(-wall_mm)",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "wall_mm"
+            ],
+            "value": -2.2
+          },
+          "d10": {
             "comment": "",
             "display_value": 0.0,
             "error": null,
             "expression": "0",
             "favorite": false,
-            "feature": "Extrude3",
+            "feature": "Extrude4",
             "input": "Distance",
-            "name": "d21",
+            "name": "d10",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
             "value": 0.0
           },
-          "d22": {
+          "d11": {
             "comment": "",
-            "display_value": 0.6,
+            "display_value": -24.4,
             "error": null,
-            "expression": "0.6",
+            "expression": "(-((height_mm - wall_mm) + 0.6 mm))",
             "favorite": false,
-            "feature": "Extrude4",
+            "feature": "Extrude5",
             "input": "Distance",
-            "name": "d22",
+            "name": "d11",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
-            "uses": [],
-            "value": 0.6
+            "uses": [
+              "height_mm",
+              "wall_mm"
+            ],
+            "value": -24.4
           }
         }
       },
@@ -2781,7 +1991,7 @@
           "corner_radius_mm": 6.0
         },
         "errors": [],
-        "recomputed": 15,
+        "recomputed": 13,
         "restored": 0
       },
       "after": {
@@ -2826,6 +2036,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -2856,9 +2067,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.2
@@ -2905,6 +2117,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -2935,9 +2148,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.2
@@ -3044,202 +2258,20 @@
           },
           "d7": {
             "comment": "",
-            "display_value": 6.0,
+            "display_value": 4.0,
             "error": null,
-            "expression": "6",
+            "expression": "4",
             "favorite": false,
-            "feature": "Boss1",
-            "input": "Diameter",
+            "feature": "Extrude1",
+            "input": "Distance",
             "name": "d7",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
-            "value": 6.0
+            "value": 4.0
           },
           "d8": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Height",
-            "name": "d8",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d9": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Hole diameter",
-            "name": "d9",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d10": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Diameter",
-            "name": "d10",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d11": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Height",
-            "name": "d11",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d12": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Hole diameter",
-            "name": "d12",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d13": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Diameter",
-            "name": "d13",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d14": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Height",
-            "name": "d14",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d15": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Hole diameter",
-            "name": "d15",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d16": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Diameter",
-            "name": "d16",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d17": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Height",
-            "name": "d17",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d18": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Hole diameter",
-            "name": "d18",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d19": {
-            "comment": "",
-            "display_value": -2.2,
-            "error": null,
-            "expression": "(-wall_mm)",
-            "favorite": false,
-            "feature": "Extrude1",
-            "input": "Distance",
-            "name": "d19",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "wall_mm"
-            ],
-            "value": -2.2
-          },
-          "d20": {
             "comment": "",
             "display_value": -2.2,
             "error": null,
@@ -3247,7 +2279,7 @@
             "favorite": false,
             "feature": "Extrude2",
             "input": "Distance",
-            "name": "d20",
+            "name": "d8",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
@@ -3256,35 +2288,55 @@
             ],
             "value": -2.2
           },
-          "d21": {
+          "d9": {
+            "comment": "",
+            "display_value": -2.2,
+            "error": null,
+            "expression": "(-wall_mm)",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "wall_mm"
+            ],
+            "value": -2.2
+          },
+          "d10": {
             "comment": "",
             "display_value": 0.0,
             "error": null,
             "expression": "0",
             "favorite": false,
-            "feature": "Extrude3",
+            "feature": "Extrude4",
             "input": "Distance",
-            "name": "d21",
+            "name": "d10",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
             "value": 0.0
           },
-          "d22": {
+          "d11": {
             "comment": "",
-            "display_value": 0.6,
+            "display_value": -24.4,
             "error": null,
-            "expression": "0.6",
+            "expression": "(-((height_mm - wall_mm) + 0.6 mm))",
             "favorite": false,
-            "feature": "Extrude4",
+            "feature": "Extrude5",
             "input": "Distance",
-            "name": "d22",
+            "name": "d11",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
-            "uses": [],
-            "value": 0.6
+            "uses": [
+              "height_mm",
+              "wall_mm"
+            ],
+            "value": -24.4
           }
         }
       },
@@ -3292,7 +2344,7 @@
         {
           "name": "PlasticEnclosurePi",
           "closed": true,
-          "volume_mm3": 28407.876685495947,
+          "volume_mm3": 28407.87668549596,
           "minimum": [
             -48.5,
             -34.0,
@@ -3309,10 +2361,10 @@
         "body": {
           "closed": true,
           "density_g_cm3": 1.27,
-          "mass_kg": 0.03607800339057985,
+          "mass_kg": 0.03607800339057987,
           "material": "PETG",
           "name": "PlasticEnclosurePi",
-          "volume_mm3": 28407.876685495947
+          "volume_mm3": 28407.87668549596
         },
         "definition": {
           "appearance": {
@@ -3343,7 +2395,7 @@
         },
         "errors": [],
         "recomputed": 0,
-        "restored": 16
+        "restored": 14
       },
       "after": {
         "user": {
@@ -3387,6 +2439,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -3417,9 +2470,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.0
@@ -3466,6 +2520,7 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
+              "d11",
               "d3"
             ],
             "uses": [],
@@ -3496,9 +2551,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d19",
-              "d20",
-              "d5"
+              "d11",
+              "d5",
+              "d8",
+              "d9"
             ],
             "uses": [],
             "value": 2.0
@@ -3605,202 +2661,20 @@
           },
           "d7": {
             "comment": "",
-            "display_value": 6.0,
+            "display_value": 4.0,
             "error": null,
-            "expression": "6",
+            "expression": "4",
             "favorite": false,
-            "feature": "Boss1",
-            "input": "Diameter",
+            "feature": "Extrude1",
+            "input": "Distance",
             "name": "d7",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
-            "value": 6.0
+            "value": 4.0
           },
           "d8": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Height",
-            "name": "d8",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d9": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss1",
-            "input": "Hole diameter",
-            "name": "d9",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d10": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Diameter",
-            "name": "d10",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d11": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Height",
-            "name": "d11",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d12": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss2",
-            "input": "Hole diameter",
-            "name": "d12",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d13": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Diameter",
-            "name": "d13",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d14": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Height",
-            "name": "d14",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d15": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss3",
-            "input": "Hole diameter",
-            "name": "d15",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d16": {
-            "comment": "",
-            "display_value": 6.0,
-            "error": null,
-            "expression": "6",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Diameter",
-            "name": "d16",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 6.0
-          },
-          "d17": {
-            "comment": "",
-            "display_value": 4.0,
-            "error": null,
-            "expression": "4",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Height",
-            "name": "d17",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 4.0
-          },
-          "d18": {
-            "comment": "",
-            "display_value": 2.5,
-            "error": null,
-            "expression": "2.5",
-            "favorite": false,
-            "feature": "Boss4",
-            "input": "Hole diameter",
-            "name": "d18",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 2.5
-          },
-          "d19": {
-            "comment": "",
-            "display_value": -2.0,
-            "error": null,
-            "expression": "(-wall_mm)",
-            "favorite": false,
-            "feature": "Extrude1",
-            "input": "Distance",
-            "name": "d19",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "wall_mm"
-            ],
-            "value": -2.0
-          },
-          "d20": {
             "comment": "",
             "display_value": -2.0,
             "error": null,
@@ -3808,7 +2682,7 @@
             "favorite": false,
             "feature": "Extrude2",
             "input": "Distance",
-            "name": "d20",
+            "name": "d8",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
@@ -3817,35 +2691,55 @@
             ],
             "value": -2.0
           },
-          "d21": {
+          "d9": {
+            "comment": "",
+            "display_value": -2.0,
+            "error": null,
+            "expression": "(-wall_mm)",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "wall_mm"
+            ],
+            "value": -2.0
+          },
+          "d10": {
             "comment": "",
             "display_value": 0.0,
             "error": null,
             "expression": "0",
             "favorite": false,
-            "feature": "Extrude3",
+            "feature": "Extrude4",
             "input": "Distance",
-            "name": "d21",
+            "name": "d10",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
             "uses": [],
             "value": 0.0
           },
-          "d22": {
+          "d11": {
             "comment": "",
-            "display_value": 0.6,
+            "display_value": -22.6,
             "error": null,
-            "expression": "0.6",
+            "expression": "(-((height_mm - wall_mm) + 0.6 mm))",
             "favorite": false,
-            "feature": "Extrude4",
+            "feature": "Extrude5",
             "input": "Distance",
-            "name": "d22",
+            "name": "d11",
             "source": "feature",
             "unit": "mm",
             "used_by": [],
-            "uses": [],
-            "value": 0.6
+            "uses": [
+              "height_mm",
+              "wall_mm"
+            ],
+            "value": -22.6
           }
         }
       },
@@ -3904,7 +2798,7 @@
     },
     "errors": [],
     "recomputed": 0,
-    "restored": 16
+    "restored": 14
   },
   "after": {
     "user": {
@@ -3948,6 +2842,7 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
+          "d11",
           "d3"
         ],
         "uses": [],
@@ -3978,9 +2873,10 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d19",
-          "d20",
-          "d5"
+          "d11",
+          "d5",
+          "d8",
+          "d9"
         ],
         "uses": [],
         "value": 2.0
@@ -4027,6 +2923,7 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
+          "d11",
           "d3"
         ],
         "uses": [],
@@ -4057,9 +2954,10 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d19",
-          "d20",
-          "d5"
+          "d11",
+          "d5",
+          "d8",
+          "d9"
         ],
         "uses": [],
         "value": 2.0
@@ -4166,202 +3064,20 @@
       },
       "d7": {
         "comment": "",
-        "display_value": 6.0,
+        "display_value": 4.0,
         "error": null,
-        "expression": "6",
+        "expression": "4",
         "favorite": false,
-        "feature": "Boss1",
-        "input": "Diameter",
+        "feature": "Extrude1",
+        "input": "Distance",
         "name": "d7",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 6.0
+        "value": 4.0
       },
       "d8": {
-        "comment": "",
-        "display_value": 4.0,
-        "error": null,
-        "expression": "4",
-        "favorite": false,
-        "feature": "Boss1",
-        "input": "Height",
-        "name": "d8",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 4.0
-      },
-      "d9": {
-        "comment": "",
-        "display_value": 2.5,
-        "error": null,
-        "expression": "2.5",
-        "favorite": false,
-        "feature": "Boss1",
-        "input": "Hole diameter",
-        "name": "d9",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 2.5
-      },
-      "d10": {
-        "comment": "",
-        "display_value": 6.0,
-        "error": null,
-        "expression": "6",
-        "favorite": false,
-        "feature": "Boss2",
-        "input": "Diameter",
-        "name": "d10",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 6.0
-      },
-      "d11": {
-        "comment": "",
-        "display_value": 4.0,
-        "error": null,
-        "expression": "4",
-        "favorite": false,
-        "feature": "Boss2",
-        "input": "Height",
-        "name": "d11",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 4.0
-      },
-      "d12": {
-        "comment": "",
-        "display_value": 2.5,
-        "error": null,
-        "expression": "2.5",
-        "favorite": false,
-        "feature": "Boss2",
-        "input": "Hole diameter",
-        "name": "d12",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 2.5
-      },
-      "d13": {
-        "comment": "",
-        "display_value": 6.0,
-        "error": null,
-        "expression": "6",
-        "favorite": false,
-        "feature": "Boss3",
-        "input": "Diameter",
-        "name": "d13",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 6.0
-      },
-      "d14": {
-        "comment": "",
-        "display_value": 4.0,
-        "error": null,
-        "expression": "4",
-        "favorite": false,
-        "feature": "Boss3",
-        "input": "Height",
-        "name": "d14",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 4.0
-      },
-      "d15": {
-        "comment": "",
-        "display_value": 2.5,
-        "error": null,
-        "expression": "2.5",
-        "favorite": false,
-        "feature": "Boss3",
-        "input": "Hole diameter",
-        "name": "d15",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 2.5
-      },
-      "d16": {
-        "comment": "",
-        "display_value": 6.0,
-        "error": null,
-        "expression": "6",
-        "favorite": false,
-        "feature": "Boss4",
-        "input": "Diameter",
-        "name": "d16",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 6.0
-      },
-      "d17": {
-        "comment": "",
-        "display_value": 4.0,
-        "error": null,
-        "expression": "4",
-        "favorite": false,
-        "feature": "Boss4",
-        "input": "Height",
-        "name": "d17",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 4.0
-      },
-      "d18": {
-        "comment": "",
-        "display_value": 2.5,
-        "error": null,
-        "expression": "2.5",
-        "favorite": false,
-        "feature": "Boss4",
-        "input": "Hole diameter",
-        "name": "d18",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 2.5
-      },
-      "d19": {
-        "comment": "",
-        "display_value": -2.0,
-        "error": null,
-        "expression": "(-wall_mm)",
-        "favorite": false,
-        "feature": "Extrude1",
-        "input": "Distance",
-        "name": "d19",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "wall_mm"
-        ],
-        "value": -2.0
-      },
-      "d20": {
         "comment": "",
         "display_value": -2.0,
         "error": null,
@@ -4369,7 +3085,7 @@
         "favorite": false,
         "feature": "Extrude2",
         "input": "Distance",
-        "name": "d20",
+        "name": "d8",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
@@ -4378,35 +3094,55 @@
         ],
         "value": -2.0
       },
-      "d21": {
+      "d9": {
+        "comment": "",
+        "display_value": -2.0,
+        "error": null,
+        "expression": "(-wall_mm)",
+        "favorite": false,
+        "feature": "Extrude3",
+        "input": "Distance",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "wall_mm"
+        ],
+        "value": -2.0
+      },
+      "d10": {
         "comment": "",
         "display_value": 0.0,
         "error": null,
         "expression": "0",
         "favorite": false,
-        "feature": "Extrude3",
+        "feature": "Extrude4",
         "input": "Distance",
-        "name": "d21",
+        "name": "d10",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 0.0
       },
-      "d22": {
+      "d11": {
         "comment": "",
-        "display_value": 0.6,
+        "display_value": -22.6,
         "error": null,
-        "expression": "0.6",
+        "expression": "(-((height_mm - wall_mm) + 0.6 mm))",
         "favorite": false,
-        "feature": "Extrude4",
+        "feature": "Extrude5",
         "input": "Distance",
-        "name": "d22",
+        "name": "d11",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
-        "uses": [],
-        "value": 0.6
+        "uses": [
+          "height_mm",
+          "wall_mm"
+        ],
+        "value": -22.6
       }
     }
   },

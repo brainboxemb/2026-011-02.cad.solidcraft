@@ -166,220 +166,142 @@
       }
     },
     {
-      "command": "view.pick",
-      "params": {
-        "rays": [
-          {
-            "origin": [
-              -39.0,
-              -24.5,
-              2.001
-            ],
-            "dir": [
-              0.0,
-              -0.0,
-              -1.0
-            ]
-          }
-        ],
-        "bodies": [
-          "PlasticEnclosurePi"
-        ],
-        "clouds": false
-      }
-    },
-    {
-      "command": "plastic.boss",
-      "params": {
-        "body": "PlasticEnclosurePi",
-        "position": [
-          -39.0,
-          -24.5,
-          2.0
-        ],
-        "diameter": 6.0,
-        "height": 4.0,
-        "hole_diameter": 2.5
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "PlasticEnclosurePi"
-      }
-    },
-    {
-      "command": "view.pick",
-      "params": {
-        "rays": [
-          {
-            "origin": [
-              19.0,
-              -24.5,
-              2.001
-            ],
-            "dir": [
-              -0.0,
-              -0.0,
-              -1.0
-            ]
-          },
-          {
-            "origin": [
-              19.0,
-              -24.5,
-              2.001
-            ],
-            "dir": [
-              -1.7763568394002488e-16,
-              1.776356839400254e-16,
-              -1.0
-            ]
-          }
-        ],
-        "bodies": [
-          "PlasticEnclosurePi"
-        ],
-        "clouds": false
-      }
-    },
-    {
-      "command": "plastic.boss",
-      "params": {
-        "body": "PlasticEnclosurePi",
-        "position": [
-          19.0,
-          -24.5,
-          2.0
-        ],
-        "diameter": 6.0,
-        "height": 4.0,
-        "hole_diameter": 2.5
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "PlasticEnclosurePi"
-      }
-    },
-    {
-      "command": "view.pick",
-      "params": {
-        "rays": [
-          {
-            "origin": [
-              -39.0,
-              24.5,
-              2.001
-            ],
-            "dir": [
-              -0.0,
-              -0.0,
-              -1.0
-            ]
-          },
-          {
-            "origin": [
-              -39.0,
-              24.5,
-              2.001
-            ],
-            "dir": [
-              -1.7763568394002488e-16,
-              1.776356839400254e-16,
-              -1.0
-            ]
-          }
-        ],
-        "bodies": [
-          "PlasticEnclosurePi"
-        ],
-        "clouds": false
-      }
-    },
-    {
-      "command": "plastic.boss",
-      "params": {
-        "body": "PlasticEnclosurePi",
-        "position": [
-          -39.0,
-          24.5,
-          2.0
-        ],
-        "diameter": 6.0,
-        "height": 4.0,
-        "hole_diameter": 2.5
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "PlasticEnclosurePi"
-      }
-    },
-    {
-      "command": "view.pick",
-      "params": {
-        "rays": [
-          {
-            "origin": [
-              19.0,
-              24.5,
-              2.001
-            ],
-            "dir": [
-              -0.0,
-              0.0,
-              -1.0
-            ]
-          },
-          {
-            "origin": [
-              19.0,
-              24.5,
-              2.001
-            ],
-            "dir": [
-              -1.7763568394002488e-16,
-              1.776356839400254e-16,
-              -1.0
-            ]
-          }
-        ],
-        "bodies": [
-          "PlasticEnclosurePi"
-        ],
-        "clouds": false
-      }
-    },
-    {
-      "command": "plastic.boss",
-      "params": {
-        "body": "PlasticEnclosurePi",
-        "position": [
-          19.0,
-          24.5,
-          2.0
-        ],
-        "diameter": 6.0,
-        "height": 4.0,
-        "hole_diameter": 2.5
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "PlasticEnclosurePi"
-      }
-    },
-    {
       "command": "document.inspect",
       "params": {
         "timeline": "summary",
         "bodies": false,
         "measure": false,
         "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Mounting posts",
+        "plane": {
+          "face": [
+            22.89449872039128,
+            8.394498720389874,
+            2.0
+          ],
+          "body": "PlasticEnclosurePi",
+          "index": 19
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -39,
+          -24.5
+        ],
+        "diameter": 6.0
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -39,
+          -24.5
+        ],
+        "diameter": 2.5
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "count": 2,
+        "spacing": 58,
+        "count2": 2,
+        "dir": [
+          1,
+          0
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false,
+        "spacing2": 49
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "c2"
+        ],
+        "count": 2,
+        "spacing": 58,
+        "count2": 2,
+        "dir": [
+          1,
+          0
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false,
+        "spacing2": 49
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 7
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 7,
+        "direction": "positive",
+        "operation": "join",
+        "distance": 4,
+        "targets": [
+          "PlasticEnclosurePi"
+        ],
+        "profiles": [
+          {
+            "point": [
+              -37,
+              -24.5
+            ]
+          },
+          {
+            "point": [
+              21,
+              -24.5
+            ]
+          },
+          {
+            "point": [
+              -37,
+              24.5
+            ]
+          },
+          {
+            "point": [
+              21,
+              24.5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "PlasticEnclosurePi"
       }
     },
     {
@@ -444,13 +366,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 11
+        "sketch": 9
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 11,
+        "sketch": 9,
         "direction": "positive",
         "operation": "cut",
         "distance": "(-wall_mm)",
@@ -501,13 +423,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 13
+        "sketch": 11
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 13,
+        "sketch": 11,
         "direction": "positive",
         "operation": "cut",
         "distance": "(-wall_mm)",
@@ -580,13 +502,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 15
+        "sketch": 13
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 15,
+        "sketch": 13,
         "direction": "negative",
         "operation": "cut",
         "through_all": true,
@@ -608,12 +530,12 @@
         "name": "Pi 4 engraving",
         "plane": {
           "face": [
-            35.29651538041755,
-            -11.707602270076917,
-            2.0
+            0.0,
+            -31.49993081499798,
+            24.0
           ],
           "body": "PlasticEnclosurePi",
-          "index": 19
+          "index": 17
         },
         "project_edges": false
       }
@@ -637,16 +559,16 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 17
+        "sketch": 15
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 17,
-        "direction": "negative",
+        "sketch": 15,
+        "direction": "positive",
         "operation": "cut",
-        "distance": 0.6,
+        "distance": "(-((height_mm - wall_mm) + 0.6 mm))",
         "targets": [
           "PlasticEnclosurePi"
         ],

@@ -20,7 +20,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"ddce97faccbab27a5ac7ea2032488413-3\",\n  \"revision\": 2511397703194980\n}",
+            "text": "{\n  \"document_id\": \"113621492c677064443bb8b9e9e7ff58-3\",\n  \"revision\": 1794285457919424\n}",
             "type": "text"
           }
         ]
@@ -82,7 +82,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"ddce97faccbab27a5ac7ea2032488413-4\",\n  \"revision\": 2511397703194982\n}",
+            "text": "{\n  \"document_id\": \"113621492c677064443bb8b9e9e7ff58-4\",\n  \"revision\": 1794285457919426\n}",
             "type": "text"
           }
         ]
@@ -230,7 +230,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"errors\": 0,\n  \"features\": 16,\n  \"name\": \"model\",\n  \"path\": \"/output/models/plastic-enclosure-pi/model.sc\"\n}",
+            "text": "{\n  \"errors\": 0,\n  \"features\": 14,\n  \"name\": \"model\",\n  \"path\": \"/output/models/plastic-enclosure-pi/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -280,7 +280,7 @@
         "arguments": {
           "command": "file.insert_step",
           "params": {
-            "path": "/output/reference-biy2pri3/production-reference.step",
+            "path": "/output/reference-wri0m8v_/production-reference.step",
             "name": "ProductionReference",
             "link": false
           }
@@ -295,7 +295,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"PlasticEnclosurePi (2)\"\n  ],\n  \"component\": 19,\n  \"component_name\": \"ProductionReference\",\n  \"content_sha256\": \"8642fbebbacc4b9a03ab57b9c78d821c0683c886da8f80a7fa437af08dfa5567\",\n  \"created_bodies\": [\n    \"PlasticEnclosurePi (2)\"\n  ],\n  \"exporter\": \"SolidCraft\",\n  \"exporter_up\": \"z\",\n  \"feature\": 21,\n  \"name\": \"ProductionReference\",\n  \"occurrence\": 20,\n  \"path\": \"/output/reference-biy2pri3/production-reference.step\",\n  \"system\": \"SolidCraft\",\n  \"warnings\": []\n}",
+            "text": "{\n  \"bodies\": [\n    \"PlasticEnclosurePi (2)\"\n  ],\n  \"component\": 17,\n  \"component_name\": \"ProductionReference\",\n  \"content_sha256\": \"8642fbebbacc4b9a03ab57b9c78d821c0683c886da8f80a7fa437af08dfa5567\",\n  \"created_bodies\": [\n    \"PlasticEnclosurePi (2)\"\n  ],\n  \"exporter\": \"SolidCraft\",\n  \"exporter_up\": \"z\",\n  \"feature\": 19,\n  \"name\": \"ProductionReference\",\n  \"occurrence\": 18,\n  \"path\": \"/output/reference-wri0m8v_/production-reference.step\",\n  \"system\": \"SolidCraft\",\n  \"warnings\": []\n}",
             "type": "text"
           }
         ]
@@ -362,7 +362,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"a\": {\n    \"area_mm2\": 25552.702382436124,\n    \"bbox\": {\n      \"max\": [\n        47.5,\n        33.0,\n        24.0\n      ],\n      \"min\": [\n        -47.5,\n        -33.0,\n        0.0\n      ]\n    },\n    \"center_of_mass\": [\n      -2.4470204808961755,\n      0.25639116304136056,\n      6.887251117900984\n    ],\n    \"closed\": true,\n    \"edges\": 310,\n    \"face_types\": {\n      \"cylinder\": 20,\n      \"other\": 12,\n      \"plane\": 91\n    },\n    \"faces\": 123,\n    \"kernel\": {\n      \"edges\": 310,\n      \"faces\": 123,\n      \"shells\": 1,\n      \"vertices\": 204\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"PlasticEnclosurePi\",\n    \"notes\": [],\n    \"vertices\": 204,\n    \"volume_mm3\": 23844.172022030103\n  },\n  \"b\": {\n    \"area_mm2\": 25552.698648922968,\n    \"bbox\": {\n      \"max\": [\n        47.5,\n        33.0,\n        24.0\n      ],\n      \"min\": [\n        -47.5,\n        -33.0,\n        0.0\n      ]\n    },\n    \"center_of_mass\": [\n      -2.4470204808961915,\n      0.2563911630413846,\n      6.8872511179010045\n    ],\n    \"closed\": true,\n    \"edges\": 310,\n    \"face_types\": {\n      \"cylinder\": 20,\n      \"other\": 12,\n      \"plane\": 91\n    },\n    \"faces\": 123,\n    \"kernel\": {\n      \"edges\": 310,\n      \"faces\": 123,\n      \"shells\": 1,\n      \"vertices\": 204\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"PlasticEnclosurePi (2)\",\n    \"notes\": [],\n    \"vertices\": 204,\n    \"volume_mm3\": 23844.172022030125\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 25550.84530146051,\n      \"at\": [\n        -45.48746935791212,\n        28.27244246587921,\n        7.958333333333333\n      ],\n      \"max_mm\": 1.773842495328806e-6,\n      \"mean_mm\": 5.447562073053446e-9,\n      \"points\": 4767246\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 25550.845302077254,\n      \"at\": [\n        45.48786116011725,\n        -28.269602833558757,\n        15.749999999999993\n      ],\n      \"max_mm\": 1.8093083182089582e-6,\n      \"mean_mm\": 5.447883527947115e-9,\n      \"points\": 4731089\n    },\n    \"max_mm\": 1.8093083182089582e-6\n  },\n  \"difference\": {\n    \"area_mm2\": -0.003733513156475965,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      -1.5987211554602254e-14,\n      2.403632848313464e-14,\n      2.042810365310288e-14\n    ],\n    \"center_of_mass_distance_mm\": 3.536443749167619e-14,\n    \"volume_mm3\": 2.1827872842550278e-11,\n    \"volume_percent\": 9.154384904782214e-14\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 6064,\n    \"triangles_b\": 6060\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 25552.702382436124,\n    \"bbox\": {\n      \"max\": [\n        47.5,\n        33.0,\n        24.0\n      ],\n      \"min\": [\n        -47.5,\n        -33.0,\n        0.0\n      ]\n    },\n    \"center_of_mass\": [\n      -2.4470204808961777,\n      0.25639116304136084,\n      6.887251117900982\n    ],\n    \"closed\": true,\n    \"edges\": 310,\n    \"face_types\": {\n      \"cylinder\": 20,\n      \"other\": 12,\n      \"plane\": 91\n    },\n    \"faces\": 123,\n    \"kernel\": {\n      \"edges\": 310,\n      \"faces\": 123,\n      \"shells\": 1,\n      \"vertices\": 204\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"PlasticEnclosurePi\",\n    \"notes\": [],\n    \"vertices\": 204,\n    \"volume_mm3\": 23844.172022030103\n  },\n  \"b\": {\n    \"area_mm2\": 25552.698648922968,\n    \"bbox\": {\n      \"max\": [\n        47.5,\n        33.0,\n        24.0\n      ],\n      \"min\": [\n        -47.5,\n        -33.0,\n        0.0\n      ]\n    },\n    \"center_of_mass\": [\n      -2.4470204808961915,\n      0.2563911630413846,\n      6.8872511179010045\n    ],\n    \"closed\": true,\n    \"edges\": 310,\n    \"face_types\": {\n      \"cylinder\": 20,\n      \"other\": 12,\n      \"plane\": 91\n    },\n    \"faces\": 123,\n    \"kernel\": {\n      \"edges\": 310,\n      \"faces\": 123,\n      \"shells\": 1,\n      \"vertices\": 204\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"PlasticEnclosurePi (2)\",\n    \"notes\": [],\n    \"vertices\": 204,\n    \"volume_mm3\": 23844.172022030125\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 25550.845301481975,\n      \"at\": [\n        -45.48746935791212,\n        28.27244246587921,\n        7.958333333333333\n      ],\n      \"max_mm\": 1.773842495328806e-6,\n      \"mean_mm\": 5.447562122240228e-9,\n      \"points\": 4737408\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 25550.845302077254,\n      \"at\": [\n        45.48786116011725,\n        -28.269602833558757,\n        15.749999999999993\n      ],\n      \"max_mm\": 1.8093083182089582e-6,\n      \"mean_mm\": 5.447874367974313e-9,\n      \"points\": 4731089\n    },\n    \"max_mm\": 1.8093083182089582e-6\n  },\n  \"difference\": {\n    \"area_mm2\": -0.003733513156475965,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      -1.3766765505351941e-14,\n      2.375877272697835e-14,\n      2.220446049250313e-14\n    ],\n    \"center_of_mass_distance_mm\": 3.5313470230702204e-14,\n    \"volume_mm3\": 2.1827872842550278e-11,\n    \"volume_percent\": 9.154384904782214e-14\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 6080,\n    \"triangles_b\": 6060\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
             "type": "text"
           }
         ]

@@ -9,7 +9,7 @@ from .snapshot_batch import SnapshotBatch, query, reset_document
 from .runtime import run
 
 
-def case(engine, backend, out, *, mirror, remove, collision, active='parent', explicit_parent=False, legacy_order=False, flat=False, by_component=False):
+def case(engine, backend, out, *, mirror, remove, collision, active='parent', explicit_parent=False, legacy_order=False, flat=False, by_component=False, first_before=False, second_before=False):
     reset_document(engine, backend)
     calls = []
 
@@ -40,7 +40,7 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
     first = component("First", parent["component"])
     first_body = extrusion("Profile", [5,4], 3, "Corner")
     rpc("component.activate", component=parent["component"])
-    if not legacy_order:
+    if first_before:
         move(first["occurrence"], -40)
     second = component("Second", parent["component"])
     seed = extrusion("Profile (2)", [6,3], 4,
@@ -59,7 +59,7 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
             rpc("solid.remove", bodies=[seed])
             names = {mirrored}
     rpc("component.activate", component=parent["component"])
-    if not legacy_order:
+    if second_before:
         move(second["occurrence"], 40)
 
     def membership():
@@ -84,8 +84,9 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
     linked = rpc("occurrence.copy", **copy_params)
     immediate = membership()
     rpc("component.activate", component=parent["component"])
-    if legacy_order:
+    if not first_before:
         move(first["occurrence"], -40)
+    if not second_before:
         move(second["occurrence"], 40)
     move(linked["occurrence"], 80)
     rpc("component.activate", component=root["component"])
@@ -119,7 +120,7 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
     reopened = check()
     report = {"mirror": mirror, "remove": remove, "collision": collision,
               "active_context": active, "explicit_parent": explicit_parent,
-              "legacy_order": legacy_order, "flat": flat, "by_component": by_component,
+              "first_before": first_before, "second_before": second_before, "flat": flat, "by_component": by_component,
               "parent": parent["component"], "child": second["component"],
               "expected_child_bodies": sorted(names), "copy": linked,
               "before": before, "immediate": immediate,
@@ -131,7 +132,7 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
     print("DIRECT COPY CONTROL "+json.dumps({
         "mirror": mirror, "remove": remove, "collision": collision,
         "active_context": active, "explicit_parent": explicit_parent,
-              "legacy_order": legacy_order, "flat": flat, "by_component": by_component,
+              "first_before": first_before, "second_before": second_before, "flat": flat, "by_component": by_component,
         "child": second["component"], "parent": parent["component"],
         "before": before, "after_copy": immediate,
         "immediate_ok": report["immediate_ok"],
@@ -150,17 +151,17 @@ def main():
     results = {}
     with SnapshotBatch(args.plan.parent) as batch:
         engine, backend = batch.session("build")
-        for label, legacy_order, by_component in (
-            ("move-first-by-occurrence", False, False),
-            ("move-first-by-component", False, True),
-            ("copy-first-by-occurrence", True, False),
-            ("copy-first-by-component", True, True),
+        for label, first_before, second_before in (
+            ("neither-placed", False, False),
+            ("unrelated-placed", True, False),
+            ("source-placed", False, True),
+            ("both-placed", True, True),
         ):
             try:
                 results[label] = case(engine, backend, out/label,
                     mirror=True, remove=True, collision=False,
-                    active="root", legacy_order=legacy_order,
-                    by_component=by_component)
+                    active="root", first_before=first_before,
+                    second_before=second_before)
             except Exception as exc:
                 results[label] = False
                 print("DIRECT COPY ERROR "+json.dumps(

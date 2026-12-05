@@ -48,6 +48,7 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
         for edit in edits:
             zero_counter_issue = _zero_counter_issue(contract, edit)
             request, values = _edit_request(edit, expected)
+            prior_table = report.get("after", report["before"])
             with phase("parameter_edit"):
                 changed = _query(backend, "parameters.change", request)
             report["change"] = changed
@@ -63,7 +64,21 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
             verify_table(report["after"], expected, contract.get("forbidden_parameters", []))
             after = [asdict(body) for body in engine.measure()]
             report["after_geometry"] = after
-            verify_measurements(after, {**contract, "bodies": edit["bodies"]})
+            try:
+                verify_measurements(after, {**contract, "bodies": edit["bodies"]})
+            except RuntimeError:
+                before_rows, after_rows = prior_table["all"], report["after"]["all"]
+                delta = {}
+                for name in sorted(before_rows.keys() | after_rows.keys()):
+                    previous = before_rows.get(name, {})
+                    current = after_rows.get(name, {})
+                    keys = ("value", "expression", "error")
+                    before = {key: previous.get(key) for key in keys}
+                    after_row = {key: current.get(key) for key in keys}
+                    if before != after_row:
+                        delta[name] = {"before": before, "after": after_row}
+                print(f"Native parameter geometry mismatch delta: {json.dumps(delta)}", flush=True)
+                raise
             _verify_state_geometry(backend, after, edit, contract, "after", report)
             if "appearance" in contract:
                 report["after_appearance"] = _verify_appearance(backend, after, contract["appearance"])

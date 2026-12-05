@@ -8,20 +8,18 @@ and exact CI/PR records remain the source of acceptance evidence.
 
 Current accepted exp baseline: Forge DEV Step0100
 `a9668ebd386b1858b1803d767fb71b290a026807`, SolidCraft 0.54.1 / runtime
-v0.3.11. FlexBenchDog #469 squash c7d76180, full gate 47563546933
-passed 38 public + 2 internal variants, 39 native parameter contracts,
-159 saved edits and 18 independent STEP comparisons. Permanent build inventory
-and exp Pages verified. Earlier evidence is in [migration-history.md](migration-history.md).
+v0.3.11. Benchdog Clamp #470 squash 92f0bae5: full gate 47565259156,
+41 variants, 40 parameter contracts, 167 saved edits and 19 STEP contracts.
 
 ### Current delivery order
 
-1. Benchdog Clamp #470: focused native qualification 47564514787 passed
-   eight edits/restores with independent reopened assembly checks, and
-   47565071479 passed six individual STEP comparisons. Full catalog gate
-   and permanent build/Pages verification required for activation.
+1. Wooden HUB75 cabinet #471: corrected thickness binding and all 24 native
+   edit/restore states pass 47568537585, 23/23 independent STEP bodies and
+   four local bore axes per bracket verified at baseline, edits and reopen.
+   Run complete catalog gate before merge/publication. Then migrate cabinet
+   v2 using common subassemblies and independently retained geometry.
 2. Continue remaining catalog owners by actual source dependency, not by
-   adding placeholder geometry. Wooden HUB75 assemblies are next candidates
-   for source review and native assembly qualification.
+   adding placeholder geometry.
    MFT assembly requires native MountingRailM8 sheet metal (Forge #413).
    Hinge needs native revolute joint parity (#412); do not substitute a
    static pose as a qualified joint. Plastic enclosure needs associative

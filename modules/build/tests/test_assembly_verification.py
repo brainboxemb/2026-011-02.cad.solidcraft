@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from cad_model_build.assembly_verification import verify_assembly, physical_assembly_change
+from cad_model_build.assembly_verification import verify_assembly, physical_assembly_change, verify_local_cylinder_axes
 from cad_model_build.parameter_verification import _verify_edit_counters, _zero_counter_issue
 from cad_model_build.measurements import verify_measurements
 
@@ -229,3 +229,17 @@ class AssemblyVerificationTests(unittest.TestCase):
         self.interference["interferences"][0]["b_part"]["path_ids"] = [5]
         with self.assertRaisesRegex(RuntimeError, "Unexpected contact count"):
             self.verify()
+
+
+class LocalCylinderAxisTests(unittest.TestCase):
+    def test_quarter_turn_and_reversed_native_axis(self):
+        pose = {"origin": [100, 12, 200], "x": [0, 0, -1],
+                "y": [0, 1, 0], "z": [1, 0, 0]}
+        expected = [{"axis": "z", "point_mm": [25, 0, 0], "radius_mm": 2.7},
+                    {"axis": "x", "point_mm": [0, 0, -43], "radius_mm": 2.7}]
+        faces = [{"cylinder": {"origin": [110, 12, 175], "axis": [-1, 0, 0], "radius": 2.7}},
+                 {"cylinder": {"origin": [57, 12, 195], "axis": [0, 0, 1], "radius": 2.7}}]
+        self.assertEqual(len(verify_local_cylinder_axes(faces, pose, expected, 1e-4)), 2)
+        faces[0]["cylinder"]["origin"][2] += 1
+        with self.assertRaisesRegex(RuntimeError, "Expected local cylinder axis"):
+            verify_local_cylinder_axes(faces, pose, expected, 1e-4)

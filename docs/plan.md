@@ -6,6 +6,15 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
+Accepted S94 pin `20199281e7d68dc9833647116fd748861955ae89` via #437 at
+`a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a`; full PR run 47500027682 passed
+35 variants, 34 native parameter contracts / 140 edits and 24 independent
+STEP comparisons (max 0.012465336 mm). Keep diagnostic #431/#435/#436
+separate. S94 requalified linked panels and partial native display; full
+native frame still requires #435/#436 upstream confirmation. Fixed cabinet
+panel envelope reuse passed 47500240652; qualify a separate basic envelope
+owner without activating the detailed hub75-panel or cabinet owners.
+
 #406 plain Corner left/right independently pass S87 native saved edits and STEP
 comparisons (47376065042, 47376368809). Qualify the clean separate owner in
 full active catalog CI before activation. Native configuration/suppression

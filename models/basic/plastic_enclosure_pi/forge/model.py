@@ -44,7 +44,10 @@ class PlasticEnclosurePi:
             posts.rectangular_pattern(outer, count=(2, 2), spacing=(58, 49))
             posts.rectangular_pattern(bore, count=(2, 2), spacing=(58, 49))
 
-        enclosure = enclosure + posts.extrude(4)
+        # Patterned nested circles currently require annular profile selection.
+        enclosure = enclosure + posts.extrude(
+            4, profiles=[(-37, -24.5), (21, -24.5), (-37, 24.5), (21, 24.5)]
+        )
 
         # Original connector centers before SCPF Change0018 changed the
         # rectangle origin from lower-left to center.

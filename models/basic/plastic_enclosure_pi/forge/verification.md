@@ -83,7 +83,11 @@ or workflow hooks remain in the integration candidate.
 
 Use a sketch pattern before extrusion, not a feature pattern after extrusion
 (as in the recording). One inner-floor sketch, two concentric seed circles,
-two 2 x 2 sketch patterns and one 4 mm join with default profile selection.
+two 2 x 2 sketch patterns and one 4 mm join. Default extrusion of the
+patterned concentric circles filled all four bores: run 47542385656 built
+successfully but measured 23922.71183836985 rather than 23844.172022030103
+mm³, a difference of exactly 4 × π × 1.25² × 4 mm³. Retain explicit annular
+profile selection until the generic default-selection gap is resolved.
 Preserve the floor below each bore. The first attempt (ba10afdc, run
 47539609184) failed on ambiguous inner-floor shell lineage, plausibly at the
 later engraving after the post bores split the floor into separate faces.

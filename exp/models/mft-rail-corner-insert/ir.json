@@ -762,328 +762,36 @@
                                           "vertices": [
                                             {
                                               "point": [
-                                                {
-                                                  "type": "negate",
-                                                  "operand": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 1.0,
-                                                    "unit": "mm"
-                                                  }
-                                                },
-                                                {
-                                                  "type": "dimensioned_literal",
-                                                  "value": -16.5,
-                                                  "unit": "mm"
-                                                }
+                                                -1,
+                                                -16.5
                                               ],
                                               "name": "vertex1"
                                             },
                                             {
                                               "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "negate",
-                                                    "operand": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 1.0,
-                                                      "unit": "mm"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 1.0,
-                                                        "unit": "mm"
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 5.5,
-                                                        "unit": "mm"
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 1.0,
-                                                      "unit": "mm"
-                                                    }
-                                                  }
-                                                },
-                                                {
-                                                  "type": "dimensioned_literal",
-                                                  "value": -16.5,
-                                                  "unit": "mm"
-                                                }
+                                                4.5,
+                                                -16.5
                                               ],
                                               "name": "vertex2"
                                             },
                                             {
                                               "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 1.0,
-                                                        "unit": "mm"
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 1.0,
-                                                          "unit": "mm"
-                                                        },
-                                                        "right": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 5.5,
-                                                          "unit": "mm"
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 1.0,
-                                                        "unit": "mm"
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 1.0,
-                                                    "unit": "mm"
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": -16.5,
-                                                    "unit": "mm"
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 1.0,
-                                                    "unit": "mm"
-                                                  }
-                                                }
+                                                5.5,
+                                                -15.5
                                               ],
                                               "name": "vertex3"
                                             },
                                             {
                                               "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 1.0,
-                                                        "unit": "mm"
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 1.0,
-                                                          "unit": "mm"
-                                                        },
-                                                        "right": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 5.5,
-                                                          "unit": "mm"
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 1.0,
-                                                        "unit": "mm"
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 1.0,
-                                                    "unit": "mm"
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": -16.5,
-                                                      "unit": "mm"
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 1.0,
-                                                      "unit": "mm"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": -13.3,
-                                                        "unit": "mm"
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": -16.5,
-                                                        "unit": "mm"
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 1.0,
-                                                      "unit": "mm"
-                                                    }
-                                                  }
-                                                }
+                                                5.5,
+                                                -13.3
                                               ],
                                               "name": "vertex4"
                                             },
                                             {
                                               "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "negate",
-                                                        "operand": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 1.0,
-                                                          "unit": "mm"
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": 1.0,
-                                                            "unit": "mm"
-                                                          },
-                                                          "right": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": 5.5,
-                                                            "unit": "mm"
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 1.0,
-                                                          "unit": "mm"
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 1.0,
-                                                      "unit": "mm"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "negate",
-                                                    "operand": {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 1.0,
-                                                        "unit": "mm"
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 5.5,
-                                                        "unit": "mm"
-                                                      }
-                                                    }
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": -16.5,
-                                                      "unit": "mm"
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 1.0,
-                                                      "unit": "mm"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": -13.3,
-                                                        "unit": "mm"
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": -16.5,
-                                                        "unit": "mm"
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 1.0,
-                                                      "unit": "mm"
-                                                    }
-                                                  }
-                                                }
+                                                -1.0,
+                                                -13.3
                                               ],
                                               "name": "vertex5"
                                             }
@@ -1210,328 +918,36 @@
                                                   "vertices": [
                                                     {
                                                       "point": [
-                                                        {
-                                                          "type": "negate",
-                                                          "operand": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": 1.0,
-                                                            "unit": "mm"
-                                                          }
-                                                        },
-                                                        {
-                                                          "type": "dimensioned_literal",
-                                                          "value": -16.5,
-                                                          "unit": "mm"
-                                                        }
+                                                        -1,
+                                                        -16.5
                                                       ],
                                                       "name": "vertex1"
                                                     },
                                                     {
                                                       "point": [
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "negate",
-                                                            "operand": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 1.0,
-                                                              "unit": "mm"
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "binary",
-                                                            "operator": "-",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 1.0,
-                                                                "unit": "mm"
-                                                              },
-                                                              "right": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 5.5,
-                                                                "unit": "mm"
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 1.0,
-                                                              "unit": "mm"
-                                                            }
-                                                          }
-                                                        },
-                                                        {
-                                                          "type": "dimensioned_literal",
-                                                          "value": -16.5,
-                                                          "unit": "mm"
-                                                        }
+                                                        4.5,
+                                                        -16.5
                                                       ],
                                                       "name": "vertex2"
                                                     },
                                                     {
                                                       "point": [
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "negate",
-                                                              "operand": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 1.0,
-                                                                "unit": "mm"
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "binary",
-                                                              "operator": "-",
-                                                              "left": {
-                                                                "type": "binary",
-                                                                "operator": "+",
-                                                                "left": {
-                                                                  "type": "dimensioned_literal",
-                                                                  "value": 1.0,
-                                                                  "unit": "mm"
-                                                                },
-                                                                "right": {
-                                                                  "type": "dimensioned_literal",
-                                                                  "value": 5.5,
-                                                                  "unit": "mm"
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 1.0,
-                                                                "unit": "mm"
-                                                              }
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": 1.0,
-                                                            "unit": "mm"
-                                                          }
-                                                        },
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": -16.5,
-                                                            "unit": "mm"
-                                                          },
-                                                          "right": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": 1.0,
-                                                            "unit": "mm"
-                                                          }
-                                                        }
+                                                        5.5,
+                                                        -15.5
                                                       ],
                                                       "name": "vertex3"
                                                     },
                                                     {
                                                       "point": [
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "negate",
-                                                              "operand": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 1.0,
-                                                                "unit": "mm"
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "binary",
-                                                              "operator": "-",
-                                                              "left": {
-                                                                "type": "binary",
-                                                                "operator": "+",
-                                                                "left": {
-                                                                  "type": "dimensioned_literal",
-                                                                  "value": 1.0,
-                                                                  "unit": "mm"
-                                                                },
-                                                                "right": {
-                                                                  "type": "dimensioned_literal",
-                                                                  "value": 5.5,
-                                                                  "unit": "mm"
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 1.0,
-                                                                "unit": "mm"
-                                                              }
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": 1.0,
-                                                            "unit": "mm"
-                                                          }
-                                                        },
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": -16.5,
-                                                              "unit": "mm"
-                                                            },
-                                                            "right": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 1.0,
-                                                              "unit": "mm"
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "binary",
-                                                            "operator": "-",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "-",
-                                                              "left": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": -13.3,
-                                                                "unit": "mm"
-                                                              },
-                                                              "right": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": -16.5,
-                                                                "unit": "mm"
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 1.0,
-                                                              "unit": "mm"
-                                                            }
-                                                          }
-                                                        }
+                                                        5.5,
+                                                        -13.3
                                                       ],
                                                       "name": "vertex4"
                                                     },
                                                     {
                                                       "point": [
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "negate",
-                                                                "operand": {
-                                                                  "type": "dimensioned_literal",
-                                                                  "value": 1.0,
-                                                                  "unit": "mm"
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "binary",
-                                                                "operator": "-",
-                                                                "left": {
-                                                                  "type": "binary",
-                                                                  "operator": "+",
-                                                                  "left": {
-                                                                    "type": "dimensioned_literal",
-                                                                    "value": 1.0,
-                                                                    "unit": "mm"
-                                                                  },
-                                                                  "right": {
-                                                                    "type": "dimensioned_literal",
-                                                                    "value": 5.5,
-                                                                    "unit": "mm"
-                                                                  }
-                                                                },
-                                                                "right": {
-                                                                  "type": "dimensioned_literal",
-                                                                  "value": 1.0,
-                                                                  "unit": "mm"
-                                                                }
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 1.0,
-                                                              "unit": "mm"
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "negate",
-                                                            "operand": {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 1.0,
-                                                                "unit": "mm"
-                                                              },
-                                                              "right": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 5.5,
-                                                                "unit": "mm"
-                                                              }
-                                                            }
-                                                          }
-                                                        },
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": -16.5,
-                                                              "unit": "mm"
-                                                            },
-                                                            "right": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 1.0,
-                                                              "unit": "mm"
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "binary",
-                                                            "operator": "-",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "-",
-                                                              "left": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": -13.3,
-                                                                "unit": "mm"
-                                                              },
-                                                              "right": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": -16.5,
-                                                                "unit": "mm"
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 1.0,
-                                                              "unit": "mm"
-                                                            }
-                                                          }
-                                                        }
+                                                        -1.0,
+                                                        -13.3
                                                       ],
                                                       "name": "vertex5"
                                                     }
@@ -1679,304 +1095,36 @@
                                   "vertices": [
                                     {
                                       "point": [
-                                        {
-                                          "type": "dimensioned_literal",
-                                          "value": 0.5,
-                                          "unit": "mm"
-                                        },
-                                        {
-                                          "type": "dimensioned_literal",
-                                          "value": -16.0,
-                                          "unit": "mm"
-                                        }
+                                        0.5,
+                                        -16
                                       ],
                                       "name": "vertex1"
                                     },
                                     {
                                       "point": [
-                                        {
-                                          "type": "dimensioned_literal",
-                                          "value": 0.5,
-                                          "unit": "mm"
-                                        },
-                                        {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "dimensioned_literal",
-                                            "value": -16.0,
-                                            "unit": "mm"
-                                          },
-                                          "right": {
-                                            "type": "negate",
-                                            "operand": {
-                                              "type": "binary",
-                                              "operator": "-",
-                                              "left": {
-                                                "type": "dimensioned_literal",
-                                                "value": -16.0,
-                                                "unit": "mm"
-                                              },
-                                              "right": {
-                                                "type": "dimensioned_literal",
-                                                "value": -18.25,
-                                                "unit": "mm"
-                                              }
-                                            }
-                                          }
-                                        }
+                                        0.5,
+                                        -18.25
                                       ],
                                       "name": "vertex2"
                                     },
                                     {
                                       "point": [
-                                        {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "dimensioned_literal",
-                                            "value": 0.5,
-                                            "unit": "mm"
-                                          },
-                                          "right": {
-                                            "type": "binary",
-                                            "operator": "-",
-                                            "left": {
-                                              "type": "binary",
-                                              "operator": "-",
-                                              "left": {
-                                                "type": "dimensioned_literal",
-                                                "value": 4.5,
-                                                "unit": "mm"
-                                              },
-                                              "right": {
-                                                "type": "dimensioned_literal",
-                                                "value": 0.5,
-                                                "unit": "mm"
-                                              }
-                                            },
-                                            "right": {
-                                              "type": "dimensioned_literal",
-                                              "value": 1.2,
-                                              "unit": "mm"
-                                            }
-                                          }
-                                        },
-                                        {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "dimensioned_literal",
-                                            "value": -16.0,
-                                            "unit": "mm"
-                                          },
-                                          "right": {
-                                            "type": "negate",
-                                            "operand": {
-                                              "type": "binary",
-                                              "operator": "-",
-                                              "left": {
-                                                "type": "dimensioned_literal",
-                                                "value": -16.0,
-                                                "unit": "mm"
-                                              },
-                                              "right": {
-                                                "type": "dimensioned_literal",
-                                                "value": -18.25,
-                                                "unit": "mm"
-                                              }
-                                            }
-                                          }
-                                        }
+                                        3.3,
+                                        -18.25
                                       ],
                                       "name": "vertex3"
                                     },
                                     {
                                       "point": [
-                                        {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "binary",
-                                            "operator": "+",
-                                            "left": {
-                                              "type": "dimensioned_literal",
-                                              "value": 0.5,
-                                              "unit": "mm"
-                                            },
-                                            "right": {
-                                              "type": "binary",
-                                              "operator": "-",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "-",
-                                                "left": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 4.5,
-                                                  "unit": "mm"
-                                                },
-                                                "right": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 0.5,
-                                                  "unit": "mm"
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "dimensioned_literal",
-                                                "value": 1.2,
-                                                "unit": "mm"
-                                              }
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "dimensioned_literal",
-                                            "value": 1.2,
-                                            "unit": "mm"
-                                          }
-                                        },
-                                        {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "binary",
-                                            "operator": "+",
-                                            "left": {
-                                              "type": "dimensioned_literal",
-                                              "value": -16.0,
-                                              "unit": "mm"
-                                            },
-                                            "right": {
-                                              "type": "negate",
-                                              "operand": {
-                                                "type": "binary",
-                                                "operator": "-",
-                                                "left": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": -16.0,
-                                                  "unit": "mm"
-                                                },
-                                                "right": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": -18.25,
-                                                  "unit": "mm"
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "dimensioned_literal",
-                                            "value": 1.75,
-                                            "unit": "mm"
-                                          }
-                                        }
+                                        4.5,
+                                        -16.5
                                       ],
                                       "name": "vertex4"
                                     },
                                     {
                                       "point": [
-                                        {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "binary",
-                                            "operator": "+",
-                                            "left": {
-                                              "type": "dimensioned_literal",
-                                              "value": 0.5,
-                                              "unit": "mm"
-                                            },
-                                            "right": {
-                                              "type": "binary",
-                                              "operator": "-",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "-",
-                                                "left": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 4.5,
-                                                  "unit": "mm"
-                                                },
-                                                "right": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 0.5,
-                                                  "unit": "mm"
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "dimensioned_literal",
-                                                "value": 1.2,
-                                                "unit": "mm"
-                                              }
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "dimensioned_literal",
-                                            "value": 1.2,
-                                            "unit": "mm"
-                                          }
-                                        },
-                                        {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "binary",
-                                            "operator": "+",
-                                            "left": {
-                                              "type": "binary",
-                                              "operator": "+",
-                                              "left": {
-                                                "type": "dimensioned_literal",
-                                                "value": -16.0,
-                                                "unit": "mm"
-                                              },
-                                              "right": {
-                                                "type": "negate",
-                                                "operand": {
-                                                  "type": "binary",
-                                                  "operator": "-",
-                                                  "left": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": -16.0,
-                                                    "unit": "mm"
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": -18.25,
-                                                    "unit": "mm"
-                                                  }
-                                                }
-                                              }
-                                            },
-                                            "right": {
-                                              "type": "dimensioned_literal",
-                                              "value": 1.75,
-                                              "unit": "mm"
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "binary",
-                                            "operator": "-",
-                                            "left": {
-                                              "type": "binary",
-                                              "operator": "-",
-                                              "left": {
-                                                "type": "dimensioned_literal",
-                                                "value": -16.0,
-                                                "unit": "mm"
-                                              },
-                                              "right": {
-                                                "type": "dimensioned_literal",
-                                                "value": -18.25,
-                                                "unit": "mm"
-                                              }
-                                            },
-                                            "right": {
-                                              "type": "dimensioned_literal",
-                                              "value": 1.75,
-                                              "unit": "mm"
-                                            }
-                                          }
-                                        }
+                                        4.5,
+                                        -16.0
                                       ],
                                       "name": "vertex5"
                                     }
@@ -2103,304 +1251,36 @@
                                           "vertices": [
                                             {
                                               "point": [
-                                                {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 0.5,
-                                                  "unit": "mm"
-                                                },
-                                                {
-                                                  "type": "dimensioned_literal",
-                                                  "value": -16.0,
-                                                  "unit": "mm"
-                                                }
+                                                0.5,
+                                                -16
                                               ],
                                               "name": "vertex1"
                                             },
                                             {
                                               "point": [
-                                                {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 0.5,
-                                                  "unit": "mm"
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": -16.0,
-                                                    "unit": "mm"
-                                                  },
-                                                  "right": {
-                                                    "type": "negate",
-                                                    "operand": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": -16.0,
-                                                        "unit": "mm"
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": -18.25,
-                                                        "unit": "mm"
-                                                      }
-                                                    }
-                                                  }
-                                                }
+                                                0.5,
+                                                -18.25
                                               ],
                                               "name": "vertex2"
                                             },
                                             {
                                               "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 0.5,
-                                                    "unit": "mm"
-                                                  },
-                                                  "right": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 4.5,
-                                                        "unit": "mm"
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 0.5,
-                                                        "unit": "mm"
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 1.2,
-                                                      "unit": "mm"
-                                                    }
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": -16.0,
-                                                    "unit": "mm"
-                                                  },
-                                                  "right": {
-                                                    "type": "negate",
-                                                    "operand": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": -16.0,
-                                                        "unit": "mm"
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": -18.25,
-                                                        "unit": "mm"
-                                                      }
-                                                    }
-                                                  }
-                                                }
+                                                3.3,
+                                                -18.25
                                               ],
                                               "name": "vertex3"
                                             },
                                             {
                                               "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 0.5,
-                                                      "unit": "mm"
-                                                    },
-                                                    "right": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 4.5,
-                                                          "unit": "mm"
-                                                        },
-                                                        "right": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 0.5,
-                                                          "unit": "mm"
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 1.2,
-                                                        "unit": "mm"
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 1.2,
-                                                    "unit": "mm"
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": -16.0,
-                                                      "unit": "mm"
-                                                    },
-                                                    "right": {
-                                                      "type": "negate",
-                                                      "operand": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": -16.0,
-                                                          "unit": "mm"
-                                                        },
-                                                        "right": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": -18.25,
-                                                          "unit": "mm"
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 1.75,
-                                                    "unit": "mm"
-                                                  }
-                                                }
+                                                4.5,
+                                                -16.5
                                               ],
                                               "name": "vertex4"
                                             },
                                             {
                                               "point": [
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 0.5,
-                                                      "unit": "mm"
-                                                    },
-                                                    "right": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 4.5,
-                                                          "unit": "mm"
-                                                        },
-                                                        "right": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 0.5,
-                                                          "unit": "mm"
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": 1.2,
-                                                        "unit": "mm"
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 1.2,
-                                                    "unit": "mm"
-                                                  }
-                                                },
-                                                {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": -16.0,
-                                                        "unit": "mm"
-                                                      },
-                                                      "right": {
-                                                        "type": "negate",
-                                                        "operand": {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": -16.0,
-                                                            "unit": "mm"
-                                                          },
-                                                          "right": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": -18.25,
-                                                            "unit": "mm"
-                                                          }
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 1.75,
-                                                      "unit": "mm"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": -16.0,
-                                                        "unit": "mm"
-                                                      },
-                                                      "right": {
-                                                        "type": "dimensioned_literal",
-                                                        "value": -18.25,
-                                                        "unit": "mm"
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 1.75,
-                                                      "unit": "mm"
-                                                    }
-                                                  }
-                                                }
+                                                4.5,
+                                                -16.0
                                               ],
                                               "name": "vertex5"
                                             }
@@ -2578,14 +1458,14 @@
             0.0,
             0.0
           ],
-          "name": "CornerInsert",
-          "material": {
-            "name": "PETG prototype",
-            "density_g_cm3": 1.27,
-            "color": "#30343B"
-          }
+          "name": "CornerInsert"
         }
-      ]
+      ],
+      "material": {
+        "name": "PETG prototype",
+        "density_g_cm3": 1.27,
+        "color": "#30343B"
+      }
     }
   ],
   "parameters": [

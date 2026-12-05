@@ -436,19 +436,19 @@
           ],
           [
             "arm_length_mm",
-            "(-18 mm)"
+            -18
           ],
           [
             "(arm_length_mm + (-(arm_length_mm + 18 mm)))",
-            "(-18 mm)"
+            -18
           ],
           [
             "(arm_length_mm + (-(arm_length_mm + 18 mm)))",
-            "((-18 mm) + (arm_length_mm + 18 mm))"
+            "(-18 mm + (arm_length_mm + 18 mm))"
           ],
           [
             "((arm_length_mm + (-(arm_length_mm + 18 mm))) + 18 mm)",
-            "((-18 mm) + (arm_length_mm + 18 mm))"
+            "(-18 mm + (arm_length_mm + 18 mm))"
           ]
         ],
         "closed": true
@@ -490,7 +490,7 @@
           }
         ],
         "tangent_chain": false,
-        "radius": "18 mm",
+        "radius": 18.0,
         "fit": "exact"
       }
     },
@@ -514,7 +514,7 @@
         "position": [
           "rail_hole_first_mm",
           "wall_thickness_mm",
-          "(foot_thickness_mm + (27 mm / 2))"
+          "(foot_thickness_mm + 13.5 mm)"
         ],
         "direction": [
           0.0,
@@ -557,7 +557,7 @@
         "position": [
           "wall_thickness_mm",
           "rail_hole_first_mm",
-          "(foot_thickness_mm + (27 mm / 2))"
+          "(foot_thickness_mm + 13.5 mm)"
         ],
         "direction": [
           -1.0,

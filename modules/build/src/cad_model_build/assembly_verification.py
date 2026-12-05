@@ -23,16 +23,20 @@ def verify_assembly(measured, tree, mass, interference, contract, *, tolerance_m
     definitions = {c["id"]: c for c in tree["components"]}
     rows = [o for o in mass["occurrences"] if o["bodies"]]
     wanted = contract["placements"]
-    if len(rows) != len(wanted) or len(measured) != len(wanted):
+    if len(rows) != len(wanted):
         raise RuntimeError("Unexpected physical assembly placement count")
-    if any(len(o["bodies"]) != 1 or not o["bodies"][0]["closed"]
-           or o.get("open_bodies_skipped", 0) for o in rows):
-        raise RuntimeError("Expected one closed body per physical placement")
-    if Counter(b["name"] for b in measured) != Counter(o["bodies"][0]["name"] for o in rows):
+    if any(o.get("open_bodies_skipped", 0) or not all(b["closed"] for b in o["bodies"])
+           for o in rows):
+        raise RuntimeError("Expected closed bodies per physical placement")
+    measured_by_name = {b["name"]: b for b in measured}
+    if (len(measured_by_name) != len(measured)
+            or Counter(b["name"] for b in measured) !=
+            Counter(b["name"] for o in rows for b in o["bodies"])):
         raise RuntimeError("Measured bodies differ from assembly placement inventory")
     active = {o["component"] for o in rows}
     owned = {c["id"] for c in definitions.values() if c["bodies"]}
-    if active != owned or any(len(definitions[i]["bodies"]) != 1 for i in active):
+    if active != owned or any(len(definitions[o["component"]]["bodies"]) != len(o["bodies"])
+                              for o in rows):
         raise RuntimeError("Unexpected direct body ownership in assembly")
     expected_names = {p["definition"] for p in wanted}
     if Counter(definitions[i]["name"] for i in active) != Counter(expected_names):
@@ -45,18 +49,22 @@ def verify_assembly(measured, tree, mass, interference, contract, *, tolerance_m
                    and ("parent_definition" not in p or definitions.get(
                        definitions[o["component"]].get("parent"), {}).get("name") == p["parent_definition"])
                    and _frame_matches(o["frame"], p["frame"], tolerance_mm)
-                   and _near(o["bodies"][0]["volume_mm3"], p["volume_mm3"], tolerance_mm3)]
+                   and _match_bodies(o, p, measured_by_name, tolerance_mm, tolerance_mm3) is not None]
         if len(matches) != 1:
             raise RuntimeError(f"Expected one native placement for {p}, got {len(matches)}")
         row = matches[0]
-        body = row["bodies"][0]
-        if "material" in p:
-            density = p["density_g_cm3"]
-            if (body["material"] != p["material"]
-                    or not _near(body["density_g_cm3"], density, 1e-9)
-                    or not _near(body["mass_kg"], body["volume_mm3"] * density / 1e6, 1e-9)):
-                raise RuntimeError(f"Native assembly material mismatch: {body}")
-        matched.append((p, row))
+        if p.get("no_children", False) and definitions[row["component"]].get("children"):
+            raise RuntimeError("Unexpected child components in multi-body definition")
+        pairs = _match_bodies(row, p, measured_by_name, tolerance_mm, tolerance_mm3)
+        assert pairs is not None
+        for expected, body in pairs:
+            if "material" in expected:
+                density = expected["density_g_cm3"]
+                if (body["material"] != expected["material"]
+                        or not _near(body["density_g_cm3"], density, 1e-9)
+                        or not _near(body["mass_kg"], body["volume_mm3"] * density / 1e6, 1e-9)):
+                    raise RuntimeError(f"Native assembly material mismatch: {body}")
+            matched.append((expected, body))
         remaining.remove(row)
     if (interference["unchecked"] or interference["budget_exceeded"]
             or interference.get("truncated", False) or interference["checked"] != len(measured)):
@@ -88,16 +96,16 @@ def observe_assembly(backend, measured, contract, *, tolerance_mm, tolerance_mm3
         tolerance_mm=tolerance_mm, tolerance_mm3=tolerance_mm3,
     )
     appearances = []
-    for expected, occurrence in matched:
+    for expected, body in matched:
         if "color" not in expected:
             continue
-        body = occurrence["bodies"][0]
         look = query(backend, "appearance.list", {"body": body["name"]})["body"]["appearance"]
         if str(look.get("color")).upper() != expected["color"].upper():
             raise RuntimeError(f"Native assembly appearance mismatch: {body['name']}")
         appearances.append({"body": body["name"], "appearance": look})
     return {"identities": identities, "components": tree, "mass": mass,
-            "interference": interference, "appearances": appearances}
+            "interference": interference, "appearances": appearances,
+            "body_geometry": measured}
 
 
 def physical_assembly_change(before, after, *, tolerance_mm, tolerance_mm3):
@@ -116,9 +124,62 @@ def physical_assembly_change(before, after, *, tolerance_mm, tolerance_mm3):
     previous, current = placements(before), placements(after)
     if previous.keys() != current.keys():
         return False
-    return any(
-        not _frame_matches(current[key]["frame"], old["frame"], tolerance_mm)
-        or not _near(current[key]["bodies"][0]["volume_mm3"],
-                     old["bodies"][0]["volume_mm3"], tolerance_mm3)
-        for key, old in previous.items()
-    )
+    changed = False
+    for key, old in previous.items():
+        new = current[key]
+        old_bodies = {body["name"]: body for body in old["bodies"]}
+        new_bodies = {body["name"]: body for body in new["bodies"]}
+        if old_bodies.keys() != new_bodies.keys():
+            return False
+        changed |= not _frame_matches(new["frame"], old["frame"], tolerance_mm)
+        changed |= any(not _near(new_bodies[name]["volume_mm3"], body["volume_mm3"], tolerance_mm3)
+                       for name, body in old_bodies.items())
+    # A directly owned detail can move without moving the entire occurrence.
+    if "body_geometry" in before and "body_geometry" in after:
+        old_geometry = {b["name"]: b for b in before["body_geometry"]}
+        new_geometry = {b["name"]: b for b in after["body_geometry"]}
+        if old_geometry.keys() != new_geometry.keys():
+            return False
+        changed |= any(
+            not _near(a, b, tolerance_mm)
+            for name, old in old_geometry.items()
+            for limit in ("minimum", "maximum")
+            for a, b in zip(old[limit], new_geometry[name][limit], strict=True)
+        )
+    return changed
+
+
+def _match_bodies(row, placement, measured, tolerance_mm, tolerance_mm3):
+    """Match one occurrence's directly owned bodies against independent world geometry.
+
+    The legacy single-body placement form stays strict. Multi-body expectations
+    must specify each body's world bounds and volume; no reliance on generated
+    body names or authoring order is needed to identify a specific detail.
+    """
+    if "bodies" in placement:
+        expected = placement["bodies"]
+        if not expected or any(not {"minimum", "maximum", "volume_mm3"} <= p.keys() for p in expected):
+            raise RuntimeError("Multi-body placement requires complete body geometry")
+    else:
+        expected = [placement]
+    remaining = list(row["bodies"])
+    if len(remaining) != len(expected):
+        return None
+    matched = []
+    for p in expected:
+        candidates = [
+            body for body in remaining
+            if _near(body["volume_mm3"], p["volume_mm3"], tolerance_mm3)
+            and all(
+                len(measured[body["name"]][limit]) == len(p[limit]) == 3
+                and all(_near(a, b, tolerance_mm) for a, b in zip(
+                    measured[body["name"]][limit], p[limit], strict=True))
+                for limit in ("minimum", "maximum") if limit in p
+            )
+        ]
+        if len(candidates) != 1:
+            return None
+        body = candidates[0]
+        matched.append((p, body))
+        remaining.remove(body)
+    return matched

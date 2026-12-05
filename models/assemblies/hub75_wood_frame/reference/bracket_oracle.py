@@ -19,7 +19,7 @@ def edge_at(shape, point, kind=None):
     return edge
 
 
-def bracket(width=24, radius=4):
+def bracket(width=24, radius=4, material_thickness=12):
     wall, h, v, end, outer, relief = 12, 60, 60, 3, 6, 0.6
     points = [
         (0, 0), (h - relief, 0), (h, relief), (h, wall - end),
@@ -66,9 +66,12 @@ def bracket(width=24, radius=4):
         body = body.cut(cut.translate(origin)).clean()
 
     # Four preserved recessed fixing seats, including the shallow edge reliefs.
-    seats = (
-        ((24, 0, 12), (0, 0, -1)), ((42, 0, 12), (0, 0, -1)),
-        ((-12, 0, -24), (1, 0, 0)), ((-12, 0, -42), (1, 0, 0)),
+    first = material_thickness + 12
+    second = first + 18
+    seats = tuple(
+        seat for p in (first, second) for seat in (
+            ((p, 0, wall), (0, 0, -1)), ((-wall, 0, -p), (1, 0, 0)),
+        )
     )
     for point, direction in seats:
         origin, axis = cq.Vector(*point), cq.Vector(*direction)
@@ -83,17 +86,21 @@ def bracket(width=24, radius=4):
 
 
 def main():
-    for width, radius, expected in (
-        (24, 4, 35136.38448349045),
-        (24, 5, 35182.89299351899),
-        (26, 4, 38256.53174226175),
+    for width, radius, thickness, expected in (
+        (24, 4, 12, 35136.38448349045),
+        (24, 4, 13, 35136.38448349045),
+        (24, 5, 12, 35182.89299351899),
+        (26, 4, 12, 38256.53174226175),
     ):
-        solid = bracket(width, radius)
+        solid = bracket(width, radius, thickness)
+        for p in (thickness + 12, thickness + 30):
+            assert not solid.isInside((p, 0, 4), 1e-7)
+            assert not solid.isInside((-4, 0, -p), 1e-7)
         assert isclose(solid.Volume(), expected, rel_tol=0, abs_tol=1e-6)
         for position in ((-434, 12, 386), (-435, 12, 388)):
             assert isclose(solid.translate(position).Volume(), expected,
                            rel_tol=0, abs_tol=1e-6)
-        print(width, radius, solid.Volume())
+        print(width, radius, thickness, solid.Volume())
 
 
 if __name__ == "__main__":

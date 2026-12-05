@@ -121,7 +121,13 @@ def observe_assembly(backend, measured, contract, *, tolerance_mm, tolerance_mm3
         tolerance_mm=tolerance_mm, tolerance_mm3=tolerance_mm3,
     )
     appearances = []
+    cylinder_axes = []
     for expected, body in matched:
+        if "local_cylinder_axes" in expected:
+            faces = query(backend, "model.faces", {"body": body["name"]})["faces"]
+            axes = verify_local_cylinder_axes(faces, expected["frame"],
+                                              expected["local_cylinder_axes"], tolerance_mm)
+            cylinder_axes.append({"body": body["name"], "axes": axes})
         if "color" not in expected:
             continue
         look = query(backend, "appearance.list", {"body": body["name"]})["body"]["appearance"]
@@ -130,6 +136,7 @@ def observe_assembly(backend, measured, contract, *, tolerance_mm, tolerance_mm3
         appearances.append({"body": body["name"], "appearance": look})
     return {"identities": identities, "components": tree, "mass": mass,
             "interference": interference, "appearances": appearances,
+            "cylinder_axes": cylinder_axes,
             "body_geometry": measured}
 
 
@@ -208,3 +215,36 @@ def _match_bodies(row, placement, measured, tolerance_mm, tolerance_mm3):
         matched.append((p, body))
         remaining.remove(body)
     return matched
+
+
+def verify_local_cylinder_axes(faces, frame, expected, tolerance):
+    """Match full cylinder lines in world space, using the expected local pose.
+
+    Axial origins may differ along the same line and split faces are allowed.
+    Radius and transverse center must agree; volume cannot detect moved bores.
+    """
+    def dot(a, b):
+        return sum(x * y for x, y in zip(a, b, strict=True))
+
+    def perpendicular(point, direction):
+        along = dot(point, direction)
+        return tuple(p - along * d for p, d in zip(point, direction, strict=True))
+
+    observed = []
+    for wall in expected:
+        direction = frame[wall["axis"]]
+        point = tuple(frame["origin"][i] + sum(
+            wall["point_mm"][j] * frame[axis][i]
+            for j, axis in enumerate(("x", "y", "z"))
+        ) for i in range(3))
+        center = perpendicular(point, direction)
+        matches = [cylinder for face in faces if (cylinder := face.get("cylinder"))
+                   and _near(cylinder["radius"], wall["radius_mm"], tolerance)
+                   and _near(abs(dot(cylinder["axis"], direction)), 1, 1e-8)
+                   and all(_near(a, b, tolerance) for a, b in zip(
+                       perpendicular(cylinder["origin"], direction), center, strict=True))]
+        if not matches:
+            raise RuntimeError(f"Expected local cylinder axis {wall} at world {point}")
+        observed.append({"axis": direction, "point_mm": point,
+                         "radius_mm": wall["radius_mm"]})
+    return observed

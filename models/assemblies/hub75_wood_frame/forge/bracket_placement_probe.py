@@ -17,14 +17,6 @@ class CabinetBracketPlacementProbe:
     bracket_width_mm = 24.0
 
     def build(self):
-        CornerBrackets.instance(
-            opening_width_mm=self.opening_width_mm,
-            opening_height_mm=self.opening_height_mm,
-            cabinet_depth_mm=self.cabinet_depth_mm,
-            frame_wood_thickness_mm=self.frame_wood_thickness_mm,
-            corner_radius_mm=self.corner_radius_mm,
-            bracket_width_mm=self.bracket_width_mm,
-        )
         WoodFrame.instance(
             opening_width_mm=self.opening_width_mm,
             opening_height_mm=self.opening_height_mm,
@@ -34,6 +26,14 @@ class CabinetBracketPlacementProbe:
             roof_front_overhang_mm=self.roof_front_overhang_mm,
             roof_rear_overhang_mm=self.roof_rear_overhang_mm,
             corner_radius_mm=self.corner_radius_mm,
+        )
+        CornerBrackets.instance(
+            opening_width_mm=self.opening_width_mm,
+            opening_height_mm=self.opening_height_mm,
+            cabinet_depth_mm=self.cabinet_depth_mm,
+            frame_wood_thickness_mm=self.frame_wood_thickness_mm,
+            corner_radius_mm=self.corner_radius_mm,
+            bracket_width_mm=self.bracket_width_mm,
         )
 
 

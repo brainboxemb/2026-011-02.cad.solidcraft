@@ -116,3 +116,27 @@ The model stays process-disabled and the original source order is retained
 in commit 40fe1d78. The optional independent CadQuery bracket oracle below
 reproduces the source-derived bracket edit volumes and confirms rigid
 translations preserve volume.
+
+## Design correction — wood thickness drives fixing-seat positions
+
+The designer clarified that the fixed bracket envelope does not imply fixed
+local geometry: material_thickness_mm controls the fixing seat locations.
+The migrated assembly omitted this existing parameter binding. The SCPF
+cabinet also omitted plywood_thickness when instantiating the component.
+Bind the existing Forge component parameter to frame_wood_thickness_mm;
+restore the original WoodFrame-before-CornerBrackets order in the full model
+and reduced diagnostic. No component redesign or tolerance change.
+
+For 12 -> 13 mm plywood, the two fixing axes on each arm move from 24/42
+mm to 25/43 mm in the bracket-local frame; the fixed arm cross section and
+hole sizes are unchanged. The four separated seats remove the same volume
+at these positions (also consistent with the previously qualified standalone
+material_thickness edit). The volume check is retained but is insufficient
+on its own. Each of the eight physical bracket occurrences now has four
+explicit model-owned local cylindrical bore axes, mapped to world coordinates
+using its independently expected frame. These checks run at baseline, each
+edit, and each reopen through observe_assembly. The independent CadQuery
+oracle now accepts wood thickness explicitly; execution of its new case and
+native qualification are pending. Previous order observations remain diagnostic,
+not proof that the intended design requires rigid geometry; see upstream
+#210 correction comment 7445220008. Publication stays disabled.

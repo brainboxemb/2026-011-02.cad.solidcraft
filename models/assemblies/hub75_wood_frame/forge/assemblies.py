@@ -62,6 +62,7 @@ class CornerBrackets:
                     name=f"{corner}-{side}",
                     arm_width_mm=self.bracket_width_mm,
                     inner_corner_size_mm=self.corner_radius_mm,
+                    material_thickness_mm=self.frame_wood_thickness_mm,
                 ).at(x=x, y=y, z=z, rotation=(0, angle, 0))
 
 

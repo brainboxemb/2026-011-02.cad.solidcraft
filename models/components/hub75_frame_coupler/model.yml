@@ -13,6 +13,7 @@ description: >
   sources, not separate catalog products. Native Small/Medium/Large configuration
   tables and the configured panel-pin suppression remain pending. The legacy
   configured sources and independent reference data are retained in this family.
+source_files: [forge/appearance.py]
 variant_groups:
   - title: Standard
     variants:
@@ -32,60 +33,70 @@ variant_groups:
       - hub75-frame-coupler-corner-right-tube-receiver
 variants:
   hub75-frame-coupler-center:
+    source_files: [forge/center/component.py, forge/center/center_coupler.py]
     title: HUB75 Frame Coupler — Center
     tagline: Native parametric standard member; reference markings off
     description: >
       Shared native mounting geometry. Reference markings are optional at creation; native configuration tables remain pending.
     parameters: 80 mm default size; 4 mm wall; 3 mm base; 6 mm guide; editable dimensions
   hub75-frame-coupler-edge:
+    source_files: [forge/edge/edge_geometry.py]
     title: HUB75 Frame Coupler — Edge
     tagline: Native parametric standard member; reference markings off
     description: >
       Shared native mounting geometry. Reference markings are optional at creation; native configuration tables remain pending.
     parameters: 80 mm default size; 4 mm wall; 3 mm base; 6 mm guide; editable dimensions
   hub75-frame-coupler-corner-left:
+    source_files: [forge/corner/corner_geometry.py]
     title: HUB75 Frame Coupler — Corner Left
     tagline: Native parametric standard member; reference markings off
     description: >
       Shared native mounting geometry. Reference markings are optional at creation; native configuration tables remain pending.
     parameters: 80 mm default size; 4 mm wall; 3 mm base; 6 mm guide; editable dimensions
   hub75-frame-coupler-corner-right:
+    source_files: [forge/corner/corner_geometry.py]
     title: HUB75 Frame Coupler — Corner Right
     tagline: Native parametric standard member; reference markings off
     description: >
       Shared native mounting geometry. Reference markings are optional at creation; native configuration tables remain pending.
     parameters: 80 mm default size; 4 mm wall; 3 mm base; 6 mm guide; editable dimensions
   hub75-frame-coupler-edge-tube:
+    source_files: [forge/edge/edge_geometry.py, forge/edge/tube_components.py, forge/edge/tube_interfaces.py]
     title: HUB75 Frame Coupler — Edge Tube Rail
     tagline: Medium slide rail for the female-slot tube clamp
     description: >
       Uses the shared mounting geometry and source-derived tube interface. Other sizes and installed physical fit are not qualified.
     parameters: Medium 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
   hub75-frame-coupler-corner-left-tube:
+    source_files: [forge/corner/corner_geometry.py, forge/corner/tube_components.py, forge/edge/tube_interfaces.py]
     title: HUB75 Frame Coupler — Corner Left Tube Rail
     tagline: Medium slide rail for the female-slot tube clamp
     description: >
       Uses the shared mounting geometry and source-derived tube interface. Other sizes and installed physical fit are not qualified.
     parameters: Medium 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
   hub75-frame-coupler-corner-right-tube:
+    source_files: [forge/corner/corner_geometry.py, forge/corner/tube_components.py, forge/edge/tube_interfaces.py]
     title: HUB75 Frame Coupler — Corner Right Tube Rail
     tagline: Medium slide rail for the female-slot tube clamp
     description: >
       Uses the shared mounting geometry and source-derived tube interface. Other sizes and installed physical fit are not qualified.
     parameters: Medium 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
   hub75-frame-coupler-edge-tube-receiver:
+    source_files: [forge/edge/edge_geometry.py, forge/edge/tube_components.py, forge/edge/tube_interfaces.py]
     title: HUB75 Frame Coupler — Edge Tube Receiver
     tagline: Medium female receiver for the male-dovetail tube clamp
     description: >
       Uses the shared mounting geometry and source-derived tube interface. Other sizes and installed physical fit are not qualified.
     parameters: Medium 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
   hub75-frame-coupler-corner-left-tube-receiver:
+    source_files: [forge/corner/corner_geometry.py, forge/corner/tube_components.py, forge/edge/tube_interfaces.py]
     title: HUB75 Frame Coupler — Corner Left Tube Receiver
     tagline: Medium female receiver for the male-dovetail tube clamp
     description: >
       Uses the shared mounting geometry and source-derived tube interface. Other sizes and installed physical fit are not qualified.
     parameters: Medium 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
   hub75-frame-coupler-corner-right-tube-receiver:
+    source_files: [forge/corner/corner_geometry.py, forge/corner/tube_components.py, forge/edge/tube_interfaces.py]
     title: HUB75 Frame Coupler — Corner Right Tube Receiver
     tagline: Medium female receiver for the male-dovetail tube clamp
     description: >

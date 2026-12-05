@@ -8,6 +8,7 @@ from forge import (
     Anchor, ArcTo, Box, Close, Cylinder, Direction, Hole, LineTo, Loft,
     Path2D, Plane, Polygon2D, Rectangle2D, Sketch, Start, Vector, component,
 )
+from models.components.hub75_panel.detailed.forge.materials import HOUSING_MATERIAL
 
 SIDE_SCALE = 0.998125
 END_SCALE = 0.999094
@@ -39,7 +40,6 @@ class Hub75PanelHousing:
     mount_x_mm = 72
     mount_y_mm = 152
     hole_diameter_mm = 3
-    material = None
 
     def build(self):
         # Straight front and exact two-section rear loft.
@@ -94,8 +94,6 @@ class Hub75PanelHousing:
                     (half+5,self.depth_mm),(half+5,self.front_depth_mm),
                 )])
             body=body-trim.extrude(self.height_mm+2,dir=Direction.BOTH)
-        if self.material is not None:
-            body=body.with_material(**self.material)
         return body
 
     def _hole(self,diameter,depth,x,y,z):
@@ -125,5 +123,5 @@ class Hub75PanelHousing:
         ])
 
 
-HOUSING_MATERIAL = {"name":"HUB75 housing", "density_g_cm3":1.20, "color":"#B8B8B8"}
-model=Hub75PanelHousing(material=HOUSING_MATERIAL)
+model=Hub75PanelHousing()
+model.with_material(HOUSING_MATERIAL)

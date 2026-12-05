@@ -21,3 +21,14 @@ products while upstream support is outstanding.
 Reference files and expected geometry values are unchanged; only Python
 import paths and replay source lookup paths have been relocated. The shared
 family camera is centered across the current native variants.
+
+## Consumer-owned appearance — #445
+
+On S95, standalone entrypoints select the retained red RGB #B80D0A using
+public Component.with_appearance; shared Center/Edge/Corner geometry no longer
+chooses color or exposes an appearance field. Optional rear patterns remain
+unchanged. All ten canonical active coupler variants passed native geometry,
+existing appearance contracts and independent STEP gates where defined in
+47516129849 (3d34c60f). No physical material is selected. Patterned diagnostic
+entrypoints retain the same explicit appearance; they are not published variants.
+The mechanical subassembly consumer is separately qualified in #431.

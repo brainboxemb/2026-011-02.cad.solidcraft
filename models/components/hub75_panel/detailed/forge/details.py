@@ -5,7 +5,6 @@ Panel station placement remains the responsibility of the owning panel assembly.
 """
 from forge import Anchor, Box, Polygon2D, Plane, Sketch, component
 
-WHITE_INK = {"name":"Witte opdruk","density_g_cm3":1.2,"color":"#FFFFFF"}
 
 
 class DataConnectorGeometry:
@@ -26,14 +25,14 @@ class ArrowDownGeometry:
         with Sketch("Down orientation mark",plane=Plane.XY) as sketch:
             Polygon2D([(-1.68,7.56),(1.68,7.56),(1.68,-2.10),(4.20,-2.10),
                        (0,-7.56),(-4.20,-2.10),(-1.68,-2.10)])
-        return sketch.extrude(0.10).with_material(**WHITE_INK)
+        return sketch.extrude(0.10)
 
 
 class ArrowRightGeometry:
     def build(self):
         with Sketch("Right orientation mark",plane=Plane.XY) as sketch:
             Polygon2D([(-9,-2),(-9,2),(2.5,2),(2.5,5),(9,0),(2.5,-5),(2.5,-2)])
-        return sketch.extrude(0.10).with_material(**WHITE_INK)
+        return sketch.extrude(0.10)
 
 
 DataConnector = component(name="DataConnector")(DataConnectorGeometry)

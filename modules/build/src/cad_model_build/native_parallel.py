@@ -19,8 +19,8 @@ from .performance import runtime_environment
 def partition(rows: list[dict], count: int, weights: dict[str, float]) -> list[list[dict]]:
     """Schedule independent variants longest-first; keep selected dependencies together.
 
-    A connected group of selected owners must remain in one worker in original
-    plan order. Independent variants may be split across workers.
+    Only generated-artifact dependencies require co-location. Source-only
+    dependencies still select affected consumers and order the original plan.
     """
     if type(count) is not int or not 1 <= count <= 4:
         raise ValueError("invalid native worker count")
@@ -47,7 +47,11 @@ def partition(rows: list[dict], count: int, weights: dict[str, float]) -> list[l
         parents[find(b)] = find(a)
 
     for index, row in enumerate(rows):
-        for dep in row.get("dependencies", []):
+        dependencies = row.get("dependencies", [])
+        execution = row.get("execution_dependencies", dependencies)
+        if not set(execution) <= set(dependencies):
+            raise ValueError("execution dependencies must be a subset of dependencies")
+        for dep in execution:
             for dependency_index in owners.get(dep, []):
                 if dependency_index >= index:
                     raise ValueError("native plan is not in dependency order")
@@ -91,13 +95,15 @@ def validate_output_paths(root: Path, rows: list[dict]) -> None:
             seen.add(path)
 
 
-def load_weights(path: Path) -> dict[str, float]:
+def load_weights(path: Path, verification: str = "full") -> dict[str, float]:
     """Use versioned measured durations as hints, not cached test outcomes."""
     if not path.is_file():
         return {}
     raw = json.loads(path.read_text(encoding="utf-8"))
     if raw.get("schema") != 1 or not isinstance(raw.get("variant_seconds"), dict):
         raise ValueError("invalid native scheduling weights")
+    if verification == "baseline" and isinstance(raw.get("baseline_variant_seconds"), dict):
+        return raw["baseline_variant_seconds"]
     return raw["variant_seconds"]
 
 
@@ -135,7 +141,7 @@ def run_parallel(root: Path, plan: dict, count: int) -> None:
 
     rows = plan["models"]
     validate_output_paths(root, rows)
-    weights = load_weights(Path("/workspace/modules/build/native-weights.json"))
+    weights = load_weights(Path("/workspace/modules/build/native-weights.json"), plan.get("verification", "full"))
     shards = partition(rows, count, weights)
     if len(shards) <= 1:
         run_snapshot_batch(root, plan, root, version_probes=1)

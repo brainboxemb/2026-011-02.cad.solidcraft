@@ -247,6 +247,7 @@ class BuildPlanTests(unittest.TestCase):
                 snapshots=(),
                 priority=10,
                 dependencies=("component",),
+                execution_dependencies=(),
             )
             plan = resolve_plan(
                 repo=repo,
@@ -263,6 +264,7 @@ class BuildPlanTests(unittest.TestCase):
                 plan["models"][1]["dependencies"],
                 ["component"],
             )
+            self.assertEqual(plan["models"][1]["execution_dependencies"], [])
 
     @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
     def test_qualification_ref_is_additive_forge_evidence(self, _source_sha):

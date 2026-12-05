@@ -393,13 +393,20 @@ variants:
             )
             (assembly / "ci.yml").write_text(
                 "schema: 1\nid: screen\nbuilder: forge\nsource: scpf/model.py\n"
-                "dependencies: [panel]\n",
+                "dependencies: [panel]\n"
+                "execution_dependencies: []\n",
                 encoding="utf-8",
             )
 
             models = discover_models(repo, load_project(repo))
             by_id = {model.id: model for model in models}
             self.assertEqual(by_id["screen"].dependencies, ("panel",))
+            self.assertEqual(by_id["screen"].execution_dependencies, ())
+            self.assertIsNone(by_id["panel"].execution_dependencies)
+            with (assembly / "ci.yml").open("a", encoding="utf-8") as stream:
+                stream.write("execution_dependencies: [missing]\n")
+            with self.assertRaisesRegex(BuildConfigError, "subset"):
+                discover_models(repo, load_project(repo))
 
     def test_unknown_dependency_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

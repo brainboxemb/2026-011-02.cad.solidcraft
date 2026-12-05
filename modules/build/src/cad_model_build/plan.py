@@ -92,6 +92,7 @@ def resolve_plan(
                     **({"qualification_only": True} if variant.qualification_only else {}),
                     "priority": model.priority,
                     "dependencies": list(model.dependencies),
+                    "execution_dependencies": list(model.dependencies if model.execution_dependencies is None else model.execution_dependencies),
                     "built_source_sha": built_source_sha,
                     "root": relative_root,
                     "source": (model.root / variant.source).relative_to(repo).as_posix(),

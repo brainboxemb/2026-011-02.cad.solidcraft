@@ -6,6 +6,9 @@ process: true
 dependencies:
   - hub75-panel
 
+# Dependencies import Python source; no generated artifacts are consumed.
+execution_dependencies: []
+
 snapshot:
   camera:
     target: [0, 0, 160]

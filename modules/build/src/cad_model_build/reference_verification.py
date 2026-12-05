@@ -45,6 +45,71 @@ def verify_comparison(comparison: dict, contract: dict) -> None:
         raise RuntimeError(f"Production STEP comparison failed: {comparison}")
 
 
+def match_reference_bodies(candidates, references, contract):
+    """Match closed world-space solids without relying on names or import order."""
+    count = contract["body_count"]
+    if type(count) is not int or count < 2:
+        raise RuntimeError("Multi-body reference count must be an integer >= 2")
+    if len(candidates) != count or len(references) != count:
+        raise RuntimeError("Production STEP body count mismatch")
+    if any(not body.closed for body in (*candidates, *references)):
+        raise RuntimeError("Expected closed candidate and reference bodies")
+    remaining = list(references)
+    pairs = []
+    for candidate in candidates:
+        matches = [
+            reference for reference in remaining
+            if math.isclose(candidate.volume_mm3, reference.volume_mm3,
+                            rel_tol=0, abs_tol=contract["volume_tolerance_mm3"])
+            and all(len(getattr(candidate, limit)) == len(getattr(reference, limit)) == 3
+                    and all(math.isclose(a, b, rel_tol=0,
+                                         abs_tol=contract["tolerance_mm"])
+                            for a, b in zip(getattr(candidate, limit),
+                                            getattr(reference, limit), strict=True))
+                    for limit in ("minimum", "maximum"))
+        ]
+        if len(matches) != 1:
+            raise RuntimeError(
+                f"Expected one world-space STEP match for {candidate.name}, got {len(matches)}"
+            )
+        reference = matches[0]
+        remaining.remove(reference)
+        pairs.append((candidate, reference))
+    return pairs
+
+
+def _verify_multi_reference(engine, backend, candidates, contract, report):
+    """Require every physical body to match and compare; never merge solids."""
+    count = contract["body_count"]
+    if type(count) is not int or count < 2 or len(candidates) != count:
+        raise RuntimeError("Unexpected candidate body count")
+    names = {body.name for body in candidates}
+    if len(names) != count:
+        raise RuntimeError("Candidate body names are not unique")
+    bodies = engine.measure()
+    if len(bodies) != 2 * count or len({body.name for body in bodies}) != len(bodies):
+        raise RuntimeError("Unexpected imported STEP body inventory")
+    current = {body.name: body for body in bodies}
+    if any(current.get(body.name) != body for body in candidates):
+        raise RuntimeError("STEP import changed a candidate body")
+    references = [body for body in bodies if body.name not in names]
+    pairs = match_reference_bodies(candidates, references, contract)
+    report["body_count"] = count
+    report["pairs"] = []
+    for candidate, reference in pairs:
+        row = {"candidate": asdict(candidate), "reference": asdict(reference)}
+        report["pairs"].append(row)
+        with phase("reference_compare"):
+            comparison = query(backend, "inspect.compare", {
+                "a": candidate.name, "b": reference.name,
+                "tolerance": contract["tolerance_mm"], "spacing": contract["spacing_mm"],
+                "measure_regions": False,
+            })
+        row["comparison"] = comparison
+        verify_comparison(comparison, contract)
+    report["status"] = "passed"
+
+
 def verify_saved_reference(*, saved: Path, source: Path, batch: SnapshotBatch,
                            contract: dict, evidence: Path) -> None:
     """Compare the default saved body in an isolated reopened native document."""
@@ -58,9 +123,14 @@ def verify_saved_reference(*, saved: Path, source: Path, batch: SnapshotBatch,
         with phase("reference_document_reset_open"):
             reset_document(engine, backend)
             query(backend, "doc.open", {"path": str(saved.resolve())})
-        (candidate,) = engine.measure()
-        if not candidate.closed:
-            raise RuntimeError("Expected a closed candidate")
+        candidates = engine.measure()
+        multi = "body_count" in contract
+        if multi and any(translation):
+            raise RuntimeError("Multi-body STEP comparison requires original world coordinates")
+        if not multi:
+            (candidate,) = candidates
+            if not candidate.closed:
+                raise RuntimeError("Expected a closed candidate")
         with TemporaryDirectory(prefix="reference-", dir=batch.workspace) as tmp:
             target = Path(tmp) / "production-reference.step"
             target.write_bytes(data)
@@ -70,34 +140,37 @@ def verify_saved_reference(*, saved: Path, source: Path, batch: SnapshotBatch,
                 })
             if imported["content_sha256"] != hashlib.sha256(data).hexdigest():
                 raise RuntimeError("Native reference import digest mismatch")
-            bodies = engine.measure()
-            if len(bodies) != 2:
-                raise RuntimeError("Expected one candidate and one reference body")
-            (reference,) = [body for body in bodies if body.name != candidate.name]
-            if not reference.closed:
-                raise RuntimeError("Expected a closed reference")
-            if not abs(candidate.volume_mm3 - reference.volume_mm3) <= contract["volume_tolerance_mm3"]:
-                raise RuntimeError("Production STEP volume mismatch")
-            if any(translation):
-                query(backend, "solid.move", {
-                    "bodies": [reference.name], "translate": list(translation),
-                })
-                moved = engine.measure()
-                if len(moved) != 2 or candidate not in moved:
-                    raise RuntimeError("Reference translation changed the candidate")
-                (reference,) = [body for body in moved if body.name != candidate.name]
-                if not reference.closed or not abs(candidate.volume_mm3 - reference.volume_mm3) <= contract["volume_tolerance_mm3"]:
-                    raise RuntimeError("Translated reference volume mismatch")
-            report.update(candidate=asdict(candidate), reference=asdict(reference))
-            with phase("reference_compare"):
-                comparison = query(backend, "inspect.compare", {
-                    "a": candidate.name, "b": reference.name,
-                    "tolerance": contract["tolerance_mm"], "spacing": contract["spacing_mm"],
-                    "measure_regions": False,
-                })
-            report["comparison"] = comparison
-            verify_comparison(comparison, contract)
-            report["status"] = "passed"
+            if multi:
+                _verify_multi_reference(engine, backend, candidates, contract, report)
+            else:
+                bodies = engine.measure()
+                if len(bodies) != 2:
+                    raise RuntimeError("Expected one candidate and one reference body")
+                (reference,) = [body for body in bodies if body.name != candidate.name]
+                if not reference.closed:
+                    raise RuntimeError("Expected a closed reference")
+                if not abs(candidate.volume_mm3 - reference.volume_mm3) <= contract["volume_tolerance_mm3"]:
+                    raise RuntimeError("Production STEP volume mismatch")
+                if any(translation):
+                    query(backend, "solid.move", {
+                        "bodies": [reference.name], "translate": list(translation),
+                    })
+                    moved = engine.measure()
+                    if len(moved) != 2 or candidate not in moved:
+                        raise RuntimeError("Reference translation changed the candidate")
+                    (reference,) = [body for body in moved if body.name != candidate.name]
+                    if not reference.closed or not abs(candidate.volume_mm3 - reference.volume_mm3) <= contract["volume_tolerance_mm3"]:
+                        raise RuntimeError("Translated reference volume mismatch")
+                report.update(candidate=asdict(candidate), reference=asdict(reference))
+                with phase("reference_compare"):
+                    comparison = query(backend, "inspect.compare", {
+                        "a": candidate.name, "b": reference.name,
+                        "tolerance": contract["tolerance_mm"], "spacing": contract["spacing_mm"],
+                        "measure_regions": False,
+                    })
+                report["comparison"] = comparison
+                verify_comparison(comparison, contract)
+                report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         evidence.with_name("reference-comparison-session.json").write_text(

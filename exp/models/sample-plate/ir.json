@@ -1,0 +1,425 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "SamplePlate",
+      "objects": [
+        {
+          "geometry": {
+            "type": "boolean",
+            "operation": "cut",
+            "left": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "join",
+                "left": {
+                  "geometry": {
+                    "type": "body_pattern",
+                    "source": {
+                      "geometry": {
+                        "type": "boolean",
+                        "operation": "cut",
+                        "left": {
+                          "geometry": {
+                            "type": "edge_modifier",
+                            "kind": "fillet",
+                            "source": {
+                              "geometry": {
+                                "type": "extrude",
+                                "source": {
+                                  "type": "sketch",
+                                  "name": "Base",
+                                  "plane": "XY",
+                                  "entities": [
+                                    {
+                                      "type": "rectangle2d",
+                                      "length": {
+                                        "type": "parameter",
+                                        "name": "width_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 80.0
+                                        }
+                                      },
+                                      "width": {
+                                        "type": "parameter",
+                                        "name": "depth_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 50.0
+                                        }
+                                      },
+                                      "position": [
+                                        0,
+                                        0
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "distance": {
+                                  "type": "parameter",
+                                  "name": "thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 8.0
+                                  }
+                                },
+                                "direction": null
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "size": 6.0,
+                            "edges": {
+                              "kind": "vertical",
+                              "faces": [],
+                              "points": []
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "right": {
+                          "geometry": {
+                            "type": "extrude",
+                            "source": {
+                              "type": "sketch",
+                              "name": "Holes",
+                              "plane": {
+                                "type": "face",
+                                "owner": {
+                                  "geometry": {
+                                    "type": "edge_modifier",
+                                    "kind": "fillet",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "extrude",
+                                        "source": {
+                                          "type": "sketch",
+                                          "name": "Base",
+                                          "plane": "XY",
+                                          "entities": [
+                                            {
+                                              "type": "rectangle2d",
+                                              "length": {
+                                                "type": "parameter",
+                                                "name": "width_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 80.0
+                                                }
+                                              },
+                                              "width": {
+                                                "type": "parameter",
+                                                "name": "depth_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 50.0
+                                                }
+                                              },
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        "distance": {
+                                          "type": "parameter",
+                                          "name": "thickness_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 8.0
+                                          }
+                                        },
+                                        "direction": null
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "size": 6.0,
+                                    "edges": {
+                                      "kind": "vertical",
+                                      "faces": [],
+                                      "points": []
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "selector": "top"
+                              },
+                              "entities": [
+                                {
+                                  "type": "circle2d",
+                                  "diameter": 8.0,
+                                  "position": [
+                                    {
+                                      "type": "negate",
+                                      "operand": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 80.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 24.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    },
+                                    0
+                                  ]
+                                }
+                              ]
+                            },
+                            "distance": null,
+                            "direction": null,
+                            "through_all": true
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "kind": "rectangular",
+                    "counts": [
+                      2,
+                      1
+                    ],
+                    "spacing": [
+                      {
+                        "type": "binary",
+                        "operator": "-",
+                        "left": {
+                          "type": "parameter",
+                          "name": "width_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 80.0
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 24.0
+                        }
+                      },
+                      1
+                    ],
+                    "direction": [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "direction2": [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    "angle": 360,
+                    "alignment": [
+                      "start",
+                      "start"
+                    ],
+                    "reversed": [
+                      false,
+                      false
+                    ],
+                    "feature": null,
+                    "source_step": 0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "body_move",
+                    "source": {
+                      "geometry": {
+                        "type": "cylinder",
+                        "diameter": 24.0,
+                        "height": 14.0,
+                        "axis": "Z"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "anchor": "bottom"
+                    },
+                    "offset": [
+                      0.0,
+                      0.0,
+                      {
+                        "type": "parameter",
+                        "name": "thickness_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 8.0
+                        }
+                      }
+                    ]
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "right": {
+              "geometry": {
+                "type": "extrude",
+                "source": {
+                  "type": "sketch",
+                  "name": "Bore",
+                  "plane": "XY",
+                  "entities": [
+                    {
+                      "type": "circle2d",
+                      "diameter": 12.0,
+                      "position": [
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "offset": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "parameter",
+                      "name": "thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 8.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 14.0
+                    }
+                  }
+                },
+                "distance": {
+                  "type": "negate",
+                  "operand": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "parameter",
+                      "name": "thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 8.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 14.0
+                    }
+                  }
+                },
+                "direction": null
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 80.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 50.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 8.0
+      }
+    }
+  ]
+}

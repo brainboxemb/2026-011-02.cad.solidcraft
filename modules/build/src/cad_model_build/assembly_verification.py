@@ -96,3 +96,27 @@ def observe_assembly(backend, measured, contract, *, tolerance_mm, tolerance_mm3
         appearances.append({"body": body["name"], "appearance": look})
     return {"identities": identities, "components": tree, "mass": mass,
             "interference": interference, "appearances": appearances}
+
+
+def physical_assembly_change(before, after, *, tolerance_mm, tolerance_mm3):
+    """Prove a changed native pose or solid volume, not merely a parameter value.
+
+    Both reports must already have passed independent model-owned expectations.
+    Identity changes are not physical edit evidence.
+    """
+    if before["identities"] != after["identities"]:
+        return False
+
+    def placements(report):
+        return {(o["component"], o["occurrence"], tuple(o["path"])): o
+                for o in report["mass"]["occurrences"] if o["bodies"]}
+
+    previous, current = placements(before), placements(after)
+    if previous.keys() != current.keys():
+        return False
+    return any(
+        not _frame_matches(current[key]["frame"], old["frame"], tolerance_mm)
+        or not _near(current[key]["bodies"][0]["volume_mm3"],
+                     old["bodies"][0]["volume_mm3"], tolerance_mm3)
+        for key, old in previous.items()
+    )

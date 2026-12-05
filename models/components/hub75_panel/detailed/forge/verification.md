@@ -19,3 +19,14 @@ in diagnostic PR #436, not silently waived. Explicit decorators replace the old
 factory wrappers; no geometry changed. Do not merge before exact-head and S99
 consumer qualification. No extra panel product or owner; existing basic variant
 is retained. No Installed assembly claim.
+
+Single edit diagnostic 47551950642 also passed all six physical states and
+save/reopen, but changing/restoring rear_side_rail_mm reported zero counters.
+The ordinary single-body counter gate is unchanged. For explicit assembly
+edit contracts, require independent source-derived post-edit geometry and
+pose checks, unchanged occurrence identities, successful parameter table,
+no interference, and a measurable before/after solid-volume or pose change
+before accepting missing counter telemetry. Record the discrepancy explicitly
+and reopen every edited native assembly. No parameter-value-only, identity-only
+or unchanged-geometry fallback. This is a proposed qualification-contract
+correction for review, not a claim that SolidCraft telemetry is fixed (#494).

@@ -1,7 +1,8 @@
 import copy
 import unittest
 
-from cad_model_build.assembly_verification import verify_assembly
+from cad_model_build.assembly_verification import verify_assembly, physical_assembly_change
+from cad_model_build.parameter_verification import _verify_edit_counters
 from cad_model_build.measurements import verify_measurements
 
 
@@ -68,3 +69,26 @@ class AssemblyVerificationTests(unittest.TestCase):
         wrong[0]["volume_mm3"] = 10
         with self.assertRaisesRegex(RuntimeError, "geometric match"):
             verify_measurements(wrong, contract)
+
+    def test_zero_counter_requires_physical_change(self):
+        identities, _ = self.verify()
+        before = {"identities": identities, "mass": self.mass}
+        after = copy.deepcopy(before)
+        def observed():
+            return physical_assembly_change(before, after, tolerance_mm=0.0001, tolerance_mm3=0.05)
+        response = {"errors": [], "recomputed": 0, "restored": 0}
+        self.assertFalse(observed())
+        with self.assertRaisesRegex(RuntimeError, "Native parameter edit failed"):
+            _verify_edit_counters(response, physical_change=observed())
+        after["mass"]["occurrences"][0]["frame"] = frame(-6)
+        self.assertTrue(observed())
+        _verify_edit_counters(response, physical_change=observed())
+        after["identities"] = []
+        self.assertFalse(observed())
+
+    def test_zero_counter_accepts_independent_volume_change(self):
+        identities, _ = self.verify()
+        before = {"identities": identities, "mass": self.mass}
+        after = copy.deepcopy(before)
+        after["mass"]["occurrences"][0]["bodies"][0]["volume_mm3"] = 9
+        self.assertTrue(physical_assembly_change(before, after, tolerance_mm=0.0001, tolerance_mm3=0.05))

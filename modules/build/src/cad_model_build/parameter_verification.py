@@ -7,7 +7,7 @@ from math import hypot, isclose, pi
 from pathlib import Path
 
 from .measurements import verify_measurements
-from .assembly_verification import observe_assembly
+from .assembly_verification import observe_assembly, physical_assembly_change
 from .performance import phase
 from .snapshot_batch import SnapshotBatch, query as _query, reset_document
 
@@ -44,12 +44,17 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
             if assembly_before is not None and report["before_assembly"]["identities"] != assembly_before["identities"]:
                 raise RuntimeError("Assembly occurrence identity changed after reopen")
         report["edits"] = []
+        previous_assembly = report.get("before_assembly")
         for edit in edits:
             request, values = _edit_request(edit, expected)
             with phase("parameter_edit"):
                 changed = _query(backend, "parameters.change", request)
             report["change"] = changed
-            _verify_edit_result(changed, values, expected)
+            # Only fully verified assembly contracts may provide physical
+            # evidence in lieu of missing native recomputation telemetry.
+            _verify_edit_request_result(changed, values, expected)
+            if "assembly" not in contract:
+                _verify_edit_result(changed, values, expected)
             report["after"] = _parameter_table(backend)
             for name, value in values.items():
                 expected[name]["value"] = value
@@ -70,8 +75,40 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
                 )
                 if report["after_assembly"]["identities"] != report["before_assembly"]["identities"]:
                     raise RuntimeError("Assembly occurrence identity changed after parameter edit")
+                observed_change = (
+                    "assembly" in edit and physical_assembly_change(
+                        previous_assembly, report["after_assembly"],
+                        tolerance_mm=contract["tolerance_mm"],
+                        tolerance_mm3=contract["tolerance_mm3"],
+                    )
+                )
+                _verify_edit_counters(changed, physical_change=observed_change)
+                report["after_edit_telemetry"] = {
+                    "counter_discrepancy": not (changed["recomputed"] or changed.get("restored", 0)),
+                    "independently_observed_physical_change": observed_change,
+                }
+                if report["after_edit_telemetry"]["counter_discrepancy"]:
+                    print(f"Native edit telemetry discrepancy (#494): {changed}", flush=True)
+
+                # Reopen each edited native assembly and recheck all expectations.
+                edit_file = evidence.with_name("assembly-edit.sc")
+                engine.save(edit_file)
+                reset_document(engine, backend)
+                _query(backend, "doc.open", {"path": str(edit_file.resolve())})
+                reopened = [asdict(body) for body in engine.measure()]
+                verify_measurements(reopened, {**contract, "bodies": edit["bodies"]})
+                verify_table(_parameter_table(backend), expected, contract.get("forbidden_parameters", []))
+                report["after_assembly_reopened"] = observe_assembly(
+                    backend, reopened, edit.get("assembly", contract["assembly"]),
+                    tolerance_mm=contract["tolerance_mm"],
+                    tolerance_mm3=contract["tolerance_mm3"],
+                )
+                if report["after_assembly_reopened"]["identities"] != report["before_assembly"]["identities"]:
+                    raise RuntimeError("Assembly occurrence identity changed after edited reopen")
+                previous_assembly = report["after_assembly_reopened"]
+                edit_file.unlink()
             report["edits"].append({key: report[key] for key in
-                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces", "after_presentation", "after_appearance", "after_assembly") if key in report})
+                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces", "after_presentation", "after_appearance", "after_assembly", "after_assembly_reopened", "after_edit_telemetry") if key in report})
         report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
@@ -114,12 +151,20 @@ def _edit_request(edit: dict, expected: dict) -> tuple[dict, dict]:
     return request, dict(values)
 
 
-def _verify_edit_result(changed: dict, values: dict, expected: dict) -> None:
-    """Require a real native edit; a cached feature restore is also valid."""
-    if (changed["errors"]
-            or not any(values[name] != expected[name]["value"] for name in values)
-            or (changed["recomputed"] < 1 and changed.get("restored", 0) < 1)):
+def _verify_edit_request_result(changed: dict, values: dict, expected: dict) -> None:
+    if changed["errors"] or not any(values[name] != expected[name]["value"] for name in values):
         raise RuntimeError(f"Native parameter edit failed: {changed}")
+
+
+def _verify_edit_counters(changed: dict, *, physical_change: bool = False) -> None:
+    if changed["recomputed"] < 1 and changed.get("restored", 0) < 1 and not physical_change:
+        raise RuntimeError(f"Native parameter edit failed: {changed}")
+
+
+def _verify_edit_result(changed: dict, values: dict, expected: dict) -> None:
+    """Existing single-body gate remains strict; a cached restore is valid."""
+    _verify_edit_request_result(changed, values, expected)
+    _verify_edit_counters(changed)
 
 
 def _parameter_table(backend) -> dict:

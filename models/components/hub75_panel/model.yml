@@ -5,21 +5,13 @@ priority: 20
 title: HUB75 Panel
 tagline: Measured detailed panel and lightweight cabinet envelope
 description: >
-  A source-faithful 159.70 × 319.71 × 14.50 mm rectangular clearance
-  envelope used by both historical wooden HUB75 display cabinets. The
-  component is centered in X and Y and starts at Z=0. Unlike the separately
-  retained detailed panel, it deliberately excludes rear electronics,
-  mounting holes, locator pins, and connector details. It is not a
-  printable design or a physical weight prediction. The material and
-  appearance are preserved from the original simplified source model.
-parameters: Fixed measured envelope; no editable native parameters
-source_files:
-  - basic/forge/component.py
-  - basic/forge/materials.py
+  Two source-derived representations of the same HUB75 panel: the detailed
+  v2 housing and linked rear details for mechanical assemblies, and the
+  lightweight fixed clearance envelope used by the wooden cabinets.
+parameters: Detailed — eleven editable dimensions; Basic — fixed envelope
 stages:
-  - Build the measured rectangular envelope with bottom Z datum
-  - Apply the original material and appearance at component level
-  - Reuse the same definition in cabinet panel grids
+  - Choose the representation appropriate to the consuming assembly
+  - Preserve the measured panel geometry and stable local placement contract
 
 variants:
   hub75-panel:
@@ -56,6 +48,9 @@ variants:
       printable design or a physical weight prediction. The material and
       appearance are preserved from the original simplified source model.
     parameters: Fixed measured envelope; no editable native parameters
+    source_files:
+      - basic/forge/component.py
+      - basic/forge/materials.py
     stages:
       - Build the measured rectangular envelope with bottom Z datum
       - Apply the original material and appearance at component level

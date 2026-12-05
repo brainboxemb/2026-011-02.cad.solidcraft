@@ -82,6 +82,7 @@ def verify(root, source, default_details):
         query(backend,"doc.open",{"path":str(saved.resolve())})
         assert check("default","reopened") == before
         previous = housings["default"]["parameters"]
+        counter_failures = []
         for state in ("depth","rail","bore","restored"):
             values = housings[state]["parameters"]
             changes = {k+"_mm":v for k,v in values.items() if v != previous[k]}
@@ -103,9 +104,18 @@ def verify(root, source, default_details):
                 },indent=2)+"\n")
                 engine.save(out / f"{state}-failed.sc")
                 raise
-            assert response["recomputed"]>0 or response.get("restored",0)>0, response
+            if not (response["recomputed"]>0 or response.get("restored",0)>0):
+                counter_failures.append({"state": state, "response": response})
+            edited = out / f"{state}.sc"
+            engine.save(edited)
+            reset_document(engine,backend)
+            query(backend,"doc.open",{"path":str(edited.resolve())})
+            assert check(state,f"{state}-reopened") == before
             previous = values
         engine.save(out / "restored.sc")
         reset_document(engine,backend)
         query(backend,"doc.open",{"path":str((out/"restored.sc").resolve())})
         assert check("restored","restored-reopened") == before
+        (out / "counter-failures.json").write_text(json.dumps(counter_failures, indent=2)+"\n")
+        print("FULL PANEL ROOT COUNTER FAILURES " + json.dumps(counter_failures), flush=True)
+        assert not counter_failures, counter_failures

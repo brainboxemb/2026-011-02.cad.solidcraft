@@ -57,3 +57,5 @@ retain both test suites. Fresh qualification of all five cases is required.
 ## S100 explicit instances
 
 The simplified S99 display passed all five cases in 47557575276. Adopt accepted S100 a9668ebd via #464 and use explicit fresh instances, including immutable red coupler and aluminium tube definition variants. Identical source-derived geometry, pose, shared-definition and contact contracts remain unchanged; different handed corner arguments must still yield distinct definitions. Fresh qualification required.
+
+Exact S100 candidate a38e585e / 47558809054 passed all five cases, 126 build, 45 CI and 29 Pages tests. Standard: 23 bodies, 5 body definitions, 9 physical placements, no interference; each tube: 33 bodies, 7 definitions, 19 placements, exactly eight intended Free contacts. One Hub75Panel definition with eight bodies and no child components; no unchecked pairs. All five saved/reopened designs pass. Native 95.05 s, host 115.01 s. Pages workflow 47558809058 green. Reconcile accepted pin-only squash 6f1f881d, then exact head qualification before integration. Owner remains parked until qualification and activation approval.

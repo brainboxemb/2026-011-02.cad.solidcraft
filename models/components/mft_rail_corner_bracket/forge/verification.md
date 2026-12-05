@@ -162,3 +162,16 @@ mass preserved. Bracket: ten saved edits; insert: eight saved edits and
 historical STEP deviation 4.334e-13 mm. No geometry changes or extra native
 parameters. Generic application remains in build() until Forge DEV #314
 supports component-level assignment. Recheck on reconciled exp head.
+
+## S95 reusable geometry / standalone material — #371
+
+The geometry now resides in `mft_rail_corner_bracket.py`, with no material or
+appearance fields or assignment. The standalone `model.py` selects the
+existing PETG prototype through public typed Material and component-level
+with_material. The temporary locally decorated subclass preserves automatic
+native root parameter binding pending Forge DEV #464. No new physical material
+choice, geometry change or altered expectations. The focused run 47514520547
+at 328c0a10 passed all 10 saved edits, original geometry and physical
+presentation contracts. Full active catalog regression remains the integration
+gate. Constructor material sugar and manufacturing classification remain
+low priority upstream (#314), not prerequisites for this split.

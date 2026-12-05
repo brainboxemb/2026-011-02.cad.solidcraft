@@ -22,7 +22,7 @@ class SamplePlate:
             source_cut, count=(2, 1), spacing=(self.width_mm - 24, 1)
         )
 
-        plate = plate + Cylinder(d=24, h=14).on(plate.top)
+        plate = plate + Cylinder(d=24, h=14).on(plate.face(Faces.TOP))
 
         with Sketch("Bore", plane=plate.face(Faces.TOP)) as bore:
             Circle2D(d=12)

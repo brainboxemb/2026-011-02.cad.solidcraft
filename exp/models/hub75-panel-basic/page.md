@@ -16,4 +16,5 @@ The fixed default five-panel cabinet layouts were independently verified on
 Forge DEV Step0094 in [run 47500240652](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47500240652).
 Both cabinets reuse one body definition across five placements. Associative
 cabinet positioning remains separate (Forge DEV #210). The original
-detailed panel owner and legacy cabinet sources remain parked and unchanged.
+detailed panel variant and legacy cabinet sources remain retained and unqualified
+for regular publication. The basic model is the only currently active variant.

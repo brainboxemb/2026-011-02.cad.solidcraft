@@ -1,6 +1,6 @@
 """Standalone fixed product envelope, geometry and material independent."""
 from forge import component
-from models.components.hub75_panel_basic.forge.component import (
+from models.components.hub75_panel.basic.forge.component import (
     Hub75PanelBasicDefinition, LED_ENVELOPE,
 )
 

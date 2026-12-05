@@ -1,10 +1,10 @@
 schema: 1
-id: hub75-panel-basic
+id: hub75-panel
 builder: forge
-source: forge/model.py
+variants:
+  - id: hub75-panel-basic
+    source: basic/forge/model.py
 process: true
-watch:
-  - models/components/hub75_panel/basic/scpf/model.py
 
 snapshot:
   camera:

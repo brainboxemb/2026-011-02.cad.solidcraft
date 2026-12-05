@@ -2,38 +2,92 @@ purpose: [example]
 section: components
 group: display-frame
 priority: 25
-title: HUB75 Frame Coupler — Center
-tagline: Native parametric seam coupler (Forge DEV S87)
-source_files:
-  - forge/center_coupler.py
-description: &center_description >
-  Center member migrated independently from the parked Edge/Corner family.
-  The Medium default has an 80 mm envelope, 4 mm wall, 3 mm base and 6 mm
-  guide. Eight editable length inputs drive the native geometry; the Small,
-  Medium and Large dimensions have been checked through saved parameter edits
-  in catalog CI. Native rear reference marks and tapered blind holes follow the
-  size; the Medium default matches the independent source STEP. Native
-  configuration tables are future work. A create-time Boolean selects the
-  complete rear measurement pattern or a plain rear surface. Both use the
-  same geometry class and original red appearance.
-parameters: &center_parameters 80 mm size; 4 mm wall; 3 mm base; 6 mm guide; Ø3.4 mounting bores
-stages: &center_stages
-  - Extrude the rounded cross and four mirrored guide regions
-  - Cut two finite bushing clearances
-  - Copy native mounting hole seats and two-cylinder locator stacks
-  - Join the exact two-section rounded seam loft
-  - Optionally cut patterned rear marks and tapered blind reference holes
-
+title: HUB75 Frame Coupler
+tagline: Shared frame-coupler family with standard and tube-clamp interfaces
+description: >
+  The original ten-member HUB75 frame-coupler family, migrated to Forge DEV.
+  The native Medium default uses an 80 mm envelope, 4 mm wall, 3 mm base and
+  6 mm guide. The standard members have saved native dimensional edit checks;
+  tube-rail and tube-receiver members are qualified at Medium only. Optional
+  rear reference markings and tapered blind holes are retained as qualification
+  sources, not separate catalog products. Native Small/Medium/Large configuration
+  tables and the configured panel-pin suppression remain pending. The legacy
+  configured sources and independent reference data are retained in this family.
+variant_groups:
+  - title: Standard
+    variants:
+      - hub75-frame-coupler-center
+      - hub75-frame-coupler-edge
+      - hub75-frame-coupler-corner-left
+      - hub75-frame-coupler-corner-right
+  - title: Tube — Rail
+    variants:
+      - hub75-frame-coupler-edge-tube
+      - hub75-frame-coupler-corner-left-tube
+      - hub75-frame-coupler-corner-right-tube
+  - title: Tube — Receiver
+    variants:
+      - hub75-frame-coupler-edge-tube-receiver
+      - hub75-frame-coupler-corner-left-tube-receiver
+      - hub75-frame-coupler-corner-right-tube-receiver
 variants:
   hub75-frame-coupler-center:
-    title: HUB75 Center Coupler — Reference pattern
-    tagline: Rear reference marks and tapered blind holes
-    description: *center_description
-    parameters: *center_parameters
-    stages: *center_stages
-  hub75-frame-coupler-center-plain:
-    title: HUB75 Center Coupler — Plain
-    tagline: Same mounting geometry, without rear reference markings or holes
-    description: *center_description
-    parameters: *center_parameters
-    stages: *center_stages
+    title: HUB75 Frame Coupler — Center
+    tagline: Native parametric standard member; reference markings off
+    description: >
+      Shared native mounting geometry. Reference markings are optional at creation; native configuration tables remain pending.
+    parameters: 80 mm default size; 4 mm wall; 3 mm base; 6 mm guide; editable dimensions
+  hub75-frame-coupler-edge:
+    title: HUB75 Frame Coupler — Edge
+    tagline: Native parametric standard member; reference markings off
+    description: >
+      Shared native mounting geometry. Reference markings are optional at creation; native configuration tables remain pending.
+    parameters: 80 mm default size; 4 mm wall; 3 mm base; 6 mm guide; editable dimensions
+  hub75-frame-coupler-corner-left:
+    title: HUB75 Frame Coupler — Corner Left
+    tagline: Native parametric standard member; reference markings off
+    description: >
+      Shared native mounting geometry. Reference markings are optional at creation; native configuration tables remain pending.
+    parameters: 80 mm default size; 4 mm wall; 3 mm base; 6 mm guide; editable dimensions
+  hub75-frame-coupler-corner-right:
+    title: HUB75 Frame Coupler — Corner Right
+    tagline: Native parametric standard member; reference markings off
+    description: >
+      Shared native mounting geometry. Reference markings are optional at creation; native configuration tables remain pending.
+    parameters: 80 mm default size; 4 mm wall; 3 mm base; 6 mm guide; editable dimensions
+  hub75-frame-coupler-edge-tube:
+    title: HUB75 Frame Coupler — Edge Tube Rail
+    tagline: Medium slide rail for the female-slot tube clamp
+    description: >
+      Uses the shared mounting geometry and source-derived tube interface. Other sizes and installed physical fit are not qualified.
+    parameters: Medium 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
+  hub75-frame-coupler-corner-left-tube:
+    title: HUB75 Frame Coupler — Corner Left Tube Rail
+    tagline: Medium slide rail for the female-slot tube clamp
+    description: >
+      Uses the shared mounting geometry and source-derived tube interface. Other sizes and installed physical fit are not qualified.
+    parameters: Medium 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
+  hub75-frame-coupler-corner-right-tube:
+    title: HUB75 Frame Coupler — Corner Right Tube Rail
+    tagline: Medium slide rail for the female-slot tube clamp
+    description: >
+      Uses the shared mounting geometry and source-derived tube interface. Other sizes and installed physical fit are not qualified.
+    parameters: Medium 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
+  hub75-frame-coupler-edge-tube-receiver:
+    title: HUB75 Frame Coupler — Edge Tube Receiver
+    tagline: Medium female receiver for the male-dovetail tube clamp
+    description: >
+      Uses the shared mounting geometry and source-derived tube interface. Other sizes and installed physical fit are not qualified.
+    parameters: Medium 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
+  hub75-frame-coupler-corner-left-tube-receiver:
+    title: HUB75 Frame Coupler — Corner Left Tube Receiver
+    tagline: Medium female receiver for the male-dovetail tube clamp
+    description: >
+      Uses the shared mounting geometry and source-derived tube interface. Other sizes and installed physical fit are not qualified.
+    parameters: Medium 80 mm size; 4 mm wall; 3 mm base; 6 mm guide
+  hub75-frame-coupler-corner-right-tube-receiver:
+    title: HUB75 Frame Coupler — Corner Right Tube Receiver
+    tagline: Medium female receiver for the male-dovetail tube clamp
+    description: >
+      Uses the shared mounting geometry and source-derived tube interface. Other sizes and installed physical fit are not qualified.
+    parameters: Medium 80 mm size; 4 mm wall; 3 mm base; 6 mm guide

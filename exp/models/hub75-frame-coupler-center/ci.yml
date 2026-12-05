@@ -1,19 +1,38 @@
 schema: 1
-id: hub75-frame-coupler-center
+id: hub75-frame-coupler
 builder: forge
 variants:
   - id: hub75-frame-coupler-center
-    source: forge/model.py
-  - id: hub75-frame-coupler-center-plain
-    source: forge/variants/plain.py
+    source: forge/center/variants/plain.py
+  - id: hub75-frame-coupler-edge
+    source: forge/edge/model.py
+  - id: hub75-frame-coupler-corner-left
+    source: forge/corner/left.py
+  - id: hub75-frame-coupler-corner-right
+    source: forge/corner/right.py
+  - id: hub75-frame-coupler-edge-tube
+    source: forge/edge/tube.py
+  - id: hub75-frame-coupler-corner-left-tube
+    source: forge/corner/left_tube.py
+  - id: hub75-frame-coupler-corner-right-tube
+    source: forge/corner/right_tube.py
+  - id: hub75-frame-coupler-edge-tube-receiver
+    source: forge/edge/tube_receiver.py
+  - id: hub75-frame-coupler-corner-left-tube-receiver
+    source: forge/corner/left_tube_receiver.py
+  - id: hub75-frame-coupler-corner-right-tube-receiver
+    source: forge/corner/right_tube_receiver.py
 process: true
 artifacts:
   stl:
     chord_mm: 0.04
+watch:
+  - models/subassemblies/hub75_display_frame_2panel/reference/hub75-screen-2panel-couplers-clamp.json
+  - models/subassemblies/hub75_display_frame_2panel/reference/hub75-screen-2panel-couplers-clamp(3).json
 
 snapshot:
   camera:
-    target: [0, 0, 0]
+    target: [0, 0, -10]
     yaw: -0.62
     pitch: 0.35
     distance: 150
@@ -22,21 +41,21 @@ snapshot:
 snapshots:
   - name: front.png
     camera:
-      target: [0, 0, 0]
+      target: [0, 0, -10]
       yaw: 0
       pitch: 0
       distance: 145
       fov: 0
   - name: rear.png
     camera:
-      target: [0, 0, 0]
+      target: [0, 0, -10]
       yaw: 3.14
       pitch: 0
       distance: 145
       fov: 0
   - name: side.png
     camera:
-      target: [0, 0, 0]
+      target: [0, 0, -10]
       yaw: -1.57
       pitch: 0
       distance: 145

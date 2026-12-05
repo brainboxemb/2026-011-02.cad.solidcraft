@@ -1,7 +1,7 @@
 """Native parametric Raspberry Pi 4 enclosure, restoring the intended ports and original floor ventilation."""
 
 from forge import (
-    BOTTOM, Axis, Boss, Box, Direction, Edges, Faces, Rectangle2D, Sketch, Text2D, component,
+    BOTTOM, Axis, Boss, Box, Edges, Faces, Rectangle2D, Sketch, Text2D, component,
 )
 
 
@@ -65,9 +65,7 @@ class PlasticEnclosurePi:
                 spacing=self.VENT_PITCH_MM,
                 direction=Axis.Y,
             )
-        enclosure = enclosure - vents.extrude(
-            self.wall_mm, dir=Direction.NEGATIVE
-        )
+        enclosure = enclosure - vents.extrude(through_all=True)
 
         # Engraving last: the remaining floor can split at glyph counters.
         with Sketch("Pi 4 engraving", plane=enclosure.face(Faces.INNER_BOTTOM)) as label:

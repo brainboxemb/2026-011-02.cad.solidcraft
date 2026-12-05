@@ -18,10 +18,23 @@ intersections of 57.22517029727 mm³ each. Match contacts by full occurrence
 paths after resolving expected placement labels, not by an unstable numeric
 component ID or by class name alone. Save/reopen must preserve identity.
 
-This PR is deliberately parked (process: false). Its work-branch-only selection
-includes two temporary qualification IDs for patterned configurations; these
-are NOT new published variants and must not enter the permanent catalog.
-Before activation, restore canonical family coverage (including the standard
-non-tube variant) and provide a permanent non-public configuration test path.
-Retain existing SCPF sources and metadata. No Installed or elastic-preload
+First focused normal CI 47554385704 (49f688f1) passed all four tube cases:
+33 bodies, 11 definitions, eight exact contacts, no unchecked bodies, all 19
+appearance checks and saved-document reopen per case. Native wall 95.70 s,
+host 110.20 s, 119 build tests. No source-specific CI hook.
+
+Restore the third canonical owner variant (standard, without tubes) using
+the same reusable frame and independently qualified standard coupler
+contracts (Edge and Corner left/right from their retained source STEP).
+The standard retained source blob a33efc1531e6e14116bd667f584ff9bb5659c0a7
+has the same two panel transforms and coupler placement transforms as the
+tube references; normalize using mid_datum=14.5, panel_w=160, panel_h=320.
+The standard candidate expects 23 bodies / 9 definitions and no
+interference. This is a new qualification requirement, not a result.
+
+Separate public variants from model-local qualification cases: all three
+canonical IDs remain under variants; alternate marking cases live under
+qualifications and use the exact same native build and reopen gates without
+being published. The owner remains parked (process: false) until all cases
+and the publication boundary are qualified. No Installed or elastic-preload
 claim, no Small/Large acceptance, no runtime or workflow diagnostic hooks.

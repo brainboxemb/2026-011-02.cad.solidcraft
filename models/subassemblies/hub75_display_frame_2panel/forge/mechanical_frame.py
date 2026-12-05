@@ -1,7 +1,9 @@
-"""Reusable fixed-Medium mechanical frame with original Free clamps."""
+"""Reusable fixed-Medium coupler frame and optional tube/Free-clamp hardware."""
 from forge import assembly
 from models.components.hub75_frame_coupler.forge.center.component import CenterCoupler
 from models.components.hub75_frame_coupler.forge.appearance import SOURCE_RED
+from models.components.hub75_frame_coupler.forge.edge.edge_geometry import EdgeCoupler
+from models.components.hub75_frame_coupler.forge.corner.corner_geometry import CornerCoupler
 from models.components.hub75_frame_coupler.forge.edge.tube_components import EdgeTubeRail, EdgeTubeReceiver
 from models.components.hub75_frame_coupler.forge.corner.tube_components import CornerTubeRail, CornerTubeReceiver
 from models.components.hub75_frame_tube.forge.component import Hub75FrameTube10mm
@@ -26,6 +28,7 @@ class MechanicalFrame:
     receiver = False
     # Select optional rear markings here, not as separate catalog products.
     _reference_pattern = False
+    _tube_supported = True
 
     def build(self):
         # Center
@@ -37,7 +40,10 @@ class MechanicalFrame:
         center.at(y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM / 2)
 
         # Edge
-        if self.receiver:
+        if not self._tube_supported:
+            edge = EdgeCoupler(reference_pattern=self._reference_pattern,
+                               name="Coupler-Edge-Top")
+        elif self.receiver:
             edge = EdgeTubeReceiver(
                 reference_pattern=self._reference_pattern,
                 name="Coupler-Edge-Top",
@@ -54,7 +60,10 @@ class MechanicalFrame:
         )
 
         # Left corner: one definition, two placements.
-        if self.receiver:
+        if not self._tube_supported:
+            left = CornerCoupler(right=False, reference_pattern=self._reference_pattern,
+                                 name="Coupler-Left-Top")
+        elif self.receiver:
             left = CornerTubeReceiver(
                 right=False, reference_pattern=self._reference_pattern,
                 name="Coupler-Left-Top",
@@ -71,7 +80,10 @@ class MechanicalFrame:
         )
 
         # Right corner: a separate definition, not an occurrence of left.
-        if self.receiver:
+        if not self._tube_supported:
+            right = CornerCoupler(right=True, reference_pattern=self._reference_pattern,
+                                  name="Coupler-Right-Top")
+        elif self.receiver:
             right = CornerTubeReceiver(
                 right=True, reference_pattern=self._reference_pattern,
                 name="Coupler-Right-Top",
@@ -86,6 +98,9 @@ class MechanicalFrame:
         right.copy(name="Coupler-Right-Bottom").at(
             x=-PANEL_PITCH_MM, y=COUPLER_Y_MM, rotation=(0, 180, 0)
         )
+
+        if not self._tube_supported:
+            return
 
         # Tubes
         tube = Hub75FrameTube10mm(name="Tube-Top")

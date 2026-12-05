@@ -2,10 +2,13 @@ schema: 1
 id: hub75-display-frame-2panel
 builder: forge
 variants:
+  - id: hub75-display-frame-2panel
+    source: forge/standard.py
   - id: hub75-display-frame-2panel-tube
     source: forge/rail.py
   - id: hub75-display-frame-2panel-tube-dovetail
     source: forge/receiver.py
+qualifications:
   - id: hub75-display-frame-2panel-tube-qualification-patterned
     source: forge/rail_patterned.py
   - id: hub75-display-frame-2panel-tube-dovetail-qualification-patterned

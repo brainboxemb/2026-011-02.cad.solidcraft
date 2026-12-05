@@ -3,6 +3,7 @@ section: subassemblies
 group: display-frame
 priority: 32
 title: HUB75 2-Panel Display Frame
+source_files: [forge/display_frame.py, forge/mechanical_frame.py]
 tagline: Two-panel display-frame family with standard and tube-supported variants
 description: >
   Two-panel HUB75 display-frame family sharing the same 320 × 320 mm panel
@@ -38,14 +39,14 @@ variants:
       - Verify all seven Medium coupler occurrences against the retained source layout
   hub75-display-frame-2panel-tube:
     title: HUB75 2-Panel Tube Frame
-    tagline: Two-panel display frame with Ø10 tubes and eight Installed slide clamps
+    tagline: Two-panel display frame with Ø10 tubes and eight Free slide clamps
     description: >
       Tube-supported derivative of the accepted two-panel Display Frame. It
       retains the same panel grid and Center coupler, uses the tube-ready Edge
       and Corner variants, and adds two 360 mm Ø10 × 1 mm aluminum tubes plus
       eight separate reusable tube-clamp occurrences at the source-derived
-      datums. One shared clamp-bore dependency is controlled by an independent
-      Installed Configuration Rule, enabled by default for the assembly.
+      datums. This experimental model retains the original Free clamp geometry;
+      the physical Installed/preload configuration is not qualified.
     parameters: 320 × 320 mm nominal frame; 2 × Ø10 × 1 mm tubes at Y=-6 mm; tube Z=330/-10 mm; 8 loose clamps
     stages:
       - Reuse the accepted two-panel layout and Center coupler
@@ -54,23 +55,24 @@ variants:
       - Place four Edge clamps at X=±20 mm
       - Place four Corner clamps at X=±153 mm
       - Apply the authored 120° top/bottom clamp orientations
-      - Drive all eight clamp bores from one assembly-owned Installed Configuration Rule
+      - Verify the eight intentional Free ring/tube intersections; no Installed claim
   hub75-display-frame-2panel-tube-dovetail:
     title: HUB75 2-Panel Tube Frame — Dovetail Receiver
-    tagline: Two-panel tube frame with female receiver couplers and eight male clamps
+    tagline: Two-panel tube frame with female receivers and eight male Free clamps
     description: >
       Alternate tube-supported frame from the newly supplied total-model source.
       It reuses the same panel, tube and clamp placement contract as the existing
       tube frame, replaces only the coupler mechanical interface with female
-      receivers, and uses the new male-dovetail clamp variant.
+      receivers, and uses the new male-dovetail Free clamp variant. Physical
+      Installed/preload behavior remains outside this qualification.
     parameters: 320 × 320 mm nominal frame; 2 × Ø10 × 1 mm tubes at Y=-6 mm; tube Z=330/-10 mm; 8 male clamps; 0.2 mm dovetail fit
     stages:
       - Reuse the common two-panel/two-tube structural layout
       - Use receiver Edge and Corner coupler variants
       - Place eight male-dovetail clamps at the existing source datums
       - Keep the source 120° top/bottom clamp orientations
-      - Enable the independent Installed Configuration Rule for all clamps
-      - Share TubeBottom placement behavior with #217 rather than adding a local workaround
+      - Verify the eight intentional Free ring/tube intersections; no Installed claim
+      - Reuse the same linked TubeBottom placement as the rail interface
 
 extra_views:
   title: Display-frame review

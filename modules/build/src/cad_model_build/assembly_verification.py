@@ -135,7 +135,11 @@ def observe_assembly(backend, measured, contract, *, tolerance_mm, tolerance_mm3
         if str(look.get("color")).upper() != expected["color"].upper():
             raise RuntimeError(f"Native assembly appearance mismatch: {body['name']}")
         appearances.append({"body": body["name"], "appearance": look})
+    by_body = {b["name"]: {"path": row["path"], "component": row["component"]}
+               for row in mass["occurrences"] for b in row["bodies"]}
+    labels = {p["label"]: by_body[body["name"]] for p, body in matched if "label" in p}
     return {"identities": identities, "components": tree, "mass": mass,
+            "placement_labels": labels,
             "interference": interference, "appearances": appearances,
             "cylinder_axes": cylinder_axes,
             "body_geometry": measured}

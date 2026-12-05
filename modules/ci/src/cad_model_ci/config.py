@@ -48,6 +48,7 @@ class BuildSelection:
     tasks: tuple[str, ...]
     forge_ref: str | None = None
     output_scope: str | None = None
+    verification: str | None = None
 
 
 def full_selection(branch: str) -> BuildSelection:
@@ -203,6 +204,12 @@ def load_build(repo: Path, branch: str) -> BuildSelection | None:
                 f"qualification.forge.ref requires the build task: {path}"
             )
 
+    verification = data.get("verification")
+    if verification not in (None, "baseline", "focused", "full"):
+        raise ConfigError("verification must be baseline, focused or full")
+    if verification is not None and "build" not in tasks:
+        raise ConfigError("verification requires the build task")
+
     return BuildSelection(
         branch=branch,
         modules=_ids(data.get("modules"), "modules", path),
@@ -210,6 +217,7 @@ def load_build(repo: Path, branch: str) -> BuildSelection | None:
         tasks=tuple(tasks),
         forge_ref=forge_ref,
         output_scope=output_scope,
+        verification=verification,
     )
 
 

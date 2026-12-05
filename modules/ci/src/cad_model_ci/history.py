@@ -41,6 +41,8 @@ def last_successful_dev_sha(
     )
     runs = _json(url, token).get("workflow_runs", [])
     for run in runs:
+        if str(run.get("display_title", "")).startswith("Catalog qualification "):
+            continue
         if run.get("id") == current_run_id:
             continue
         if run.get("event") not in {"push", "workflow_dispatch"}:

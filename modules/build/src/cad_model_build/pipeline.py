@@ -25,6 +25,7 @@ def execute(
     selected_ids: tuple[str, ...],
     source_ref: str | None = None,
     forge_ref: str | None = None,
+    verification: str = "full",
 ) -> Path:
     repo = repo.resolve()
     if (
@@ -36,6 +37,10 @@ def execute(
             "lowercase commit SHA"
         )
     project = load_project(repo)
+    if verification not in ("baseline", "focused", "full"):
+        raise BuildConfigError("invalid verification mode")
+    if verification != "full" and not project.forge.snapshot:
+        raise BuildConfigError("focused/baseline verification requires Forge DEV")
     if project.forge.snapshot and forge_ref is not None:
         raise BuildConfigError("Forge DEV snapshot already pins an exact commit")
     models = discover_models(repo, project, include_disabled=True)
@@ -47,6 +52,7 @@ def execute(
         namespace=namespace,
         source_ref=source_ref,
         forge_ref=forge_ref,
+        verification=verification,
     )
 
     output_root = repo / project.output_root / namespace
@@ -88,6 +94,7 @@ def execute(
             "schema": 1, "status": "passed" if passed else "failed",
             "source_sha": plan.get("source_sha"),
             "forge": plan.get("forge"), "solidcraft": plan.get("solidcraft"),
+            "verification": verification,
             "variant_count": len(plan["models"]),
             "elapsed_seconds": perf_counter() - started,
             "environment": runtime_environment(),

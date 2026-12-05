@@ -17,7 +17,7 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertIn("if: github.event_name == 'pull_request'", text)
         self.assertIn("contents: read", text)
         self.assertIn(
-            "if: github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main' || github.ref_name == 'exp')",
+            "if: inputs.mode != 'qualification' && github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main' || github.ref_name == 'exp')",
             text,
         )
         self.assertIn("publish-test:", text)
@@ -47,7 +47,7 @@ class WorkflowBoundaryTests(unittest.TestCase):
         pages = Path(".github/workflows/pages.yml").read_text(encoding="utf-8")
         self.assertIn("push:\n    branches: [dev, main, exp]", ci)
         self.assertIn(
-            "if: github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main' || github.ref_name == 'exp')",
+            "if: inputs.mode != 'qualification' && github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main' || github.ref_name == 'exp')",
             ci,
         )
         self.assertIn("actions: write", ci)
@@ -59,6 +59,26 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertIn("--repo source-main", pages)
         self.assertNotIn("actions/deploy-pages", pages)
         self.assertNotIn("github-pages", pages)
+
+    def test_qualification_has_independent_concurrency_and_no_publication(self):
+        import yaml
+
+        workflow = yaml.safe_load(Path(".github/workflows/ci.yml").read_text())
+        jobs = workflow["jobs"]
+        schedule = jobs["schedule-qualification"]
+        qualify = jobs["qualification"]
+        self.assertNotIn("needs", schedule)
+        self.assertNotIn("needs", qualify)
+        self.assertIn("inputs.mode != 'qualification'", jobs["build"]["if"])
+        self.assertEqual(qualify["if"], "inputs.mode == 'qualification'")
+        self.assertIn("qualification", workflow["concurrency"]["group"])
+        self.assertEqual(qualify["permissions"]["contents"], "read")
+        steps = str(qualify["steps"])
+        self.assertIn("python -m cad_model_ci --qualification", steps)
+        self.assertIn("GITHUB_SHA", steps)
+        self.assertIn("--github-output", steps)
+        self.assertNotIn("cad_model_build.publish", steps)
+        self.assertNotIn("pages.yml", steps)
 
     def test_workflow_actions_use_readable_release_tags(self):
         for path in Path(".github/workflows").glob("*.yml"):

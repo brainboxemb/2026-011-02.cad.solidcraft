@@ -140,3 +140,14 @@ oracle now accepts wood thickness explicitly; execution of its new case and
 native qualification are pending. Previous order observations remain diagnostic,
 not proof that the intended design requires rigid geometry; see upstream
 #210 correction comment 7445220008. Publication stays disabled.
+
+Corrected native focused run 47568537585 on a9ac2958 passed, using the
+original WoodFrame-before-CornerBrackets order. All 24 saved edit/restore
+states and each reopened assembly pass. Each state checks 8 occurrences ×
+4 independently expected local bore axes; original 23-body STEP parity
+passes again. CadQuery 2.8.0 independently confirms all four cases, and
+12/13 mm solids have a 607.0081295418605 mm³ symmetric difference despite
+identical total volume. Existing per-edit #494 counter discrepancies remain
+physical-evidence-gated. The old diagnostic probes are preserved at their
+exact historical commits, not shipped as additional model owners. Activate
+only through the full catalog candidate gate; publication still pending.

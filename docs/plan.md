@@ -8,11 +8,16 @@ and exact CI/PR records remain the source of acceptance evidence.
 
 Current accepted exp baseline: Forge DEV Step0100
 `a9668ebd386b1858b1803d767fb71b290a026807`, SolidCraft 0.54.1 / runtime
-v0.3.11. Wooden HUB75 cabinet #471: original 23-body STEP parity passed
-   47566047676; eighteen source-derived edit states passed 47566376432.
-   Investigate frame thickness edit volume mismatch; qualify all twelve
-   source root parameters before activation. Then migrate cabinet v2,
-   reusing the accepted cabinet geometry and common subassemblies.
+v0.3.11. Benchdog Clamp #470 squash 92f0bae5: full gate 47565259156,
+41 variants, 40 parameter contracts, 167 saved edits and 19 STEP contracts.
+
+### Current delivery order
+
+1. Wooden HUB75 cabinet #471: corrected thickness binding and all 24 native
+   edit/restore states pass 47568537585, 23/23 independent STEP bodies and
+   four local bore axes per bracket verified at baseline, edits and reopen.
+   Run complete catalog gate before merge/publication. Then migrate cabinet
+   v2 using common subassemblies and independently retained geometry.
 2. Continue remaining catalog owners by actual source dependency, not by
    adding placeholder geometry.
    MFT assembly requires native MountingRailM8 sheet metal (Forge #413).

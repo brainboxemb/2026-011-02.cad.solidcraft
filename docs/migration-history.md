@@ -36,6 +36,13 @@ Archived from the previous repository plan to keep the live plan restricted to u
   edit/restore states, two tracked #494 telemetry discrepancies with
   independently verified frame changes. Permanent 47565887437 and Pages
   (top/side views) verified. Generic multi-body STEP comparator integrated.
+- Wooden HUB75 cabinet #471 focused correction a9ac2958, run 47568537585:
+  original instance order, all twelve root inputs / 24 saved edit states,
+  23 independent STEP bodies, all four local bore axes on each of eight
+  linked brackets after edits and reopens. Independent CadQuery 2.8.0
+  confirms thickness 12→13 changes seat axes 24/42→25/43 without volume
+  change (solid symmetric difference 607.0081295418605 mm³).
+  Full catalog gate and permanent publication still required.
 - CornerBracket #350 closed after three public variants, 35 saved edits
   and six tip views were verified.
 

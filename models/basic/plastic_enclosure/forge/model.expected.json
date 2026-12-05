@@ -62,5 +62,73 @@
     "tolerance_mm": 0.05,
     "volume_tolerance_mm3": 0.05,
     "spacing_mm": 0.25
-  }
+  },
+  "edits": [
+    {
+      "name": "length_mm",
+      "value": 84,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -42,
+            -25,
+            0
+          ],
+          "maximum": [
+            42,
+            25,
+            32
+          ],
+          "volume_mm3": 25561.81851564578
+        }
+      ],
+      "holes": {
+        "radius_mm": 1.25,
+        "centers": [
+          [
+            -32,
+            -15
+          ],
+          [
+            32,
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "name": "length_mm",
+      "value": 80,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -40,
+            -25,
+            0
+          ],
+          "maximum": [
+            40,
+            25,
+            32
+          ],
+          "volume_mm3": 24697.81851564578
+        }
+      ],
+      "holes": {
+        "radius_mm": 1.25,
+        "centers": [
+          [
+            -30,
+            -15
+          ],
+          [
+            30,
+            15
+          ]
+        ]
+      }
+    }
+  ]
 }

@@ -29,3 +29,16 @@ snap-fit test (test_plastic_native.py::_volume) specifies a triangular
 catch prism, half the rectangular volume: 126 + 6 = 132 mm³ here.
 Correct only this expectation (no model or tolerance changes); original
 STEP and bore qualification still pending.
+
+## Baseline qualified; first associative edit
+
+Run 47575515825 on 38c26270 passed the independent baseline: one closed
+solid, 24697.81851564578 mm³, 36 faces, all four user dimensions, both
+bore centers, exact native feature command counts and original STEP
+comparison (1.1319951557610695e-12 mm max deviation, zero volume delta).
+The first diagnostic now changes length from 80 to 84 mm on the saved
+native document. The original source fixes the two screw centers 10 mm
+from the respective outside ends; therefore the centers must change
+from X=±30 to X=±32, not stay fixed at the initial numeric positions.
+Independent shell/rim/feature volume is checked before the axes. This is
+a test of the actual source intent, not an accepted literal-position model.

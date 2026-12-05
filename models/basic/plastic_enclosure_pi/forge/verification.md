@@ -38,3 +38,23 @@ are front (-36.3,7.5), (-20.5,7.5), (-7,7.5) on XZ,
 and end (-25,8) on YZ. Preserve those values, not the misleading
 legacy offsets/comments. Full STEP blob f87bd1aee2550576a062562db10febfcb99bf8fd.
 Do not declare the incomplete staging model qualified as the full enclosure.
+
+## Full enclosure qualification (supersedes first slice)
+
+Full S94 default geometry: run 47504387081. The R1 source point pick propagated
+along the tangent outer rim; the public semantic edge selector uses explicit
+`tangent_chain=True`. All nine independent operation-stage measurements match.
+Run 47511134828 at commit 906bb689ef9229aef4f18df007292ac2a5276a25 then passed five cumulative
+native saved parameter edits and the atomic restore, with independent freshly
+replayed source geometry at every state and six reopened STEP comparisons.
+The original STEP volume is 23821.895358879872 mm³; default max surface deviation
+0.011689172961470913 mm. All edited STEP comparisons <=0.011689173 mm and
+volume deltas below 0.000000001 mm³. Reference replay blob
+3e40bc2825ac499647a3d8f7c9ecd5664da498ec preserved. The independent edit oracle
+repositions only source support planes, boss floor positions and fillet picks
+according to the edited envelope/wall; fixed profile stations are unchanged.
+The exact measured source-derived bounds and volumes are stored in the normal
+model.expected.json contract, with native history and material checks.
+Diagnostic source and trace remain available at 906bb689ef9229aef4f18df007292ac2a5276a25;
+no temporary CI/runtime hooks in the production candidate. Verify the complete
+active catalog on S95 before enabling this existing owner in exp.

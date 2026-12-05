@@ -6,7 +6,7 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Step0098 candidate pin `3ae10e9d2c098ee1ea34cee33d9f3141cd362a55` (upstream accepted permanent run 47548010284). Requalify all active catalog owners without geometry changes. S97 Pi sketch-pattern migration #455 is accepted. Full HUB75 Free frame passes all four diagnostic variants on S97 including the native TaperedBox panel (47548682107), but remains parked until clean integration; upstream #487 is still open. Full detailed panel eleven-input edit regression requires further qualification (#432). No Installed or Small/Large activation.
+Accepted Step0098 `3ae10e9d2c098ee1ea34cee33d9f3141cd362a55`, catalog #457 squash 192a6bf0, full candidate 47550824982 and permanent 47551156603 passed: 27 variants, 26 parameter contracts, 125 saved edits, 15 independent STEP comparisons. Step0099 candidate `2b3370586b79c9652eacb8a42074c186b431c8ee` (upstream permanent 47551523473 and archive f1b7eb3e). Full active catalog gate before integration. Full HUB75 Free diagnostic on S98 passes 33 bodies/11 definitions for four variants (47550917696); upstream S99 #491 and consumer #456 independently pass original interleaved model authoring without a CAD ordering workaround. Full detailed panel eleven-input source parity passes all four edited states and reopen (47551506239), but two atomic changes report zero native counters (#494); strict gate retained. Pi accepted sketch-pattern model unchanged; native applied pattern candidate #458 blocked by shell provenance (#493). No Installed or Small/Large activation.
 
 Current accepted exp baseline: Forge DEV Step0095
 `1597f3dd5772375eb880a06a366954407173b295`, SolidCraft 0.54.1 / runtime

@@ -1,0 +1,96 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        0,
+        -300,
+        0
+      ],
+      "maximum": [
+        182.5,
+        300,
+        10.28
+      ],
+      "volume_mm3": 276769.07729999995
+    }
+  ],
+  "parameters": {
+    "length_mm": {
+      "unit": "mm",
+      "value": 600
+    }
+  },
+  "edits": [
+    {
+      "name": "length_mm",
+      "value": 400,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -200,
+            0
+          ],
+          "maximum": [
+            182.5,
+            200,
+            10.28
+          ],
+          "volume_mm3": 184512.71819999997
+        }
+      ]
+    },
+    {
+      "name": "length_mm",
+      "value": 1000,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -500,
+            0
+          ],
+          "maximum": [
+            182.5,
+            500,
+            10.28
+          ],
+          "volume_mm3": 461281.79549999995
+        }
+      ]
+    },
+    {
+      "name": "length_mm",
+      "value": 600,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -300,
+            0
+          ],
+          "maximum": [
+            182.5,
+            300,
+            10.28
+          ],
+          "volume_mm3": 276769.07729999995
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "material": "Aluminium",
+    "density_g_cm3": 2.7,
+    "color": "#C4C8CB"
+  },
+  "native_commands": {
+    "solid.extrude": 1
+  }
+}

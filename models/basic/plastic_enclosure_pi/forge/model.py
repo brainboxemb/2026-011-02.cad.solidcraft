@@ -52,8 +52,9 @@ class PlasticEnclosurePi:
         # Original connector centers before SCPF Change0018 changed the
         # rectangle origin from lower-left to center.
         with Sketch("Pi ports", plane=enclosure.face(Faces.OUTER_FRONT)) as ports:
-            for x,width in ((-31.3,10),(-16.5,8),(-3,8)):
-                Rectangle2D(width,4).move(x=x,y=9.5)
+            Rectangle2D(10, 4).move(x=-31.3, y=9.5)
+            Rectangle2D(8, 4).move(x=-16.5, y=9.5)
+            Rectangle2D(8, 4).move(x=-3, y=9.5)
         enclosure = enclosure - ports.extrude(-self.wall_mm)
 
         with Sketch("USB and Ethernet", plane=enclosure.face(Faces.OUTER_RIGHT)) as end_ports:

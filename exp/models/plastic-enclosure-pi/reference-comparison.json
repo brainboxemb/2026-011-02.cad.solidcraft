@@ -1,0 +1,187 @@
+{
+  "status": "passed",
+  "reference_git_blob": "f87bd1aee2550576a062562db10febfcb99bf8fd",
+  "reference_translation_mm": [
+    0,
+    0,
+    0
+  ],
+  "candidate": {
+    "name": "PlasticEnclosurePi",
+    "closed": true,
+    "volume_mm3": 23821.895358879832,
+    "minimum": [
+      -47.5,
+      -33.0,
+      0.0
+    ],
+    "maximum": [
+      47.5,
+      33.0,
+      24.0
+    ]
+  },
+  "reference": {
+    "name": "PlasticEnclosurePi (2)",
+    "closed": true,
+    "volume_mm3": 23821.895358879872,
+    "minimum": [
+      -47.5,
+      -33.0,
+      0.0
+    ],
+    "maximum": [
+      47.5,
+      33.0,
+      24.0
+    ]
+  },
+  "comparison": {
+    "a": {
+      "area_mm2": 25590.97409762605,
+      "bbox": {
+        "max": [
+          47.5,
+          33.0,
+          24.0
+        ],
+        "min": [
+          -47.5,
+          -33.0,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        -1.1727279344319335,
+        1.7841785574876414,
+        7.479614213086971
+      ],
+      "closed": true,
+      "edges": 314,
+      "face_types": {
+        "cylinder": 20,
+        "other": 12,
+        "plane": 91
+      },
+      "faces": 123,
+      "kernel": {
+        "edges": 314,
+        "faces": 123,
+        "shells": 1,
+        "vertices": 206
+      },
+      "measured_by": "smlib",
+      "name": "PlasticEnclosurePi",
+      "notes": [],
+      "vertices": 206,
+      "volume_mm3": 23821.895358879832
+    },
+    "b": {
+      "area_mm2": 25590.970364112894,
+      "bbox": {
+        "max": [
+          47.5,
+          33.0,
+          24.0
+        ],
+        "min": [
+          -47.5,
+          -33.0,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        -1.172727934431936,
+        1.7841785574876619,
+        7.479614213086992
+      ],
+      "closed": true,
+      "edges": 314,
+      "face_types": {
+        "cylinder": 20,
+        "other": 12,
+        "plane": 91
+      },
+      "faces": 123,
+      "kernel": {
+        "edges": 314,
+        "faces": 123,
+        "shells": 1,
+        "vertices": 206
+      },
+      "measured_by": "smlib",
+      "name": "PlasticEnclosurePi (2)",
+      "notes": [],
+      "vertices": 206,
+      "volume_mm3": 23821.895358879872
+    },
+    "deviation": {
+      "a_to_b": {
+        "area_beyond_mm2": 0.0,
+        "area_mm2": 25589.09694665231,
+        "at": [
+          46.9838058146036,
+          -30.211902956110613,
+          20.3671875
+        ],
+        "max_mm": 0.011689172961470913,
+        "mean_mm": 2.159854277947254e-06,
+        "points": 4865973
+      },
+      "b_to_a": {
+        "area_beyond_mm2": 0.0,
+        "area_mm2": 25589.095948975315,
+        "at": [
+          46.97246399237622,
+          -30.208453184047606,
+          20.3671875
+        ],
+        "max_mm": 0.011619706041305527,
+        "mean_mm": 2.1530126091068107e-06,
+        "points": 4824909
+      },
+      "max_mm": 0.011689172961470913
+    },
+    "difference": {
+      "area_mm2": -0.003733513156475965,
+      "bbox_max": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_of_mass": [
+        -2.4424906541753444e-15,
+        2.042810365310288e-14,
+        2.1316282072803006e-14
+      ],
+      "center_of_mass_distance_mm": 2.9625277397265865e-14,
+      "volume_mm3": 4.001776687800884e-11,
+      "volume_percent": 1.679873338167941e-13
+    },
+    "identical": true,
+    "only_in_a": {
+      "regions": 0,
+      "volume_mm3": 0.0
+    },
+    "only_in_b": {
+      "regions": 0,
+      "volume_mm3": 0.0
+    },
+    "regions": [],
+    "sampling": {
+      "chord_mm": 0.0125,
+      "spacing_mm": 0.25,
+      "triangles_a": 6316,
+      "triangles_b": 6316
+    },
+    "tolerance_mm": 0.05,
+    "unlisted_regions": 0,
+    "verdict": "identical within 0.05 mm (largest deviation 0.0117 mm)",
+    "warnings": []
+  }
+}

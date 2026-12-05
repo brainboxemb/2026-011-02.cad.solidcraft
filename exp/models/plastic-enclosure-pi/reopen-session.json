@@ -1,0 +1,1681 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"2347b6b1d4c5abc3a59179185c5673b5-1\",\n  \"revision\": 4477735654571282\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"2347b6b1d4c5abc3a59179185c5673b5-2\",\n  \"revision\": 4477735654571284\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/plastic-enclosure-pi/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 16,\n  \"name\": \"model\",\n  \"path\": \"/output/models/plastic-enclosure-pi/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          47.5,\n          33.0,\n          24.0\n        ],\n        \"min\": [\n          -47.5,\n          -33.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 123,\n      \"name\": \"PlasticEnclosurePi\",\n      \"volume_mm3\": 23821.895358879832\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 23821.895358879832\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 5,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 85.0,\n      \"error\": null,\n      \"expression\": \"85\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 85.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 56.0,\n      \"error\": null,\n      \"expression\": \"56\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"24\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 27,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 85.0,\n      \"error\": null,\n      \"expression\": \"85\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 85.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 56.0,\n      \"error\": null,\n      \"expression\": \"56\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"24\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 95.0,\n      \"error\": null,\n      \"expression\": \"(board_width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_width_mm\"\n      ],\n      \"value\": 95.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 66.0,\n      \"error\": null,\n      \"expression\": \"(board_depth_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_depth_mm\"\n      ],\n      \"value\": 66.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"height_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"height_mm\"\n      ],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"corner_radius_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"corner_radius_mm\"\n      ],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Shell1\",\n      \"input\": \"Thickness\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"feature\": \"Fillet2\",\n      \"input\": \"Radius\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Height\",\n      \"name\": \"d8\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d9\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Height\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Diameter\",\n      \"name\": \"d13\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Height\",\n      \"name\": \"d14\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d15\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Diameter\",\n      \"name\": \"d16\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Height\",\n      \"name\": \"d17\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d18\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.0,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d19\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.0,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d20\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d21\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"feature\": \"Extrude4\",\n      \"input\": \"Distance\",\n      \"name\": \"d22\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.172727934431934,\n          1.7841785574876419,\n          7.479614213086973\n        ],\n        \"center_of_mass_mm\": [\n          -1.172727934431934,\n          1.7841785574876419,\n          7.479614213086973\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            19.072559333700195,\n            -0.4224676050732681,\n            0.10233847991157502\n          ],\n          [\n            -0.4224676050732681,\n            33.203375073831594,\n            0.17705657931682142\n          ],\n          [\n            0.10233847991157502,\n            0.17705657931682142,\n            48.72717127197669\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            19.072559333700195,\n            -0.4224676050732681,\n            0.10233847991157502\n          ],\n          [\n            -0.4224676050732681,\n            33.203375073831594,\n            0.17705657931682142\n          ],\n          [\n            0.10233847991157502,\n            0.17705657931682142,\n            48.72717127197669\n          ]\n        ],\n        \"mass_kg\": 0.030253807105777387\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.030253807105777387,\n          \"material\": \"PETG\",\n          \"name\": \"PlasticEnclosurePi\",\n          \"volume_mm3\": 23821.895358879832\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1727279344319337,\n          1.7841785574876416,\n          7.479614213086972\n        ],\n        \"center_of_mass_mm\": [\n          -1.1727279344319337,\n          1.7841785574876416,\n          7.479614213086972\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            19.072559333700195,\n            -0.4224676050732681,\n            0.10233847991157502\n          ],\n          [\n            -0.4224676050732681,\n            33.203375073831594,\n            0.17705657931682142\n          ],\n          [\n            0.10233847991157502,\n            0.17705657931682142,\n            48.72717127197669\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            19.072559333700195,\n            -0.4224676050732681,\n            0.10233847991157502\n          ],\n          [\n            -0.4224676050732681,\n            33.203375073831594,\n            0.17705657931682142\n          ],\n          [\n            0.10233847991157502,\n            0.17705657931682142,\n            48.72717127197669\n          ]\n        ],\n        \"mass_kg\": 0.030253807105777387\n      },\n      \"name\": \"PlasticEnclosurePi:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "PETG"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#2a8696\",\n    \"name\": \"PETG\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 1.27,\n  \"name\": \"PETG\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "PlasticEnclosurePi"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#2a8696\",\n      \"name\": \"PETG\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.16470588743686676,\n      0.5254902243614197,\n      0.5882353186607361\n    ],\n    \"faces\": [],\n    \"name\": \"PlasticEnclosurePi\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "changes": {
+              "board_width_mm": 87
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"changed\": {\n    \"board_width_mm\": 87.0\n  },\n  \"errors\": [],\n  \"recomputed\": 16,\n  \"restored\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 5,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 87.0,\n      \"error\": null,\n      \"expression\": \"87\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 87.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 56.0,\n      \"error\": null,\n      \"expression\": \"56\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"24\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 27,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 87.0,\n      \"error\": null,\n      \"expression\": \"87\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 87.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 56.0,\n      \"error\": null,\n      \"expression\": \"56\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"24\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 97.0,\n      \"error\": null,\n      \"expression\": \"(board_width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_width_mm\"\n      ],\n      \"value\": 97.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 66.0,\n      \"error\": null,\n      \"expression\": \"(board_depth_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_depth_mm\"\n      ],\n      \"value\": 66.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"height_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"height_mm\"\n      ],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"corner_radius_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"corner_radius_mm\"\n      ],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Shell1\",\n      \"input\": \"Thickness\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"feature\": \"Fillet2\",\n      \"input\": \"Radius\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Height\",\n      \"name\": \"d8\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d9\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Height\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Diameter\",\n      \"name\": \"d13\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Height\",\n      \"name\": \"d14\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d15\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Diameter\",\n      \"name\": \"d16\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Height\",\n      \"name\": \"d17\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d18\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.0,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d19\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.0,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d20\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d21\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"feature\": \"Extrude4\",\n      \"input\": \"Distance\",\n      \"name\": \"d22\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          48.5,\n          33.0,\n          24.0\n        ],\n        \"min\": [\n          -48.5,\n          -33.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 123,\n      \"name\": \"PlasticEnclosurePi\",\n      \"volume_mm3\": 24261.036951533402\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 24261.036951533402\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1870423700006947,\n          1.7518836883574258,\n          7.448575979432414\n        ],\n        \"center_of_mass_mm\": [\n          -1.1870423700006947,\n          1.7518836883574258,\n          7.448575979432414\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            19.453394341665355,\n            -0.44009887258343544,\n            0.10404689596037132\n          ],\n          [\n            -0.44009887258343544,\n            35.01952537067755,\n            0.17537889505501866\n          ],\n          [\n            0.10404689596037132,\n            0.17537889505501875,\n            50.864842998376695\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            19.453394341665355,\n            -0.44009887258343544,\n            0.10404689596037132\n          ],\n          [\n            -0.44009887258343544,\n            35.01952537067755,\n            0.17537889505501866\n          ],\n          [\n            0.10404689596037132,\n            0.17537889505501875,\n            50.864842998376695\n          ]\n        ],\n        \"mass_kg\": 0.03081151692844742\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.03081151692844742,\n          \"material\": \"PETG\",\n          \"name\": \"PlasticEnclosurePi\",\n          \"volume_mm3\": 24261.036951533402\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1870423700006947,\n          1.7518836883574258,\n          7.448575979432413\n        ],\n        \"center_of_mass_mm\": [\n          -1.1870423700006947,\n          1.7518836883574258,\n          7.448575979432413\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            19.453394341665355,\n            -0.44009887258343544,\n            0.10404689596037132\n          ],\n          [\n            -0.44009887258343544,\n            35.01952537067755,\n            0.17537889505501866\n          ],\n          [\n            0.10404689596037132,\n            0.17537889505501875,\n            50.864842998376695\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            19.453394341665355,\n            -0.44009887258343544,\n            0.10404689596037132\n          ],\n          [\n            -0.44009887258343544,\n            35.01952537067755,\n            0.17537889505501866\n          ],\n          [\n            0.10404689596037132,\n            0.17537889505501875,\n            50.864842998376695\n          ]\n        ],\n        \"mass_kg\": 0.03081151692844742\n      },\n      \"name\": \"PlasticEnclosurePi:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "PETG"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#2a8696\",\n    \"name\": \"PETG\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 1.27,\n  \"name\": \"PETG\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "PlasticEnclosurePi"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#2a8696\",\n      \"name\": \"PETG\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.16470588743686676,\n      0.5254902243614197,\n      0.5882353186607361\n    ],\n    \"faces\": [],\n    \"name\": \"PlasticEnclosurePi\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "changes": {
+              "board_depth_mm": 58
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"changed\": {\n    \"board_depth_mm\": 58.0\n  },\n  \"errors\": [],\n  \"recomputed\": 16,\n  \"restored\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 5,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 87.0,\n      \"error\": null,\n      \"expression\": \"87\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 87.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 58.0,\n      \"error\": null,\n      \"expression\": \"58\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 58.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"24\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 27,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 87.0,\n      \"error\": null,\n      \"expression\": \"87\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 87.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 58.0,\n      \"error\": null,\n      \"expression\": \"58\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 58.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"24\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 97.0,\n      \"error\": null,\n      \"expression\": \"(board_width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_width_mm\"\n      ],\n      \"value\": 97.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 68.0,\n      \"error\": null,\n      \"expression\": \"(board_depth_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_depth_mm\"\n      ],\n      \"value\": 68.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"height_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"height_mm\"\n      ],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"corner_radius_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"corner_radius_mm\"\n      ],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Shell1\",\n      \"input\": \"Thickness\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"feature\": \"Fillet2\",\n      \"input\": \"Radius\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Height\",\n      \"name\": \"d8\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d9\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Height\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Diameter\",\n      \"name\": \"d13\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Height\",\n      \"name\": \"d14\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d15\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Diameter\",\n      \"name\": \"d16\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Height\",\n      \"name\": \"d17\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d18\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.0,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d19\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.0,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d20\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d21\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"feature\": \"Extrude4\",\n      \"input\": \"Distance\",\n      \"name\": \"d22\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          48.5,\n          34.0,\n          24.0\n        ],\n        \"min\": [\n          -48.5,\n          -34.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 123,\n      \"name\": \"PlasticEnclosurePi\",\n      \"volume_mm3\": 24796.178544187016\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 24796.178544187016\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.215061375200733,\n          1.7578027793075401,\n          7.38588676925841\n        ],\n        \"center_of_mass_mm\": [\n          -1.215061375200733,\n          1.7578027793075401,\n          7.38588676925841\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            20.87984767437196,\n            -0.4901734699159376,\n            0.10738170203750844\n          ],\n          [\n            -0.4901734699159376,\n            35.859735548028844,\n            0.17127553787936906\n          ],\n          [\n            0.1073817020375084,\n            0.17127553787936914,\n            53.060510423178485\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            20.87984767437196,\n            -0.4901734699159376,\n            0.10738170203750844\n          ],\n          [\n            -0.4901734699159376,\n            35.859735548028844,\n            0.17127553787936906\n          ],\n          [\n            0.1073817020375084,\n            0.17127553787936914,\n            53.060510423178485\n          ]\n        ],\n        \"mass_kg\": 0.031491146751117506\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.031491146751117506,\n          \"material\": \"PETG\",\n          \"name\": \"PlasticEnclosurePi\",\n          \"volume_mm3\": 24796.178544187016\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.215061375200733,\n          1.7578027793075401,\n          7.38588676925841\n        ],\n        \"center_of_mass_mm\": [\n          -1.215061375200733,\n          1.7578027793075401,\n          7.38588676925841\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            20.87984767437196,\n            -0.4901734699159376,\n            0.10738170203750844\n          ],\n          [\n            -0.4901734699159376,\n            35.859735548028844,\n            0.17127553787936906\n          ],\n          [\n            0.1073817020375084,\n            0.17127553787936914,\n            53.060510423178485\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            20.87984767437196,\n            -0.4901734699159376,\n            0.10738170203750844\n          ],\n          [\n            -0.4901734699159376,\n            35.859735548028844,\n            0.17127553787936906\n          ],\n          [\n            0.1073817020375084,\n            0.17127553787936914,\n            53.060510423178485\n          ]\n        ],\n        \"mass_kg\": 0.031491146751117506\n      },\n      \"name\": \"PlasticEnclosurePi:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "PETG"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#2a8696\",\n    \"name\": \"PETG\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 1.27,\n  \"name\": \"PETG\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "PlasticEnclosurePi"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#2a8696\",\n      \"name\": \"PETG\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.16470588743686676,\n      0.5254902243614197,\n      0.5882353186607361\n    ],\n    \"faces\": [],\n    \"name\": \"PlasticEnclosurePi\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "changes": {
+              "height_mm": 26
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"changed\": {\n    \"height_mm\": 26.0\n  },\n  \"errors\": [],\n  \"recomputed\": 16,\n  \"restored\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 5,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 87.0,\n      \"error\": null,\n      \"expression\": \"87\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 87.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 58.0,\n      \"error\": null,\n      \"expression\": \"58\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 58.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 26.0,\n      \"error\": null,\n      \"expression\": \"26\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 26.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 27,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 87.0,\n      \"error\": null,\n      \"expression\": \"87\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 87.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 58.0,\n      \"error\": null,\n      \"expression\": \"58\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 58.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 26.0,\n      \"error\": null,\n      \"expression\": \"26\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 26.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 97.0,\n      \"error\": null,\n      \"expression\": \"(board_width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_width_mm\"\n      ],\n      \"value\": 97.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 68.0,\n      \"error\": null,\n      \"expression\": \"(board_depth_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_depth_mm\"\n      ],\n      \"value\": 68.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 26.0,\n      \"error\": null,\n      \"expression\": \"height_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"height_mm\"\n      ],\n      \"value\": 26.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"corner_radius_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"corner_radius_mm\"\n      ],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Shell1\",\n      \"input\": \"Thickness\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"feature\": \"Fillet2\",\n      \"input\": \"Radius\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Height\",\n      \"name\": \"d8\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d9\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Height\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Diameter\",\n      \"name\": \"d13\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Height\",\n      \"name\": \"d14\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d15\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Diameter\",\n      \"name\": \"d16\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Height\",\n      \"name\": \"d17\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d18\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.0,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d19\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.0,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d20\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d21\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"feature\": \"Extrude4\",\n      \"input\": \"Distance\",\n      \"name\": \"d22\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          48.5,\n          34.0,\n          26.0\n        ],\n        \"min\": [\n          -48.5,\n          -34.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 123,\n      \"name\": \"PlasticEnclosurePi\",\n      \"volume_mm3\": 26056.709509101962\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 26056.709509101962\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1562810258562533,\n          1.6727665304766404,\n          8.232723727469669\n        ],\n        \"center_of_mass_mm\": [\n          -1.1562810258562533,\n          1.6727665304766404,\n          8.232723727469669\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            22.607377718426427,\n            -0.48723417877321495,\n            0.07505392269995168\n          ],\n          [\n            -0.48723417877321495,\n            38.48755690857319,\n            0.21812743081115407\n          ],\n          [\n            0.0750539226999517,\n            0.21812743081115407,\n            56.48147410887938\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            22.607377718426427,\n            -0.48723417877321495,\n            0.07505392269995168\n          ],\n          [\n            -0.48723417877321495,\n            38.48755690857319,\n            0.21812743081115407\n          ],\n          [\n            0.0750539226999517,\n            0.21812743081115407,\n            56.48147410887938\n          ]\n        ],\n        \"mass_kg\": 0.03309202107655949\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.03309202107655949,\n          \"material\": \"PETG\",\n          \"name\": \"PlasticEnclosurePi\",\n          \"volume_mm3\": 26056.709509101962\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1562810258562533,\n          1.6727665304766404,\n          8.232723727469669\n        ],\n        \"center_of_mass_mm\": [\n          -1.1562810258562533,\n          1.6727665304766404,\n          8.232723727469669\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            22.607377718426427,\n            -0.48723417877321495,\n            0.07505392269995168\n          ],\n          [\n            -0.48723417877321495,\n            38.48755690857319,\n            0.21812743081115407\n          ],\n          [\n            0.0750539226999517,\n            0.21812743081115407,\n            56.48147410887938\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            22.607377718426427,\n            -0.48723417877321495,\n            0.07505392269995168\n          ],\n          [\n            -0.48723417877321495,\n            38.48755690857319,\n            0.21812743081115407\n          ],\n          [\n            0.0750539226999517,\n            0.21812743081115407,\n            56.48147410887938\n          ]\n        ],\n        \"mass_kg\": 0.03309202107655949\n      },\n      \"name\": \"PlasticEnclosurePi:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "PETG"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#2a8696\",\n    \"name\": \"PETG\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 1.27,\n  \"name\": \"PETG\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "PlasticEnclosurePi"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#2a8696\",\n      \"name\": \"PETG\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.16470588743686676,\n      0.5254902243614197,\n      0.5882353186607361\n    ],\n    \"faces\": [],\n    \"name\": \"PlasticEnclosurePi\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "changes": {
+              "wall_mm": 2.2
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"changed\": {\n    \"wall_mm\": 2.2\n  },\n  \"errors\": [],\n  \"recomputed\": 14,\n  \"restored\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 38,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 5,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 87.0,\n      \"error\": null,\n      \"expression\": \"87\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 87.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 58.0,\n      \"error\": null,\n      \"expression\": \"58\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 58.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 26.0,\n      \"error\": null,\n      \"expression\": \"26\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 26.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.2,\n      \"error\": null,\n      \"expression\": \"2.2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.2\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 39,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 27,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 87.0,\n      \"error\": null,\n      \"expression\": \"87\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 87.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 58.0,\n      \"error\": null,\n      \"expression\": \"58\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 58.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 26.0,\n      \"error\": null,\n      \"expression\": \"26\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 26.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.2,\n      \"error\": null,\n      \"expression\": \"2.2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.2\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 97.0,\n      \"error\": null,\n      \"expression\": \"(board_width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_width_mm\"\n      ],\n      \"value\": 97.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 68.0,\n      \"error\": null,\n      \"expression\": \"(board_depth_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_depth_mm\"\n      ],\n      \"value\": 68.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 26.0,\n      \"error\": null,\n      \"expression\": \"height_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"height_mm\"\n      ],\n      \"value\": 26.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"corner_radius_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"corner_radius_mm\"\n      ],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.2,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Shell1\",\n      \"input\": \"Thickness\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.2\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"feature\": \"Fillet2\",\n      \"input\": \"Radius\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Height\",\n      \"name\": \"d8\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d9\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Height\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Diameter\",\n      \"name\": \"d13\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Height\",\n      \"name\": \"d14\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d15\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Diameter\",\n      \"name\": \"d16\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Height\",\n      \"name\": \"d17\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d18\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.2,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d19\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.2\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.2,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d20\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.2\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.2,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d21\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.2\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"feature\": \"Extrude4\",\n      \"input\": \"Distance\",\n      \"name\": \"d22\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 40,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          48.5,\n          34.0,\n          26.000000000000004\n        ],\n        \"min\": [\n          -48.5,\n          -34.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 123,\n      \"name\": \"PlasticEnclosurePi\",\n      \"volume_mm3\": 28459.294562314713\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 28459.294562314713\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 41,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 41,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1539023501476184,\n          1.6898386919600281,\n          8.312914458318325\n        ],\n        \"center_of_mass_mm\": [\n          -1.1539023501476184,\n          1.6898386919600281,\n          8.312914458318325\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            24.551892027447153,\n            -0.5416458184602336,\n            0.08055639217902687\n          ],\n          [\n            -0.5416458184602336,\n            41.86766382876507,\n            0.24221432399139872\n          ],\n          [\n            0.08055639217902687,\n            0.24221432399139867,\n            61.40749229772132\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            24.551892027447153,\n            -0.5416458184602336,\n            0.08055639217902687\n          ],\n          [\n            -0.5416458184602336,\n            41.86766382876507,\n            0.24221432399139872\n          ],\n          [\n            0.08055639217902687,\n            0.24221432399139867,\n            61.40749229772132\n          ]\n        ],\n        \"mass_kg\": 0.03614330409413968\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.03614330409413968,\n          \"material\": \"PETG\",\n          \"name\": \"PlasticEnclosurePi\",\n          \"volume_mm3\": 28459.294562314713\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1539023501476184,\n          1.6898386919600281,\n          8.312914458318325\n        ],\n        \"center_of_mass_mm\": [\n          -1.1539023501476184,\n          1.6898386919600281,\n          8.312914458318325\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            24.551892027447153,\n            -0.5416458184602336,\n            0.08055639217902687\n          ],\n          [\n            -0.5416458184602336,\n            41.86766382876507,\n            0.24221432399139872\n          ],\n          [\n            0.08055639217902687,\n            0.24221432399139867,\n            61.40749229772132\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            24.551892027447153,\n            -0.5416458184602336,\n            0.08055639217902687\n          ],\n          [\n            -0.5416458184602336,\n            41.86766382876507,\n            0.24221432399139872\n          ],\n          [\n            0.08055639217902687,\n            0.24221432399139867,\n            61.40749229772132\n          ]\n        ],\n        \"mass_kg\": 0.03614330409413968\n      },\n      \"name\": \"PlasticEnclosurePi:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 42,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "PETG"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 42,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#2a8696\",\n    \"name\": \"PETG\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 1.27,\n  \"name\": \"PETG\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 43,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "PlasticEnclosurePi"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 43,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#2a8696\",\n      \"name\": \"PETG\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.16470588743686676,\n      0.5254902243614197,\n      0.5882353186607361\n    ],\n    \"faces\": [],\n    \"name\": \"PlasticEnclosurePi\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 44,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "changes": {
+              "corner_radius_mm": 6
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 44,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"changed\": {\n    \"corner_radius_mm\": 6.0\n  },\n  \"errors\": [],\n  \"recomputed\": 15,\n  \"restored\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 45,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 45,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 5,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 87.0,\n      \"error\": null,\n      \"expression\": \"87\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 87.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 58.0,\n      \"error\": null,\n      \"expression\": \"58\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 58.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 26.0,\n      \"error\": null,\n      \"expression\": \"26\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 26.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.2,\n      \"error\": null,\n      \"expression\": \"2.2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.2\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 46,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 46,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 27,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 87.0,\n      \"error\": null,\n      \"expression\": \"87\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 87.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 58.0,\n      \"error\": null,\n      \"expression\": \"58\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 58.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 26.0,\n      \"error\": null,\n      \"expression\": \"26\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 26.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.2,\n      \"error\": null,\n      \"expression\": \"2.2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.2\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 97.0,\n      \"error\": null,\n      \"expression\": \"(board_width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_width_mm\"\n      ],\n      \"value\": 97.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 68.0,\n      \"error\": null,\n      \"expression\": \"(board_depth_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_depth_mm\"\n      ],\n      \"value\": 68.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 26.0,\n      \"error\": null,\n      \"expression\": \"height_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"height_mm\"\n      ],\n      \"value\": 26.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"corner_radius_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"corner_radius_mm\"\n      ],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.2,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Shell1\",\n      \"input\": \"Thickness\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.2\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"feature\": \"Fillet2\",\n      \"input\": \"Radius\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Height\",\n      \"name\": \"d8\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d9\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Height\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Diameter\",\n      \"name\": \"d13\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Height\",\n      \"name\": \"d14\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d15\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Diameter\",\n      \"name\": \"d16\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Height\",\n      \"name\": \"d17\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d18\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.2,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d19\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.2\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.2,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d20\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.2\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.2,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d21\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.2\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"feature\": \"Extrude4\",\n      \"input\": \"Distance\",\n      \"name\": \"d22\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 47,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 47,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          48.5,\n          34.0,\n          26.000000000000004\n        ],\n        \"min\": [\n          -48.5,\n          -34.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 123,\n      \"name\": \"PlasticEnclosurePi\",\n      \"volume_mm3\": 28369.98206542039\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 28369.98206542039\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 48,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 48,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1224140879089137,\n          1.671910483865438,\n          8.299854519058009\n        ],\n        \"center_of_mass_mm\": [\n          -1.1224140879089137,\n          1.671910483865438,\n          8.299854519058009\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            24.41255853820442,\n            -0.49944013338765053,\n            0.08141831144331312\n          ],\n          [\n            -0.49944013338765053,\n            41.59991314469916,\n            0.24117920052409933\n          ],\n          [\n            0.08141831144331312,\n            0.24117920052409933,\n            61.02020374460093\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            24.41255853820442,\n            -0.49944013338765053,\n            0.08141831144331312\n          ],\n          [\n            -0.49944013338765053,\n            41.59991314469916,\n            0.24117920052409933\n          ],\n          [\n            0.08141831144331312,\n            0.24117920052409933,\n            61.02020374460093\n          ]\n        ],\n        \"mass_kg\": 0.03602987722308389\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.03602987722308389,\n          \"material\": \"PETG\",\n          \"name\": \"PlasticEnclosurePi\",\n          \"volume_mm3\": 28369.98206542039\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1224140879089137,\n          1.671910483865438,\n          8.299854519058009\n        ],\n        \"center_of_mass_mm\": [\n          -1.1224140879089137,\n          1.671910483865438,\n          8.299854519058009\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            24.41255853820442,\n            -0.49944013338765053,\n            0.08141831144331312\n          ],\n          [\n            -0.49944013338765053,\n            41.59991314469916,\n            0.24117920052409933\n          ],\n          [\n            0.08141831144331312,\n            0.24117920052409933,\n            61.02020374460093\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            24.41255853820442,\n            -0.49944013338765053,\n            0.08141831144331312\n          ],\n          [\n            -0.49944013338765053,\n            41.59991314469916,\n            0.24117920052409933\n          ],\n          [\n            0.08141831144331312,\n            0.24117920052409933,\n            61.02020374460093\n          ]\n        ],\n        \"mass_kg\": 0.03602987722308389\n      },\n      \"name\": \"PlasticEnclosurePi:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 49,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "PETG"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 49,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#2a8696\",\n    \"name\": \"PETG\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 1.27,\n  \"name\": \"PETG\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 50,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "PlasticEnclosurePi"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 50,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#2a8696\",\n      \"name\": \"PETG\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.16470588743686676,\n      0.5254902243614197,\n      0.5882353186607361\n    ],\n    \"faces\": [],\n    \"name\": \"PlasticEnclosurePi\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 51,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "changes": {
+              "board_width_mm": 85,
+              "board_depth_mm": 56,
+              "height_mm": 24,
+              "wall_mm": 2,
+              "corner_radius_mm": 5
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 51,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"changed\": {\n    \"board_depth_mm\": 56.0,\n    \"board_width_mm\": 85.0,\n    \"corner_radius_mm\": 5.0,\n    \"height_mm\": 24.0,\n    \"wall_mm\": 2.0\n  },\n  \"errors\": [],\n  \"recomputed\": 0,\n  \"restored\": 16\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 52,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 52,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 5,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 85.0,\n      \"error\": null,\n      \"expression\": \"85\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 85.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 56.0,\n      \"error\": null,\n      \"expression\": \"56\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"24\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 53,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 53,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 27,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 85.0,\n      \"error\": null,\n      \"expression\": \"85\",\n      \"favorite\": false,\n      \"name\": \"board_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 85.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 56.0,\n      \"error\": null,\n      \"expression\": \"56\",\n      \"favorite\": false,\n      \"name\": \"board_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\"\n      ],\n      \"uses\": [],\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"24\",\n      \"favorite\": false,\n      \"name\": \"height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d3\"\n      ],\n      \"uses\": [],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"5\",\n      \"favorite\": false,\n      \"name\": \"corner_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d4\"\n      ],\n      \"uses\": [],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"name\": \"wall_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d19\",\n        \"d20\",\n        \"d21\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 95.0,\n      \"error\": null,\n      \"expression\": \"(board_width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_width_mm\"\n      ],\n      \"value\": 95.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 66.0,\n      \"error\": null,\n      \"expression\": \"(board_depth_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"board_depth_mm\"\n      ],\n      \"value\": 66.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 24.0,\n      \"error\": null,\n      \"expression\": \"height_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"height_mm\"\n      ],\n      \"value\": 24.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"corner_radius_mm\",\n      \"favorite\": false,\n      \"feature\": \"Fillet1\",\n      \"input\": \"Radius\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"corner_radius_mm\"\n      ],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Shell1\",\n      \"input\": \"Thickness\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"feature\": \"Fillet2\",\n      \"input\": \"Radius\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Height\",\n      \"name\": \"d8\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss1\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d9\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Height\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss2\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Diameter\",\n      \"name\": \"d13\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Height\",\n      \"name\": \"d14\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss3\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d15\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.0,\n      \"error\": null,\n      \"expression\": \"6\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Diameter\",\n      \"name\": \"d16\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Height\",\n      \"name\": \"d17\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Boss4\",\n      \"input\": \"Hole diameter\",\n      \"name\": \"d18\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.0,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d19\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -2.0,\n      \"error\": null,\n      \"expression\": \"(-wall_mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d20\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": -2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"wall_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d21\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"wall_mm\"\n      ],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"feature\": \"Extrude4\",\n      \"input\": \"Distance\",\n      \"name\": \"d22\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 54,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 54,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          47.5,\n          33.0,\n          24.0\n        ],\n        \"min\": [\n          -47.5,\n          -33.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 123,\n      \"name\": \"PlasticEnclosurePi\",\n      \"volume_mm3\": 23821.895358879832\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 23821.895358879832\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 55,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 55,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.172727934431934,\n          1.7841785574876419,\n          7.479614213086973\n        ],\n        \"center_of_mass_mm\": [\n          -1.172727934431934,\n          1.7841785574876419,\n          7.479614213086973\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            19.072559333700195,\n            -0.4224676050732681,\n            0.10233847991157502\n          ],\n          [\n            -0.4224676050732681,\n            33.203375073831594,\n            0.17705657931682142\n          ],\n          [\n            0.10233847991157502,\n            0.17705657931682142,\n            48.72717127197669\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            19.072559333700195,\n            -0.4224676050732681,\n            0.10233847991157502\n          ],\n          [\n            -0.4224676050732681,\n            33.203375073831594,\n            0.17705657931682142\n          ],\n          [\n            0.10233847991157502,\n            0.17705657931682142,\n            48.72717127197669\n          ]\n        ],\n        \"mass_kg\": 0.030253807105777387\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.27,\n          \"mass_kg\": 0.030253807105777387,\n          \"material\": \"PETG\",\n          \"name\": \"PlasticEnclosurePi\",\n          \"volume_mm3\": 23821.895358879832\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          -1.1727279344319337,\n          1.7841785574876416,\n          7.479614213086972\n        ],\n        \"center_of_mass_mm\": [\n          -1.1727279344319337,\n          1.7841785574876416,\n          7.479614213086972\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            19.072559333700195,\n            -0.4224676050732681,\n            0.10233847991157502\n          ],\n          [\n            -0.4224676050732681,\n            33.203375073831594,\n            0.17705657931682142\n          ],\n          [\n            0.10233847991157502,\n            0.17705657931682142,\n            48.72717127197669\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            19.072559333700195,\n            -0.4224676050732681,\n            0.10233847991157502\n          ],\n          [\n            -0.4224676050732681,\n            33.203375073831594,\n            0.17705657931682142\n          ],\n          [\n            0.10233847991157502,\n            0.17705657931682142,\n            48.72717127197669\n          ]\n        ],\n        \"mass_kg\": 0.030253807105777387\n      },\n      \"name\": \"PlasticEnclosurePi:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 56,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "PETG"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 56,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#2a8696\",\n    \"name\": \"PETG\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 1.27,\n  \"name\": \"PETG\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 57,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "PlasticEnclosurePi"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 57,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#2a8696\",\n      \"name\": \"PETG\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.16470588743686676,\n      0.5254902243614197,\n      0.5882353186607361\n    ],\n    \"faces\": [],\n    \"name\": \"PlasticEnclosurePi\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -93,6 +93,14 @@ def verify(root,records,source,*,grid=False,edit=False):
             print(tag+" FAILURE "+json.dumps(backend.trace[-5:],default=str),flush=True)
             raise
         assert not result.simulated
+        # S96 native taper is required, not a geometrically equivalent Loft.
+        commands=[row["request"]["params"]["arguments"] for row in backend.trace
+                  if "request" in row and "command" in row["request"].get("params",{}).get("arguments",{})]
+        drafts=[c["params"] for c in commands if c["command"]=="solid.extrude" and "taper" in c["params"]]
+        assert len(drafts)==1 and drafts[0]["operation"]=="join",drafts
+        assert not any(c["command"]=="solid.loft" for c in commands)
+        (out/f"{prefix}-native-taper.json").write_text(json.dumps(drafts,indent=2)+"\n")
+        print(tag+" NATIVE TAPER "+json.dumps(drafts),flush=True)
         def check(stage):
             bodies=[asdict(b) for b in engine.measure()]
             mass=query(backend,"assembly.mass_properties",{"every_placement":True})

@@ -19,6 +19,7 @@ def main():
     verify(args.plan.parent, records, source.parent, module.classify)
     from .display_partial_verify import verify as verify_display
     verify_display(args.plan.parent,records,source.parent)
+    verify_display(args.plan.parent,records,source.parent,full=True)
 
 if __name__=="__main__":
     main()

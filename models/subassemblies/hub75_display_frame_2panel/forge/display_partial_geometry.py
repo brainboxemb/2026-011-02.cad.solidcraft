@@ -5,9 +5,11 @@ from models.components.hub75_panel.forge.detailed_component import Hub75PanelDet
 
 class DisplayPartialGeometry:
     receiver=False
+    _partial_without_right=True
 
     def build(self):
-        MechanicalFrame(name="Mechanical",receiver=self.receiver)
+        MechanicalFrame(name="Mechanical",receiver=self.receiver,
+                        _partial_without_right=self._partial_without_right)
         left=Hub75PanelDetailed(name="PanelLeft")
         left.at(x=-80,z=160,rotation=(90,0,0))
         left.copy(name="PanelRight").at(x=80,z=160,rotation=(-90,0,180))

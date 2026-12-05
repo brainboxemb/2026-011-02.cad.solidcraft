@@ -78,3 +78,17 @@ was exported from corrected source replay before Forge execution; retained
 verbatim, verified by blob digest. Previous production STEP/replay remain
 historical evidence, not the current acceptance target. No diagnostic runner
 or workflow hooks remain in the integration candidate.
+
+## Sketch-based mounting posts (#452; candidate)
+
+Maintainer correction 2026-12-05: follow the video modeling method, using
+sketched annular posts instead of the native plastic Boss feature. One
+inner-floor sketch, two concentric seed circles (the public sketch-pattern
+API accepts one source entity per operation), two 2 x 2 sketch patterns,
+and one 4 mm join selecting only the four annular regions. Preserve the
+floor beneath the bores. No generic Forge feature-pattern dependency.
+All existing restored STEP, nominal and cumulative saved-edit expectations,
+material and tolerances remain unchanged. The native command contract
+requires zero plastic.boss, five extrusions total and three sketch patterns
+(including the existing ventilation pattern). Qualification pending; the
+historical sections above are evidence, not current modeling instructions.

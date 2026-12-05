@@ -1,7 +1,7 @@
 """Native parametric Raspberry Pi 4 enclosure, restoring the intended ports and original floor ventilation."""
 
 from forge import (
-    BOTTOM, Axis, Boss, Box, Edges, Faces, Rectangle2D, Sketch, Text2D, component,
+    BOTTOM, Axis, Box, Circle2D, Edges, Faces, Rectangle2D, Sketch, Text2D, component,
 )
 
 
@@ -36,11 +36,19 @@ class PlasticEnclosurePi:
         # Original native point pick propagated along the tangent outer rim.
         enclosure = enclosure.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP), tangent_chain=True)
 
-        # Native bosses on the observed shell inner-floor lineage.
-        for x,y in ((-39,-24.5),(19,-24.5),(-39,24.5),(19,24.5)):
-            enclosure = enclosure + Boss(d=6,h=4,hole_d=2.5).on(
-                enclosure.face(Faces.INNER_BOTTOM), x=x, y=y
-            )
+        # Video method: sketch the four annular mounting posts on the floor.
+        # Both concentric circles use the same 2 x 2 rectangular grid.
+        with Sketch("Mounting posts", plane=enclosure.face(Faces.INNER_BOTTOM)) as posts:
+            outer = Circle2D(d=6).move(x=-39, y=-24.5)
+            bore = Circle2D(d=2.5).move(x=-39, y=-24.5)
+            posts.rectangular_pattern(outer, count=(2, 2), spacing=(58, 49))
+            posts.rectangular_pattern(bore, count=(2, 2), spacing=(58, 49))
+
+        # Select only the annular regions, not the inner disks. The 4 mm
+        # join leaves the original floor intact below each blind bore.
+        enclosure = enclosure + posts.extrude(
+            4, profiles=[(-37, -24.5), (21, -24.5), (-37, 24.5), (21, 24.5)]
+        )
 
         # Original connector centers before SCPF Change0018 changed the
         # rectangle origin from lower-left to center.

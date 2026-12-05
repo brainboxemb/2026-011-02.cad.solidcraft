@@ -9,7 +9,7 @@ import math
 from forge import (
     Anchor, ArcBy, ArcTo, Axis, Box, Close, Cylinder, Direction, Hole,
     LineTo, Loft, Path2D, Plane, RoundedRectangle2D, Sketch, Start,
-    Vector, cadmath,
+    Vector, cadmath, component,
 )
 from models.components.hub75_frame_coupler.forge.center.center_coupler import (
     RIB_X_MM, BAY_RADIUS_MM, OUTER_RADIUS_MM, INNER_RADIUS_MM,
@@ -232,3 +232,5 @@ def _tip_cut(half, wall, outer, radius, frame):
         ArcTo(through=frame(*tip_mid), end=frame(*a)), Close(),
     ]
 
+
+EdgeCoupler = component(name="EdgeCoupler")(EdgeGeometry)

@@ -1,0 +1,3080 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "unordered_bodies": true,
+  "bodies": [
+    {
+      "closed": true,
+      "volume_mm3": 1677.4719126812427,
+      "minimum": [
+        -4,
+        -8,
+        2.3
+      ],
+      "maximum": [
+        7.7,
+        8,
+        16.9
+      ]
+    },
+    {
+      "closed": true,
+      "volume_mm3": 178.48941356681476,
+      "minimum": [
+        -12,
+        -8,
+        10.9
+      ],
+      "maximum": [
+        2,
+        -4,
+        16.9
+      ]
+    },
+    {
+      "closed": true,
+      "volume_mm3": 178.48941356681476,
+      "minimum": [
+        -12,
+        4,
+        10.9
+      ],
+      "maximum": [
+        2,
+        8,
+        16.9
+      ]
+    },
+    {
+      "closed": true,
+      "volume_mm3": 146.0840583919254,
+      "minimum": [
+        -3.5,
+        -9.5,
+        11.4
+      ],
+      "maximum": [
+        1.5,
+        8.5,
+        16.4
+      ]
+    },
+    {
+      "closed": true,
+      "volume_mm3": 5470.096444357874,
+      "minimum": [
+        -6.075,
+        -20,
+        0
+      ],
+      "maximum": [
+        39.5,
+        20,
+        10.4
+      ]
+    },
+    {
+      "closed": true,
+      "volume_mm3": 8639.37979737193,
+      "minimum": [
+        -26.575,
+        9.5,
+        0
+      ],
+      "maximum": [
+        -6.575,
+        29.5,
+        27.5
+      ]
+    }
+  ],
+  "assembly": {
+    "placements": [
+      {
+        "label": "Slide",
+        "definition": "BenchdogClampSlide",
+        "parent_definition": "BenchdogClamp",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            0,
+            0,
+            4.4
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "volume_mm3": 1677.4719126812427,
+        "minimum": [
+          -4,
+          -8,
+          2.3
+        ],
+        "maximum": [
+          7.7,
+          8,
+          16.9
+        ]
+      },
+      {
+        "label": "LeftArm",
+        "definition": "BenchdogClampHingeArm",
+        "parent_definition": "BenchdogClamp",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            0,
+            -6,
+            4.4
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "volume_mm3": 178.48941356681476,
+        "minimum": [
+          -12,
+          -8,
+          10.9
+        ],
+        "maximum": [
+          2,
+          -4,
+          16.9
+        ]
+      },
+      {
+        "label": "RightArm",
+        "definition": "BenchdogClampHingeArm",
+        "parent_definition": "BenchdogClamp",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            0,
+            6,
+            4.4
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "volume_mm3": 178.48941356681476,
+        "minimum": [
+          -12,
+          4,
+          10.9
+        ],
+        "maximum": [
+          2,
+          8,
+          16.9
+        ]
+      },
+      {
+        "label": "Pin",
+        "definition": "BenchdogClampHingePin",
+        "parent_definition": "BenchdogClamp",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            0,
+            0,
+            4.4
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "volume_mm3": 146.0840583919254,
+        "minimum": [
+          -3.5,
+          -9.5,
+          11.4
+        ],
+        "maximum": [
+          1.5,
+          8.5,
+          16.4
+        ]
+      },
+      {
+        "label": "Rail",
+        "definition": "BenchdogClampRailContext",
+        "parent_definition": "BenchdogClamp",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            0,
+            0,
+            4.4
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "volume_mm3": 5470.096444357874,
+        "minimum": [
+          -6.075,
+          -20,
+          0
+        ],
+        "maximum": [
+          39.5,
+          20,
+          10.4
+        ]
+      },
+      {
+        "label": "Dog",
+        "definition": "BenchdogClampDog",
+        "parent_definition": "BenchdogClamp",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            0,
+            0,
+            4.4
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "volume_mm3": 8639.37979737193,
+        "minimum": [
+          -26.575,
+          9.5,
+          0
+        ],
+        "maximum": [
+          -6.575,
+          29.5,
+          27.5
+        ]
+      }
+    ],
+    "contacts": []
+  },
+  "parameters": {
+    "rail_inside_width_mm": {
+      "unit": "mm",
+      "value": 12
+    },
+    "rail_opening_mm": {
+      "unit": "mm",
+      "value": 7
+    },
+    "rail_top_mm": {
+      "unit": "mm",
+      "value": 6
+    },
+    "rail_clearance_mm": {
+      "unit": "mm",
+      "value": 0.3
+    },
+    "pin_diameter_mm": {
+      "unit": "mm",
+      "value": 3
+    },
+    "hinge_height_mm": {
+      "unit": "mm",
+      "value": 3.5
+    },
+    "hinge_outer_radius_mm": {
+      "unit": "mm",
+      "value": 3
+    },
+    "hinge_axial_clearance_mm": {
+      "unit": "mm",
+      "value": 0.25
+    },
+    "hinge_left_shift_mm": {
+      "unit": "mm",
+      "value": 3
+    },
+    "profile_inside_width_mm": {
+      "unit": "mm",
+      "value": 12.55
+    },
+    "profile_opening_mm": {
+      "unit": "mm",
+      "value": 8.3
+    },
+    "profile_length_mm": {
+      "unit": "mm",
+      "value": 40
+    },
+    "doghole_diameter_mm": {
+      "unit": "mm",
+      "value": 20
+    },
+    "benchdog_rail_clearance_mm": {
+      "unit": "mm",
+      "value": 0.5
+    },
+    "benchdog_along_position_mm": {
+      "unit": "mm",
+      "value": 19.5
+    }
+  },
+  "edits": [
+    {
+      "name": "rail_top_mm",
+      "value": 7,
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 1677.4719126812427,
+          "minimum": [
+            -4,
+            -8,
+            2.3
+          ],
+          "maximum": [
+            7.7,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            -8,
+            10.9
+          ],
+          "maximum": [
+            2,
+            -4,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            4,
+            10.9
+          ],
+          "maximum": [
+            2,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 146.0840583919254,
+          "minimum": [
+            -3.5,
+            -9.5,
+            11.4
+          ],
+          "maximum": [
+            1.5,
+            8.5,
+            16.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 5470.096444357874,
+          "minimum": [
+            -6.075,
+            -20,
+            0
+          ],
+          "maximum": [
+            39.5,
+            20,
+            10.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 8639.37979737193,
+          "minimum": [
+            -26.575,
+            9.5,
+            0
+          ],
+          "maximum": [
+            -6.575,
+            29.5,
+            27.5
+          ]
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "Slide",
+            "definition": "BenchdogClampSlide",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                3.4000000000000004
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 1677.4719126812427,
+            "minimum": [
+              -4,
+              -8,
+              2.3
+            ],
+            "maximum": [
+              7.7,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "LeftArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -6,
+                3.4000000000000004
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              -8,
+              10.9
+            ],
+            "maximum": [
+              2,
+              -4,
+              16.9
+            ]
+          },
+          {
+            "label": "RightArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                6,
+                3.4000000000000004
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              4,
+              10.9
+            ],
+            "maximum": [
+              2,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "Pin",
+            "definition": "BenchdogClampHingePin",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                3.4000000000000004
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 146.0840583919254,
+            "minimum": [
+              -3.5,
+              -9.5,
+              11.4
+            ],
+            "maximum": [
+              1.5,
+              8.5,
+              16.4
+            ]
+          },
+          {
+            "label": "Rail",
+            "definition": "BenchdogClampRailContext",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                3.4000000000000004
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 5470.096444357874,
+            "minimum": [
+              -6.075,
+              -20,
+              0
+            ],
+            "maximum": [
+              39.5,
+              20,
+              10.4
+            ]
+          },
+          {
+            "label": "Dog",
+            "definition": "BenchdogClampDog",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                3.4000000000000004
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 8639.37979737193,
+            "minimum": [
+              -26.575,
+              9.5,
+              0
+            ],
+            "maximum": [
+              -6.575,
+              29.5,
+              27.5
+            ]
+          }
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "rail_top_mm",
+      "value": 6,
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 1677.4719126812427,
+          "minimum": [
+            -4,
+            -8,
+            2.3
+          ],
+          "maximum": [
+            7.7,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            -8,
+            10.9
+          ],
+          "maximum": [
+            2,
+            -4,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            4,
+            10.9
+          ],
+          "maximum": [
+            2,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 146.0840583919254,
+          "minimum": [
+            -3.5,
+            -9.5,
+            11.4
+          ],
+          "maximum": [
+            1.5,
+            8.5,
+            16.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 5470.096444357874,
+          "minimum": [
+            -6.075,
+            -20,
+            0
+          ],
+          "maximum": [
+            39.5,
+            20,
+            10.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 8639.37979737193,
+          "minimum": [
+            -26.575,
+            9.5,
+            0
+          ],
+          "maximum": [
+            -6.575,
+            29.5,
+            27.5
+          ]
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "Slide",
+            "definition": "BenchdogClampSlide",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 1677.4719126812427,
+            "minimum": [
+              -4,
+              -8,
+              2.3
+            ],
+            "maximum": [
+              7.7,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "LeftArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              -8,
+              10.9
+            ],
+            "maximum": [
+              2,
+              -4,
+              16.9
+            ]
+          },
+          {
+            "label": "RightArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              4,
+              10.9
+            ],
+            "maximum": [
+              2,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "Pin",
+            "definition": "BenchdogClampHingePin",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 146.0840583919254,
+            "minimum": [
+              -3.5,
+              -9.5,
+              11.4
+            ],
+            "maximum": [
+              1.5,
+              8.5,
+              16.4
+            ]
+          },
+          {
+            "label": "Rail",
+            "definition": "BenchdogClampRailContext",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 5470.096444357874,
+            "minimum": [
+              -6.075,
+              -20,
+              0
+            ],
+            "maximum": [
+              39.5,
+              20,
+              10.4
+            ]
+          },
+          {
+            "label": "Dog",
+            "definition": "BenchdogClampDog",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 8639.37979737193,
+            "minimum": [
+              -26.575,
+              9.5,
+              0
+            ],
+            "maximum": [
+              -6.575,
+              29.5,
+              27.5
+            ]
+          }
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "pin_diameter_mm",
+      "value": 3.5,
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 1657.1497352033334,
+          "minimum": [
+            -4,
+            -8,
+            2.3
+          ],
+          "maximum": [
+            7.7,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 167.65091891192967,
+          "minimum": [
+            -12,
+            -8,
+            10.9
+          ],
+          "maximum": [
+            2,
+            -4,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 167.65091891192967,
+          "minimum": [
+            -12,
+            4,
+            10.9
+          ],
+          "maximum": [
+            2,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 188.20103490411358,
+          "minimum": [
+            -3.5,
+            -9.5,
+            11.4
+          ],
+          "maximum": [
+            1.5,
+            8.5,
+            16.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 5470.096444357874,
+          "minimum": [
+            -6.075,
+            -20,
+            0
+          ],
+          "maximum": [
+            39.5,
+            20,
+            10.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 8639.37979737193,
+          "minimum": [
+            -26.575,
+            9.5,
+            0
+          ],
+          "maximum": [
+            -6.575,
+            29.5,
+            27.5
+          ]
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "Slide",
+            "definition": "BenchdogClampSlide",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 1657.1497352033334,
+            "minimum": [
+              -4,
+              -8,
+              2.3
+            ],
+            "maximum": [
+              7.7,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "LeftArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 167.65091891192967,
+            "minimum": [
+              -12,
+              -8,
+              10.9
+            ],
+            "maximum": [
+              2,
+              -4,
+              16.9
+            ]
+          },
+          {
+            "label": "RightArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 167.65091891192967,
+            "minimum": [
+              -12,
+              4,
+              10.9
+            ],
+            "maximum": [
+              2,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "Pin",
+            "definition": "BenchdogClampHingePin",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 188.20103490411358,
+            "minimum": [
+              -3.5,
+              -9.5,
+              11.4
+            ],
+            "maximum": [
+              1.5,
+              8.5,
+              16.4
+            ]
+          },
+          {
+            "label": "Rail",
+            "definition": "BenchdogClampRailContext",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 5470.096444357874,
+            "minimum": [
+              -6.075,
+              -20,
+              0
+            ],
+            "maximum": [
+              39.5,
+              20,
+              10.4
+            ]
+          },
+          {
+            "label": "Dog",
+            "definition": "BenchdogClampDog",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 8639.37979737193,
+            "minimum": [
+              -26.575,
+              9.5,
+              0
+            ],
+            "maximum": [
+              -6.575,
+              29.5,
+              27.5
+            ]
+          }
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "pin_diameter_mm",
+      "value": 3,
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 1677.4719126812427,
+          "minimum": [
+            -4,
+            -8,
+            2.3
+          ],
+          "maximum": [
+            7.7,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            -8,
+            10.9
+          ],
+          "maximum": [
+            2,
+            -4,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            4,
+            10.9
+          ],
+          "maximum": [
+            2,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 146.0840583919254,
+          "minimum": [
+            -3.5,
+            -9.5,
+            11.4
+          ],
+          "maximum": [
+            1.5,
+            8.5,
+            16.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 5470.096444357874,
+          "minimum": [
+            -6.075,
+            -20,
+            0
+          ],
+          "maximum": [
+            39.5,
+            20,
+            10.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 8639.37979737193,
+          "minimum": [
+            -26.575,
+            9.5,
+            0
+          ],
+          "maximum": [
+            -6.575,
+            29.5,
+            27.5
+          ]
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "Slide",
+            "definition": "BenchdogClampSlide",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 1677.4719126812427,
+            "minimum": [
+              -4,
+              -8,
+              2.3
+            ],
+            "maximum": [
+              7.7,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "LeftArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              -8,
+              10.9
+            ],
+            "maximum": [
+              2,
+              -4,
+              16.9
+            ]
+          },
+          {
+            "label": "RightArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              4,
+              10.9
+            ],
+            "maximum": [
+              2,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "Pin",
+            "definition": "BenchdogClampHingePin",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 146.0840583919254,
+            "minimum": [
+              -3.5,
+              -9.5,
+              11.4
+            ],
+            "maximum": [
+              1.5,
+              8.5,
+              16.4
+            ]
+          },
+          {
+            "label": "Rail",
+            "definition": "BenchdogClampRailContext",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 5470.096444357874,
+            "minimum": [
+              -6.075,
+              -20,
+              0
+            ],
+            "maximum": [
+              39.5,
+              20,
+              10.4
+            ]
+          },
+          {
+            "label": "Dog",
+            "definition": "BenchdogClampDog",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 8639.37979737193,
+            "minimum": [
+              -26.575,
+              9.5,
+              0
+            ],
+            "maximum": [
+              -6.575,
+              29.5,
+              27.5
+            ]
+          }
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "benchdog_along_position_mm",
+      "value": 22,
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 1677.4719126812427,
+          "minimum": [
+            -4,
+            -8,
+            2.3
+          ],
+          "maximum": [
+            7.7,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            -8,
+            10.9
+          ],
+          "maximum": [
+            2,
+            -4,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            4,
+            10.9
+          ],
+          "maximum": [
+            2,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 146.0840583919254,
+          "minimum": [
+            -3.5,
+            -9.5,
+            11.4
+          ],
+          "maximum": [
+            1.5,
+            8.5,
+            16.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 5470.096444357874,
+          "minimum": [
+            -6.075,
+            -20,
+            0
+          ],
+          "maximum": [
+            39.5,
+            20,
+            10.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 8639.37979737193,
+          "minimum": [
+            -26.575,
+            12,
+            0
+          ],
+          "maximum": [
+            -6.575,
+            32,
+            27.5
+          ]
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "Slide",
+            "definition": "BenchdogClampSlide",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 1677.4719126812427,
+            "minimum": [
+              -4,
+              -8,
+              2.3
+            ],
+            "maximum": [
+              7.7,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "LeftArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              -8,
+              10.9
+            ],
+            "maximum": [
+              2,
+              -4,
+              16.9
+            ]
+          },
+          {
+            "label": "RightArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              4,
+              10.9
+            ],
+            "maximum": [
+              2,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "Pin",
+            "definition": "BenchdogClampHingePin",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 146.0840583919254,
+            "minimum": [
+              -3.5,
+              -9.5,
+              11.4
+            ],
+            "maximum": [
+              1.5,
+              8.5,
+              16.4
+            ]
+          },
+          {
+            "label": "Rail",
+            "definition": "BenchdogClampRailContext",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 5470.096444357874,
+            "minimum": [
+              -6.075,
+              -20,
+              0
+            ],
+            "maximum": [
+              39.5,
+              20,
+              10.4
+            ]
+          },
+          {
+            "label": "Dog",
+            "definition": "BenchdogClampDog",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 8639.37979737193,
+            "minimum": [
+              -26.575,
+              12,
+              0
+            ],
+            "maximum": [
+              -6.575,
+              32,
+              27.5
+            ]
+          }
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "benchdog_along_position_mm",
+      "value": 19.5,
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 1677.4719126812427,
+          "minimum": [
+            -4,
+            -8,
+            2.3
+          ],
+          "maximum": [
+            7.7,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            -8,
+            10.9
+          ],
+          "maximum": [
+            2,
+            -4,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            4,
+            10.9
+          ],
+          "maximum": [
+            2,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 146.0840583919254,
+          "minimum": [
+            -3.5,
+            -9.5,
+            11.4
+          ],
+          "maximum": [
+            1.5,
+            8.5,
+            16.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 5470.096444357874,
+          "minimum": [
+            -6.075,
+            -20,
+            0
+          ],
+          "maximum": [
+            39.5,
+            20,
+            10.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 8639.37979737193,
+          "minimum": [
+            -26.575,
+            9.5,
+            0
+          ],
+          "maximum": [
+            -6.575,
+            29.5,
+            27.5
+          ]
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "Slide",
+            "definition": "BenchdogClampSlide",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 1677.4719126812427,
+            "minimum": [
+              -4,
+              -8,
+              2.3
+            ],
+            "maximum": [
+              7.7,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "LeftArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              -8,
+              10.9
+            ],
+            "maximum": [
+              2,
+              -4,
+              16.9
+            ]
+          },
+          {
+            "label": "RightArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              4,
+              10.9
+            ],
+            "maximum": [
+              2,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "Pin",
+            "definition": "BenchdogClampHingePin",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 146.0840583919254,
+            "minimum": [
+              -3.5,
+              -9.5,
+              11.4
+            ],
+            "maximum": [
+              1.5,
+              8.5,
+              16.4
+            ]
+          },
+          {
+            "label": "Rail",
+            "definition": "BenchdogClampRailContext",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 5470.096444357874,
+            "minimum": [
+              -6.075,
+              -20,
+              0
+            ],
+            "maximum": [
+              39.5,
+              20,
+              10.4
+            ]
+          },
+          {
+            "label": "Dog",
+            "definition": "BenchdogClampDog",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 8639.37979737193,
+            "minimum": [
+              -26.575,
+              9.5,
+              0
+            ],
+            "maximum": [
+              -6.575,
+              29.5,
+              27.5
+            ]
+          }
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "profile_length_mm",
+      "value": 44,
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 1677.4719126812427,
+          "minimum": [
+            -4,
+            -8,
+            2.3
+          ],
+          "maximum": [
+            7.7,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            -8,
+            10.9
+          ],
+          "maximum": [
+            2,
+            -4,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            4,
+            10.9
+          ],
+          "maximum": [
+            2,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 146.0840583919254,
+          "minimum": [
+            -3.5,
+            -9.5,
+            11.4
+          ],
+          "maximum": [
+            1.5,
+            8.5,
+            16.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 6017.106088793662,
+          "minimum": [
+            -6.075,
+            -22,
+            0
+          ],
+          "maximum": [
+            39.5,
+            22,
+            10.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 8639.37979737193,
+          "minimum": [
+            -26.575,
+            9.5,
+            0
+          ],
+          "maximum": [
+            -6.575,
+            29.5,
+            27.5
+          ]
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "Slide",
+            "definition": "BenchdogClampSlide",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 1677.4719126812427,
+            "minimum": [
+              -4,
+              -8,
+              2.3
+            ],
+            "maximum": [
+              7.7,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "LeftArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              -8,
+              10.9
+            ],
+            "maximum": [
+              2,
+              -4,
+              16.9
+            ]
+          },
+          {
+            "label": "RightArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              4,
+              10.9
+            ],
+            "maximum": [
+              2,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "Pin",
+            "definition": "BenchdogClampHingePin",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 146.0840583919254,
+            "minimum": [
+              -3.5,
+              -9.5,
+              11.4
+            ],
+            "maximum": [
+              1.5,
+              8.5,
+              16.4
+            ]
+          },
+          {
+            "label": "Rail",
+            "definition": "BenchdogClampRailContext",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 6017.106088793662,
+            "minimum": [
+              -6.075,
+              -22,
+              0
+            ],
+            "maximum": [
+              39.5,
+              22,
+              10.4
+            ]
+          },
+          {
+            "label": "Dog",
+            "definition": "BenchdogClampDog",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 8639.37979737193,
+            "minimum": [
+              -26.575,
+              9.5,
+              0
+            ],
+            "maximum": [
+              -6.575,
+              29.5,
+              27.5
+            ]
+          }
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "profile_length_mm",
+      "value": 40,
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 1677.4719126812427,
+          "minimum": [
+            -4,
+            -8,
+            2.3
+          ],
+          "maximum": [
+            7.7,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            -8,
+            10.9
+          ],
+          "maximum": [
+            2,
+            -4,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 178.48941356681476,
+          "minimum": [
+            -12,
+            4,
+            10.9
+          ],
+          "maximum": [
+            2,
+            8,
+            16.9
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 146.0840583919254,
+          "minimum": [
+            -3.5,
+            -9.5,
+            11.4
+          ],
+          "maximum": [
+            1.5,
+            8.5,
+            16.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 5470.096444357874,
+          "minimum": [
+            -6.075,
+            -20,
+            0
+          ],
+          "maximum": [
+            39.5,
+            20,
+            10.4
+          ]
+        },
+        {
+          "closed": true,
+          "volume_mm3": 8639.37979737193,
+          "minimum": [
+            -26.575,
+            9.5,
+            0
+          ],
+          "maximum": [
+            -6.575,
+            29.5,
+            27.5
+          ]
+        }
+      ],
+      "assembly": {
+        "placements": [
+          {
+            "label": "Slide",
+            "definition": "BenchdogClampSlide",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 1677.4719126812427,
+            "minimum": [
+              -4,
+              -8,
+              2.3
+            ],
+            "maximum": [
+              7.7,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "LeftArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              -8,
+              10.9
+            ],
+            "maximum": [
+              2,
+              -4,
+              16.9
+            ]
+          },
+          {
+            "label": "RightArm",
+            "definition": "BenchdogClampHingeArm",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                6,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 178.48941356681476,
+            "minimum": [
+              -12,
+              4,
+              10.9
+            ],
+            "maximum": [
+              2,
+              8,
+              16.9
+            ]
+          },
+          {
+            "label": "Pin",
+            "definition": "BenchdogClampHingePin",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 146.0840583919254,
+            "minimum": [
+              -3.5,
+              -9.5,
+              11.4
+            ],
+            "maximum": [
+              1.5,
+              8.5,
+              16.4
+            ]
+          },
+          {
+            "label": "Rail",
+            "definition": "BenchdogClampRailContext",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 5470.096444357874,
+            "minimum": [
+              -6.075,
+              -20,
+              0
+            ],
+            "maximum": [
+              39.5,
+              20,
+              10.4
+            ]
+          },
+          {
+            "label": "Dog",
+            "definition": "BenchdogClampDog",
+            "parent_definition": "BenchdogClamp",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                4.4
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "volume_mm3": 8639.37979737193,
+            "minimum": [
+              -26.575,
+              9.5,
+              0
+            ],
+            "maximum": [
+              -6.575,
+              29.5,
+              27.5
+            ]
+          }
+        ],
+        "contacts": []
+      }
+    }
+  ]
+}

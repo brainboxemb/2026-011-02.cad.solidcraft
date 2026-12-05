@@ -42,7 +42,9 @@ Archived from the previous repository plan to keep the live plan restricted to u
   linked brackets after edits and reopens. Independent CadQuery 2.8.0
   confirms thickness 12→13 changes seat axes 24/42→25/43 without volume
   change (solid symmetric difference 607.0081295418605 mm³).
-  Full catalog gate and permanent publication still required.
+  Full catalog gate 47569237916 green; squash 013517b3, permanent
+  build 47572709441 and exact-source exp Pages verified (42 variants,
+  41 parameter contracts, 191 edit/restore states, 20 STEP contracts).
 - CornerBracket #350 closed after three public variants, 35 saved edits
   and six tip views were verified.
 

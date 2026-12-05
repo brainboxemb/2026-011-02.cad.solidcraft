@@ -8,16 +8,19 @@ and exact CI/PR records remain the source of acceptance evidence.
 
 Current accepted exp baseline: Forge DEV Step0100
 `a9668ebd386b1858b1803d767fb71b290a026807`, SolidCraft 0.54.1 / runtime
-v0.3.11. Benchdog Clamp #470 squash 92f0bae5: full gate 47565259156,
-41 variants, 40 parameter contracts, 167 saved edits and 19 STEP contracts.
+v0.3.11. Wooden HUB75 cabinet #471 squash 013517b3:
+full gate 47569237916, permanent build 47572709441 and exact-source exp
+Pages verified. 42 variants, 41 parameter contracts, 191 saved edits and
+20 STEP contracts.
 
 ### Current delivery order
 
-1. Wooden HUB75 cabinet #471: corrected thickness binding and all 24 native
-   edit/restore states pass 47568537585, 23/23 independent STEP bodies and
-   four local bore axes per bracket verified at baseline, edits and reopen.
-   Run complete catalog gate before merge/publication. Then migrate cabinet
-   v2 using common subassemblies and independently retained geometry.
+1. Wooden HUB75 cabinet V2 #472: 14 root dimensions / 28 saved edits,
+   original STEP 25/26 pairs pass; sole historical rear-board defect is
+   independently reconstructed and corrected reference 26/26 accepted
+   in focused run 47575064430. Original bytes and failed historical status
+   retained. Full catalog candidate and review of explicit reference
+   correction policy required before merge/publication.
 2. Continue remaining catalog owners by actual source dependency, not by
    adding placeholder geometry.
    MFT assembly requires native MountingRailM8 sheet metal (Forge #413).

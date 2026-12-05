@@ -1,8 +1,8 @@
 # V2 migration verification
 
 Status: native parametric qualification passed; historical STEP comparison
-25/26 passed. A separate independent source-correction candidate is pending
-native comparison; the model stays process-disabled.
+25/26 passed. The separately pinned source correction passed its strict
+native comparison; full catalog activation candidate remains under review.
 
 ## Independent design contract
 
@@ -70,3 +70,16 @@ defect signature, all 25 other pairs unchanged, and an additional strict
 native STEP comparison with the independent rear board using the same
 tolerances. Unexpected discrepancies are rejected. No activation or
 publication until candidate verification and review of this correction.
+
+Focused native candidate 4e559d8a / 47575064430 passed: all 28 saved
+edit/restore states, 25/26 unchanged historical pairs, separate strict
+rear reference comparison 1.1789325071731582e-10 mm maximum deviation
+and zero volume difference, 26 accepted physical body pairs. Historical
+status remains failed; corrected source status passed. The independent
+CadQuery CSG reimport check found two removed regions of
+89354.8667764616 mm³ each, no added material, and zero symmetric difference
+between the pinned supplemental STEP and a freshly built oracle. All
+nine source-derived side/rear checks passed. The original source- and
+artifact-provenance record remains mandatory. This candidate enables
+process only on the draft branch to exercise the full catalog gate;
+no exp merge or publication is implied.

@@ -244,6 +244,8 @@ def _verify_multi_reference(engine, backend, candidates, contract, report, *,
 def verify_saved_reference(*, saved: Path, source: Path, batch: SnapshotBatch,
                            contract: dict, evidence: Path) -> None:
     """Compare the default saved body in an isolated reopened native document."""
+    if "source_correction" in contract and "body_count" not in contract:
+        raise RuntimeError("Source correction requires an explicit multi-body reference")
     data = reference_bytes(source, contract)
     translation = reference_translation(contract)
     engine, backend = batch.session("verify")

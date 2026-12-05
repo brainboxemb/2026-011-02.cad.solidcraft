@@ -8,7 +8,7 @@ from unittest.mock import patch
 from cad_model_build.reference_verification import (
     _verify_historical_correction, _verify_multi_reference, match_reference_bodies,
     reference_bytes, reference_translation,
-    verify_comparison,
+    verify_comparison, verify_saved_reference,
 )
 
 
@@ -134,3 +134,8 @@ class ReferenceVerificationTests(unittest.TestCase):
                 _verify_historical_correction(changed, correction, contract)
         with self.assertRaises(RuntimeError):
             _verify_historical_correction(row, {**correction, "historical_volume_mm3": 4.1}, contract)
+
+    def test_source_correction_is_not_implicit_single_body_override(self):
+        with self.assertRaisesRegex(RuntimeError, "explicit multi-body reference"):
+            verify_saved_reference(saved=None, source=None, batch=None,
+                                   contract={"source_correction": {}}, evidence=None)

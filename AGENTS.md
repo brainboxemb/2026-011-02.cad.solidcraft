@@ -213,6 +213,15 @@ Every CAD model is a standalone item below `models/`.
 
 Do not create a central model catalog in Python.
 
+For the isolated exp migration, the existing dev model-owner directory structure
+is authoritative. Move Forge sources and independent verification into the
+corresponding existing family; do not introduce separate owners for partially
+qualified variants or for a different modeling backend. Keep the existing
+family variant IDs and use optional modeling features/configurations for
+non-default states. Retain unqualified sources and diagnostic evidence without
+publishing them as extra products. Do not alter the generated directory contract
+to compensate for temporary migration fragmentation.
+
 ## Workflows
 
 Workflow YAML stays thin and bootstraps only its owning module.

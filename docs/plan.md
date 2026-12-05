@@ -6,24 +6,36 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Maintainer correction: restore dev's four HUB75 component family directories
-in exp. The ten canonical Frame Coupler variant IDs use qualified plain
-sources (Medium tube variants); retain all patterned entry points, expectation
-JSON, STEP blobs and replay scripts under the same owner without separately
-publishing them. Basic panel belongs in hub75_panel/basic; detailed remains
-unqualified. No changes to build or Pages infrastructure or main/dev.
-Requalify the complete active catalog before integration; reconcile the open
-HUB75 diagnostic branches with the new paths after acceptance.
+Current accepted exp baseline: Forge DEV Step0095
+`1597f3dd5772375eb880a06a366954407173b295`, SolidCraft 0.54.1 / runtime
+v0.3.11. Pin-only #440 merged at e1417e50; full catalog 47510847528
+passed 26 variants, 25 parameter contracts / 119 saved edits, 14 independent
+STEP comparisons, maximum 0.012465336 mm. #377 subsequently activated the
+fully qualified Pi enclosure (27 variants, 47511447599), with all nine source
+stages and six edited/reopened STEP comparisons independently passing
+47511134828. No new owner.
 
-Accepted S94 pin `20199281e7d68dc9833647116fd748861955ae89` via #437 at
-`a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a`; full PR run 47500027682 passed
-35 variants, 34 native parameter contracts / 140 edits and 24 independent
-STEP comparisons (max 0.012465336 mm). Keep diagnostic #431/#435/#436
-separate. S94 requalified linked panels and partial native display; full
-native frame still requires #435/#436 upstream confirmation. Fixed cabinet
-panel envelope reuse passed 47500240652 and #438. Restore it to the original
-hub75_panel/basic/forge directory; only the basic variant is active. Detailed
-panel and cabinet assemblies remain unqualified for publication.
+Maintainer correction implemented in #439: dev's 37 model-owner directories
+match exp exactly. Four HUB75 families, ten canonical Frame Coupler variant
+IDs, plain defaults; reference patterns selected by subassemblies as a
+component option, never additional published variants. Basic panel is
+hub75_panel/basic/forge. All independent retained source files preserved.
+
+S95 HUB75 #440 detached multi-profile cut now independently consumer-qualified
+in 47510781584 (four bays, one native cut, 11 inputs, four saved edit states,
+max STEP 0.009844815366 mm). Shared housing uses the same cut; all three
+diagnostic branches #431/#435/#436 passed again (47511521229, 47511526168,
+47511531657). Complete independent display geometry has 33 bodies; native
+partial assembly 31, pair/grid 16/40 and linked bore edits remain green.
+Do not activate the detailed owner or full native frame prematurely.
+Remaining upstream: #435 local sketch names, #436 dependent mirror/removal,
+#349 composite datum, #210 associative occurrence placement and #450
+native taper (Loft diagnostic is not native tapered extrusion).
+Native config/suppression S90 accepted upstream, but actual family adoption
+requires explicit design resolution for the Small and Corner Large tangent
+radius domain (#408/#411), and no Installed physical fit claim.
+Wall Hook geometry qualified; drawing parity outstanding.
+No main/dev changes, no temporary runtime hooks in integrated catalog.
 
 #406 plain Corner left/right independently pass S87 native saved edits and STEP
 comparisons (47376065042, 47376368809). Retain these contracts in the original Frame Coupler family. Native configuration/suppression

@@ -4,20 +4,11 @@ The local frame is intentionally different from the detailed panel:
 X width, Y symmetric depth, Z bottom at zero. No detailed pin or connector
 geometry belongs to this explicitly lightweight envelope.
 """
-from forge import Anchor, Box, Material, component
+from models.components.hub75_panel_basic.forge.component import (
+    Hub75PanelBasic, LED_ENVELOPE, WIDTH_MM, HEIGHT_MM, DEPTH_MM,
+)
 
-
-WIDTH_MM = 159.70
-HEIGHT_MM = 319.71
-DEPTH_MM = 14.50
 PITCH_MM = 160.0
-LED_ENVELOPE = Material("LED panel envelope", density_g_cm3=1.2, color="#242B32")
-
-
-@component
-class Hub75PanelBasic:
-    def build(self):
-        return Box(WIDTH_MM, DEPTH_MM, HEIGHT_MM, anchor=Anchor.BOTTOM)
 
 
 class CabinetPanelGridGeometry:

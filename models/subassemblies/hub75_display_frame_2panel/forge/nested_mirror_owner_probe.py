@@ -8,10 +8,11 @@ with Assembly("Display") as model:
             with Sketch("Profile") as profile:
                 Rectangle2D(10, 8)
             profile.extrude(3, name="Corner")
-        first.at(x=-40)
         with Component("Second") as second:
             with Sketch("Profile") as profile:
                 Rectangle2D(12, 6)
             profile.extrude(4, name="Corner").mirror(Plane.YZ)
+        linked = second.copy(name="Linked")
+        first.at(x=-40)
         second.at(x=40)
-        second.copy(name="Linked").at(x=80)
+        linked.at(x=80)

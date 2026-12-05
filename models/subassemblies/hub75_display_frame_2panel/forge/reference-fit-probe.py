@@ -62,12 +62,16 @@ def clamp_frame(source, feature):
     return [rot[i]+[translation[i]] for i in range(3)]
 
 
-def insert(backend, out, label, owner, contract_path, matrix):
-    contract_path=ROOT/owner/"forge"/contract_path
-    contract=json.loads(contract_path.read_text())["reference_step"]
-    step=contract_path.with_name(contract["file"])
-    data=step.read_bytes()
-    assert blob_id(data)==contract["git_blob"], step
+def insert(backend, out, label, owner, contract_path, matrix, *, reference_data=None):
+    if reference_data is None:
+        contract_path=ROOT/owner/"forge"/contract_path
+        contract=json.loads(contract_path.read_text())["reference_step"]
+        step=contract_path.with_name(contract["file"])
+        data=step.read_bytes()
+        assert blob_id(data)==contract["git_blob"], step
+    else:
+        data=reference_data
+        contract={"git_blob":blob_id(data)}
     fixture=out/"fixtures"/(contract["git_blob"]+".step")
     fixture.parent.mkdir(exist_ok=True)
     fixture.write_bytes(data)
@@ -109,9 +113,30 @@ def classify(pair):
     return "+".join(sorted((kind("a"),kind("b"))))
 
 
-def generate(out):
+def plain_center_reference(out):
+    # Reuse the independent retained source sketch/revolve replay, stopping
+    # before the optional rear marking and tapered reference hole features.
+    center=ROOT/"hub75_frame_coupler/forge/center"
+    data=(center/"reference-source.json").read_bytes()
+    assert blob_id(data)=="bd868082a3d1c8e378971e436dfb2db3fe68aa60"
+    spec=importlib.util.spec_from_file_location("center_plain_oracle",center/"reference-replay.py")
+    source=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(source)
+    with SnapshotBatch(out) as batch:
+        engine,backend=batch.session("reference")
+        reset_document(engine,backend)
+        source._reference(backend,json.loads(data)["case"])
+        (body,)=engine.measure()
+        assert body.closed and math.isclose(body.volume_mm3,17837.386443570107,abs_tol=.05,rel_tol=0),body
+        path=out/"center-plain-reference.step"
+        query(backend,"file.export_step",{"path":str(path.resolve()),"bodies":["Retained"]})
+        return path.read_bytes()
+
+
+def generate(out,*,patterned=True):
     out.mkdir(parents=True,exist_ok=True)
     records={}
+    center_data=None if patterned else plain_center_reference(out)
     with SnapshotBatch(out) as batch:
         engine,backend=batch.session("reference")
         for interface,(filename,expected_blob,family,clamp_ids) in SOURCES.items():
@@ -126,9 +151,9 @@ def generate(out):
             assert (half,height,y)==(160,320,-14.5)
             reset_document(engine,backend)
             imports=[]
-            stem="tube_receiver_patterned" if interface=="receiver" else "tube_patterned"
+            stem=("tube_receiver" if interface=="receiver" else "tube")+("_patterned" if patterned else "")
             specs={
-                63:("Center", "hub75_frame_coupler","center/model.expected.json",[0,y,height/2]),
+                63:("Center", "hub75_frame_coupler","center/model.expected.json" if patterned else "center/variants/plain.expected.json",[0,y,height/2]),
                 85:("Edge", "hub75_frame_coupler","edge/"+stem+".expected.json",[0,y,height]),
                 90:("Left", "hub75_frame_coupler","corner/left_"+stem+".expected.json",[-half,y,height]),
                 94:("Right", "hub75_frame_coupler","corner/right_"+stem+".expected.json",[half,y,height]),
@@ -142,7 +167,8 @@ def generate(out):
                     expected_z=height/2 if component==63 else (height if i==0 else 0)
                     assert math.isclose(matrix[2][3],expected_z,abs_tol=1e-8)
                     assert math.isclose(matrix[1][3],y,abs_tol=1e-8)
-                    imports.append(insert(backend,out,label,owner,contract,matrix))
+                    imports.append(insert(backend,out,label,owner,contract,matrix,
+                        reference_data=center_data if component==63 else None))
             assert len(imports)==7
             tubes=[tube(backend,source,f,label) for f,label in
                    ((168,"Tube-Top"),(172,"Tube-Bottom"))]
@@ -166,7 +192,7 @@ def generate(out):
             summary=[{"a":p["a"],"b":p["b"],"kind":classify(p),
                       "volume_mm3":p["volume_mm3"],"bbox":p["bbox"]}
                      for p in report["interferences"]]
-            records[interface]={"source_blob":expected_blob,"imports":imports,
+            records[interface]={"source_blob":expected_blob,"patterned":patterned,"imports":imports,
                 "tubes":tubes,"bodies":[asdict(body) for body in bodies],
                 "mass":mass,"interference":report,"summary":summary,
                 "fit_qualified":False}

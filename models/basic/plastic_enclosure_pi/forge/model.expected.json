@@ -1,0 +1,197 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "bodies": [
+    {
+      "closed": true,
+      "volume_mm3": 23821.895358879818,
+      "minimum": [
+        -47.5,
+        -33,
+        0
+      ],
+      "maximum": [
+        47.5,
+        33,
+        24
+      ]
+    }
+  ],
+  "parameters": {
+    "board_width_mm": {
+      "unit": "mm",
+      "value": 85
+    },
+    "board_depth_mm": {
+      "unit": "mm",
+      "value": 56
+    },
+    "height_mm": {
+      "unit": "mm",
+      "value": 24
+    },
+    "wall_mm": {
+      "unit": "mm",
+      "value": 2
+    },
+    "corner_radius_mm": {
+      "unit": "mm",
+      "value": 5
+    }
+  },
+  "presentation": {
+    "material": "PETG",
+    "density_g_cm3": 1.27,
+    "color": "#2A8696"
+  },
+  "native_commands": {
+    "solid.box": 1,
+    "solid.fillet": 2,
+    "solid.shell": 1,
+    "plastic.boss": 4,
+    "solid.extrude": 4,
+    "sketch.pattern.rectangular": 1,
+    "sketch.text": 1,
+    "material.create": 1,
+    "material.assign": 1
+  },
+  "reference_step": {
+    "file": "production-reference.step",
+    "git_blob": "f87bd1aee2550576a062562db10febfcb99bf8fd",
+    "tolerance_mm": 0.05,
+    "volume_tolerance_mm3": 0.05,
+    "spacing_mm": 0.25
+  },
+  "edits": [
+    {
+      "changes": {
+        "board_width_mm": 87
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 24261.036951533402,
+          "minimum": [
+            -48.5,
+            -33,
+            0
+          ],
+          "maximum": [
+            48.5,
+            33,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "changes": {
+        "board_depth_mm": 58
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 24796.178544187016,
+          "minimum": [
+            -48.5,
+            -34,
+            0
+          ],
+          "maximum": [
+            48.5,
+            34,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "changes": {
+        "height_mm": 26
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 26056.709509101962,
+          "minimum": [
+            -48.5,
+            -34,
+            0
+          ],
+          "maximum": [
+            48.5,
+            34,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "changes": {
+        "wall_mm": 2.2
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 28459.294562314728,
+          "minimum": [
+            -48.5,
+            -34,
+            0
+          ],
+          "maximum": [
+            48.5,
+            34,
+            26.000000000000004
+          ]
+        }
+      ]
+    },
+    {
+      "changes": {
+        "corner_radius_mm": 6
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 28369.98206542039,
+          "minimum": [
+            -48.5,
+            -34,
+            0
+          ],
+          "maximum": [
+            48.5,
+            34,
+            26.000000000000004
+          ]
+        }
+      ]
+    },
+    {
+      "changes": {
+        "board_width_mm": 85,
+        "board_depth_mm": 56,
+        "height_mm": 24,
+        "wall_mm": 2,
+        "corner_radius_mm": 5
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 23821.895358879818,
+          "minimum": [
+            -47.5,
+            -33,
+            0
+          ],
+          "maximum": [
+            47.5,
+            33,
+            24
+          ]
+        }
+      ]
+    }
+  ]
+}

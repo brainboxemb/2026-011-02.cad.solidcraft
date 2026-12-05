@@ -1,0 +1,60 @@
+# Plastic Enclosure Pi — staged native qualification
+
+## First slice (not a complete enclosure)
+
+S74 pin 37344ae8490c8d6da484f87a92f6954171767d55, SolidCraft 0.54.1.
+Use one Box, native vertical fillet R5, native open-top shell t=2,
+and five 5 x 28 floor vent rectangles at X=-22,-15,-8,-1,6,
+Y=-16.5. Use the actual underside face for the finite native vent cut
+and reverse local Y to preserve the production placement. This changes
+the order and reference side of the vent cut, not its intended geometry.
+Check one native sketch pattern rather than repeating cuts. PETG remains
+an optional consumer material with density 1.27 g/cm³.
+
+Independent rounded rectangle area A(w,d,r)=w*d-(4-pi)*r².
+Volume = A(w,d,r)*h - A(w-2t,d-2t,r-t)*(h-t) - 5*5*28*t.
+Five cumulative saved edits of width, depth, height, wall and radius
+verify the native shell and vent dependency. The entire historical STEP
+is retained, but is deliberately not compared to this incomplete slice.
+
+## Remaining full-model operations
+
+- One R1 rear outer rim edge (not a fillet of the entire open rim).
+- Four native plastic.boss features, Ø6, height 4, Ø2.5 hole,
+  centers (-39,-24.5), (19,-24.5), (-39,24.5), (19,24.5).
+  S74 public Boss is absent. Restore the actual native feature rather than
+  silently substitute a different geometry/history.
+- Three front port rectangles, one right-end window, and Pi 4 engraving
+  on the actual inner floor. S74 Face selects unique cardinal normals;
+  after shell, multiple outward faces share those normals. Need explicit
+  shell-generated and retained exterior face identity. No largest-area
+  or guessed-coordinate fallback.
+- Full independent STEP and saved-design qualification, then enable owner.
+
+Source authority: scpf/model.py and actual historical native replay
+build:main/models/plastic-enclosure-pi/solidcraft.json blob
+3e40bc2825ac499647a3d8f7c9ecd5664da498ec. Actual replay rectangle centers
+are front (-36.3,7.5), (-20.5,7.5), (-7,7.5) on XZ,
+and end (-25,8) on YZ. Preserve those values, not the misleading
+legacy offsets/comments. Full STEP blob f87bd1aee2550576a062562db10febfcb99bf8fd.
+Do not declare the incomplete staging model qualified as the full enclosure.
+
+## Full enclosure qualification (supersedes first slice)
+
+Full S94 default geometry: run 47504387081. The R1 source point pick propagated
+along the tangent outer rim; the public semantic edge selector uses explicit
+`tangent_chain=True`. All nine independent operation-stage measurements match.
+Run 47511134828 at commit 906bb689ef9229aef4f18df007292ac2a5276a25 then passed five cumulative
+native saved parameter edits and the atomic restore, with independent freshly
+replayed source geometry at every state and six reopened STEP comparisons.
+The original STEP volume is 23821.895358879872 mm³; default max surface deviation
+0.011689172961470913 mm. All edited STEP comparisons <=0.011689173 mm and
+volume deltas below 0.000000001 mm³. Reference replay blob
+3e40bc2825ac499647a3d8f7c9ecd5664da498ec preserved. The independent edit oracle
+repositions only source support planes, boss floor positions and fillet picks
+according to the edited envelope/wall; fixed profile stations are unchanged.
+The exact measured source-derived bounds and volumes are stored in the normal
+model.expected.json contract, with native history and material checks.
+Diagnostic source and trace remain available at 906bb689ef9229aef4f18df007292ac2a5276a25;
+no temporary CI/runtime hooks in the production candidate. Verify the complete
+active catalog on S95 before enabling this existing owner in exp.

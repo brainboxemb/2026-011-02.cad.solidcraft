@@ -1,5 +1,7 @@
 """Native integrated fit diagnostic, partial control and complete attempt."""
 from dataclasses import asdict
+from collections import Counter
+from time import perf_counter
 import importlib.util
 import json
 from pathlib import Path
@@ -9,9 +11,10 @@ from .frame_native_verify import close, expected_placements, native_classify
 from .panel_pair_verify import HOUSING, expected_world, source_poses
 
 
-def verify(root,records,sources,*,full=False):
-    mode="full" if full else "partial"
-    tag="DISPLAY FULL" if full else "DISPLAY PARTIAL"
+def verify(root,records,sources,*,full=False,patterned=True):
+    assert not full or patterned
+    mode="full" if full else ("partial" if patterned else "partial-plain")
+    tag="DISPLAY FULL" if full else ("DISPLAY PARTIAL" if patterned else "DISPLAY PLAIN")
     mechanical_count=17 if full else 15
     total_count=mechanical_count+16
     definition_count=11 if full else 10
@@ -27,9 +30,18 @@ def verify(root,records,sources,*,full=False):
         with SnapshotBatch(root) as batch:
             engine,backend=batch.session("build")
             entry=sources/f"{family}_display_{mode}_probe.py"
+            if not patterned:
+                # Verification-only source in generated output, not a catalog variant.
+                text=(sources/f"{family}_display_partial_probe.py").read_text()
+                assert text.count("class Hub75DisplayPartial(DisplayPartialGeometry):")==1
+                entry=out/f"{family}-plain-probe.py"
+                entry.write_text(text.replace("class Hub75DisplayPartial(DisplayPartialGeometry):",
+                    "class Hub75DisplayPartial(DisplayPartialGeometry):\n    _reference_pattern=False"))
             reset_document(engine,backend)
             model=engine.load_file_model(entry)
             (out/f"{family}-display-{mode}-ir.json").write_text(json.dumps(model.to_dict(),indent=2)+"\n")
+            trace_start=len(backend.trace)
+            started=perf_counter()
             try:
                 result=engine.execute(model)
             except ForgeError as exc:
@@ -60,7 +72,15 @@ def verify(root,records,sources,*,full=False):
                 print("DISPLAY FULL BLOCKED "+json.dumps({"family":family,"issue":436,
                     "removed":target,"changed":payload["changed_bodies"]}),flush=True)
                 continue
+            elapsed=perf_counter()-started
             assert not result.simulated
+            commands=Counter(row["request"]["params"]["arguments"]["command"]
+                for row in backend.trace[trace_start:] if "request" in row
+                and "command" in row["request"].get("params",{}).get("arguments",{}))
+            performance={"family":family,"patterned":patterned,"execute_seconds":elapsed,
+                         "commands":dict(sorted(commands.items())),"total":sum(commands.values())}
+            (out/f"{family}-display-{mode}-performance.json").write_text(json.dumps(performance,indent=2)+"\n")
+            print("DISPLAY EXECUTE PERFORMANCE "+json.dumps(performance),flush=True)
             mechanical={k:v for k,v in expected_placements(oracle).items()
                         if full or not k.startswith("Coupler-Right-")}
             labels={c.occurrence:c.occurrence_name for c in result.created_components

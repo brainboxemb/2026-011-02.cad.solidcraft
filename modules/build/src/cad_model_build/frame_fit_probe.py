@@ -1,6 +1,7 @@
 """Temporary diagnostic hook, never merge."""
 import argparse
 import importlib.util
+import json
 from pathlib import Path
 
 from .runtime import run
@@ -22,6 +23,19 @@ def main():
     from .name_scope_verify import verify as verify_names
     verify_names(args.plan.parent,source.parent)
     verify_display(args.plan.parent,records,source.parent,full=True)
+    out=args.plan.parent/"frame-fit-oracle"
+    plain=module.generate(out/"plain-reference",patterned=False)
+    verify_display(args.plan.parent,plain,source.parent,patterned=False)
+    comparison={}
+    for family in records:
+        before=json.loads((out/f"{family}-display-partial-performance.json").read_text())
+        after=json.loads((out/f"{family}-display-partial-plain-performance.json").read_text())
+        assert before["patterned"] and not after["patterned"]
+        assert after["total"]<before["total"],(before,after)
+        comparison[family]={"patterned":before,"plain":after,
+            "commands_removed":before["total"]-after["total"]}
+    (out/"pattern-option-comparison.json").write_text(json.dumps(comparison,indent=2)+"\n")
+    print("DISPLAY PATTERN OPTION COMPARISON "+json.dumps(comparison),flush=True)
 
 if __name__=="__main__":
     main()

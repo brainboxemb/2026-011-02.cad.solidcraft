@@ -8,4 +8,5 @@ class Hub75TubeClampFree(Hub75TubeClampFreeDefinition):
     pass
 
 
+# Physical material and appearance are intentionally unspecified for the Free clamp.
 model = Hub75TubeClampFree()

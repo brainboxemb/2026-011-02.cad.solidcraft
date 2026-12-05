@@ -2,6 +2,31 @@
 
 Archived from the previous repository plan to keep the live plan restricted to unfinished work. Historical baselines and statuses below are retained as evidence, not current instructions. Current execution order is in [plan.md](plan.md).
 
+## S100 catalog activation — December 5, 2026
+
+- #464 pin-only squash 6f1f881d, full candidate 47558712818 and permanent
+  47559032347 green. Pi #458 squash 1d7edc8b, permanent 47559420931 green;
+  native applied annular post pattern and later shell-relative cuts pass
+  six saved edits and independent STEP. HUB75 panel #463 accepted, with one
+  eight-body definition; no remaining dependency on Forge DEV #494.
+- GuideRail #466 and screen #465 accepted; #466 squash 8174d3ab permanent
+  47560792394 and both GuideRail Pages entries verified.
+- HUB75 frames #467 squash 81ab79e5, exact full gate 47560862498 and permanent
+  47561410074 green. 35 public variants, two internal patterned cases,
+  137 saved edits and 15 STEP comparisons. All three canonical frame
+  Pages entries verified. Installed/elastic preload is separate.
+- SamplePlate #468 squash 5839c995, full gate 47561487035 and permanent
+  47562587539 green; generated inventory 36 public variants and SamplePlate
+  Pages entry verified. Four saved edits and exact independent STEP
+  volume 34793.840372908795 mm³. Drawing reference retained.
+- Wall Hook #349 squash 6f52c756, combined exact-head gate 47562666886
+  passed 39 native variants, 38 parameter contracts, 149 saved edits,
+  17 independent STEP comparisons; original S60 edge-adjacency blocker
+  resolved. Eight saved edits and retained drawing reference. Permanent
+  publication checked separately.
+- CornerBracket #350 closed after three public variants, 35 saved edits
+  and six tip views were verified.
+
 # Repository plan
 
 This file contains unfinished work only.

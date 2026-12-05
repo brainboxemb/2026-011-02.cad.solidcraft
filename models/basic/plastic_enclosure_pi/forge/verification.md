@@ -109,3 +109,14 @@ connector rectangles are explicitly authored without a Python loop. The
 engraving uses the unique rim face with depth height_mm - wall_mm + 0.6;
 all saved geometry checks passed. Explicit annular profile selection remains
 a known limitation of patterned concentric circles, not an API redesign.
+
+## Native applied extrusion pattern — S98 candidate
+
+The accepted upstream S98 #490 adds applied annular extrusion patterns.
+Use the recorded source sequence (sketch one annular post, join once, pattern
+that applied extrusion). No Boss, coordinate profile selection or new API.
+Only the history contract changes: one rectangular solid feature pattern and
+one sketch pattern for the floor vents instead of three sketch patterns.
+All reference geometry, original five parameters, six saved edits, material
+and acceptance tolerances remain unchanged. The S97 sketch-pattern version
+above remains qualified until the complete new candidate passes.

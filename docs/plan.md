@@ -6,7 +6,7 @@ This file contains unfinished work only.
 
 ### #462 — simplify HUB75 panel authoring (maintainer approved)
 
-Use a single `Hub75Panel` component, public `render_detail=RenderDetail.BASIC` / `DETAILED` (Forge DEV #500), thin creation wrappers, no material definitions. Keep exact source-derived geometry, datum and saved-edit contracts. First generalize the normal verifier to accept multiple bodies owned by one linked physical component; then collapse the model geometry and update independent expectations without numerical tolerance relaxation. Preserve accepted #460 on exp until the new public Forge API has an accepted pin and the refactored panel passes full qualification. Coordinate #461 after #462, not vice versa. No duplicate enum or private Forge imports.
+Use a single `Hub75Panel` component, public `render_detail=RenderDetail.BASIC` / `DETAILED` (ordinary Python Enum, as already used by CornerBracket), thin creation wrappers, no material definitions. Keep exact source-derived geometry, datum and saved-edit contracts. First generalize the normal verifier to accept multiple bodies owned by one linked physical component; then collapse the model geometry and update independent expectations without numerical tolerance relaxation. Preserve accepted #460 on exp until the refactored panel passes full qualification on the accepted Forge pin. Coordinate #461 after #462, not vice versa. One model-owned enum; no upstream dependency or private Forge imports.
 
 ### #331 — Forge DEV catalog migration (exp only)
 

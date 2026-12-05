@@ -32,3 +32,10 @@ candidate evidence only; the S99 marker is the base marker of the draft, not
 an accepted RenderDetail release. Replace the pin with the accepted upstream
 milestone before full qualification/merge. No compatibility enum or private
 Forge API.
+
+Maintainer clarification: ordinary Python enums are already supported by Forge
+S99, as used in CornerBracket.CornerType. RenderDetail is declared in the
+model's component module, imported by both creation wrappers; no upstream
+API addition or unaccepted Forge pin is required. The earlier proposed
+Forge-owned enum and draft-pin restriction above are superseded. Qualify
+against the existing accepted S99 revision.

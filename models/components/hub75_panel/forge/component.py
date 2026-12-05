@@ -3,10 +3,11 @@
 Local XY is the panel face; Z is depth from the front face.
 The Basic and Detailed representations use the same local datum.
 """
+from enum import Enum
 from math import sqrt
 from forge import (
     Anchor, ArcTo, Box, Close, Cylinder, Direction, Hole, LineTo,
-    Path2D, Plane, Polygon2D, RenderDetail, Sketch, Start, TaperedBox, Vector,
+    Path2D, Plane, Polygon2D, Sketch, Start, TaperedBox, Vector,
     component,
 )
 
@@ -25,6 +26,11 @@ BOSS_BORE_DEPTH_MM = 10
 BOSS_OFFSET_MM = 11
 PIN_DIAMETER_MM = 3
 PIN_HEIGHT_MM = 3
+
+
+class RenderDetail(Enum):
+    BASIC = "basic"
+    DETAILED = "detailed"
 
 
 @component

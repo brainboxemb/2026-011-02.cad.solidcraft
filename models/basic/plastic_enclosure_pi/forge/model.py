@@ -1,7 +1,7 @@
 """Native parametric Raspberry Pi 4 enclosure, restoring the intended ports and original floor ventilation."""
 
 from forge import (
-    BOTTOM, Axis, Box, Circle2D, Edges, Faces, Rectangle2D, Sketch, Text2D, component,
+    BOTTOM, Axis, Box, Circle2D, Edges, Faces, Plane, Rectangle2D, Sketch, Text2D, component,
 )
 
 
@@ -36,7 +36,7 @@ class PlasticEnclosurePi:
         # Original native point pick propagated along the tangent outer rim.
         enclosure = enclosure.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP), tangent_chain=True)
 
-        # Video method: sketch the four annular mounting posts on the floor.
+        # Sketch pattern: four annular mounting posts on the floor.
         # Both concentric circles use the same 2 x 2 rectangular grid.
         with Sketch("Mounting posts", plane=enclosure.face(Faces.INNER_BOTTOM)) as posts:
             outer = Circle2D(d=6).move(x=-39, y=-24.5)
@@ -44,11 +44,7 @@ class PlasticEnclosurePi:
             posts.rectangular_pattern(outer, count=(2, 2), spacing=(58, 49))
             posts.rectangular_pattern(bore, count=(2, 2), spacing=(58, 49))
 
-        # Select only the annular regions, not the inner disks. The 4 mm
-        # join leaves the original floor intact below each blind bore.
-        enclosure = enclosure + posts.extrude(
-            4, profiles=[(-37, -24.5), (21, -24.5), (-37, 24.5), (21, 24.5)]
-        )
+        enclosure = enclosure + posts.extrude(4)
 
         # Original connector centers before SCPF Change0018 changed the
         # rectangle origin from lower-left to center.
@@ -75,8 +71,9 @@ class PlasticEnclosurePi:
             )
         enclosure = enclosure - vents.extrude(through_all=True)
 
-        # Engraving last: the remaining floor can split at glyph counters.
-        with Sketch("Pi 4 engraving", plane=enclosure.face(Faces.INNER_BOTTOM)) as label:
+        # Engraving on the parametric inner-floor plane, independent of the
+        # disconnected floor regions inside the mounting post bores.
+        with Sketch("Pi 4 engraving", plane=Plane.XY, offset=self.wall_mm) as label:
             Text2D("Pi 4",height=6,font="DejaVu Sans Bold").move(x=-9,y=18)
         enclosure = enclosure - label.extrude(-0.6)
 

@@ -81,14 +81,15 @@ or workflow hooks remain in the integration candidate.
 
 ## Sketch-based mounting posts (#452; candidate)
 
-Maintainer correction 2026-12-05: follow the video modeling method, using
-sketched annular posts instead of the native plastic Boss feature. One
-inner-floor sketch, two concentric seed circles (the public sketch-pattern
-API accepts one source entity per operation), two 2 x 2 sketch patterns,
-and one 4 mm join selecting only the four annular regions. Preserve the
-floor beneath the bores. No generic Forge feature-pattern dependency.
-All existing restored STEP, nominal and cumulative saved-edit expectations,
-material and tolerances remain unchanged. The native command contract
-requires zero plastic.boss, five extrusions total and three sketch patterns
-(including the existing ventilation pattern). Qualification pending; the
-historical sections above are evidence, not current modeling instructions.
+Use a sketch pattern before extrusion, not a feature pattern after extrusion
+(as in the recording). One inner-floor sketch, two concentric seed circles,
+two 2 x 2 sketch patterns and one 4 mm join with default profile selection.
+Preserve the floor below each bore. The first attempt (ba10afdc, run
+47539609184) failed on ambiguous inner-floor shell lineage, plausibly at the
+later engraving after the post bores split the floor into separate faces.
+Use the parametric XY plane at wall_mm for engraving; it follows the actual
+floor height without selecting an arbitrary face. Verify this hypothesis in CI.
+The restored STEP, nominal and cumulative saved-edit expectations, material
+and tolerances remain unchanged. Require zero plastic.boss, five extrusions
+and three rectangular sketch patterns including ventilation. Qualification
+pending; no Forge pin change. Historical sections above retain provenance.

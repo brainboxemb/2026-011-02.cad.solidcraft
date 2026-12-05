@@ -6,6 +6,8 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
+Step0098 candidate pin `3ae10e9d2c098ee1ea34cee33d9f3141cd362a55` (upstream accepted permanent run 47548010284). Requalify all active catalog owners without geometry changes. S97 Pi sketch-pattern migration #455 is accepted. Full HUB75 Free frame passes all four diagnostic variants on S97 including the native TaperedBox panel (47548682107), but remains parked until clean integration; upstream #487 is still open. Full detailed panel eleven-input edit regression requires further qualification (#432). No Installed or Small/Large activation.
+
 Current accepted exp baseline: Forge DEV Step0095
 `1597f3dd5772375eb880a06a366954407173b295`, SolidCraft 0.54.1 / runtime
 v0.3.11. Pin-only #440 merged at e1417e50; full catalog 47510847528

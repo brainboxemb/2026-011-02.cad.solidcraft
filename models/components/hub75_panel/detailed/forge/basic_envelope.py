@@ -5,8 +5,9 @@ X width, Y symmetric depth, Z bottom at zero. No detailed pin or connector
 geometry belongs to this explicitly lightweight envelope.
 """
 from models.components.hub75_panel.basic.forge.component import (
-    Hub75PanelBasic, LED_ENVELOPE, WIDTH_MM, HEIGHT_MM, DEPTH_MM,
+    Hub75PanelBasic, WIDTH_MM, HEIGHT_MM, DEPTH_MM,
 )
+from models.components.hub75_panel.basic.forge.materials import LED_ENVELOPE
 
 PITCH_MM = 160.0
 

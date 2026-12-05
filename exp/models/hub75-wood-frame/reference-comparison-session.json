@@ -1,0 +1,1120 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2859,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2859,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"26d2e0d3c45a43cdab38a2a38c327c2d-137\",\n  \"revision\": 2121767323221493\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2860,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2860,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2861,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 2861,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"26d2e0d3c45a43cdab38a2a38c327c2d-138\",\n  \"revision\": 2121767323221495\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2862,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2862,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2863,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2863,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2864,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2864,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2865,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2865,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2866,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/hub75-wood-frame/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2866,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 35,\n  \"name\": \"model\",\n  \"path\": \"/output/models/hub75-wood-frame/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2867,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 2867,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          420.0,\n          16.0,\n          373.0\n        ],\n        \"min\": [\n          -420.0,\n          12.0,\n          13.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body7\",\n      \"volume_mm3\": 1209600.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          422.0,\n          12.0,\n          24.0\n        ],\n        \"min\": [\n          -422.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body5\",\n      \"volume_mm3\": 119808.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -410.0,\n          12.0,\n          374.0\n        ],\n        \"min\": [\n          -422.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body6\",\n      \"volume_mm3\": 50400.00000000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          422.0,\n          12.0,\n          374.0\n        ],\n        \"min\": [\n          -422.0,\n          0.0,\n          362.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body5 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:3)\",\n      \"volume_mm3\": 119808.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          422.0,\n          12.0,\n          374.0\n        ],\n        \"min\": [\n          410.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body6 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:4)\",\n      \"volume_mm3\": 50400.00000000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          24.0,\n          398.0\n        ],\n        \"min\": [\n          -446.00000000000006,\n          0.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket\",\n      \"volume_mm3\": 35136.384483490474\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          100.0,\n          398.0\n        ],\n        \"min\": [\n          -446.00000000000006,\n          76.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:2)\",\n      \"volume_mm3\": 35136.38448349049\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.0,\n          24.0,\n          398.0000000000001\n        ],\n        \"min\": [\n          374.0,\n          0.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:3)\",\n      \"volume_mm3\": 35136.38448349046\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.0,\n          100.0,\n          398.0000000000001\n        ],\n        \"min\": [\n          374.0,\n          76.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:4)\",\n      \"volume_mm3\": 35136.38448349049\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.00000000000006,\n          24.0,\n          60.0\n        ],\n        \"min\": [\n          374.0,\n          0.0,\n          -12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:5)\",\n      \"volume_mm3\": 35136.38448349046\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.00000000000006,\n          100.0,\n          60.0\n        ],\n        \"min\": [\n          374.0,\n          76.0,\n          -12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:6)\",\n      \"volume_mm3\": 35136.384483490474\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          24.0,\n          60.0\n        ],\n        \"min\": [\n          -446.0,\n          0.0,\n          -12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:7)\",\n      \"volume_mm3\": 35136.38448349047\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          100.0,\n          60.0\n        ],\n        \"min\": [\n          -446.0,\n          76.0,\n          -12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:8)\",\n      \"volume_mm3\": 35136.38448349048\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          100.0,\n          12.0\n        ],\n        \"min\": [\n          -434.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 1040913.2741228719\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -422.0,\n          100.0,\n          374.0\n        ],\n        \"min\": [\n          -434.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body2\",\n      \"volume_mm3\": 434399.99999999994\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          110.0,\n          386.0\n        ],\n        \"min\": [\n          -434.0,\n          -10.0,\n          374.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Body3\",\n      \"volume_mm3\": 1249095.9289474466\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          109.0,\n          374.0\n        ],\n        \"min\": [\n          -434.0,\n          100.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body4\",\n      \"volume_mm3\": 2921688.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          100.0,\n          374.0\n        ],\n        \"min\": [\n          422.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body2 (Hub75DisplayCase:1/WoodFrame:1/Board:6)\",\n      \"volume_mm3\": 434399.99999999994\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -240.15,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          -399.85,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 740336.4615000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -80.15,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          -239.85,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:2)\",\n      \"volume_mm3\": 740336.4615\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          79.85,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          -79.85,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:3)\",\n      \"volume_mm3\": 740336.4615\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          239.85,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          80.15,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:4)\",\n      \"volume_mm3\": 740336.4615\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          399.85,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          240.15,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:5)\",\n      \"volume_mm3\": 740336.4615000001\n    }\n  ],\n  \"body_count\": 23,\n  \"total\": {\n    \"volume_mm3\": 11613286.586438242\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2868,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.insert_step",
+          "params": {
+            "path": "/output/reference-bcmq1hkn/production-reference.step",
+            "name": "ProductionReference",
+            "link": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2868,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Hub75PanelBasic\",\n    \"Board\",\n    \"Board_2\",\n    \"Board_3\",\n    \"Board_4\",\n    \"CornerBracket (2)\",\n    \"GlassStrip\",\n    \"GlassStrip_2\",\n    \"Window\"\n  ],\n  \"component\": 78,\n  \"component_name\": \"ProductionReference\",\n  \"content_sha256\": \"fa90222a6ce97d78c7ab8d26c70b44e3dddb4bd1cea7ea081e16bf1162c726ad\",\n  \"created_bodies\": [\n    \"Hub75PanelBasic\",\n    \"Board\",\n    \"Board_2\",\n    \"Board_3\",\n    \"Board_4\",\n    \"CornerBracket (2)\",\n    \"GlassStrip\",\n    \"GlassStrip_2\",\n    \"Window\"\n  ],\n  \"exporter\": \"SolidCraft\",\n  \"exporter_up\": \"z\",\n  \"feature\": 120,\n  \"name\": \"ProductionReference\",\n  \"occurrence\": 79,\n  \"path\": \"/output/reference-bcmq1hkn/production-reference.step\",\n  \"rigid_members\": 27,\n  \"subcomponents\": 13,\n  \"system\": \"SolidCraft\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2869,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 2869,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          420.0,\n          16.0,\n          373.0\n        ],\n        \"min\": [\n          -420.0,\n          12.0,\n          13.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Window\",\n      \"volume_mm3\": 1209600.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          422.0,\n          12.0,\n          24.0\n        ],\n        \"min\": [\n          -422.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"GlassStrip\",\n      \"volume_mm3\": 119808.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          422.0,\n          12.0,\n          374.0\n        ],\n        \"min\": [\n          -422.0,\n          -1.7763568394002505e-15,\n          362.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"GlassStrip (ProductionReference:1/WoodGlassFrame:1/GlassStrip:6)\",\n      \"volume_mm3\": 119808.00000000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -410.0,\n          12.0,\n          374.0\n        ],\n        \"min\": [\n          -422.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"GlassStrip_2\",\n      \"volume_mm3\": 50400.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          422.0,\n          12.0,\n          374.0\n        ],\n        \"min\": [\n          409.99999999999994,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"GlassStrip_2 (ProductionReference:1/WoodGlassFrame:1/GlassStrip 2:2)\",\n      \"volume_mm3\": 50400.00000000025\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          24.0,\n          398.00000000000006\n        ],\n        \"min\": [\n          -446.00000000000006,\n          0.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (2)\",\n      \"volume_mm3\": 35136.38448349047\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          100.0,\n          398.00000000000006\n        ],\n        \"min\": [\n          -446.00000000000006,\n          76.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:10)\",\n      \"volume_mm3\": 35136.384483490445\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.00000000000006,\n          24.0,\n          398.00000000000006\n        ],\n        \"min\": [\n          374.0,\n          0.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:11)\",\n      \"volume_mm3\": 35136.384483490445\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.00000000000006,\n          100.0,\n          398.00000000000006\n        ],\n        \"min\": [\n          374.0,\n          76.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:12)\",\n      \"volume_mm3\": 35136.38448349043\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.00000000000006,\n          24.0,\n          60.0\n        ],\n        \"min\": [\n          374.0,\n          0.0,\n          -12.000000000000009\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:13)\",\n      \"volume_mm3\": 35136.384483490474\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.00000000000006,\n          100.0,\n          60.0\n        ],\n        \"min\": [\n          374.0,\n          76.0,\n          -12.000000000000009\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:14)\",\n      \"volume_mm3\": 35136.384483490445\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          24.0,\n          60.0\n        ],\n        \"min\": [\n          -446.00000000000006,\n          0.0,\n          -12.00000000000004\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:15)\",\n      \"volume_mm3\": 35136.38448349046\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          100.0,\n          60.0\n        ],\n        \"min\": [\n          -446.00000000000006,\n          76.0,\n          -12.00000000000004\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:16)\",\n      \"volume_mm3\": 35136.38448349047\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -422.0,\n          100.0,\n          374.0\n        ],\n        \"min\": [\n          -434.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Board\",\n      \"volume_mm3\": 434399.99999999994\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          100.0,\n          374.0\n        ],\n        \"min\": [\n          422.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Board (ProductionReference:1/WoodBoxFrame:1/Board:8)\",\n      \"volume_mm3\": 434399.99999999994\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          100.0,\n          12.0\n        ],\n        \"min\": [\n          -434.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Board_2\",\n      \"volume_mm3\": 1040913.2741228719\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          110.00000000000006,\n          386.0\n        ],\n        \"min\": [\n          -434.0,\n          -10.0,\n          374.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Board_3\",\n      \"volume_mm3\": 1249095.9289474466\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          109.0,\n          374.0\n        ],\n        \"min\": [\n          -434.0,\n          100.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Board_4\",\n      \"volume_mm3\": 2921688.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          79.85,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          -79.85,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Hub75PanelBasic\",\n      \"volume_mm3\": 740336.4615\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -240.15,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          -399.85,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:2)\",\n      \"volume_mm3\": 740336.4615000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -80.15,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          -239.85,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:3)\",\n      \"volume_mm3\": 740336.4615\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          239.85,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          80.15,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:4)\",\n      \"volume_mm3\": 740336.4615\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          399.85,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          240.15,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:5)\",\n      \"volume_mm3\": 740336.4615000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          420.0,\n          16.0,\n          373.0\n        ],\n        \"min\": [\n          -420.0,\n          12.0,\n          13.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body7\",\n      \"volume_mm3\": 1209600.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          422.0,\n          12.0,\n          24.0\n        ],\n        \"min\": [\n          -422.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body5\",\n      \"volume_mm3\": 119808.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -410.0,\n          12.0,\n          374.0\n        ],\n        \"min\": [\n          -422.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body6\",\n      \"volume_mm3\": 50400.00000000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          422.0,\n          12.0,\n          374.0\n        ],\n        \"min\": [\n          -422.0,\n          0.0,\n          362.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body5 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:3)\",\n      \"volume_mm3\": 119808.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          422.0,\n          12.0,\n          374.0\n        ],\n        \"min\": [\n          410.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body6 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:4)\",\n      \"volume_mm3\": 50400.00000000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          24.0,\n          398.0\n        ],\n        \"min\": [\n          -446.00000000000006,\n          0.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket\",\n      \"volume_mm3\": 35136.384483490474\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          100.0,\n          398.0\n        ],\n        \"min\": [\n          -446.00000000000006,\n          76.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:2)\",\n      \"volume_mm3\": 35136.38448349049\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.0,\n          24.0,\n          398.0000000000001\n        ],\n        \"min\": [\n          374.0,\n          0.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:3)\",\n      \"volume_mm3\": 35136.38448349046\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.0,\n          100.0,\n          398.0000000000001\n        ],\n        \"min\": [\n          374.0,\n          76.0,\n          326.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:4)\",\n      \"volume_mm3\": 35136.38448349049\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.00000000000006,\n          24.0,\n          60.0\n        ],\n        \"min\": [\n          374.0,\n          0.0,\n          -12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:5)\",\n      \"volume_mm3\": 35136.38448349046\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          446.00000000000006,\n          100.0,\n          60.0\n        ],\n        \"min\": [\n          374.0,\n          76.0,\n          -12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:6)\",\n      \"volume_mm3\": 35136.384483490474\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          24.0,\n          60.0\n        ],\n        \"min\": [\n          -446.0,\n          0.0,\n          -12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:7)\",\n      \"volume_mm3\": 35136.38448349047\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -374.0,\n          100.0,\n          60.0\n        ],\n        \"min\": [\n          -446.0,\n          76.0,\n          -12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 66,\n      \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:8)\",\n      \"volume_mm3\": 35136.38448349048\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          100.0,\n          12.0\n        ],\n        \"min\": [\n          -434.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 1040913.2741228719\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -422.0,\n          100.0,\n          374.0\n        ],\n        \"min\": [\n          -434.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body2\",\n      \"volume_mm3\": 434399.99999999994\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          110.0,\n          386.0\n        ],\n        \"min\": [\n          -434.0,\n          -10.0,\n          374.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Body3\",\n      \"volume_mm3\": 1249095.9289474466\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          109.0,\n          374.0\n        ],\n        \"min\": [\n          -434.0,\n          100.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body4\",\n      \"volume_mm3\": 2921688.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          434.0,\n          100.0,\n          374.0\n        ],\n        \"min\": [\n          422.0,\n          0.0,\n          12.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body2 (Hub75DisplayCase:1/WoodFrame:1/Board:6)\",\n      \"volume_mm3\": 434399.99999999994\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -240.15,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          -399.85,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box\",\n      \"volume_mm3\": 740336.4615000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -80.15,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          -239.85,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:2)\",\n      \"volume_mm3\": 740336.4615\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          79.85,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          -79.85,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:3)\",\n      \"volume_mm3\": 740336.4615\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          239.85,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          80.15,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:4)\",\n      \"volume_mm3\": 740336.4615\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          399.85,\n          39.5,\n          352.855\n        ],\n        \"min\": [\n          240.15,\n          25.0,\n          33.14500000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:5)\",\n      \"volume_mm3\": 740336.4615000001\n    }\n  ],\n  \"body_count\": 46,\n  \"total\": {\n    \"volume_mm3\": 23226573.17287648\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2870,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Body7",
+            "b": "Window",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2870,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 614400.0,\n    \"bbox\": {\n      \"max\": [\n        420.0,\n        16.0,\n        373.0\n      ],\n      \"min\": [\n        -420.0,\n        12.0,\n        13.0\n      ]\n    },\n    \"center_of_mass\": [\n      -5.052748343182935e-15,\n      14.0,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Body7\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 1209600.0\n  },\n  \"b\": {\n    \"area_mm2\": 614400.0,\n    \"bbox\": {\n      \"max\": [\n        420.0,\n        16.0,\n        373.0\n      ],\n      \"min\": [\n        -420.0,\n        12.0,\n        13.0\n      ]\n    },\n    \"center_of_mass\": [\n      -5.052748343182935e-15,\n      14.0,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Window\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 1209600.0\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 614400.0,\n      \"at\": [\n        -107.734375,\n        14.471354166666666,\n        373.0\n      ],\n      \"max_mm\": 5.407528993633565e-12,\n      \"mean_mm\": 1.1256576462583671e-14,\n      \"points\": 5197682\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 614400.0,\n      \"at\": [\n        -107.734375,\n        14.471354166666666,\n        373.0\n      ],\n      \"max_mm\": 5.407528993633565e-12,\n      \"mean_mm\": 9.569813021237124e-15,\n      \"points\": 5197682\n    },\n    \"max_mm\": 5.407528993633565e-12\n  },\n  \"difference\": {\n    \"area_mm2\": 0.0,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 0.0,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.8925524274997056,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2871,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Body5",
+            "b": "GlassStrip",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2871,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 40343.293505963455,\n    \"bbox\": {\n      \"max\": [\n        422.0,\n        12.0,\n        24.0\n      ],\n      \"min\": [\n        -422.0,\n        0.0,\n        12.0\n      ]\n    },\n    \"center_of_mass\": [\n      6.063525749875853e-16,\n      6.0,\n      17.971153846153847\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Body5\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 119808.0\n  },\n  \"b\": {\n    \"area_mm2\": 40343.293505963455,\n    \"bbox\": {\n      \"max\": [\n        422.0,\n        12.0,\n        24.0\n      ],\n      \"min\": [\n        -422.0,\n        0.0,\n        12.0\n      ]\n    },\n    \"center_of_mass\": [\n      -9.7073346512097e-16,\n      6.0,\n      17.971153846153847\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"GlassStrip\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 119808.0\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 40343.29350590706,\n      \"at\": [\n        -225.04606119791666,\n        2.03759765625,\n        12.0\n      ],\n      \"max_mm\": 1.1718897932506577e-10,\n      \"mean_mm\": 3.2028710713237845e-13,\n      \"points\": 7995884\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 40343.29350590706,\n      \"at\": [\n        225.04606119791666,\n        9.96240234375,\n        12.0\n      ],\n      \"max_mm\": 1.1718897013989534e-10,\n      \"mean_mm\": 1.716497145221137e-13,\n      \"points\": 7995884\n    },\n    \"max_mm\": 1.1718897932506577e-10\n  },\n  \"difference\": {\n    \"area_mm2\": 0.0,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      -1.5770860401085552e-15,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 1.5770860401085552e-15,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.28312361203014785,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2872,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Body6",
+            "b": "GlassStrip_2",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2872,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 17207.29350596345,\n    \"bbox\": {\n      \"max\": [\n        -410.0,\n        12.0,\n        374.0\n      ],\n      \"min\": [\n        -422.0,\n        0.0,\n        12.0\n      ]\n    },\n    \"center_of_mass\": [\n      -416.06857142857143,\n      6.000000000000001,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Body6\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 50400.00000000001\n  },\n  \"b\": {\n    \"area_mm2\": 17207.29350596345,\n    \"bbox\": {\n      \"max\": [\n        -410.0,\n        12.0,\n        374.0\n      ],\n      \"min\": [\n        -422.0,\n        0.0,\n        12.0\n      ]\n    },\n    \"center_of_mass\": [\n      -416.06857142857143,\n      5.999999999999999,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"GlassStrip_2\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 50400.0\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 17207.29350593686,\n      \"at\": [\n        -422.0,\n        3.49609375,\n        268.4166666666667\n      ],\n      \"max_mm\": 1.0692407682249728e-11,\n      \"mean_mm\": 6.749243652070703e-14,\n      \"points\": 3318146\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 17207.29350593686,\n      \"at\": [\n        -414.451171875,\n        12.0,\n        161.74772135416666\n      ],\n      \"max_mm\": 1.3784997877476018e-11,\n      \"mean_mm\": 9.173611312138113e-14,\n      \"points\": 3318146\n    },\n    \"max_mm\": 1.3784997877476018e-11\n  },\n  \"difference\": {\n    \"area_mm2\": 0.0,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      -1.7763568394002505e-15,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 1.7763568394002505e-15,\n    \"volume_mm3\": -7.275957614183426e-12,\n    \"volume_percent\": -1.4436423837665527e-14\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2873,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Body5 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:3)",
+            "b": "GlassStrip (ProductionReference:1/WoodGlassFrame:1/GlassStrip:6)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2873,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 40343.293505963455,\n    \"bbox\": {\n      \"max\": [\n        422.0,\n        12.0,\n        374.0\n      ],\n      \"min\": [\n        -422.0,\n        0.0,\n        362.0\n      ]\n    },\n    \"center_of_mass\": [\n      9.489085680556623e-19,\n      6.0,\n      368.02884615384613\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Body5 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:3)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 119808.0\n  },\n  \"b\": {\n    \"area_mm2\": 40343.293505963455,\n    \"bbox\": {\n      \"max\": [\n        422.0,\n        12.0,\n        374.0\n      ],\n      \"min\": [\n        -422.0,\n        -1.7763568394002505e-15,\n        362.0\n      ]\n    },\n    \"center_of_mass\": [\n      1.3264528174680193e-16,\n      6.0,\n      368.02884615384613\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"GlassStrip (ProductionReference:1/WoodGlassFrame:1/GlassStrip:6)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 119808.00000000001\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 40343.29350590706,\n      \"at\": [\n        -225.04606119791666,\n        9.96240234375,\n        374.0\n      ],\n      \"max_mm\": 1.1718897013989534e-10,\n      \"mean_mm\": 3.2121065869391126e-13,\n      \"points\": 7995884\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 40343.29350590706,\n      \"at\": [\n        225.04606119791666,\n        2.03759765625,\n        374.0\n      ],\n      \"max_mm\": 1.1718897932506577e-10,\n      \"mean_mm\": 1.7316213794671165e-13,\n      \"points\": 7995884\n    },\n    \"max_mm\": 1.1718897932506577e-10\n  },\n  \"difference\": {\n    \"area_mm2\": 0.0,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      -1.7763568394002505e-15,\n      0.0\n    ],\n    \"center_of_mass\": [\n      1.3169637317874626e-16,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 1.3169637317874626e-16,\n    \"volume_mm3\": 1.4551915228366852e-11,\n    \"volume_percent\": 1.2146029671112823e-14\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.28312361203014785,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2874,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Body6 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:4)",
+            "b": "GlassStrip_2 (ProductionReference:1/WoodGlassFrame:1/GlassStrip 2:2)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2874,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 17207.29350596345,\n    \"bbox\": {\n      \"max\": [\n        422.0,\n        12.0,\n        374.0\n      ],\n      \"min\": [\n        410.0,\n        0.0,\n        12.0\n      ]\n    },\n    \"center_of_mass\": [\n      416.06857142857143,\n      6.000000000000001,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Body6 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:4)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 50400.00000000001\n  },\n  \"b\": {\n    \"area_mm2\": 17207.29350596345,\n    \"bbox\": {\n      \"max\": [\n        422.0,\n        12.0,\n        374.0\n      ],\n      \"min\": [\n        409.99999999999994,\n        0.0,\n        12.0\n      ]\n    },\n    \"center_of_mass\": [\n      416.0685714285714,\n      6.0,\n      192.99999999999997\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"GlassStrip_2 (ProductionReference:1/WoodGlassFrame:1/GlassStrip 2:2)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 50400.00000000025\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 17207.29350593686,\n      \"at\": [\n        422.0,\n        0.359375,\n        117.58333333333333\n      ],\n      \"max_mm\": 1.0686775589323167e-11,\n      \"mean_mm\": 9.167408459628376e-14,\n      \"points\": 3318146\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 17207.29350593686,\n      \"at\": [\n        412.609375,\n        12.0,\n        224.27864583333334\n      ],\n      \"max_mm\": 1.3813067744448365e-11,\n      \"mean_mm\": 9.188548490966649e-14,\n      \"points\": 3318146\n    },\n    \"max_mm\": 1.3813067744448365e-11\n  },\n  \"difference\": {\n    \"area_mm2\": 0.0,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      -5.684341886080802e-14,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      -5.684341886080802e-14,\n      -8.881784197001252e-16,\n      -2.842170943040401e-14\n    ],\n    \"center_of_mass_distance_mm\": 6.355908035549918e-14,\n    \"volume_mm3\": 2.4010660126805305e-10,\n    \"volume_percent\": 4.764019866429623e-13\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2875,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "CornerBracket",
+            "b": "CornerBracket (2)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2875,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 9959.99588751056,\n    \"bbox\": {\n      \"max\": [\n        -374.0,\n        24.0,\n        398.0\n      ],\n      \"min\": [\n        -446.00000000000006,\n        0.0,\n        326.0\n      ]\n    },\n    \"center_of_mass\": [\n      -423.59318091996255,\n      12.000000000000002,\n      375.59318091996255\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.384483490474\n  },\n  \"b\": {\n    \"area_mm2\": 9959.995887510702,\n    \"bbox\": {\n      \"max\": [\n        -374.0,\n        24.0,\n        398.00000000000006\n      ],\n      \"min\": [\n        -446.00000000000006,\n        0.0,\n        326.0\n      ]\n    },\n    \"center_of_mass\": [\n      -423.59318091996255,\n      12.000000000000004,\n      375.59318091996255\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (2)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.38448349047\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804635078062,\n      \"at\": [\n        -445.00000000000006,\n        10.903798665803015,\n        356.9168570121524\n      ],\n      \"max_mm\": 0.0103137162500311,\n      \"mean_mm\": 0.00003762021826932874,\n      \"points\": 1975155\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804122236032,\n      \"at\": [\n        -445.0,\n        7.2116958209623485,\n        364.0278419783135\n      ],\n      \"max_mm\": 0.010313053534190184,\n      \"mean_mm\": 0.00003758321766223181,\n      \"points\": 1974727\n    },\n    \"max_mm\": 0.0103137162500311\n  },\n  \"difference\": {\n    \"area_mm2\": 1.418811734765768e-10,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      5.684341886080802e-14\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      1.7763568394002505e-15,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 1.7763568394002505e-15,\n    \"volume_mm3\": -7.275957614183426e-12,\n    \"volume_percent\": -2.070775841379519e-14\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 5144,\n    \"triangles_b\": 5114\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0103 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2876,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:2)",
+            "b": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:10)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2876,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 9959.995887510562,\n    \"bbox\": {\n      \"max\": [\n        -374.0,\n        100.0,\n        398.0\n      ],\n      \"min\": [\n        -446.00000000000006,\n        76.0,\n        326.0\n      ]\n    },\n    \"center_of_mass\": [\n      -423.5931809199625,\n      88.0,\n      375.59318091996255\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:2)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.38448349049\n  },\n  \"b\": {\n    \"area_mm2\": 9959.995887510704,\n    \"bbox\": {\n      \"max\": [\n        -374.0,\n        100.0,\n        398.00000000000006\n      ],\n      \"min\": [\n        -446.00000000000006,\n        76.0,\n        326.0\n      ]\n    },\n    \"center_of_mass\": [\n      -423.59318091996255,\n      88.0,\n      375.59318091996255\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:10)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.384483490445\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804635077993,\n      \"at\": [\n        -445.00000000000006,\n        86.90379866580302,\n        356.9168570121524\n      ],\n      \"max_mm\": 0.01031371625003008,\n      \"mean_mm\": 0.00003762021826847148,\n      \"points\": 1975155\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804122236019,\n      \"at\": [\n        -445.0,\n        83.21169582096235,\n        364.0278419783135\n      ],\n      \"max_mm\": 0.010313053534192616,\n      \"mean_mm\": 0.00003758321766167459,\n      \"points\": 1974727\n    },\n    \"max_mm\": 0.01031371625003008\n  },\n  \"difference\": {\n    \"area_mm2\": 1.418811734765768e-10,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      5.684341886080802e-14\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      -5.684341886080802e-14,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 5.684341886080802e-14,\n    \"volume_mm3\": -4.3655745685100555e-11,\n    \"volume_percent\": -1.242465504827711e-13\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 5144,\n    \"triangles_b\": 5114\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0103 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2877,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:3)",
+            "b": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:11)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2877,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 9959.995887510559,\n    \"bbox\": {\n      \"max\": [\n        446.0,\n        24.0,\n        398.0000000000001\n      ],\n      \"min\": [\n        374.0,\n        0.0,\n        326.0\n      ]\n    },\n    \"center_of_mass\": [\n      423.59318091996255,\n      12.0,\n      375.5931809199625\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:3)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.38448349046\n  },\n  \"b\": {\n    \"area_mm2\": 9959.995887510704,\n    \"bbox\": {\n      \"max\": [\n        446.00000000000006,\n        24.0,\n        398.00000000000006\n      ],\n      \"min\": [\n        374.0,\n        0.0,\n        326.0\n      ]\n    },\n    \"center_of_mass\": [\n      423.59318091996255,\n      11.999999999999998,\n      375.59318091996255\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:11)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.384483490445\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804635078075,\n      \"at\": [\n        404.9168570121524,\n        10.903798665803015,\n        397.00000000000006\n      ],\n      \"max_mm\": 0.0103137162500311,\n      \"mean_mm\": 0.00003762021826943985,\n      \"points\": 1975155\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804122236032,\n      \"at\": [\n        412.0278419783135,\n        7.2116958209623485,\n        397.0\n      ],\n      \"max_mm\": 0.010313053534208852,\n      \"mean_mm\": 0.000037583217662564915,\n      \"points\": 1974727\n    },\n    \"max_mm\": 0.0103137162500311\n  },\n  \"difference\": {\n    \"area_mm2\": 1.4551915228366852e-10,\n    \"bbox_max\": [\n      5.684341886080802e-14,\n      0.0,\n      -5.684341886080802e-14\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      -1.7763568394002505e-15,\n      5.684341886080802e-14\n    ],\n    \"center_of_mass_distance_mm\": 5.687116766346677e-14,\n    \"volume_mm3\": -1.4551915228366852e-11,\n    \"volume_percent\": -4.141551682759039e-14\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 5144,\n    \"triangles_b\": 5114\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0103 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2878,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:4)",
+            "b": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:12)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2878,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 9959.99588751056,\n    \"bbox\": {\n      \"max\": [\n        446.0,\n        100.0,\n        398.0000000000001\n      ],\n      \"min\": [\n        374.0,\n        76.0,\n        326.0\n      ]\n    },\n    \"center_of_mass\": [\n      423.59318091996255,\n      88.0,\n      375.59318091996255\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:4)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.38448349049\n  },\n  \"b\": {\n    \"area_mm2\": 9959.995887510704,\n    \"bbox\": {\n      \"max\": [\n        446.00000000000006,\n        100.0,\n        398.00000000000006\n      ],\n      \"min\": [\n        374.0,\n        76.0,\n        326.0\n      ]\n    },\n    \"center_of_mass\": [\n      423.59318091996255,\n      88.0,\n      375.59318091996255\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:12)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.38448349043\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804635078002,\n      \"at\": [\n        404.9168570121524,\n        86.90379866580302,\n        397.00000000000006\n      ],\n      \"max_mm\": 0.01031371625003008,\n      \"mean_mm\": 0.00003762021826859852,\n      \"points\": 1975155\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804122236019,\n      \"at\": [\n        412.0278419783135,\n        83.21169582096235,\n        397.0\n      ],\n      \"max_mm\": 0.0103130535342048,\n      \"mean_mm\": 0.00003758321766205161,\n      \"points\": 1974727\n    },\n    \"max_mm\": 0.01031371625003008\n  },\n  \"difference\": {\n    \"area_mm2\": 1.4370016288012266e-10,\n    \"bbox_max\": [\n      5.684341886080802e-14,\n      0.0,\n      -5.684341886080802e-14\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 0.0,\n    \"volume_mm3\": -5.820766091346741e-11,\n    \"volume_percent\": -1.6566206731036144e-13\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 5144,\n    \"triangles_b\": 5114\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0103 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2879,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:5)",
+            "b": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:13)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2879,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 9959.995887510564,\n    \"bbox\": {\n      \"max\": [\n        446.00000000000006,\n        24.0,\n        60.0\n      ],\n      \"min\": [\n        374.0,\n        0.0,\n        -12.0\n      ]\n    },\n    \"center_of_mass\": [\n      423.5931809199625,\n      12.0,\n      10.406819080037469\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:5)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.38448349046\n  },\n  \"b\": {\n    \"area_mm2\": 9959.995887510702,\n    \"bbox\": {\n      \"max\": [\n        446.00000000000006,\n        24.0,\n        60.0\n      ],\n      \"min\": [\n        374.0,\n        0.0,\n        -12.000000000000009\n      ]\n    },\n    \"center_of_mass\": [\n      423.59318091996255,\n      12.0,\n      10.406819080037474\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:13)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.384483490474\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804635078135,\n      \"at\": [\n        445.00000000000006,\n        10.903798665803015,\n        29.083142987847655\n      ],\n      \"max_mm\": 0.010313716250080937,\n      \"mean_mm\": 0.000037620218267943666,\n      \"points\": 1975155\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804122235844,\n      \"at\": [\n        445.0,\n        7.2116958209623485,\n        21.972158021686482\n      ],\n      \"max_mm\": 0.010313053534184945,\n      \"mean_mm\": 0.00003758321766098537,\n      \"points\": 1974727\n    },\n    \"max_mm\": 0.010313716250080937\n  },\n  \"difference\": {\n    \"area_mm2\": 1.382431946694851e-10,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      -8.881784197001252e-15\n    ],\n    \"center_of_mass\": [\n      5.684341886080802e-14,\n      0.0,\n      5.329070518200751e-15\n    ],\n    \"center_of_mass_distance_mm\": 5.709267256288867e-14,\n    \"volume_mm3\": 1.4551915228366852e-11,\n    \"volume_percent\": 4.141551682759039e-14\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 5144,\n    \"triangles_b\": 5114\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0103 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2880,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:6)",
+            "b": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:14)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2880,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 9959.995887510564,\n    \"bbox\": {\n      \"max\": [\n        446.00000000000006,\n        100.0,\n        60.0\n      ],\n      \"min\": [\n        374.0,\n        76.0,\n        -12.0\n      ]\n    },\n    \"center_of_mass\": [\n      423.5931809199625,\n      88.0,\n      10.406819080037472\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:6)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.384483490474\n  },\n  \"b\": {\n    \"area_mm2\": 9959.995887510706,\n    \"bbox\": {\n      \"max\": [\n        446.00000000000006,\n        100.0,\n        60.0\n      ],\n      \"min\": [\n        374.0,\n        76.0,\n        -12.000000000000009\n      ]\n    },\n    \"center_of_mass\": [\n      423.59318091996255,\n      88.0,\n      10.406819080037465\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:14)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.384483490445\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804635077957,\n      \"at\": [\n        445.00000000000006,\n        86.90379866580302,\n        29.083142987847655\n      ],\n      \"max_mm\": 0.010313716250078899,\n      \"mean_mm\": 0.00003762021826745499,\n      \"points\": 1975155\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804122235946,\n      \"at\": [\n        445.0,\n        83.21169582096235,\n        21.972158021686482\n      ],\n      \"max_mm\": 0.010313053534188188,\n      \"mean_mm\": 0.00003758321766081173,\n      \"points\": 1974727\n    },\n    \"max_mm\": 0.010313716250078899\n  },\n  \"difference\": {\n    \"area_mm2\": 1.418811734765768e-10,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      -8.881784197001252e-15\n    ],\n    \"center_of_mass\": [\n      5.684341886080802e-14,\n      0.0,\n      -7.105427357601002e-15\n    ],\n    \"center_of_mass_distance_mm\": 5.728578676879116e-14,\n    \"volume_mm3\": -2.9103830456733704e-11,\n    \"volume_percent\": -8.283103365518076e-14\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 5144,\n    \"triangles_b\": 5114\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0103 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2881,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:7)",
+            "b": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:15)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2881,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 9959.995887510568,\n    \"bbox\": {\n      \"max\": [\n        -374.0,\n        24.0,\n        60.0\n      ],\n      \"min\": [\n        -446.0,\n        0.0,\n        -12.0\n      ]\n    },\n    \"center_of_mass\": [\n      -423.59318091996255,\n      12.0,\n      10.406819080037481\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:7)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.38448349047\n  },\n  \"b\": {\n    \"area_mm2\": 9959.995887510704,\n    \"bbox\": {\n      \"max\": [\n        -374.0,\n        24.0,\n        60.0\n      ],\n      \"min\": [\n        -446.00000000000006,\n        0.0,\n        -12.00000000000004\n      ]\n    },\n    \"center_of_mass\": [\n      -423.5931809199625,\n      11.999999999999998,\n      10.406819080037469\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:15)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.38448349046\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804635078139,\n      \"at\": [\n        -404.9168570121524,\n        10.903798665803015,\n        -11.000000000000004\n      ],\n      \"max_mm\": 0.010313716250030958,\n      \"mean_mm\": 0.000037620218268020705,\n      \"points\": 1975155\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.80412223619,\n      \"at\": [\n        -412.0278419783135,\n        7.2116958209623485,\n        -11.0\n      ],\n      \"max_mm\": 0.010313053534209,\n      \"mean_mm\": 0.000037583217661764754,\n      \"points\": 1974727\n    },\n    \"max_mm\": 0.010313716250030958\n  },\n  \"difference\": {\n    \"area_mm2\": 1.3642420526593924e-10,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      -5.684341886080802e-14,\n      0.0,\n      -4.085620730620576e-14\n    ],\n    \"center_of_mass\": [\n      5.684341886080802e-14,\n      -1.7763568394002505e-15,\n      -1.2434497875801753e-14\n    ],\n    \"center_of_mass_distance_mm\": 5.821465836736884e-14,\n    \"volume_mm3\": -7.275957614183426e-12,\n    \"volume_percent\": -2.0707758413795193e-14\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 5144,\n    \"triangles_b\": 5114\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0103 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2882,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:8)",
+            "b": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:16)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2882,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 9959.995887510566,\n    \"bbox\": {\n      \"max\": [\n        -374.0,\n        100.0,\n        60.0\n      ],\n      \"min\": [\n        -446.0,\n        76.0,\n        -12.0\n      ]\n    },\n    \"center_of_mass\": [\n      -423.5931809199625,\n      88.0,\n      10.406819080037478\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:8)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.38448349048\n  },\n  \"b\": {\n    \"area_mm2\": 9959.995887510706,\n    \"bbox\": {\n      \"max\": [\n        -374.0,\n        100.0,\n        60.0\n      ],\n      \"min\": [\n        -446.00000000000006,\n        76.0,\n        -12.00000000000004\n      ]\n    },\n    \"center_of_mass\": [\n      -423.59318091996255,\n      88.0,\n      10.406819080037465\n    ],\n    \"closed\": true,\n    \"edges\": 144,\n    \"face_types\": {\n      \"cone\": 6,\n      \"cylinder\": 17,\n      \"plane\": 43\n    },\n    \"faces\": 66,\n    \"kernel\": {\n      \"edges\": 148,\n      \"faces\": 66,\n      \"shells\": 1,\n      \"vertices\": 92\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:16)\",\n    \"notes\": [],\n    \"vertices\": 88,\n    \"volume_mm3\": 35136.38448349047\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804635078055,\n      \"at\": [\n        -404.9168570121524,\n        86.90379866580302,\n        -11.000000000000004\n      ],\n      \"max_mm\": 0.010313716250029938,\n      \"mean_mm\": 0.00003762021826752926,\n      \"points\": 1975155\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 9959.804122236143,\n      \"at\": [\n        -412.0278419783135,\n        83.21169582096235,\n        -11.0\n      ],\n      \"max_mm\": 0.010313053534204947,\n      \"mean_mm\": 0.000037583217661630665,\n      \"points\": 1974727\n    },\n    \"max_mm\": 0.010313716250029938\n  },\n  \"difference\": {\n    \"area_mm2\": 1.4006218407303095e-10,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      -5.684341886080802e-14,\n      0.0,\n      -4.085620730620576e-14\n    ],\n    \"center_of_mass\": [\n      -5.684341886080802e-14,\n      0.0,\n      -1.2434497875801753e-14\n    ],\n    \"center_of_mass_distance_mm\": 5.818755025955795e-14,\n    \"volume_mm3\": -1.4551915228366852e-11,\n    \"volume_percent\": -4.141551682759037e-14\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 5144,\n    \"triangles_b\": 5114\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0103 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2883,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Body1",
+            "b": "Board_2",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2883,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 196474.90254389335,\n    \"bbox\": {\n      \"max\": [\n        434.0,\n        100.0,\n        12.0\n      ],\n      \"min\": [\n        -434.0,\n        0.0,\n        0.0\n      ]\n    },\n    \"center_of_mass\": [\n      -9.501573496848014e-15,\n      50.0,\n      6.003368950300441\n    ],\n    \"closed\": true,\n    \"edges\": 18,\n    \"face_types\": {\n      \"cylinder\": 2,\n      \"plane\": 6\n    },\n    \"faces\": 8,\n    \"kernel\": {\n      \"edges\": 18,\n      \"faces\": 8,\n      \"shells\": 1,\n      \"vertices\": 12\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Body1\",\n    \"notes\": [],\n    \"vertices\": 12,\n    \"volume_mm3\": 1040913.2741228719\n  },\n  \"b\": {\n    \"area_mm2\": 196474.90254389332,\n    \"bbox\": {\n      \"max\": [\n        434.0,\n        100.0,\n        12.0\n      ],\n      \"min\": [\n        -434.0,\n        0.0,\n        0.0\n      ]\n    },\n    \"center_of_mass\": [\n      -9.564285202288527e-15,\n      50.0,\n      6.003368950300441\n    ],\n    \"closed\": true,\n    \"edges\": 18,\n    \"face_types\": {\n      \"cylinder\": 2,\n      \"plane\": 6\n    },\n    \"faces\": 8,\n    \"kernel\": {\n      \"edges\": 18,\n      \"faces\": 8,\n      \"shells\": 1,\n      \"vertices\": 12\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Board_2\",\n    \"notes\": [],\n    \"vertices\": 12,\n    \"volume_mm3\": 1040913.2741228719\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 196474.3134573064,\n      \"at\": [\n        -1.9583333333333333,\n        100.0,\n        0.00390625\n      ],\n      \"max_mm\": 1.8575747438254874e-10,\n      \"mean_mm\": 5.954290778170201e-13,\n      \"points\": 7068002\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 196474.31345351585,\n      \"at\": [\n        1.9583333333333333,\n        100.0,\n        0.00390625\n      ],\n      \"max_mm\": 1.8577723296783537e-10,\n      \"mean_mm\": 5.959113080923645e-13,\n      \"points\": 7068014\n    },\n    \"max_mm\": 1.8577723296783537e-10\n  },\n  \"difference\": {\n    \"area_mm2\": -2.9103830456733704e-11,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      -6.271170544051282e-17,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 6.271170544051282e-17,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.5209340343359224,\n    \"triangles_a\": 276,\n    \"triangles_b\": 276\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2884,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Body2",
+            "b": "Board",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2884,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 83488.0,\n    \"bbox\": {\n      \"max\": [\n        -422.0,\n        100.0,\n        374.0\n      ],\n      \"min\": [\n        -434.0,\n        0.0,\n        12.0\n      ]\n    },\n    \"center_of_mass\": [\n      -428.0,\n      50.0,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Body2\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 434399.99999999994\n  },\n  \"b\": {\n    \"area_mm2\": 83488.0,\n    \"bbox\": {\n      \"max\": [\n        -422.0,\n        100.0,\n        374.0\n      ],\n      \"min\": [\n        -434.0,\n        0.0,\n        12.0\n      ]\n    },\n    \"center_of_mass\": [\n      -428.0,\n      50.0,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Board\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 434399.99999999994\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 83488.0,\n      \"at\": [\n        -434.0,\n        1.6764322916666667,\n        57.308919270833336\n      ],\n      \"max_mm\": 7.816096254050241e-14,\n      \"mean_mm\": 1.6379006246399064e-14,\n      \"points\": 7968386\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 83488.0,\n      \"at\": [\n        -434.0,\n        1.6764322916666667,\n        57.308919270833336\n      ],\n      \"max_mm\": 7.816096254050241e-14,\n      \"mean_mm\": 1.6379006246399064e-14,\n      \"points\": 7968386\n    },\n    \"max_mm\": 7.816096254050241e-14\n  },\n  \"difference\": {\n    \"area_mm2\": 0.0,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 0.0,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.3077736042395137,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2885,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Body3",
+            "b": "Board_3",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2885,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 231606.2299561806,\n    \"bbox\": {\n      \"max\": [\n        434.0,\n        110.0,\n        386.0\n      ],\n      \"min\": [\n        -434.0,\n        -10.0,\n        374.0\n      ]\n    },\n    \"center_of_mass\": [\n      -1.0626412500054716e-14,\n      50.000000000000014,\n      379.99663104969954\n    ],\n    \"closed\": true,\n    \"edges\": 18,\n    \"face_types\": {\n      \"cylinder\": 2,\n      \"plane\": 6\n    },\n    \"faces\": 8,\n    \"kernel\": {\n      \"edges\": 18,\n      \"faces\": 8,\n      \"shells\": 1,\n      \"vertices\": 12\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Body3\",\n    \"notes\": [],\n    \"vertices\": 12,\n    \"volume_mm3\": 1249095.9289474466\n  },\n  \"b\": {\n    \"area_mm2\": 231606.22995618058,\n    \"bbox\": {\n      \"max\": [\n        434.0,\n        110.00000000000006,\n        386.0\n      ],\n      \"min\": [\n        -434.0,\n        -10.0,\n        374.0\n      ]\n    },\n    \"center_of_mass\": [\n      -7.253109433264295e-15,\n      50.000000000000014,\n      379.99663104969954\n    ],\n    \"closed\": true,\n    \"edges\": 18,\n    \"face_types\": {\n      \"cylinder\": 2,\n      \"plane\": 6\n    },\n    \"faces\": 8,\n    \"kernel\": {\n      \"edges\": 18,\n      \"faces\": 8,\n      \"shells\": 1,\n      \"vertices\": 12\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Board_3\",\n    \"notes\": [],\n    \"vertices\": 12,\n    \"volume_mm3\": 1249095.9289474466\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 231605.53929073553,\n      \"at\": [\n        -1.9270833333333333,\n        110.0,\n        385.90234375\n      ],\n      \"max_mm\": 1.857767308669765e-10,\n      \"mean_mm\": 2.871290690733415e-13,\n      \"points\": 7141580\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 231605.53929073474,\n      \"at\": [\n        1.9270833333333333,\n        110.00000000000004,\n        385.90234375\n      ],\n      \"max_mm\": 1.857571969533629e-10,\n      \"mean_mm\": 4.451762441719873e-13,\n      \"points\": 7141574\n    },\n    \"max_mm\": 1.857767308669765e-10\n  },\n  \"difference\": {\n    \"area_mm2\": -2.9103830456733704e-11,\n    \"bbox_max\": [\n      0.0,\n      5.684341886080802e-14,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      3.373303066790421e-15,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 3.373303066790421e-15,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.587019801501156,\n    \"triangles_a\": 276,\n    \"triangles_b\": 276\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2886,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Body4",
+            "b": "Board_4",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2886,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 671620.0,\n    \"bbox\": {\n      \"max\": [\n        434.0,\n        109.0,\n        374.0\n      ],\n      \"min\": [\n        -434.0,\n        100.0,\n        0.0\n      ]\n    },\n    \"center_of_mass\": [\n      -3.4138448910302825e-14,\n      104.5,\n      187.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Body4\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 2921688.0\n  },\n  \"b\": {\n    \"area_mm2\": 671620.0,\n    \"bbox\": {\n      \"max\": [\n        434.0,\n        109.0,\n        374.0\n      ],\n      \"min\": [\n        -434.0,\n        100.0,\n        0.0\n      ]\n    },\n    \"center_of_mass\": [\n      -3.4138448910302825e-14,\n      104.5,\n      187.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Board_4\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 2921688.0\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 671620.0,\n      \"at\": [\n        50.294270833333336,\n        100.509765625,\n        374.0\n      ],\n      \"max_mm\": 2.4223125910754117e-10,\n      \"mean_mm\": 5.231110793542672e-14,\n      \"points\": 5266466\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 671620.0,\n      \"at\": [\n        50.294270833333336,\n        100.509765625,\n        374.0\n      ],\n      \"max_mm\": 2.4223125910754117e-10,\n      \"mean_mm\": 5.251274458135778e-14,\n      \"points\": 5266466\n    },\n    \"max_mm\": 2.4223125910754117e-10\n  },\n  \"difference\": {\n    \"area_mm2\": 0.0,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 0.0,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.9232197706184153,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2887,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Body2 (Hub75DisplayCase:1/WoodFrame:1/Board:6)",
+            "b": "Board (ProductionReference:1/WoodBoxFrame:1/Board:8)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2887,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 83488.0,\n    \"bbox\": {\n      \"max\": [\n        434.0,\n        100.0,\n        374.0\n      ],\n      \"min\": [\n        422.0,\n        0.0,\n        12.0\n      ]\n    },\n    \"center_of_mass\": [\n      428.0,\n      50.0,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Body2 (Hub75DisplayCase:1/WoodFrame:1/Board:6)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 434399.99999999994\n  },\n  \"b\": {\n    \"area_mm2\": 83488.0,\n    \"bbox\": {\n      \"max\": [\n        434.0,\n        100.0,\n        374.0\n      ],\n      \"min\": [\n        422.0,\n        0.0,\n        12.0\n      ]\n    },\n    \"center_of_mass\": [\n      428.0,\n      50.0,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Board (ProductionReference:1/WoodBoxFrame:1/Board:8)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 434399.99999999994\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 83488.0,\n      \"at\": [\n        422.0,\n        1.6764322916666667,\n        57.308919270833336\n      ],\n      \"max_mm\": 7.816096254050241e-14,\n      \"mean_mm\": 1.6379006246399064e-14,\n      \"points\": 7968386\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 83488.0,\n      \"at\": [\n        422.0,\n        1.6764322916666667,\n        57.308919270833336\n      ],\n      \"max_mm\": 7.816096254050241e-14,\n      \"mean_mm\": 1.6379006246399064e-14,\n      \"points\": 7968386\n    },\n    \"max_mm\": 7.816096254050241e-14\n  },\n  \"difference\": {\n    \"area_mm2\": 0.0,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 0.0,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.3077736042395137,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2888,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Box",
+            "b": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:2)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2888,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 116018.264,\n    \"bbox\": {\n      \"max\": [\n        -240.15,\n        39.5,\n        352.855\n      ],\n      \"min\": [\n        -399.85,\n        25.0,\n        33.14500000000001\n      ]\n    },\n    \"center_of_mass\": [\n      -320.0,\n      32.25,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Box\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 740336.4615000001\n  },\n  \"b\": {\n    \"area_mm2\": 116018.26400000001,\n    \"bbox\": {\n      \"max\": [\n        -240.15,\n        39.5,\n        352.855\n      ],\n      \"min\": [\n        -399.85,\n        25.0,\n        33.14500000000001\n      ]\n    },\n    \"center_of_mass\": [\n      -320.0,\n      32.25,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:2)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 740336.4615000001\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 116018.26400192619,\n      \"at\": [\n        -399.8500000000001,\n        27.862711588541668,\n        248.41848144531252\n      ],\n      \"max_mm\": 8.160202055781683e-12,\n      \"mean_mm\": 5.244374035805506e-14,\n      \"points\": 5696642\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 116018.26400192619,\n      \"at\": [\n        -240.15,\n        36.637288411458336,\n        248.41848144531252\n      ],\n      \"max_mm\": 8.160004069662944e-12,\n      \"mean_mm\": 4.990831932532831e-14,\n      \"points\": 5696642\n    },\n    \"max_mm\": 8.160202055781683e-12\n  },\n  \"difference\": {\n    \"area_mm2\": 1.4551915228366852e-11,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 0.0,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.34901731052734997,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2889,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:2)",
+            "b": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:3)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2889,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 116018.264,\n    \"bbox\": {\n      \"max\": [\n        -80.15,\n        39.5,\n        352.855\n      ],\n      \"min\": [\n        -239.85,\n        25.0,\n        33.14500000000001\n      ]\n    },\n    \"center_of_mass\": [\n      -160.0,\n      32.25,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:2)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 740336.4615\n  },\n  \"b\": {\n    \"area_mm2\": 116018.26400000001,\n    \"bbox\": {\n      \"max\": [\n        -80.15,\n        39.5,\n        352.855\n      ],\n      \"min\": [\n        -239.85,\n        25.0,\n        33.14500000000001\n      ]\n    },\n    \"center_of_mass\": [\n      -160.0,\n      32.25,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:3)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 740336.4615\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 116018.26400192619,\n      \"at\": [\n        -239.85,\n        27.862711588541668,\n        248.41848144531252\n      ],\n      \"max_mm\": 8.160004069662944e-12,\n      \"mean_mm\": 5.104128055334165e-14,\n      \"points\": 5696642\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 116018.26400192619,\n      \"at\": [\n        -80.15,\n        36.637288411458336,\n        248.41848144531252\n      ],\n      \"max_mm\": 8.160004069662944e-12,\n      \"mean_mm\": 5.007725292091619e-14,\n      \"points\": 5696642\n    },\n    \"max_mm\": 8.160004069662944e-12\n  },\n  \"difference\": {\n    \"area_mm2\": 1.4551915228366852e-11,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 0.0,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.34901731052734997,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2890,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:3)",
+            "b": "Hub75PanelBasic",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2890,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 116018.264,\n    \"bbox\": {\n      \"max\": [\n        79.85,\n        39.5,\n        352.855\n      ],\n      \"min\": [\n        -79.85,\n        25.0,\n        33.14500000000001\n      ]\n    },\n    \"center_of_mass\": [\n      0.0,\n      32.25,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:3)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 740336.4615\n  },\n  \"b\": {\n    \"area_mm2\": 116018.26400000001,\n    \"bbox\": {\n      \"max\": [\n        79.85,\n        39.5,\n        352.855\n      ],\n      \"min\": [\n        -79.85,\n        25.0,\n        33.14500000000001\n      ]\n    },\n    \"center_of_mass\": [\n      0.0,\n      32.25,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Hub75PanelBasic\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 740336.4615\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 116018.26400192617,\n      \"at\": [\n        -79.85,\n        27.862711588541668,\n        248.41848144531252\n      ],\n      \"max_mm\": 8.160004069662944e-12,\n      \"mean_mm\": 5.096985123622928e-14,\n      \"points\": 5696642\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 116018.26400192617,\n      \"at\": [\n        79.85,\n        36.637288411458336,\n        248.41848144531252\n      ],\n      \"max_mm\": 8.160004069662944e-12,\n      \"mean_mm\": 5.028721044001045e-14,\n      \"points\": 5696642\n    },\n    \"max_mm\": 8.160004069662944e-12\n  },\n  \"difference\": {\n    \"area_mm2\": 1.4551915228366852e-11,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 0.0,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.34901731052734997,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2891,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:4)",
+            "b": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:4)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2891,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 116018.26400000001,\n    \"bbox\": {\n      \"max\": [\n        239.85,\n        39.5,\n        352.855\n      ],\n      \"min\": [\n        80.15,\n        25.0,\n        33.14500000000001\n      ]\n    },\n    \"center_of_mass\": [\n      160.0,\n      32.25,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:4)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 740336.4615\n  },\n  \"b\": {\n    \"area_mm2\": 116018.26400000002,\n    \"bbox\": {\n      \"max\": [\n        239.85,\n        39.5,\n        352.855\n      ],\n      \"min\": [\n        80.15,\n        25.0,\n        33.14500000000001\n      ]\n    },\n    \"center_of_mass\": [\n      160.0,\n      32.25,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:4)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 740336.4615\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 116018.26400192619,\n      \"at\": [\n        80.15,\n        27.862711588541668,\n        248.41848144531252\n      ],\n      \"max_mm\": 8.160004069662944e-12,\n      \"mean_mm\": 5.121959565641764e-14,\n      \"points\": 5696642\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 116018.26400192619,\n      \"at\": [\n        239.85,\n        36.637288411458336,\n        248.41848144531252\n      ],\n      \"max_mm\": 8.160004069662944e-12,\n      \"mean_mm\": 4.9967863216220356e-14,\n      \"points\": 5696642\n    },\n    \"max_mm\": 8.160004069662944e-12\n  },\n  \"difference\": {\n    \"area_mm2\": 1.4551915228366852e-11,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 0.0,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.34901731052734997,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2892,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:5)",
+            "b": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:5)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2892,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 116018.26400000002,\n    \"bbox\": {\n      \"max\": [\n        399.85,\n        39.5,\n        352.855\n      ],\n      \"min\": [\n        240.15,\n        25.0,\n        33.14500000000001\n      ]\n    },\n    \"center_of_mass\": [\n      320.0,\n      32.25,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:5)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 740336.4615000001\n  },\n  \"b\": {\n    \"area_mm2\": 116018.26400000004,\n    \"bbox\": {\n      \"max\": [\n        399.85,\n        39.5,\n        352.855\n      ],\n      \"min\": [\n        240.15,\n        25.0,\n        33.14500000000001\n      ]\n    },\n    \"center_of_mass\": [\n      320.0,\n      32.25,\n      193.0\n    ],\n    \"closed\": true,\n    \"edges\": 12,\n    \"face_types\": {\n      \"plane\": 6\n    },\n    \"faces\": 6,\n    \"kernel\": {\n      \"edges\": 12,\n      \"faces\": 6,\n      \"shells\": 1,\n      \"vertices\": 8\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:5)\",\n    \"notes\": [],\n    \"vertices\": 8,\n    \"volume_mm3\": 740336.4615000001\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 116018.26400192619,\n      \"at\": [\n        240.15,\n        27.862711588541668,\n        248.41848144531252\n      ],\n      \"max_mm\": 8.160004069662944e-12,\n      \"mean_mm\": 5.175277723288138e-14,\n      \"points\": 5696642\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 116018.26400192619,\n      \"at\": [\n        399.8500000000001,\n        36.637288411458336,\n        248.41848144531252\n      ],\n      \"max_mm\": 8.160202055781683e-12,\n      \"mean_mm\": 5.028139480524239e-14,\n      \"points\": 5696642\n    },\n    \"max_mm\": 8.160202055781683e-12\n  },\n  \"difference\": {\n    \"area_mm2\": 1.4551915228366852e-11,\n    \"bbox_max\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"bbox_min\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"center_of_mass_distance_mm\": 0.0,\n    \"volume_mm3\": 0.0,\n    \"volume_percent\": 0.0\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.34901731052734997,\n    \"triangles_a\": 12,\n    \"triangles_b\": 12\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0000 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

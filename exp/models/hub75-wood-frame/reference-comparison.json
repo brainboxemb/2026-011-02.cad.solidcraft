@@ -1,0 +1,4096 @@
+{
+  "status": "passed",
+  "reference_git_blob": "4149ea741e9d54a158ee406d935551c3661f643b",
+  "reference_translation_mm": [
+    0,
+    0,
+    0
+  ],
+  "body_count": 23,
+  "pairs": [
+    {
+      "candidate": {
+        "name": "Body7",
+        "closed": true,
+        "volume_mm3": 1209600.0,
+        "minimum": [
+          -420.0,
+          12.0,
+          13.0
+        ],
+        "maximum": [
+          420.0,
+          16.0,
+          373.0
+        ]
+      },
+      "reference": {
+        "name": "Window",
+        "closed": true,
+        "volume_mm3": 1209600.0,
+        "minimum": [
+          -420.0,
+          12.0,
+          13.0
+        ],
+        "maximum": [
+          420.0,
+          16.0,
+          373.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 614400.0,
+          "bbox": {
+            "max": [
+              420.0,
+              16.0,
+              373.0
+            ],
+            "min": [
+              -420.0,
+              12.0,
+              13.0
+            ]
+          },
+          "center_of_mass": [
+            -5.052748343182935e-15,
+            14.0,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Body7",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 1209600.0
+        },
+        "b": {
+          "area_mm2": 614400.0,
+          "bbox": {
+            "max": [
+              420.0,
+              16.0,
+              373.0
+            ],
+            "min": [
+              -420.0,
+              12.0,
+              13.0
+            ]
+          },
+          "center_of_mass": [
+            -5.052748343182935e-15,
+            14.0,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Window",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 1209600.0
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 614400.0,
+            "at": [
+              -107.734375,
+              14.471354166666666,
+              373.0
+            ],
+            "max_mm": 5.407528993633565e-12,
+            "mean_mm": 1.1256576462583671e-14,
+            "points": 5197682
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 614400.0,
+            "at": [
+              -107.734375,
+              14.471354166666666,
+              373.0
+            ],
+            "max_mm": 5.407528993633565e-12,
+            "mean_mm": 9.569813021237124e-15,
+            "points": 5197682
+          },
+          "max_mm": 5.407528993633565e-12
+        },
+        "difference": {
+          "area_mm2": 0.0,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 0.0,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.8925524274997056,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body5",
+        "closed": true,
+        "volume_mm3": 119808.0,
+        "minimum": [
+          -422.0,
+          0.0,
+          12.0
+        ],
+        "maximum": [
+          422.0,
+          12.0,
+          24.0
+        ]
+      },
+      "reference": {
+        "name": "GlassStrip",
+        "closed": true,
+        "volume_mm3": 119808.0,
+        "minimum": [
+          -422.0,
+          0.0,
+          12.0
+        ],
+        "maximum": [
+          422.0,
+          12.0,
+          24.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 40343.293505963455,
+          "bbox": {
+            "max": [
+              422.0,
+              12.0,
+              24.0
+            ],
+            "min": [
+              -422.0,
+              0.0,
+              12.0
+            ]
+          },
+          "center_of_mass": [
+            6.063525749875853e-16,
+            6.0,
+            17.971153846153847
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Body5",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 119808.0
+        },
+        "b": {
+          "area_mm2": 40343.293505963455,
+          "bbox": {
+            "max": [
+              422.0,
+              12.0,
+              24.0
+            ],
+            "min": [
+              -422.0,
+              0.0,
+              12.0
+            ]
+          },
+          "center_of_mass": [
+            -9.7073346512097e-16,
+            6.0,
+            17.971153846153847
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "GlassStrip",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 119808.0
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 40343.29350590706,
+            "at": [
+              -225.04606119791666,
+              2.03759765625,
+              12.0
+            ],
+            "max_mm": 1.1718897932506577e-10,
+            "mean_mm": 3.2028710713237845e-13,
+            "points": 7995884
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 40343.29350590706,
+            "at": [
+              225.04606119791666,
+              9.96240234375,
+              12.0
+            ],
+            "max_mm": 1.1718897013989534e-10,
+            "mean_mm": 1.716497145221137e-13,
+            "points": 7995884
+          },
+          "max_mm": 1.1718897932506577e-10
+        },
+        "difference": {
+          "area_mm2": 0.0,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            -1.5770860401085552e-15,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 1.5770860401085552e-15,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.28312361203014785,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body6",
+        "closed": true,
+        "volume_mm3": 50400.00000000001,
+        "minimum": [
+          -422.0,
+          0.0,
+          12.0
+        ],
+        "maximum": [
+          -410.0,
+          12.0,
+          374.0
+        ]
+      },
+      "reference": {
+        "name": "GlassStrip_2",
+        "closed": true,
+        "volume_mm3": 50400.0,
+        "minimum": [
+          -422.0,
+          0.0,
+          12.0
+        ],
+        "maximum": [
+          -410.0,
+          12.0,
+          374.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 17207.29350596345,
+          "bbox": {
+            "max": [
+              -410.0,
+              12.0,
+              374.0
+            ],
+            "min": [
+              -422.0,
+              0.0,
+              12.0
+            ]
+          },
+          "center_of_mass": [
+            -416.06857142857143,
+            6.000000000000001,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Body6",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 50400.00000000001
+        },
+        "b": {
+          "area_mm2": 17207.29350596345,
+          "bbox": {
+            "max": [
+              -410.0,
+              12.0,
+              374.0
+            ],
+            "min": [
+              -422.0,
+              0.0,
+              12.0
+            ]
+          },
+          "center_of_mass": [
+            -416.06857142857143,
+            5.999999999999999,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "GlassStrip_2",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 50400.0
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 17207.29350593686,
+            "at": [
+              -422.0,
+              3.49609375,
+              268.4166666666667
+            ],
+            "max_mm": 1.0692407682249728e-11,
+            "mean_mm": 6.749243652070703e-14,
+            "points": 3318146
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 17207.29350593686,
+            "at": [
+              -414.451171875,
+              12.0,
+              161.74772135416666
+            ],
+            "max_mm": 1.3784997877476018e-11,
+            "mean_mm": 9.173611312138113e-14,
+            "points": 3318146
+          },
+          "max_mm": 1.3784997877476018e-11
+        },
+        "difference": {
+          "area_mm2": 0.0,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            -1.7763568394002505e-15,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 1.7763568394002505e-15,
+          "volume_mm3": -7.275957614183426e-12,
+          "volume_percent": -1.4436423837665527e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body5 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:3)",
+        "closed": true,
+        "volume_mm3": 119808.0,
+        "minimum": [
+          -422.0,
+          0.0,
+          362.0
+        ],
+        "maximum": [
+          422.0,
+          12.0,
+          374.0
+        ]
+      },
+      "reference": {
+        "name": "GlassStrip (ProductionReference:1/WoodGlassFrame:1/GlassStrip:6)",
+        "closed": true,
+        "volume_mm3": 119808.00000000001,
+        "minimum": [
+          -422.0,
+          -1.7763568394002505e-15,
+          362.0
+        ],
+        "maximum": [
+          422.0,
+          12.0,
+          374.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 40343.293505963455,
+          "bbox": {
+            "max": [
+              422.0,
+              12.0,
+              374.0
+            ],
+            "min": [
+              -422.0,
+              0.0,
+              362.0
+            ]
+          },
+          "center_of_mass": [
+            9.489085680556623e-19,
+            6.0,
+            368.02884615384613
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Body5 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:3)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 119808.0
+        },
+        "b": {
+          "area_mm2": 40343.293505963455,
+          "bbox": {
+            "max": [
+              422.0,
+              12.0,
+              374.0
+            ],
+            "min": [
+              -422.0,
+              -1.7763568394002505e-15,
+              362.0
+            ]
+          },
+          "center_of_mass": [
+            1.3264528174680193e-16,
+            6.0,
+            368.02884615384613
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "GlassStrip (ProductionReference:1/WoodGlassFrame:1/GlassStrip:6)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 119808.00000000001
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 40343.29350590706,
+            "at": [
+              -225.04606119791666,
+              9.96240234375,
+              374.0
+            ],
+            "max_mm": 1.1718897013989534e-10,
+            "mean_mm": 3.2121065869391126e-13,
+            "points": 7995884
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 40343.29350590706,
+            "at": [
+              225.04606119791666,
+              2.03759765625,
+              374.0
+            ],
+            "max_mm": 1.1718897932506577e-10,
+            "mean_mm": 1.7316213794671165e-13,
+            "points": 7995884
+          },
+          "max_mm": 1.1718897932506577e-10
+        },
+        "difference": {
+          "area_mm2": 0.0,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            -1.7763568394002505e-15,
+            0.0
+          ],
+          "center_of_mass": [
+            1.3169637317874626e-16,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 1.3169637317874626e-16,
+          "volume_mm3": 1.4551915228366852e-11,
+          "volume_percent": 1.2146029671112823e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.28312361203014785,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body6 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:4)",
+        "closed": true,
+        "volume_mm3": 50400.00000000001,
+        "minimum": [
+          410.0,
+          0.0,
+          12.0
+        ],
+        "maximum": [
+          422.0,
+          12.0,
+          374.0
+        ]
+      },
+      "reference": {
+        "name": "GlassStrip_2 (ProductionReference:1/WoodGlassFrame:1/GlassStrip 2:2)",
+        "closed": true,
+        "volume_mm3": 50400.00000000025,
+        "minimum": [
+          409.99999999999994,
+          0.0,
+          12.0
+        ],
+        "maximum": [
+          422.0,
+          12.0,
+          374.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 17207.29350596345,
+          "bbox": {
+            "max": [
+              422.0,
+              12.0,
+              374.0
+            ],
+            "min": [
+              410.0,
+              0.0,
+              12.0
+            ]
+          },
+          "center_of_mass": [
+            416.06857142857143,
+            6.000000000000001,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Body6 (Hub75DisplayCase:1/GlassFrame:1/GlassStrip:4)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 50400.00000000001
+        },
+        "b": {
+          "area_mm2": 17207.29350596345,
+          "bbox": {
+            "max": [
+              422.0,
+              12.0,
+              374.0
+            ],
+            "min": [
+              409.99999999999994,
+              0.0,
+              12.0
+            ]
+          },
+          "center_of_mass": [
+            416.0685714285714,
+            6.0,
+            192.99999999999997
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "GlassStrip_2 (ProductionReference:1/WoodGlassFrame:1/GlassStrip 2:2)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 50400.00000000025
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 17207.29350593686,
+            "at": [
+              422.0,
+              0.359375,
+              117.58333333333333
+            ],
+            "max_mm": 1.0686775589323167e-11,
+            "mean_mm": 9.167408459628376e-14,
+            "points": 3318146
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 17207.29350593686,
+            "at": [
+              412.609375,
+              12.0,
+              224.27864583333334
+            ],
+            "max_mm": 1.3813067744448365e-11,
+            "mean_mm": 9.188548490966649e-14,
+            "points": 3318146
+          },
+          "max_mm": 1.3813067744448365e-11
+        },
+        "difference": {
+          "area_mm2": 0.0,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            -5.684341886080802e-14,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            -5.684341886080802e-14,
+            -8.881784197001252e-16,
+            -2.842170943040401e-14
+          ],
+          "center_of_mass_distance_mm": 6.355908035549918e-14,
+          "volume_mm3": 2.4010660126805305e-10,
+          "volume_percent": 4.764019866429623e-13
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "CornerBracket",
+        "closed": true,
+        "volume_mm3": 35136.384483490474,
+        "minimum": [
+          -446.00000000000006,
+          0.0,
+          326.0
+        ],
+        "maximum": [
+          -374.0,
+          24.0,
+          398.0
+        ]
+      },
+      "reference": {
+        "name": "CornerBracket (2)",
+        "closed": true,
+        "volume_mm3": 35136.38448349047,
+        "minimum": [
+          -446.00000000000006,
+          0.0,
+          326.0
+        ],
+        "maximum": [
+          -374.0,
+          24.0,
+          398.00000000000006
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 9959.99588751056,
+          "bbox": {
+            "max": [
+              -374.0,
+              24.0,
+              398.0
+            ],
+            "min": [
+              -446.00000000000006,
+              0.0,
+              326.0
+            ]
+          },
+          "center_of_mass": [
+            -423.59318091996255,
+            12.000000000000002,
+            375.59318091996255
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.384483490474
+        },
+        "b": {
+          "area_mm2": 9959.995887510702,
+          "bbox": {
+            "max": [
+              -374.0,
+              24.0,
+              398.00000000000006
+            ],
+            "min": [
+              -446.00000000000006,
+              0.0,
+              326.0
+            ]
+          },
+          "center_of_mass": [
+            -423.59318091996255,
+            12.000000000000004,
+            375.59318091996255
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (2)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.38448349047
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804635078062,
+            "at": [
+              -445.00000000000006,
+              10.903798665803015,
+              356.9168570121524
+            ],
+            "max_mm": 0.0103137162500311,
+            "mean_mm": 3.762021826932874e-05,
+            "points": 1975155
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804122236032,
+            "at": [
+              -445.0,
+              7.2116958209623485,
+              364.0278419783135
+            ],
+            "max_mm": 0.010313053534190184,
+            "mean_mm": 3.758321766223181e-05,
+            "points": 1974727
+          },
+          "max_mm": 0.0103137162500311
+        },
+        "difference": {
+          "area_mm2": 1.418811734765768e-10,
+          "bbox_max": [
+            0.0,
+            0.0,
+            5.684341886080802e-14
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            1.7763568394002505e-15,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 1.7763568394002505e-15,
+          "volume_mm3": -7.275957614183426e-12,
+          "volume_percent": -2.070775841379519e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 5144,
+          "triangles_b": 5114
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0103 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:2)",
+        "closed": true,
+        "volume_mm3": 35136.38448349049,
+        "minimum": [
+          -446.00000000000006,
+          76.0,
+          326.0
+        ],
+        "maximum": [
+          -374.0,
+          100.0,
+          398.0
+        ]
+      },
+      "reference": {
+        "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:10)",
+        "closed": true,
+        "volume_mm3": 35136.384483490445,
+        "minimum": [
+          -446.00000000000006,
+          76.0,
+          326.0
+        ],
+        "maximum": [
+          -374.0,
+          100.0,
+          398.00000000000006
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 9959.995887510562,
+          "bbox": {
+            "max": [
+              -374.0,
+              100.0,
+              398.0
+            ],
+            "min": [
+              -446.00000000000006,
+              76.0,
+              326.0
+            ]
+          },
+          "center_of_mass": [
+            -423.5931809199625,
+            88.0,
+            375.59318091996255
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:2)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.38448349049
+        },
+        "b": {
+          "area_mm2": 9959.995887510704,
+          "bbox": {
+            "max": [
+              -374.0,
+              100.0,
+              398.00000000000006
+            ],
+            "min": [
+              -446.00000000000006,
+              76.0,
+              326.0
+            ]
+          },
+          "center_of_mass": [
+            -423.59318091996255,
+            88.0,
+            375.59318091996255
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:10)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.384483490445
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804635077993,
+            "at": [
+              -445.00000000000006,
+              86.90379866580302,
+              356.9168570121524
+            ],
+            "max_mm": 0.01031371625003008,
+            "mean_mm": 3.762021826847148e-05,
+            "points": 1975155
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804122236019,
+            "at": [
+              -445.0,
+              83.21169582096235,
+              364.0278419783135
+            ],
+            "max_mm": 0.010313053534192616,
+            "mean_mm": 3.758321766167459e-05,
+            "points": 1974727
+          },
+          "max_mm": 0.01031371625003008
+        },
+        "difference": {
+          "area_mm2": 1.418811734765768e-10,
+          "bbox_max": [
+            0.0,
+            0.0,
+            5.684341886080802e-14
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            -5.684341886080802e-14,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 5.684341886080802e-14,
+          "volume_mm3": -4.3655745685100555e-11,
+          "volume_percent": -1.242465504827711e-13
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 5144,
+          "triangles_b": 5114
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0103 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:3)",
+        "closed": true,
+        "volume_mm3": 35136.38448349046,
+        "minimum": [
+          374.0,
+          0.0,
+          326.0
+        ],
+        "maximum": [
+          446.0,
+          24.0,
+          398.0000000000001
+        ]
+      },
+      "reference": {
+        "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:11)",
+        "closed": true,
+        "volume_mm3": 35136.384483490445,
+        "minimum": [
+          374.0,
+          0.0,
+          326.0
+        ],
+        "maximum": [
+          446.00000000000006,
+          24.0,
+          398.00000000000006
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 9959.995887510559,
+          "bbox": {
+            "max": [
+              446.0,
+              24.0,
+              398.0000000000001
+            ],
+            "min": [
+              374.0,
+              0.0,
+              326.0
+            ]
+          },
+          "center_of_mass": [
+            423.59318091996255,
+            12.0,
+            375.5931809199625
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:3)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.38448349046
+        },
+        "b": {
+          "area_mm2": 9959.995887510704,
+          "bbox": {
+            "max": [
+              446.00000000000006,
+              24.0,
+              398.00000000000006
+            ],
+            "min": [
+              374.0,
+              0.0,
+              326.0
+            ]
+          },
+          "center_of_mass": [
+            423.59318091996255,
+            11.999999999999998,
+            375.59318091996255
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:11)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.384483490445
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804635078075,
+            "at": [
+              404.9168570121524,
+              10.903798665803015,
+              397.00000000000006
+            ],
+            "max_mm": 0.0103137162500311,
+            "mean_mm": 3.762021826943985e-05,
+            "points": 1975155
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804122236032,
+            "at": [
+              412.0278419783135,
+              7.2116958209623485,
+              397.0
+            ],
+            "max_mm": 0.010313053534208852,
+            "mean_mm": 3.7583217662564915e-05,
+            "points": 1974727
+          },
+          "max_mm": 0.0103137162500311
+        },
+        "difference": {
+          "area_mm2": 1.4551915228366852e-10,
+          "bbox_max": [
+            5.684341886080802e-14,
+            0.0,
+            -5.684341886080802e-14
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            -1.7763568394002505e-15,
+            5.684341886080802e-14
+          ],
+          "center_of_mass_distance_mm": 5.687116766346677e-14,
+          "volume_mm3": -1.4551915228366852e-11,
+          "volume_percent": -4.141551682759039e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 5144,
+          "triangles_b": 5114
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0103 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:4)",
+        "closed": true,
+        "volume_mm3": 35136.38448349049,
+        "minimum": [
+          374.0,
+          76.0,
+          326.0
+        ],
+        "maximum": [
+          446.0,
+          100.0,
+          398.0000000000001
+        ]
+      },
+      "reference": {
+        "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:12)",
+        "closed": true,
+        "volume_mm3": 35136.38448349043,
+        "minimum": [
+          374.0,
+          76.0,
+          326.0
+        ],
+        "maximum": [
+          446.00000000000006,
+          100.0,
+          398.00000000000006
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 9959.99588751056,
+          "bbox": {
+            "max": [
+              446.0,
+              100.0,
+              398.0000000000001
+            ],
+            "min": [
+              374.0,
+              76.0,
+              326.0
+            ]
+          },
+          "center_of_mass": [
+            423.59318091996255,
+            88.0,
+            375.59318091996255
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:4)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.38448349049
+        },
+        "b": {
+          "area_mm2": 9959.995887510704,
+          "bbox": {
+            "max": [
+              446.00000000000006,
+              100.0,
+              398.00000000000006
+            ],
+            "min": [
+              374.0,
+              76.0,
+              326.0
+            ]
+          },
+          "center_of_mass": [
+            423.59318091996255,
+            88.0,
+            375.59318091996255
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:12)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.38448349043
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804635078002,
+            "at": [
+              404.9168570121524,
+              86.90379866580302,
+              397.00000000000006
+            ],
+            "max_mm": 0.01031371625003008,
+            "mean_mm": 3.762021826859852e-05,
+            "points": 1975155
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804122236019,
+            "at": [
+              412.0278419783135,
+              83.21169582096235,
+              397.0
+            ],
+            "max_mm": 0.0103130535342048,
+            "mean_mm": 3.758321766205161e-05,
+            "points": 1974727
+          },
+          "max_mm": 0.01031371625003008
+        },
+        "difference": {
+          "area_mm2": 1.4370016288012266e-10,
+          "bbox_max": [
+            5.684341886080802e-14,
+            0.0,
+            -5.684341886080802e-14
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 0.0,
+          "volume_mm3": -5.820766091346741e-11,
+          "volume_percent": -1.6566206731036144e-13
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 5144,
+          "triangles_b": 5114
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0103 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:5)",
+        "closed": true,
+        "volume_mm3": 35136.38448349046,
+        "minimum": [
+          374.0,
+          0.0,
+          -12.0
+        ],
+        "maximum": [
+          446.00000000000006,
+          24.0,
+          60.0
+        ]
+      },
+      "reference": {
+        "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:13)",
+        "closed": true,
+        "volume_mm3": 35136.384483490474,
+        "minimum": [
+          374.0,
+          0.0,
+          -12.000000000000009
+        ],
+        "maximum": [
+          446.00000000000006,
+          24.0,
+          60.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 9959.995887510564,
+          "bbox": {
+            "max": [
+              446.00000000000006,
+              24.0,
+              60.0
+            ],
+            "min": [
+              374.0,
+              0.0,
+              -12.0
+            ]
+          },
+          "center_of_mass": [
+            423.5931809199625,
+            12.0,
+            10.406819080037469
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:5)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.38448349046
+        },
+        "b": {
+          "area_mm2": 9959.995887510702,
+          "bbox": {
+            "max": [
+              446.00000000000006,
+              24.0,
+              60.0
+            ],
+            "min": [
+              374.0,
+              0.0,
+              -12.000000000000009
+            ]
+          },
+          "center_of_mass": [
+            423.59318091996255,
+            12.0,
+            10.406819080037474
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:13)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.384483490474
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804635078135,
+            "at": [
+              445.00000000000006,
+              10.903798665803015,
+              29.083142987847655
+            ],
+            "max_mm": 0.010313716250080937,
+            "mean_mm": 3.7620218267943666e-05,
+            "points": 1975155
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804122235844,
+            "at": [
+              445.0,
+              7.2116958209623485,
+              21.972158021686482
+            ],
+            "max_mm": 0.010313053534184945,
+            "mean_mm": 3.758321766098537e-05,
+            "points": 1974727
+          },
+          "max_mm": 0.010313716250080937
+        },
+        "difference": {
+          "area_mm2": 1.382431946694851e-10,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            -8.881784197001252e-15
+          ],
+          "center_of_mass": [
+            5.684341886080802e-14,
+            0.0,
+            5.329070518200751e-15
+          ],
+          "center_of_mass_distance_mm": 5.709267256288867e-14,
+          "volume_mm3": 1.4551915228366852e-11,
+          "volume_percent": 4.141551682759039e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 5144,
+          "triangles_b": 5114
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0103 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:6)",
+        "closed": true,
+        "volume_mm3": 35136.384483490474,
+        "minimum": [
+          374.0,
+          76.0,
+          -12.0
+        ],
+        "maximum": [
+          446.00000000000006,
+          100.0,
+          60.0
+        ]
+      },
+      "reference": {
+        "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:14)",
+        "closed": true,
+        "volume_mm3": 35136.384483490445,
+        "minimum": [
+          374.0,
+          76.0,
+          -12.000000000000009
+        ],
+        "maximum": [
+          446.00000000000006,
+          100.0,
+          60.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 9959.995887510564,
+          "bbox": {
+            "max": [
+              446.00000000000006,
+              100.0,
+              60.0
+            ],
+            "min": [
+              374.0,
+              76.0,
+              -12.0
+            ]
+          },
+          "center_of_mass": [
+            423.5931809199625,
+            88.0,
+            10.406819080037472
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:6)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.384483490474
+        },
+        "b": {
+          "area_mm2": 9959.995887510706,
+          "bbox": {
+            "max": [
+              446.00000000000006,
+              100.0,
+              60.0
+            ],
+            "min": [
+              374.0,
+              76.0,
+              -12.000000000000009
+            ]
+          },
+          "center_of_mass": [
+            423.59318091996255,
+            88.0,
+            10.406819080037465
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:14)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.384483490445
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804635077957,
+            "at": [
+              445.00000000000006,
+              86.90379866580302,
+              29.083142987847655
+            ],
+            "max_mm": 0.010313716250078899,
+            "mean_mm": 3.762021826745499e-05,
+            "points": 1975155
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804122235946,
+            "at": [
+              445.0,
+              83.21169582096235,
+              21.972158021686482
+            ],
+            "max_mm": 0.010313053534188188,
+            "mean_mm": 3.758321766081173e-05,
+            "points": 1974727
+          },
+          "max_mm": 0.010313716250078899
+        },
+        "difference": {
+          "area_mm2": 1.418811734765768e-10,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            -8.881784197001252e-15
+          ],
+          "center_of_mass": [
+            5.684341886080802e-14,
+            0.0,
+            -7.105427357601002e-15
+          ],
+          "center_of_mass_distance_mm": 5.728578676879116e-14,
+          "volume_mm3": -2.9103830456733704e-11,
+          "volume_percent": -8.283103365518076e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 5144,
+          "triangles_b": 5114
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0103 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:7)",
+        "closed": true,
+        "volume_mm3": 35136.38448349047,
+        "minimum": [
+          -446.0,
+          0.0,
+          -12.0
+        ],
+        "maximum": [
+          -374.0,
+          24.0,
+          60.0
+        ]
+      },
+      "reference": {
+        "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:15)",
+        "closed": true,
+        "volume_mm3": 35136.38448349046,
+        "minimum": [
+          -446.00000000000006,
+          0.0,
+          -12.00000000000004
+        ],
+        "maximum": [
+          -374.0,
+          24.0,
+          60.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 9959.995887510568,
+          "bbox": {
+            "max": [
+              -374.0,
+              24.0,
+              60.0
+            ],
+            "min": [
+              -446.0,
+              0.0,
+              -12.0
+            ]
+          },
+          "center_of_mass": [
+            -423.59318091996255,
+            12.0,
+            10.406819080037481
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:7)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.38448349047
+        },
+        "b": {
+          "area_mm2": 9959.995887510704,
+          "bbox": {
+            "max": [
+              -374.0,
+              24.0,
+              60.0
+            ],
+            "min": [
+              -446.00000000000006,
+              0.0,
+              -12.00000000000004
+            ]
+          },
+          "center_of_mass": [
+            -423.5931809199625,
+            11.999999999999998,
+            10.406819080037469
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:15)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.38448349046
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804635078139,
+            "at": [
+              -404.9168570121524,
+              10.903798665803015,
+              -11.000000000000004
+            ],
+            "max_mm": 0.010313716250030958,
+            "mean_mm": 3.7620218268020705e-05,
+            "points": 1975155
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.80412223619,
+            "at": [
+              -412.0278419783135,
+              7.2116958209623485,
+              -11.0
+            ],
+            "max_mm": 0.010313053534209,
+            "mean_mm": 3.7583217661764754e-05,
+            "points": 1974727
+          },
+          "max_mm": 0.010313716250030958
+        },
+        "difference": {
+          "area_mm2": 1.3642420526593924e-10,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            -5.684341886080802e-14,
+            0.0,
+            -4.085620730620576e-14
+          ],
+          "center_of_mass": [
+            5.684341886080802e-14,
+            -1.7763568394002505e-15,
+            -1.2434497875801753e-14
+          ],
+          "center_of_mass_distance_mm": 5.821465836736884e-14,
+          "volume_mm3": -7.275957614183426e-12,
+          "volume_percent": -2.0707758413795193e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 5144,
+          "triangles_b": 5114
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0103 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:8)",
+        "closed": true,
+        "volume_mm3": 35136.38448349048,
+        "minimum": [
+          -446.0,
+          76.0,
+          -12.0
+        ],
+        "maximum": [
+          -374.0,
+          100.0,
+          60.0
+        ]
+      },
+      "reference": {
+        "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:16)",
+        "closed": true,
+        "volume_mm3": 35136.38448349047,
+        "minimum": [
+          -446.00000000000006,
+          76.0,
+          -12.00000000000004
+        ],
+        "maximum": [
+          -374.0,
+          100.0,
+          60.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 9959.995887510566,
+          "bbox": {
+            "max": [
+              -374.0,
+              100.0,
+              60.0
+            ],
+            "min": [
+              -446.0,
+              76.0,
+              -12.0
+            ]
+          },
+          "center_of_mass": [
+            -423.5931809199625,
+            88.0,
+            10.406819080037478
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (Hub75DisplayCase:1/CornerBrackets:1/CornerBracket:8)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.38448349048
+        },
+        "b": {
+          "area_mm2": 9959.995887510706,
+          "bbox": {
+            "max": [
+              -374.0,
+              100.0,
+              60.0
+            ],
+            "min": [
+              -446.00000000000006,
+              76.0,
+              -12.00000000000004
+            ]
+          },
+          "center_of_mass": [
+            -423.59318091996255,
+            88.0,
+            10.406819080037465
+          ],
+          "closed": true,
+          "edges": 144,
+          "face_types": {
+            "cone": 6,
+            "cylinder": 17,
+            "plane": 43
+          },
+          "faces": 66,
+          "kernel": {
+            "edges": 148,
+            "faces": 66,
+            "shells": 1,
+            "vertices": 92
+          },
+          "measured_by": "smlib",
+          "name": "CornerBracket (2) (ProductionReference:1/CornerBrackets:2/CornerBracket:16)",
+          "notes": [],
+          "vertices": 88,
+          "volume_mm3": 35136.38448349047
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804635078055,
+            "at": [
+              -404.9168570121524,
+              86.90379866580302,
+              -11.000000000000004
+            ],
+            "max_mm": 0.010313716250029938,
+            "mean_mm": 3.762021826752926e-05,
+            "points": 1975155
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 9959.804122236143,
+            "at": [
+              -412.0278419783135,
+              83.21169582096235,
+              -11.0
+            ],
+            "max_mm": 0.010313053534204947,
+            "mean_mm": 3.7583217661630665e-05,
+            "points": 1974727
+          },
+          "max_mm": 0.010313716250029938
+        },
+        "difference": {
+          "area_mm2": 1.4006218407303095e-10,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            -5.684341886080802e-14,
+            0.0,
+            -4.085620730620576e-14
+          ],
+          "center_of_mass": [
+            -5.684341886080802e-14,
+            0.0,
+            -1.2434497875801753e-14
+          ],
+          "center_of_mass_distance_mm": 5.818755025955795e-14,
+          "volume_mm3": -1.4551915228366852e-11,
+          "volume_percent": -4.141551682759037e-14
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.25,
+          "triangles_a": 5144,
+          "triangles_b": 5114
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0103 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body1",
+        "closed": true,
+        "volume_mm3": 1040913.2741228719,
+        "minimum": [
+          -434.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          434.0,
+          100.0,
+          12.0
+        ]
+      },
+      "reference": {
+        "name": "Board_2",
+        "closed": true,
+        "volume_mm3": 1040913.2741228719,
+        "minimum": [
+          -434.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          434.0,
+          100.0,
+          12.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 196474.90254389335,
+          "bbox": {
+            "max": [
+              434.0,
+              100.0,
+              12.0
+            ],
+            "min": [
+              -434.0,
+              0.0,
+              0.0
+            ]
+          },
+          "center_of_mass": [
+            -9.501573496848014e-15,
+            50.0,
+            6.003368950300441
+          ],
+          "closed": true,
+          "edges": 18,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 6
+          },
+          "faces": 8,
+          "kernel": {
+            "edges": 18,
+            "faces": 8,
+            "shells": 1,
+            "vertices": 12
+          },
+          "measured_by": "smlib",
+          "name": "Body1",
+          "notes": [],
+          "vertices": 12,
+          "volume_mm3": 1040913.2741228719
+        },
+        "b": {
+          "area_mm2": 196474.90254389332,
+          "bbox": {
+            "max": [
+              434.0,
+              100.0,
+              12.0
+            ],
+            "min": [
+              -434.0,
+              0.0,
+              0.0
+            ]
+          },
+          "center_of_mass": [
+            -9.564285202288527e-15,
+            50.0,
+            6.003368950300441
+          ],
+          "closed": true,
+          "edges": 18,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 6
+          },
+          "faces": 8,
+          "kernel": {
+            "edges": 18,
+            "faces": 8,
+            "shells": 1,
+            "vertices": 12
+          },
+          "measured_by": "smlib",
+          "name": "Board_2",
+          "notes": [],
+          "vertices": 12,
+          "volume_mm3": 1040913.2741228719
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 196474.3134573064,
+            "at": [
+              -1.9583333333333333,
+              100.0,
+              0.00390625
+            ],
+            "max_mm": 1.8575747438254874e-10,
+            "mean_mm": 5.954290778170201e-13,
+            "points": 7068002
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 196474.31345351585,
+            "at": [
+              1.9583333333333333,
+              100.0,
+              0.00390625
+            ],
+            "max_mm": 1.8577723296783537e-10,
+            "mean_mm": 5.959113080923645e-13,
+            "points": 7068014
+          },
+          "max_mm": 1.8577723296783537e-10
+        },
+        "difference": {
+          "area_mm2": -2.9103830456733704e-11,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            -6.271170544051282e-17,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 6.271170544051282e-17,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.5209340343359224,
+          "triangles_a": 276,
+          "triangles_b": 276
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body2",
+        "closed": true,
+        "volume_mm3": 434399.99999999994,
+        "minimum": [
+          -434.0,
+          0.0,
+          12.0
+        ],
+        "maximum": [
+          -422.0,
+          100.0,
+          374.0
+        ]
+      },
+      "reference": {
+        "name": "Board",
+        "closed": true,
+        "volume_mm3": 434399.99999999994,
+        "minimum": [
+          -434.0,
+          0.0,
+          12.0
+        ],
+        "maximum": [
+          -422.0,
+          100.0,
+          374.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 83488.0,
+          "bbox": {
+            "max": [
+              -422.0,
+              100.0,
+              374.0
+            ],
+            "min": [
+              -434.0,
+              0.0,
+              12.0
+            ]
+          },
+          "center_of_mass": [
+            -428.0,
+            50.0,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Body2",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 434399.99999999994
+        },
+        "b": {
+          "area_mm2": 83488.0,
+          "bbox": {
+            "max": [
+              -422.0,
+              100.0,
+              374.0
+            ],
+            "min": [
+              -434.0,
+              0.0,
+              12.0
+            ]
+          },
+          "center_of_mass": [
+            -428.0,
+            50.0,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Board",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 434399.99999999994
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 83488.0,
+            "at": [
+              -434.0,
+              1.6764322916666667,
+              57.308919270833336
+            ],
+            "max_mm": 7.816096254050241e-14,
+            "mean_mm": 1.6379006246399064e-14,
+            "points": 7968386
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 83488.0,
+            "at": [
+              -434.0,
+              1.6764322916666667,
+              57.308919270833336
+            ],
+            "max_mm": 7.816096254050241e-14,
+            "mean_mm": 1.6379006246399064e-14,
+            "points": 7968386
+          },
+          "max_mm": 7.816096254050241e-14
+        },
+        "difference": {
+          "area_mm2": 0.0,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 0.0,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.3077736042395137,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body3",
+        "closed": true,
+        "volume_mm3": 1249095.9289474466,
+        "minimum": [
+          -434.0,
+          -10.0,
+          374.0
+        ],
+        "maximum": [
+          434.0,
+          110.0,
+          386.0
+        ]
+      },
+      "reference": {
+        "name": "Board_3",
+        "closed": true,
+        "volume_mm3": 1249095.9289474466,
+        "minimum": [
+          -434.0,
+          -10.0,
+          374.0
+        ],
+        "maximum": [
+          434.0,
+          110.00000000000006,
+          386.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 231606.2299561806,
+          "bbox": {
+            "max": [
+              434.0,
+              110.0,
+              386.0
+            ],
+            "min": [
+              -434.0,
+              -10.0,
+              374.0
+            ]
+          },
+          "center_of_mass": [
+            -1.0626412500054716e-14,
+            50.000000000000014,
+            379.99663104969954
+          ],
+          "closed": true,
+          "edges": 18,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 6
+          },
+          "faces": 8,
+          "kernel": {
+            "edges": 18,
+            "faces": 8,
+            "shells": 1,
+            "vertices": 12
+          },
+          "measured_by": "smlib",
+          "name": "Body3",
+          "notes": [],
+          "vertices": 12,
+          "volume_mm3": 1249095.9289474466
+        },
+        "b": {
+          "area_mm2": 231606.22995618058,
+          "bbox": {
+            "max": [
+              434.0,
+              110.00000000000006,
+              386.0
+            ],
+            "min": [
+              -434.0,
+              -10.0,
+              374.0
+            ]
+          },
+          "center_of_mass": [
+            -7.253109433264295e-15,
+            50.000000000000014,
+            379.99663104969954
+          ],
+          "closed": true,
+          "edges": 18,
+          "face_types": {
+            "cylinder": 2,
+            "plane": 6
+          },
+          "faces": 8,
+          "kernel": {
+            "edges": 18,
+            "faces": 8,
+            "shells": 1,
+            "vertices": 12
+          },
+          "measured_by": "smlib",
+          "name": "Board_3",
+          "notes": [],
+          "vertices": 12,
+          "volume_mm3": 1249095.9289474466
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 231605.53929073553,
+            "at": [
+              -1.9270833333333333,
+              110.0,
+              385.90234375
+            ],
+            "max_mm": 1.857767308669765e-10,
+            "mean_mm": 2.871290690733415e-13,
+            "points": 7141580
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 231605.53929073474,
+            "at": [
+              1.9270833333333333,
+              110.00000000000004,
+              385.90234375
+            ],
+            "max_mm": 1.857571969533629e-10,
+            "mean_mm": 4.451762441719873e-13,
+            "points": 7141574
+          },
+          "max_mm": 1.857767308669765e-10
+        },
+        "difference": {
+          "area_mm2": -2.9103830456733704e-11,
+          "bbox_max": [
+            0.0,
+            5.684341886080802e-14,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            3.373303066790421e-15,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 3.373303066790421e-15,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.587019801501156,
+          "triangles_a": 276,
+          "triangles_b": 276
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body4",
+        "closed": true,
+        "volume_mm3": 2921688.0,
+        "minimum": [
+          -434.0,
+          100.0,
+          0.0
+        ],
+        "maximum": [
+          434.0,
+          109.0,
+          374.0
+        ]
+      },
+      "reference": {
+        "name": "Board_4",
+        "closed": true,
+        "volume_mm3": 2921688.0,
+        "minimum": [
+          -434.0,
+          100.0,
+          0.0
+        ],
+        "maximum": [
+          434.0,
+          109.0,
+          374.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 671620.0,
+          "bbox": {
+            "max": [
+              434.0,
+              109.0,
+              374.0
+            ],
+            "min": [
+              -434.0,
+              100.0,
+              0.0
+            ]
+          },
+          "center_of_mass": [
+            -3.4138448910302825e-14,
+            104.5,
+            187.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Body4",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 2921688.0
+        },
+        "b": {
+          "area_mm2": 671620.0,
+          "bbox": {
+            "max": [
+              434.0,
+              109.0,
+              374.0
+            ],
+            "min": [
+              -434.0,
+              100.0,
+              0.0
+            ]
+          },
+          "center_of_mass": [
+            -3.4138448910302825e-14,
+            104.5,
+            187.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Board_4",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 2921688.0
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 671620.0,
+            "at": [
+              50.294270833333336,
+              100.509765625,
+              374.0
+            ],
+            "max_mm": 2.4223125910754117e-10,
+            "mean_mm": 5.231110793542672e-14,
+            "points": 5266466
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 671620.0,
+            "at": [
+              50.294270833333336,
+              100.509765625,
+              374.0
+            ],
+            "max_mm": 2.4223125910754117e-10,
+            "mean_mm": 5.251274458135778e-14,
+            "points": 5266466
+          },
+          "max_mm": 2.4223125910754117e-10
+        },
+        "difference": {
+          "area_mm2": 0.0,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 0.0,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.9232197706184153,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Body2 (Hub75DisplayCase:1/WoodFrame:1/Board:6)",
+        "closed": true,
+        "volume_mm3": 434399.99999999994,
+        "minimum": [
+          422.0,
+          0.0,
+          12.0
+        ],
+        "maximum": [
+          434.0,
+          100.0,
+          374.0
+        ]
+      },
+      "reference": {
+        "name": "Board (ProductionReference:1/WoodBoxFrame:1/Board:8)",
+        "closed": true,
+        "volume_mm3": 434399.99999999994,
+        "minimum": [
+          422.0,
+          0.0,
+          12.0
+        ],
+        "maximum": [
+          434.0,
+          100.0,
+          374.0
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 83488.0,
+          "bbox": {
+            "max": [
+              434.0,
+              100.0,
+              374.0
+            ],
+            "min": [
+              422.0,
+              0.0,
+              12.0
+            ]
+          },
+          "center_of_mass": [
+            428.0,
+            50.0,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Body2 (Hub75DisplayCase:1/WoodFrame:1/Board:6)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 434399.99999999994
+        },
+        "b": {
+          "area_mm2": 83488.0,
+          "bbox": {
+            "max": [
+              434.0,
+              100.0,
+              374.0
+            ],
+            "min": [
+              422.0,
+              0.0,
+              12.0
+            ]
+          },
+          "center_of_mass": [
+            428.0,
+            50.0,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Board (ProductionReference:1/WoodBoxFrame:1/Board:8)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 434399.99999999994
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 83488.0,
+            "at": [
+              422.0,
+              1.6764322916666667,
+              57.308919270833336
+            ],
+            "max_mm": 7.816096254050241e-14,
+            "mean_mm": 1.6379006246399064e-14,
+            "points": 7968386
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 83488.0,
+            "at": [
+              422.0,
+              1.6764322916666667,
+              57.308919270833336
+            ],
+            "max_mm": 7.816096254050241e-14,
+            "mean_mm": 1.6379006246399064e-14,
+            "points": 7968386
+          },
+          "max_mm": 7.816096254050241e-14
+        },
+        "difference": {
+          "area_mm2": 0.0,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 0.0,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.3077736042395137,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Box",
+        "closed": true,
+        "volume_mm3": 740336.4615000001,
+        "minimum": [
+          -399.85,
+          25.0,
+          33.14500000000001
+        ],
+        "maximum": [
+          -240.15,
+          39.5,
+          352.855
+        ]
+      },
+      "reference": {
+        "name": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:2)",
+        "closed": true,
+        "volume_mm3": 740336.4615000001,
+        "minimum": [
+          -399.85,
+          25.0,
+          33.14500000000001
+        ],
+        "maximum": [
+          -240.15,
+          39.5,
+          352.855
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 116018.264,
+          "bbox": {
+            "max": [
+              -240.15,
+              39.5,
+              352.855
+            ],
+            "min": [
+              -399.85,
+              25.0,
+              33.14500000000001
+            ]
+          },
+          "center_of_mass": [
+            -320.0,
+            32.25,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Box",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 740336.4615000001
+        },
+        "b": {
+          "area_mm2": 116018.26400000001,
+          "bbox": {
+            "max": [
+              -240.15,
+              39.5,
+              352.855
+            ],
+            "min": [
+              -399.85,
+              25.0,
+              33.14500000000001
+            ]
+          },
+          "center_of_mass": [
+            -320.0,
+            32.25,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:2)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 740336.4615000001
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 116018.26400192619,
+            "at": [
+              -399.8500000000001,
+              27.862711588541668,
+              248.41848144531252
+            ],
+            "max_mm": 8.160202055781683e-12,
+            "mean_mm": 5.244374035805506e-14,
+            "points": 5696642
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 116018.26400192619,
+            "at": [
+              -240.15,
+              36.637288411458336,
+              248.41848144531252
+            ],
+            "max_mm": 8.160004069662944e-12,
+            "mean_mm": 4.990831932532831e-14,
+            "points": 5696642
+          },
+          "max_mm": 8.160202055781683e-12
+        },
+        "difference": {
+          "area_mm2": 1.4551915228366852e-11,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 0.0,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.34901731052734997,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:2)",
+        "closed": true,
+        "volume_mm3": 740336.4615,
+        "minimum": [
+          -239.85,
+          25.0,
+          33.14500000000001
+        ],
+        "maximum": [
+          -80.15,
+          39.5,
+          352.855
+        ]
+      },
+      "reference": {
+        "name": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:3)",
+        "closed": true,
+        "volume_mm3": 740336.4615,
+        "minimum": [
+          -239.85,
+          25.0,
+          33.14500000000001
+        ],
+        "maximum": [
+          -80.15,
+          39.5,
+          352.855
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 116018.264,
+          "bbox": {
+            "max": [
+              -80.15,
+              39.5,
+              352.855
+            ],
+            "min": [
+              -239.85,
+              25.0,
+              33.14500000000001
+            ]
+          },
+          "center_of_mass": [
+            -160.0,
+            32.25,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:2)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 740336.4615
+        },
+        "b": {
+          "area_mm2": 116018.26400000001,
+          "bbox": {
+            "max": [
+              -80.15,
+              39.5,
+              352.855
+            ],
+            "min": [
+              -239.85,
+              25.0,
+              33.14500000000001
+            ]
+          },
+          "center_of_mass": [
+            -160.0,
+            32.25,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:3)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 740336.4615
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 116018.26400192619,
+            "at": [
+              -239.85,
+              27.862711588541668,
+              248.41848144531252
+            ],
+            "max_mm": 8.160004069662944e-12,
+            "mean_mm": 5.104128055334165e-14,
+            "points": 5696642
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 116018.26400192619,
+            "at": [
+              -80.15,
+              36.637288411458336,
+              248.41848144531252
+            ],
+            "max_mm": 8.160004069662944e-12,
+            "mean_mm": 5.007725292091619e-14,
+            "points": 5696642
+          },
+          "max_mm": 8.160004069662944e-12
+        },
+        "difference": {
+          "area_mm2": 1.4551915228366852e-11,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 0.0,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.34901731052734997,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:3)",
+        "closed": true,
+        "volume_mm3": 740336.4615,
+        "minimum": [
+          -79.85,
+          25.0,
+          33.14500000000001
+        ],
+        "maximum": [
+          79.85,
+          39.5,
+          352.855
+        ]
+      },
+      "reference": {
+        "name": "Hub75PanelBasic",
+        "closed": true,
+        "volume_mm3": 740336.4615,
+        "minimum": [
+          -79.85,
+          25.0,
+          33.14500000000001
+        ],
+        "maximum": [
+          79.85,
+          39.5,
+          352.855
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 116018.264,
+          "bbox": {
+            "max": [
+              79.85,
+              39.5,
+              352.855
+            ],
+            "min": [
+              -79.85,
+              25.0,
+              33.14500000000001
+            ]
+          },
+          "center_of_mass": [
+            0.0,
+            32.25,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:3)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 740336.4615
+        },
+        "b": {
+          "area_mm2": 116018.26400000001,
+          "bbox": {
+            "max": [
+              79.85,
+              39.5,
+              352.855
+            ],
+            "min": [
+              -79.85,
+              25.0,
+              33.14500000000001
+            ]
+          },
+          "center_of_mass": [
+            0.0,
+            32.25,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Hub75PanelBasic",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 740336.4615
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 116018.26400192617,
+            "at": [
+              -79.85,
+              27.862711588541668,
+              248.41848144531252
+            ],
+            "max_mm": 8.160004069662944e-12,
+            "mean_mm": 5.096985123622928e-14,
+            "points": 5696642
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 116018.26400192617,
+            "at": [
+              79.85,
+              36.637288411458336,
+              248.41848144531252
+            ],
+            "max_mm": 8.160004069662944e-12,
+            "mean_mm": 5.028721044001045e-14,
+            "points": 5696642
+          },
+          "max_mm": 8.160004069662944e-12
+        },
+        "difference": {
+          "area_mm2": 1.4551915228366852e-11,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 0.0,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.34901731052734997,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:4)",
+        "closed": true,
+        "volume_mm3": 740336.4615,
+        "minimum": [
+          80.15,
+          25.0,
+          33.14500000000001
+        ],
+        "maximum": [
+          239.85,
+          39.5,
+          352.855
+        ]
+      },
+      "reference": {
+        "name": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:4)",
+        "closed": true,
+        "volume_mm3": 740336.4615,
+        "minimum": [
+          80.15,
+          25.0,
+          33.14500000000001
+        ],
+        "maximum": [
+          239.85,
+          39.5,
+          352.855
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 116018.26400000001,
+          "bbox": {
+            "max": [
+              239.85,
+              39.5,
+              352.855
+            ],
+            "min": [
+              80.15,
+              25.0,
+              33.14500000000001
+            ]
+          },
+          "center_of_mass": [
+            160.0,
+            32.25,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:4)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 740336.4615
+        },
+        "b": {
+          "area_mm2": 116018.26400000002,
+          "bbox": {
+            "max": [
+              239.85,
+              39.5,
+              352.855
+            ],
+            "min": [
+              80.15,
+              25.0,
+              33.14500000000001
+            ]
+          },
+          "center_of_mass": [
+            160.0,
+            32.25,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:4)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 740336.4615
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 116018.26400192619,
+            "at": [
+              80.15,
+              27.862711588541668,
+              248.41848144531252
+            ],
+            "max_mm": 8.160004069662944e-12,
+            "mean_mm": 5.121959565641764e-14,
+            "points": 5696642
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 116018.26400192619,
+            "at": [
+              239.85,
+              36.637288411458336,
+              248.41848144531252
+            ],
+            "max_mm": 8.160004069662944e-12,
+            "mean_mm": 4.9967863216220356e-14,
+            "points": 5696642
+          },
+          "max_mm": 8.160004069662944e-12
+        },
+        "difference": {
+          "area_mm2": 1.4551915228366852e-11,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 0.0,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.34901731052734997,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    },
+    {
+      "candidate": {
+        "name": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:5)",
+        "closed": true,
+        "volume_mm3": 740336.4615000001,
+        "minimum": [
+          240.15,
+          25.0,
+          33.14500000000001
+        ],
+        "maximum": [
+          399.85,
+          39.5,
+          352.855
+        ]
+      },
+      "reference": {
+        "name": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:5)",
+        "closed": true,
+        "volume_mm3": 740336.4615000001,
+        "minimum": [
+          240.15,
+          25.0,
+          33.14500000000001
+        ],
+        "maximum": [
+          399.85,
+          39.5,
+          352.855
+        ]
+      },
+      "comparison": {
+        "a": {
+          "area_mm2": 116018.26400000002,
+          "bbox": {
+            "max": [
+              399.85,
+              39.5,
+              352.855
+            ],
+            "min": [
+              240.15,
+              25.0,
+              33.14500000000001
+            ]
+          },
+          "center_of_mass": [
+            320.0,
+            32.25,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Box (Hub75DisplayCase:1/HUB75Panels:1/Hub75Panel:5)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 740336.4615000001
+        },
+        "b": {
+          "area_mm2": 116018.26400000004,
+          "bbox": {
+            "max": [
+              399.85,
+              39.5,
+              352.855
+            ],
+            "min": [
+              240.15,
+              25.0,
+              33.14500000000001
+            ]
+          },
+          "center_of_mass": [
+            320.0,
+            32.25,
+            193.0
+          ],
+          "closed": true,
+          "edges": 12,
+          "face_types": {
+            "plane": 6
+          },
+          "faces": 6,
+          "kernel": {
+            "edges": 12,
+            "faces": 6,
+            "shells": 1,
+            "vertices": 8
+          },
+          "measured_by": "smlib",
+          "name": "Hub75PanelBasic (ProductionReference:1/HUB75Panels:2/Hub75PanelBasic:5)",
+          "notes": [],
+          "vertices": 8,
+          "volume_mm3": 740336.4615000001
+        },
+        "deviation": {
+          "a_to_b": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 116018.26400192619,
+            "at": [
+              240.15,
+              27.862711588541668,
+              248.41848144531252
+            ],
+            "max_mm": 8.160004069662944e-12,
+            "mean_mm": 5.175277723288138e-14,
+            "points": 5696642
+          },
+          "b_to_a": {
+            "area_beyond_mm2": 0.0,
+            "area_mm2": 116018.26400192619,
+            "at": [
+              399.8500000000001,
+              36.637288411458336,
+              248.41848144531252
+            ],
+            "max_mm": 8.160202055781683e-12,
+            "mean_mm": 5.028139480524239e-14,
+            "points": 5696642
+          },
+          "max_mm": 8.160202055781683e-12
+        },
+        "difference": {
+          "area_mm2": 1.4551915228366852e-11,
+          "bbox_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_of_mass_distance_mm": 0.0,
+          "volume_mm3": 0.0,
+          "volume_percent": 0.0
+        },
+        "identical": true,
+        "only_in_a": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "only_in_b": {
+          "regions": 0,
+          "volume_mm3": 0.0
+        },
+        "regions": [],
+        "sampling": {
+          "chord_mm": 0.0125,
+          "spacing_mm": 0.34901731052734997,
+          "triangles_a": 12,
+          "triangles_b": 12
+        },
+        "tolerance_mm": 0.05,
+        "unlisted_regions": 0,
+        "verdict": "identical within 0.05 mm (largest deviation 0.0000 mm)",
+        "warnings": []
+      }
+    }
+  ]
+}

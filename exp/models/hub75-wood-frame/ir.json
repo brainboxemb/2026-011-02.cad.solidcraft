@@ -1,0 +1,3554 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "Hub75DisplayCase",
+      "objects": [
+        {
+          "type": "component",
+          "name": "HUB75Panels",
+          "objects": [
+            {
+              "type": "component",
+              "name": "Hub75Panel",
+              "objects": [
+                {
+                  "geometry": {
+                    "type": "box",
+                    "length": 159.7,
+                    "width": 319.71,
+                    "height": 14.5
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "anchor": "bottom",
+                  "appearance": "#242B32"
+                }
+              ],
+              "occurrence_name": "Panel-1",
+              "material": {
+                "name": "LED panel envelope",
+                "density_g_cm3": 1.2,
+                "color": "#242B32"
+              }
+            },
+            {
+              "type": "placement",
+              "target": 0,
+              "operation": "at",
+              "xyz": [
+                -320.0,
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_recess_depth_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 25.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 14.5
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_height_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 362.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                90.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "Panel-2",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 2,
+              "operation": "at",
+              "xyz": [
+                -160.0,
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_recess_depth_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 25.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 14.5
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_height_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 362.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                90.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "Panel-3",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 4,
+              "operation": "at",
+              "xyz": [
+                0.0,
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_recess_depth_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 25.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 14.5
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_height_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 362.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                90.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "Panel-4",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 6,
+              "operation": "at",
+              "xyz": [
+                160.0,
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_recess_depth_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 25.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 14.5
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_height_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 362.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                90.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "Panel-5",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 8,
+              "operation": "at",
+              "xyz": [
+                320.0,
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_recess_depth_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 25.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 14.5
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_height_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 362.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                90.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "assembly": true
+        },
+        {
+          "type": "component",
+          "name": "WoodFrame",
+          "objects": [
+            {
+              "type": "component",
+              "name": "Board",
+              "objects": [
+                {
+                  "geometry": {
+                    "type": "edge_modifier",
+                    "kind": "fillet",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": {
+                          "type": "binary",
+                          "operator": "+",
+                          "left": {
+                            "type": "parameter",
+                            "name": "opening_width_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 844.0
+                            }
+                          },
+                          "right": {
+                            "type": "binary",
+                            "operator": "*",
+                            "left": {
+                              "type": "literal",
+                              "value": 2.0
+                            },
+                            "right": {
+                              "type": "parameter",
+                              "name": "frame_wood_thickness_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 12.0
+                              }
+                            }
+                          }
+                        },
+                        "width": {
+                          "type": "parameter",
+                          "name": "cabinet_depth_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 100.0
+                          }
+                        },
+                        "height": {
+                          "type": "parameter",
+                          "name": "frame_wood_thickness_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 12.0
+                          }
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "anchor": "front_bottom"
+                    },
+                    "size": {
+                      "type": "parameter",
+                      "name": "corner_radius_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 4.0
+                      }
+                    },
+                    "edges": {
+                      "kind": "union",
+                      "faces": [],
+                      "points": [],
+                      "members": [
+                        {
+                          "kind": "pair",
+                          "faces": [
+                            "bottom",
+                            "left"
+                          ],
+                          "points": []
+                        },
+                        {
+                          "kind": "pair",
+                          "faces": [
+                            "bottom",
+                            "right"
+                          ],
+                          "points": []
+                        }
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ],
+              "occurrence_name": "Bottom",
+              "material": {
+                "name": "LIGHTPLY bottom",
+                "density_g_cm3": 0.55,
+                "color": "#CBA36B"
+              }
+            },
+            {
+              "type": "component",
+              "name": "Board",
+              "objects": [
+                {
+                  "geometry": {
+                    "type": "box",
+                    "length": {
+                      "type": "parameter",
+                      "name": "frame_wood_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    },
+                    "width": {
+                      "type": "parameter",
+                      "name": "cabinet_depth_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 100.0
+                      }
+                    },
+                    "height": {
+                      "type": "parameter",
+                      "name": "opening_height_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 362.0
+                      }
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "anchor": "front_bottom"
+                }
+              ],
+              "occurrence_name": "Left",
+              "material": {
+                "name": "LIGHTPLY side board",
+                "density_g_cm3": 0.55,
+                "color": "#CBA36B"
+              }
+            },
+            {
+              "type": "placement",
+              "target": 1,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "negate",
+                  "operand": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "binary",
+                      "operator": "+",
+                      "left": {
+                        "type": "parameter",
+                        "name": "opening_width_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 844.0
+                        }
+                      },
+                      "right": {
+                        "type": "parameter",
+                        "name": "frame_wood_thickness_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 12.0
+                        }
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                },
+                0,
+                {
+                  "type": "parameter",
+                  "name": "frame_wood_thickness_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 12.0
+                  }
+                }
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 1,
+              "name": "Right",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 3,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 844.0
+                      }
+                    },
+                    "right": {
+                      "type": "parameter",
+                      "name": "frame_wood_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                0,
+                {
+                  "type": "parameter",
+                  "name": "frame_wood_thickness_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 12.0
+                  }
+                }
+              ]
+            },
+            {
+              "type": "component",
+              "name": "Board",
+              "objects": [
+                {
+                  "geometry": {
+                    "type": "edge_modifier",
+                    "kind": "fillet",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": {
+                          "type": "binary",
+                          "operator": "+",
+                          "left": {
+                            "type": "parameter",
+                            "name": "opening_width_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 844.0
+                            }
+                          },
+                          "right": {
+                            "type": "binary",
+                            "operator": "*",
+                            "left": {
+                              "type": "literal",
+                              "value": 2.0
+                            },
+                            "right": {
+                              "type": "parameter",
+                              "name": "frame_wood_thickness_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 12.0
+                              }
+                            }
+                          }
+                        },
+                        "width": {
+                          "type": "binary",
+                          "operator": "-",
+                          "left": {
+                            "type": "binary",
+                            "operator": "+",
+                            "left": {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "parameter",
+                                "name": "cabinet_depth_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 100.0
+                                }
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "panel_wood_thickness_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 9.0
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "parameter",
+                              "name": "roof_rear_overhang_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 1.0
+                              }
+                            }
+                          },
+                          "right": {
+                            "type": "negate",
+                            "operand": {
+                              "type": "parameter",
+                              "name": "roof_front_overhang_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 10.0
+                              }
+                            }
+                          }
+                        },
+                        "height": {
+                          "type": "parameter",
+                          "name": "frame_wood_thickness_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 12.0
+                          }
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "anchor": "front_bottom"
+                    },
+                    "size": {
+                      "type": "parameter",
+                      "name": "corner_radius_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 4.0
+                      }
+                    },
+                    "edges": {
+                      "kind": "union",
+                      "faces": [],
+                      "points": [],
+                      "members": [
+                        {
+                          "kind": "pair",
+                          "faces": [
+                            "top",
+                            "left"
+                          ],
+                          "points": []
+                        },
+                        {
+                          "kind": "pair",
+                          "faces": [
+                            "top",
+                            "right"
+                          ],
+                          "points": []
+                        }
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ],
+              "occurrence_name": "Roof",
+              "material": {
+                "name": "LIGHTPLY roof",
+                "density_g_cm3": 0.55,
+                "color": "#CBA36B"
+              }
+            },
+            {
+              "type": "placement",
+              "target": 5,
+              "operation": "at",
+              "xyz": [
+                0,
+                {
+                  "type": "negate",
+                  "operand": {
+                    "type": "parameter",
+                    "name": "roof_front_overhang_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 10.0
+                    }
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  },
+                  "right": {
+                    "type": "parameter",
+                    "name": "opening_height_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 362.0
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "component",
+              "name": "Board",
+              "objects": [
+                {
+                  "geometry": {
+                    "type": "box",
+                    "length": {
+                      "type": "binary",
+                      "operator": "+",
+                      "left": {
+                        "type": "parameter",
+                        "name": "opening_width_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 844.0
+                        }
+                      },
+                      "right": {
+                        "type": "binary",
+                        "operator": "*",
+                        "left": {
+                          "type": "literal",
+                          "value": 2.0
+                        },
+                        "right": {
+                          "type": "parameter",
+                          "name": "frame_wood_thickness_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 12.0
+                          }
+                        }
+                      }
+                    },
+                    "width": {
+                      "type": "parameter",
+                      "name": "panel_wood_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 9.0
+                      }
+                    },
+                    "height": {
+                      "type": "binary",
+                      "operator": "+",
+                      "left": {
+                        "type": "parameter",
+                        "name": "frame_wood_thickness_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 12.0
+                        }
+                      },
+                      "right": {
+                        "type": "parameter",
+                        "name": "opening_height_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 362.0
+                        }
+                      }
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "anchor": "front_bottom"
+                }
+              ],
+              "occurrence_name": "Rear",
+              "material": {
+                "name": "LIGHTPLY rear",
+                "density_g_cm3": 0.55,
+                "color": "#A87D4D"
+              }
+            },
+            {
+              "type": "placement",
+              "target": 7,
+              "operation": "at",
+              "xyz": [
+                0,
+                {
+                  "type": "parameter",
+                  "name": "cabinet_depth_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 100.0
+                  }
+                },
+                0
+              ]
+            }
+          ],
+          "assembly": true
+        },
+        {
+          "type": "component",
+          "name": "CornerBrackets",
+          "objects": [
+            {
+              "type": "component",
+              "name": "CornerBracket",
+              "objects": [
+                {
+                  "geometry": {
+                    "type": "hole",
+                    "source": {
+                      "geometry": {
+                        "type": "hole",
+                        "source": {
+                          "geometry": {
+                            "type": "hole",
+                            "source": {
+                              "geometry": {
+                                "type": "hole",
+                                "source": {
+                                  "geometry": {
+                                    "type": "hole",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "hole",
+                                        "source": {
+                                          "geometry": {
+                                            "type": "hole",
+                                            "source": {
+                                              "geometry": {
+                                                "type": "hole",
+                                                "source": {
+                                                  "geometry": {
+                                                    "type": "hole",
+                                                    "source": {
+                                                      "geometry": {
+                                                        "type": "hole",
+                                                        "source": {
+                                                          "geometry": {
+                                                            "type": "hole",
+                                                            "source": {
+                                                              "geometry": {
+                                                                "type": "hole",
+                                                                "source": {
+                                                                  "geometry": {
+                                                                    "type": "hole",
+                                                                    "source": {
+                                                                      "geometry": {
+                                                                        "type": "hole",
+                                                                        "source": {
+                                                                          "geometry": {
+                                                                            "type": "hole",
+                                                                            "source": {
+                                                                              "geometry": {
+                                                                                "type": "hole",
+                                                                                "source": {
+                                                                                  "geometry": {
+                                                                                    "type": "edge_modifier",
+                                                                                    "kind": "chamfer",
+                                                                                    "source": {
+                                                                                      "geometry": {
+                                                                                        "type": "edge_modifier",
+                                                                                        "kind": "chamfer",
+                                                                                        "source": {
+                                                                                          "geometry": {
+                                                                                            "type": "edge_modifier",
+                                                                                            "kind": "chamfer",
+                                                                                            "source": {
+                                                                                              "geometry": {
+                                                                                                "type": "edge_modifier",
+                                                                                                "kind": "chamfer",
+                                                                                                "source": {
+                                                                                                  "geometry": {
+                                                                                                    "type": "edge_modifier",
+                                                                                                    "kind": "fillet",
+                                                                                                    "source": {
+                                                                                                      "geometry": {
+                                                                                                        "type": "extrude",
+                                                                                                        "source": {
+                                                                                                          "type": "sketch",
+                                                                                                          "name": "Profile",
+                                                                                                          "plane": "XZ",
+                                                                                                          "entities": [
+                                                                                                            {
+                                                                                                              "type": "contour",
+                                                                                                              "vertices": [
+                                                                                                                {
+                                                                                                                  "point": [
+                                                                                                                    0,
+                                                                                                                    0
+                                                                                                                  ],
+                                                                                                                  "name": "vertex1"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "point": [
+                                                                                                                    60,
+                                                                                                                    0
+                                                                                                                  ],
+                                                                                                                  "name": "vertex2"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "point": [
+                                                                                                                    60,
+                                                                                                                    12
+                                                                                                                  ],
+                                                                                                                  "name": "vertex3"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "point": [
+                                                                                                                    -12,
+                                                                                                                    12
+                                                                                                                  ],
+                                                                                                                  "name": "vertex4"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "point": [
+                                                                                                                    -12,
+                                                                                                                    -60
+                                                                                                                  ],
+                                                                                                                  "name": "vertex5"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "point": [
+                                                                                                                    0,
+                                                                                                                    -60
+                                                                                                                  ],
+                                                                                                                  "name": "vertex6"
+                                                                                                                }
+                                                                                                              ],
+                                                                                                              "segments": [
+                                                                                                                {
+                                                                                                                  "type": "line",
+                                                                                                                  "name": "inner_horizontal"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "type": "line",
+                                                                                                                  "name": "horizontal_tip"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "type": "line",
+                                                                                                                  "name": "outer_horizontal"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "type": "line",
+                                                                                                                  "name": "outer_vertical"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "type": "line",
+                                                                                                                  "name": "vertical_tip"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "type": "line",
+                                                                                                                  "name": "inner_vertical"
+                                                                                                                }
+                                                                                                              ],
+                                                                                                              "position": [
+                                                                                                                0,
+                                                                                                                0
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        },
+                                                                                                        "distance": {
+                                                                                                          "type": "parameter",
+                                                                                                          "name": "bracket_width_mm",
+                                                                                                          "unit": "mm",
+                                                                                                          "expression": {
+                                                                                                            "type": "literal",
+                                                                                                            "value": 24.0
+                                                                                                          }
+                                                                                                        },
+                                                                                                        "direction": "both"
+                                                                                                      },
+                                                                                                      "position": [
+                                                                                                        0.0,
+                                                                                                        0.0,
+                                                                                                        0.0
+                                                                                                      ],
+                                                                                                      "name": "CornerBracket"
+                                                                                                    },
+                                                                                                    "size": {
+                                                                                                      "type": "parameter",
+                                                                                                      "name": "corner_radius_mm",
+                                                                                                      "unit": "mm",
+                                                                                                      "expression": {
+                                                                                                        "type": "literal",
+                                                                                                        "value": 4.0
+                                                                                                      }
+                                                                                                    },
+                                                                                                    "edges": {
+                                                                                                      "kind": "at_start",
+                                                                                                      "faces": [],
+                                                                                                      "points": [],
+                                                                                                      "names": [
+                                                                                                        "inner_horizontal"
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  },
+                                                                                                  "position": [
+                                                                                                    0.0,
+                                                                                                    0.0,
+                                                                                                    0.0
+                                                                                                  ],
+                                                                                                  "name": "CornerBracket",
+                                                                                                  "operation_name": "inner_corner"
+                                                                                                },
+                                                                                                "size": 6.0,
+                                                                                                "edges": {
+                                                                                                  "kind": "at_start",
+                                                                                                  "faces": [],
+                                                                                                  "points": [],
+                                                                                                  "names": [
+                                                                                                    "outer_vertical"
+                                                                                                  ]
+                                                                                                }
+                                                                                              },
+                                                                                              "position": [
+                                                                                                0.0,
+                                                                                                0.0,
+                                                                                                0.0
+                                                                                              ],
+                                                                                              "name": "CornerBracket",
+                                                                                              "operation_name": "outer_corner"
+                                                                                            },
+                                                                                            "size": 3.0,
+                                                                                            "edges": {
+                                                                                              "kind": "union",
+                                                                                              "faces": [],
+                                                                                              "points": [],
+                                                                                              "members": [
+                                                                                                {
+                                                                                                  "kind": "at_end",
+                                                                                                  "faces": [],
+                                                                                                  "points": [],
+                                                                                                  "names": [
+                                                                                                    "horizontal_tip"
+                                                                                                  ]
+                                                                                                },
+                                                                                                {
+                                                                                                  "kind": "at_start",
+                                                                                                  "faces": [],
+                                                                                                  "points": [],
+                                                                                                  "names": [
+                                                                                                    "vertical_tip"
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          },
+                                                                                          "position": [
+                                                                                            0.0,
+                                                                                            0.0,
+                                                                                            0.0
+                                                                                          ],
+                                                                                          "name": "CornerBracket",
+                                                                                          "operation_name": "arm_ends"
+                                                                                        },
+                                                                                        "size": 2.0,
+                                                                                        "edges": {
+                                                                                          "kind": "union",
+                                                                                          "faces": [],
+                                                                                          "points": [],
+                                                                                          "members": [
+                                                                                            {
+                                                                                              "kind": "profile",
+                                                                                              "faces": [],
+                                                                                              "points": [],
+                                                                                              "names": [
+                                                                                                "outer_horizontal",
+                                                                                                "outer_vertical",
+                                                                                                "horizontal_tip",
+                                                                                                "vertical_tip"
+                                                                                              ],
+                                                                                              "sides": "both"
+                                                                                            },
+                                                                                            {
+                                                                                              "kind": "operation",
+                                                                                              "faces": [
+                                                                                                "front",
+                                                                                                "back"
+                                                                                              ],
+                                                                                              "points": [],
+                                                                                              "names": [
+                                                                                                "outer_corner"
+                                                                                              ]
+                                                                                            },
+                                                                                            {
+                                                                                              "kind": "operation",
+                                                                                              "faces": [
+                                                                                                "front",
+                                                                                                "back"
+                                                                                              ],
+                                                                                              "points": [],
+                                                                                              "names": [
+                                                                                                "arm_ends"
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      },
+                                                                                      "position": [
+                                                                                        0.0,
+                                                                                        0.0,
+                                                                                        0.0
+                                                                                      ],
+                                                                                      "name": "CornerBracket",
+                                                                                      "operation_name": "side_bevel"
+                                                                                    },
+                                                                                    "size": 0.6,
+                                                                                    "edges": {
+                                                                                      "kind": "union",
+                                                                                      "faces": [],
+                                                                                      "points": [],
+                                                                                      "members": [
+                                                                                        {
+                                                                                          "kind": "profile",
+                                                                                          "faces": [],
+                                                                                          "points": [],
+                                                                                          "names": [
+                                                                                            "inner_horizontal",
+                                                                                            "inner_vertical"
+                                                                                          ],
+                                                                                          "sides": "both"
+                                                                                        },
+                                                                                        {
+                                                                                          "kind": "at_start",
+                                                                                          "faces": [],
+                                                                                          "points": [],
+                                                                                          "names": [
+                                                                                            "horizontal_tip"
+                                                                                          ]
+                                                                                        },
+                                                                                        {
+                                                                                          "kind": "at_end",
+                                                                                          "faces": [],
+                                                                                          "points": [],
+                                                                                          "names": [
+                                                                                            "vertical_tip"
+                                                                                          ]
+                                                                                        },
+                                                                                        {
+                                                                                          "kind": "between",
+                                                                                          "faces": [],
+                                                                                          "points": [],
+                                                                                          "names": [
+                                                                                            "side_bevel",
+                                                                                            "inner_horizontal"
+                                                                                          ]
+                                                                                        },
+                                                                                        {
+                                                                                          "kind": "between",
+                                                                                          "faces": [],
+                                                                                          "points": [],
+                                                                                          "names": [
+                                                                                            "side_bevel",
+                                                                                            "inner_vertical"
+                                                                                          ]
+                                                                                        },
+                                                                                        {
+                                                                                          "kind": "operation",
+                                                                                          "faces": [
+                                                                                            "front",
+                                                                                            "back"
+                                                                                          ],
+                                                                                          "points": [],
+                                                                                          "names": [
+                                                                                            "inner_corner"
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  },
+                                                                                  "position": [
+                                                                                    0.0,
+                                                                                    0.0,
+                                                                                    0.0
+                                                                                  ],
+                                                                                  "name": "CornerBracket",
+                                                                                  "operation_name": "print_relief"
+                                                                                },
+                                                                                "diameter": 10.4,
+                                                                                "depth": 1.0,
+                                                                                "entry": [
+                                                                                  {
+                                                                                    "type": "binary",
+                                                                                    "operator": "+",
+                                                                                    "left": {
+                                                                                      "type": "parameter",
+                                                                                      "name": "frame_wood_thickness_mm",
+                                                                                      "unit": "mm",
+                                                                                      "expression": {
+                                                                                        "type": "literal",
+                                                                                        "value": 12.0
+                                                                                      }
+                                                                                    },
+                                                                                    "right": {
+                                                                                      "type": "literal",
+                                                                                      "value": 12.0
+                                                                                    }
+                                                                                  },
+                                                                                  0.0,
+                                                                                  12.0
+                                                                                ],
+                                                                                "direction": [
+                                                                                  0.0,
+                                                                                  0.0,
+                                                                                  -1.0
+                                                                                ],
+                                                                                "options": null
+                                                                              },
+                                                                              "position": [
+                                                                                0.0,
+                                                                                0.0,
+                                                                                0.0
+                                                                              ],
+                                                                              "name": "CornerBracket"
+                                                                            },
+                                                                            "diameter": 5.4,
+                                                                            "depth": 11.0,
+                                                                            "entry": [
+                                                                              {
+                                                                                "type": "binary",
+                                                                                "operator": "+",
+                                                                                "left": {
+                                                                                  "type": "parameter",
+                                                                                  "name": "frame_wood_thickness_mm",
+                                                                                  "unit": "mm",
+                                                                                  "expression": {
+                                                                                    "type": "literal",
+                                                                                    "value": 12.0
+                                                                                  }
+                                                                                },
+                                                                                "right": {
+                                                                                  "type": "literal",
+                                                                                  "value": 12.0
+                                                                                }
+                                                                              },
+                                                                              0.0,
+                                                                              11.0
+                                                                            ],
+                                                                            "direction": [
+                                                                              0.0,
+                                                                              0.0,
+                                                                              -1.0
+                                                                            ],
+                                                                            "options": {
+                                                                              "type": "countersink",
+                                                                              "diameter": 10.4,
+                                                                              "angle": 90.0
+                                                                            }
+                                                                          },
+                                                                          "position": [
+                                                                            0.0,
+                                                                            0.0,
+                                                                            0.0
+                                                                          ],
+                                                                          "name": "CornerBracket"
+                                                                        },
+                                                                        "diameter": 10.8,
+                                                                        "depth": 0.2,
+                                                                        "entry": [
+                                                                          {
+                                                                            "type": "binary",
+                                                                            "operator": "+",
+                                                                            "left": {
+                                                                              "type": "parameter",
+                                                                              "name": "frame_wood_thickness_mm",
+                                                                              "unit": "mm",
+                                                                              "expression": {
+                                                                                "type": "literal",
+                                                                                "value": 12.0
+                                                                              }
+                                                                            },
+                                                                            "right": {
+                                                                              "type": "literal",
+                                                                              "value": 12.0
+                                                                            }
+                                                                          },
+                                                                          0.0,
+                                                                          12.0
+                                                                        ],
+                                                                        "direction": [
+                                                                          0.0,
+                                                                          0.0,
+                                                                          -1.0
+                                                                        ],
+                                                                        "options": null
+                                                                      },
+                                                                      "position": [
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0
+                                                                      ],
+                                                                      "name": "CornerBracket"
+                                                                    },
+                                                                    "diameter": 5.800000000000001,
+                                                                    "depth": 0.2,
+                                                                    "entry": [
+                                                                      {
+                                                                        "type": "binary",
+                                                                        "operator": "+",
+                                                                        "left": {
+                                                                          "type": "parameter",
+                                                                          "name": "frame_wood_thickness_mm",
+                                                                          "unit": "mm",
+                                                                          "expression": {
+                                                                            "type": "literal",
+                                                                            "value": 12.0
+                                                                          }
+                                                                        },
+                                                                        "right": {
+                                                                          "type": "literal",
+                                                                          "value": 12.0
+                                                                        }
+                                                                      },
+                                                                      0.0,
+                                                                      0.0
+                                                                    ],
+                                                                    "direction": [
+                                                                      0.0,
+                                                                      0.0,
+                                                                      1.0
+                                                                    ],
+                                                                    "options": null
+                                                                  },
+                                                                  "position": [
+                                                                    0.0,
+                                                                    0.0,
+                                                                    0.0
+                                                                  ],
+                                                                  "name": "CornerBracket"
+                                                                },
+                                                                "diameter": 10.4,
+                                                                "depth": 1.0,
+                                                                "entry": [
+                                                                  -12.0,
+                                                                  0.0,
+                                                                  {
+                                                                    "type": "negate",
+                                                                    "operand": {
+                                                                      "type": "binary",
+                                                                      "operator": "+",
+                                                                      "left": {
+                                                                        "type": "parameter",
+                                                                        "name": "frame_wood_thickness_mm",
+                                                                        "unit": "mm",
+                                                                        "expression": {
+                                                                          "type": "literal",
+                                                                          "value": 12.0
+                                                                        }
+                                                                      },
+                                                                      "right": {
+                                                                        "type": "literal",
+                                                                        "value": 12.0
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                ],
+                                                                "direction": [
+                                                                  1.0,
+                                                                  0.0,
+                                                                  0.0
+                                                                ],
+                                                                "options": null
+                                                              },
+                                                              "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                              ],
+                                                              "name": "CornerBracket"
+                                                            },
+                                                            "diameter": 5.4,
+                                                            "depth": 11.0,
+                                                            "entry": [
+                                                              -11.0,
+                                                              0.0,
+                                                              {
+                                                                "type": "negate",
+                                                                "operand": {
+                                                                  "type": "binary",
+                                                                  "operator": "+",
+                                                                  "left": {
+                                                                    "type": "parameter",
+                                                                    "name": "frame_wood_thickness_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 12.0
+                                                                    }
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "literal",
+                                                                    "value": 12.0
+                                                                  }
+                                                                }
+                                                              }
+                                                            ],
+                                                            "direction": [
+                                                              1.0,
+                                                              0.0,
+                                                              0.0
+                                                            ],
+                                                            "options": {
+                                                              "type": "countersink",
+                                                              "diameter": 10.4,
+                                                              "angle": 90.0
+                                                            }
+                                                          },
+                                                          "position": [
+                                                            0.0,
+                                                            0.0,
+                                                            0.0
+                                                          ],
+                                                          "name": "CornerBracket"
+                                                        },
+                                                        "diameter": 10.8,
+                                                        "depth": 0.2,
+                                                        "entry": [
+                                                          -12.0,
+                                                          0.0,
+                                                          {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "frame_wood_thickness_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 12.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "literal",
+                                                                "value": 12.0
+                                                              }
+                                                            }
+                                                          }
+                                                        ],
+                                                        "direction": [
+                                                          1.0,
+                                                          0.0,
+                                                          0.0
+                                                        ],
+                                                        "options": null
+                                                      },
+                                                      "position": [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                      ],
+                                                      "name": "CornerBracket"
+                                                    },
+                                                    "diameter": 5.800000000000001,
+                                                    "depth": 0.2,
+                                                    "entry": [
+                                                      0.0,
+                                                      0.0,
+                                                      {
+                                                        "type": "negate",
+                                                        "operand": {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "frame_wood_thickness_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 12.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "literal",
+                                                            "value": 12.0
+                                                          }
+                                                        }
+                                                      }
+                                                    ],
+                                                    "direction": [
+                                                      -1.0,
+                                                      0.0,
+                                                      0.0
+                                                    ],
+                                                    "options": null
+                                                  },
+                                                  "position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "name": "CornerBracket"
+                                                },
+                                                "diameter": 10.4,
+                                                "depth": 1.0,
+                                                "entry": [
+                                                  {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "frame_wood_thickness_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 12.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 12.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 18.0
+                                                    }
+                                                  },
+                                                  0.0,
+                                                  12.0
+                                                ],
+                                                "direction": [
+                                                  0.0,
+                                                  0.0,
+                                                  -1.0
+                                                ],
+                                                "options": null
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ],
+                                              "name": "CornerBracket"
+                                            },
+                                            "diameter": 5.4,
+                                            "depth": 11.0,
+                                            "entry": [
+                                              {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "parameter",
+                                                    "name": "frame_wood_thickness_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 12.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 12.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "literal",
+                                                  "value": 18.0
+                                                }
+                                              },
+                                              0.0,
+                                              11.0
+                                            ],
+                                            "direction": [
+                                              0.0,
+                                              0.0,
+                                              -1.0
+                                            ],
+                                            "options": {
+                                              "type": "countersink",
+                                              "diameter": 10.4,
+                                              "angle": 90.0
+                                            }
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ],
+                                          "name": "CornerBracket"
+                                        },
+                                        "diameter": 10.8,
+                                        "depth": 0.2,
+                                        "entry": [
+                                          {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "frame_wood_thickness_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 12.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 12.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 18.0
+                                            }
+                                          },
+                                          0.0,
+                                          12.0
+                                        ],
+                                        "direction": [
+                                          0.0,
+                                          0.0,
+                                          -1.0
+                                        ],
+                                        "options": null
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "name": "CornerBracket"
+                                    },
+                                    "diameter": 5.800000000000001,
+                                    "depth": 0.2,
+                                    "entry": [
+                                      {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "frame_wood_thickness_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 12.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 18.0
+                                        }
+                                      },
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "direction": [
+                                      0.0,
+                                      0.0,
+                                      1.0
+                                    ],
+                                    "options": null
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "name": "CornerBracket"
+                                },
+                                "diameter": 10.4,
+                                "depth": 1.0,
+                                "entry": [
+                                  -12.0,
+                                  0.0,
+                                  {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "frame_wood_thickness_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 12.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 12.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 18.0
+                                      }
+                                    }
+                                  }
+                                ],
+                                "direction": [
+                                  1.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "options": null
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "name": "CornerBracket"
+                            },
+                            "diameter": 5.4,
+                            "depth": 11.0,
+                            "entry": [
+                              -11.0,
+                              0.0,
+                              {
+                                "type": "negate",
+                                "operand": {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "frame_wood_thickness_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 12.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 12.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 18.0
+                                  }
+                                }
+                              }
+                            ],
+                            "direction": [
+                              1.0,
+                              0.0,
+                              0.0
+                            ],
+                            "options": {
+                              "type": "countersink",
+                              "diameter": 10.4,
+                              "angle": 90.0
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "name": "CornerBracket"
+                        },
+                        "diameter": 10.8,
+                        "depth": 0.2,
+                        "entry": [
+                          -12.0,
+                          0.0,
+                          {
+                            "type": "negate",
+                            "operand": {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "frame_wood_thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 12.0
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 12.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 18.0
+                              }
+                            }
+                          }
+                        ],
+                        "direction": [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        "options": null
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "name": "CornerBracket"
+                    },
+                    "diameter": 5.800000000000001,
+                    "depth": 0.2,
+                    "entry": [
+                      0.0,
+                      0.0,
+                      {
+                        "type": "negate",
+                        "operand": {
+                          "type": "binary",
+                          "operator": "+",
+                          "left": {
+                            "type": "binary",
+                            "operator": "+",
+                            "left": {
+                              "type": "parameter",
+                              "name": "frame_wood_thickness_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 12.0
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 12.0
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 18.0
+                          }
+                        }
+                      }
+                    ],
+                    "direction": [
+                      -1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "options": null
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "CornerBracket"
+                }
+              ],
+              "occurrence_name": "TopLeft-Front"
+            },
+            {
+              "type": "placement",
+              "target": 0,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "negate",
+                  "operand": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "binary",
+                      "operator": "/",
+                      "left": {
+                        "type": "parameter",
+                        "name": "opening_width_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 844.0
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    "right": {
+                      "type": "parameter",
+                      "name": "frame_wood_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "bracket_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 24.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "opening_height_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 362.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "*",
+                    "left": {
+                      "type": "literal",
+                      "value": 2.0
+                    },
+                    "right": {
+                      "type": "parameter",
+                      "name": "frame_wood_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "TopLeft-Rear",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 2,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "negate",
+                  "operand": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "binary",
+                      "operator": "/",
+                      "left": {
+                        "type": "parameter",
+                        "name": "opening_width_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 844.0
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    "right": {
+                      "type": "parameter",
+                      "name": "frame_wood_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "-",
+                  "left": {
+                    "type": "parameter",
+                    "name": "cabinet_depth_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 100.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "bracket_width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 24.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "opening_height_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 362.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "*",
+                    "left": {
+                      "type": "literal",
+                      "value": 2.0
+                    },
+                    "right": {
+                      "type": "parameter",
+                      "name": "frame_wood_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "TopRight-Front",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 4,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 844.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  },
+                  "right": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "bracket_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 24.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "opening_height_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 362.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "*",
+                    "left": {
+                      "type": "literal",
+                      "value": 2.0
+                    },
+                    "right": {
+                      "type": "parameter",
+                      "name": "frame_wood_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "TopRight-Rear",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 6,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 844.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  },
+                  "right": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "-",
+                  "left": {
+                    "type": "parameter",
+                    "name": "cabinet_depth_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 100.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "bracket_width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 24.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "opening_height_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 362.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "*",
+                    "left": {
+                      "type": "literal",
+                      "value": 2.0
+                    },
+                    "right": {
+                      "type": "parameter",
+                      "name": "frame_wood_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "BottomRight-Front",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 8,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 844.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  },
+                  "right": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "bracket_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 24.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                0
+              ],
+              "rotation": [
+                0.0,
+                180.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "BottomRight-Rear",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 10,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 844.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  },
+                  "right": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "-",
+                  "left": {
+                    "type": "parameter",
+                    "name": "cabinet_depth_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 100.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "bracket_width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 24.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                },
+                0
+              ],
+              "rotation": [
+                0.0,
+                180.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "BottomLeft-Front",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 12,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "negate",
+                  "operand": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "binary",
+                      "operator": "/",
+                      "left": {
+                        "type": "parameter",
+                        "name": "opening_width_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 844.0
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    "right": {
+                      "type": "parameter",
+                      "name": "frame_wood_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "bracket_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 24.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                0
+              ],
+              "rotation": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "BottomLeft-Rear",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 14,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "negate",
+                  "operand": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "binary",
+                      "operator": "/",
+                      "left": {
+                        "type": "parameter",
+                        "name": "opening_width_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 844.0
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    "right": {
+                      "type": "parameter",
+                      "name": "frame_wood_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "-",
+                  "left": {
+                    "type": "parameter",
+                    "name": "cabinet_depth_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 100.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "bracket_width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 24.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                },
+                0
+              ],
+              "rotation": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          ],
+          "assembly": true
+        },
+        {
+          "type": "component",
+          "name": "GlassFrame",
+          "objects": [
+            {
+              "type": "component",
+              "name": "GlassStrip",
+              "objects": [
+                {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Profile",
+                      "plane": "XZ",
+                      "entities": [
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "opening_width_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 844.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                },
+                                0
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "opening_width_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 844.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                0
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "opening_width_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 844.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "glazing_wood_width_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 12.0
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "parameter",
+                                  "name": "glazing_wood_width_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 12.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex3"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "opening_width_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 844.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "glazing_wood_width_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 12.0
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "parameter",
+                                  "name": "glazing_wood_width_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 12.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex4"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line3"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line4"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    "distance": {
+                      "type": "parameter",
+                      "name": "glazing_wood_depth_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    },
+                    "direction": "negative"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ],
+              "occurrence_name": "Bottom",
+              "material": {
+                "name": "PINE glazing horizontal",
+                "density_g_cm3": 0.55,
+                "color": "#E3BF80"
+              }
+            },
+            {
+              "type": "placement",
+              "target": 0,
+              "operation": "at",
+              "xyz": [
+                0,
+                0,
+                {
+                  "type": "parameter",
+                  "name": "frame_wood_thickness_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 12.0
+                  }
+                }
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 0,
+              "name": "Top",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 2,
+              "operation": "at",
+              "xyz": [
+                0,
+                {
+                  "type": "parameter",
+                  "name": "glazing_wood_depth_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 12.0
+                  }
+                },
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  },
+                  "right": {
+                    "type": "parameter",
+                    "name": "opening_height_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 362.0
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                180.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "component",
+              "name": "GlassStrip",
+              "objects": [
+                {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Profile",
+                      "plane": "XZ",
+                      "entities": [
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "opening_height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 362.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                },
+                                0
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "opening_height_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 362.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                0
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "opening_height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 362.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "glazing_wood_width_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 12.0
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "parameter",
+                                  "name": "glazing_wood_width_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 12.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex3"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "opening_height_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 362.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "glazing_wood_width_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 12.0
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "parameter",
+                                  "name": "glazing_wood_width_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 12.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex4"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line3"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line4"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    "distance": {
+                      "type": "parameter",
+                      "name": "glazing_wood_depth_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    },
+                    "direction": "negative"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ],
+              "occurrence_name": "Left",
+              "material": {
+                "name": "PINE glazing vertical",
+                "density_g_cm3": 0.55,
+                "color": "#A9793E"
+              }
+            },
+            {
+              "type": "placement",
+              "target": 4,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "negate",
+                    "operand": {
+                      "type": "parameter",
+                      "name": "opening_width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 844.0
+                      }
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                0,
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_height_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 362.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            },
+            {
+              "type": "occurrence",
+              "source": 4,
+              "name": "Right",
+              "inherit_pose": false
+            },
+            {
+              "type": "placement",
+              "target": 6,
+              "operation": "at",
+              "xyz": [
+                {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "opening_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 844.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                0,
+                {
+                  "type": "binary",
+                  "operator": "+",
+                  "left": {
+                    "type": "parameter",
+                    "name": "frame_wood_thickness_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 12.0
+                    }
+                  },
+                  "right": {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "parameter",
+                      "name": "opening_height_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 362.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                0.0,
+                -90.0,
+                0.0
+              ]
+            }
+          ],
+          "assembly": true
+        },
+        {
+          "type": "component",
+          "name": "Board",
+          "objects": [
+            {
+              "geometry": {
+                "type": "box",
+                "length": {
+                  "type": "dimensioned_literal",
+                  "value": 840.0,
+                  "unit": "mm"
+                },
+                "width": {
+                  "type": "dimensioned_literal",
+                  "value": 4.0,
+                  "unit": "mm"
+                },
+                "height": {
+                  "type": "dimensioned_literal",
+                  "value": 360.0,
+                  "unit": "mm"
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "anchor": "front_bottom"
+            }
+          ],
+          "occurrence_name": "Window",
+          "material": {
+            "name": "Plexiglass",
+            "density_g_cm3": 1.19,
+            "color": "#B7DAEF"
+          }
+        },
+        {
+          "type": "placement",
+          "target": 4,
+          "operation": "at",
+          "xyz": [
+            0,
+            {
+              "type": "parameter",
+              "name": "glazing_wood_depth_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 12.0
+              }
+            },
+            {
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "parameter",
+                "name": "frame_wood_thickness_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 12.0
+                }
+              },
+              "right": {
+                "type": "binary",
+                "operator": "/",
+                "left": {
+                  "type": "binary",
+                  "operator": "-",
+                  "left": {
+                    "type": "parameter",
+                    "name": "opening_height_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 362.0
+                    }
+                  },
+                  "right": {
+                    "type": "dimensioned_literal",
+                    "value": 360.0,
+                    "unit": "mm"
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 2.0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "assembly": true
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "panel_recess_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 25.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "frame_wood_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "opening_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 362.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "opening_width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 844.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "cabinet_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 100.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "corner_radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 4.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "panel_wood_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 9.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "roof_rear_overhang_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 1.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "roof_front_overhang_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bracket_width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 24.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "glazing_wood_width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "glazing_wood_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.0
+      }
+    }
+  ]
+}

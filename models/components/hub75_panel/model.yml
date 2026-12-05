@@ -3,7 +3,7 @@ section: components
 group: display-frame
 priority: 20
 title: HUB75 Panel
-tagline: Lightweight fixed panel envelope for cabinet layout
+tagline: Measured detailed panel and lightweight cabinet envelope
 description: >
   A source-faithful 159.70 × 319.71 × 14.50 mm rectangular clearance
   envelope used by both historical wooden HUB75 display cabinets. The
@@ -22,6 +22,28 @@ stages:
   - Reuse the same definition in cabinet panel grids
 
 variants:
+  hub75-panel:
+    title: HUB75 Panel — Detailed
+    tagline: Source-derived housing, connector envelopes and orientation marks
+    description: >
+      Detailed v2 panel in the original local XY/Z frame. The 159.70 × 319.71 mm
+      panel housing has 14.50 mm nominal depth, a drafted rear perimeter,
+      four electronics bays, mounting bores and locator pins. Two data connector
+      envelopes, one power envelope and four orientation marks are separate linked
+      occurrences. The connectors are mechanical envelopes, not electrical models.
+    parameters: Eleven editable housing dimensions; source-derived detail stations
+    source_files:
+      - detailed/forge/detailed_component.py
+      - detailed/forge/housing_geometry.py
+      - detailed/forge/details.py
+      - detailed/forge/detail_layout.py
+      - detailed/forge/materials.py
+    stages:
+      - Build the measured tapered housing and four electronics bays
+      - Add mounting supports, bores, trims and locator pins
+      - Place two data connectors and one power connector
+      - Place four linked white orientation marks
+      - Verify native ownership, source poses, saved edits and interference
   hub75-panel-basic:
     title: HUB75 Panel — Basic envelope
     tagline: Lightweight fixed panel envelope for cabinet layout

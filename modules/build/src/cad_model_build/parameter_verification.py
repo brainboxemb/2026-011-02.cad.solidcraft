@@ -7,12 +7,13 @@ from math import hypot, isclose, pi
 from pathlib import Path
 
 from .measurements import verify_measurements
+from .assembly_verification import observe_assembly
 from .performance import phase
 from .snapshot_batch import SnapshotBatch, query as _query, reset_document
 
 
 def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict,
-                            evidence: Path) -> None:
+                            evidence: Path, assembly_before: dict | None = None) -> None:
     """Open the saved design in an independent persistent verification process."""
     engine, backend = batch.session("verify")
     trace_start = len(backend.trace)
@@ -34,6 +35,14 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
             report["before_appearance"] = _verify_appearance(backend, before, contract["appearance"])
         if "presentation" in contract:
             report["before_presentation"] = _verify_presentation(backend, before, contract["presentation"])
+        if "assembly" in contract:
+            report["before_assembly"] = observe_assembly(
+                backend, before, contract["assembly"],
+                tolerance_mm=contract["tolerance_mm"],
+                tolerance_mm3=contract["tolerance_mm3"],
+            )
+            if assembly_before is not None and report["before_assembly"]["identities"] != assembly_before["identities"]:
+                raise RuntimeError("Assembly occurrence identity changed after reopen")
         report["edits"] = []
         for edit in edits:
             request, values = _edit_request(edit, expected)
@@ -53,8 +62,16 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
                 report["after_appearance"] = _verify_appearance(backend, after, contract["appearance"])
             if "presentation" in contract:
                 report["after_presentation"] = _verify_presentation(backend, after, contract["presentation"])
+            if "assembly" in contract:
+                report["after_assembly"] = observe_assembly(
+                    backend, after, edit.get("assembly", contract["assembly"]),
+                    tolerance_mm=contract["tolerance_mm"],
+                    tolerance_mm3=contract["tolerance_mm3"],
+                )
+                if report["after_assembly"]["identities"] != report["before_assembly"]["identities"]:
+                    raise RuntimeError("Assembly occurrence identity changed after parameter edit")
             report["edits"].append({key: report[key] for key in
-                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces", "after_presentation", "after_appearance") if key in report})
+                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces", "after_presentation", "after_appearance", "after_assembly") if key in report})
         report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")

@@ -28,6 +28,14 @@ Archived from the previous repository plan to keep the live plan restricted to u
   40 total variants, 39 parameter contracts, 159 saved edits, 18 STEP
   comparisons. Ten edits/restores and original STEP parity independently
   passed; STL, underside snapshot and exp Pages present.
+- Benchdog Clamp #470 squash 92f0bae5, exact full gate 47565259156:
+  41 variants, 40 native parameter contracts, 167 saved edit/restore
+  states, 19 STEP reference contracts / 24 physical-body comparisons.
+  Six physical solids with five linked definitions; all six production
+  STEP comparisons pass, max deviation 3.881e-13 mm. Eight reopened
+  edit/restore states, two tracked #494 telemetry discrepancies with
+  independently verified frame changes. Permanent 47565887437 and Pages
+  (top/side views) verified. Generic multi-body STEP comparator integrated.
 - CornerBracket #350 closed after three public variants, 35 saved edits
   and six tip views were verified.
 

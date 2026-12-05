@@ -56,3 +56,20 @@ failing frame thickness edit last, preserving its exact independent bounds
 and volume oracle. Improve unordered body mismatch diagnostics (closest
 world bounds) without changing the acceptance gate. The owner remains
 process-disabled until native edit qualification is complete.
+
+Run 47566376432 independently passed eighteen edit/restore states before the
+frame thickness edit. Twelve states show the known zero-counter symptom;
+six return ordinary counters. Narrow exceptions accordingly. At frame
+thickness 13 the bracket bounds follow the source exactly, but its volume
+changes from expected 35136.38448349045 to 35139.04855406073 mm³, despite
+no authored bracket geometry input changing. Do not waive this mismatch.
+Run frame thickness first from a fresh saved document to distinguish a
+single-edit defect from accumulated edit history.
+
+Independent local CadQuery reconstruction of the original SCPF bracket
+profile, edge treatment, wedge relief and four screw seats reproduces the
+default volume 35136.384483490474 mm³. Changing R4 to R5 gives
+35182.89299351899 mm³; changing width 24 to 26 gives 38256.53174226175 mm³.
+Add four source-derived bracket edit/restore states, including the matching
+rounded board volumes and changed front/rear bracket poses. The full contract
+now covers all twelve original inputs (24 states); the owner stays parked.

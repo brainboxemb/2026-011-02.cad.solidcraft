@@ -53,3 +53,7 @@ Expected physical body counts remain 23/33, expected body-owning definitions
 are 5/7, physical occurrences 9/19. No relaxed tolerances or contact gates.
 Combine the generic multi-body and linked-definition-group validators and
 retain both test suites. Fresh qualification of all five cases is required.
+
+## S100 explicit instances
+
+The simplified S99 display passed all five cases in 47557575276. Adopt accepted S100 a9668ebd via #464 and use explicit fresh instances, including immutable red coupler and aluminium tube definition variants. Identical source-derived geometry, pose, shared-definition and contact contracts remain unchanged; different handed corner arguments must still yield distinct definitions. Fresh qualification required.

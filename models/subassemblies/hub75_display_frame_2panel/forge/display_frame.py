@@ -9,9 +9,10 @@ class DisplayFrameGeometry:
     _tube_supported = True
 
     def build(self):
-        MechanicalFrame(name="Mechanical", receiver=self._receiver,
+        MechanicalFrame.instance(name="Mechanical", receiver=self._receiver,
                         _reference_pattern=self._reference_pattern,
                         _tube_supported=self._tube_supported)
-        left = Hub75Panel(render_detail=RenderDetail.DETAILED, name="PanelLeft")
-        left.at(x=-80, z=160, rotation=(90, 0, 0))
-        left.copy(name="PanelRight").at(x=80, z=160, rotation=(-90, 0, 180))
+        Hub75Panel.instance(render_detail=RenderDetail.DETAILED, name="PanelLeft").at(
+            x=-80, z=160, rotation=(90, 0, 0))
+        Hub75Panel.instance(render_detail=RenderDetail.DETAILED, name="PanelRight").at(
+            x=80, z=160, rotation=(-90, 0, 180))

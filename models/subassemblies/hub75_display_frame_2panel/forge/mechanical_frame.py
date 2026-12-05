@@ -31,95 +31,54 @@ class MechanicalFrame:
     _tube_supported = True
 
     def build(self):
-        # Center
-        center = CenterCoupler(
-            reference_pattern=self._reference_pattern,
-            name="Coupler-Center-Top",
-        )
-        center.with_appearance(SOURCE_RED)
-        center.at(y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM / 2)
-
-        # Edge
+        # Presentation is attached to reusable definitions, not occurrences.
+        RedCenter = CenterCoupler.with_appearance(SOURCE_RED)
         if not self._tube_supported:
-            edge = EdgeCoupler(reference_pattern=self._reference_pattern,
-                               name="Coupler-Edge-Top")
+            RedEdge = EdgeCoupler.with_appearance(SOURCE_RED)
+            RedCorner = CornerCoupler.with_appearance(SOURCE_RED)
         elif self.receiver:
-            edge = EdgeTubeReceiver(
-                reference_pattern=self._reference_pattern,
-                name="Coupler-Edge-Top",
-            )
+            RedEdge = EdgeTubeReceiver.with_appearance(SOURCE_RED)
+            RedCorner = CornerTubeReceiver.with_appearance(SOURCE_RED)
         else:
-            edge = EdgeTubeRail(
-                reference_pattern=self._reference_pattern,
-                name="Coupler-Edge-Top",
-            )
-        edge.with_appearance(SOURCE_RED)
-        edge.at(y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
-        edge.copy(name="Coupler-Edge-Bottom").at(
-            y=COUPLER_Y_MM, rotation=(0, 180, 0)
-        )
+            RedEdge = EdgeTubeRail.with_appearance(SOURCE_RED)
+            RedCorner = CornerTubeRail.with_appearance(SOURCE_RED)
 
-        # Left corner: one definition, two placements.
-        if not self._tube_supported:
-            left = CornerCoupler(right=False, reference_pattern=self._reference_pattern,
-                                 name="Coupler-Left-Top")
-        elif self.receiver:
-            left = CornerTubeReceiver(
-                right=False, reference_pattern=self._reference_pattern,
-                name="Coupler-Left-Top",
-            )
-        else:
-            left = CornerTubeRail(
-                right=False, reference_pattern=self._reference_pattern,
-                name="Coupler-Left-Top",
-            )
-        left.with_appearance(SOURCE_RED)
-        left.at(x=-PANEL_PITCH_MM, y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
-        left.copy(name="Coupler-Left-Bottom").at(
-            x=PANEL_PITCH_MM, y=COUPLER_Y_MM, rotation=(0, 180, 0)
-        )
+        RedCenter.instance(reference_pattern=self._reference_pattern,
+                           name="Coupler-Center-Top").at(
+            y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM / 2)
 
-        # Right corner: a separate definition, not an occurrence of left.
-        if not self._tube_supported:
-            right = CornerCoupler(right=True, reference_pattern=self._reference_pattern,
-                                  name="Coupler-Right-Top")
-        elif self.receiver:
-            right = CornerTubeReceiver(
-                right=True, reference_pattern=self._reference_pattern,
-                name="Coupler-Right-Top",
-            )
-        else:
-            right = CornerTubeRail(
-                right=True, reference_pattern=self._reference_pattern,
-                name="Coupler-Right-Top",
-            )
-        right.with_appearance(SOURCE_RED)
-        right.at(x=PANEL_PITCH_MM, y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
-        right.copy(name="Coupler-Right-Bottom").at(
-            x=-PANEL_PITCH_MM, y=COUPLER_Y_MM, rotation=(0, 180, 0)
-        )
+        RedEdge.instance(reference_pattern=self._reference_pattern,
+                         name="Coupler-Edge-Top").at(
+            y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
+        RedEdge.instance(reference_pattern=self._reference_pattern,
+                         name="Coupler-Edge-Bottom").at(
+            y=COUPLER_Y_MM, rotation=(0, 180, 0))
+
+        RedCorner.instance(right=False, reference_pattern=self._reference_pattern,
+                           name="Coupler-Left-Top").at(
+            x=-PANEL_PITCH_MM, y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
+        RedCorner.instance(right=False, reference_pattern=self._reference_pattern,
+                           name="Coupler-Left-Bottom").at(
+            x=PANEL_PITCH_MM, y=COUPLER_Y_MM, rotation=(0, 180, 0))
+        RedCorner.instance(right=True, reference_pattern=self._reference_pattern,
+                           name="Coupler-Right-Top").at(
+            x=PANEL_PITCH_MM, y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
+        RedCorner.instance(right=True, reference_pattern=self._reference_pattern,
+                           name="Coupler-Right-Bottom").at(
+            x=-PANEL_PITCH_MM, y=COUPLER_Y_MM, rotation=(0, 180, 0))
 
         if not self._tube_supported:
             return
 
-        # Tubes
-        tube = Hub75FrameTube10mm(name="Tube-Top")
-        tube.with_material(ALUMINIUM)
-        tube.at(y=TUBE_Y_MM, z=TUBE_TOP_Z_MM)
-        tube.copy(name="Tube-Bottom").at(y=TUBE_Y_MM, z=TUBE_BOTTOM_Z_MM)
+        AluminiumTube = Hub75FrameTube10mm.with_material(ALUMINIUM)
+        AluminiumTube.instance(name="Tube-Top").at(y=TUBE_Y_MM, z=TUBE_TOP_Z_MM)
+        AluminiumTube.instance(name="Tube-Bottom").at(y=TUBE_Y_MM, z=TUBE_BOTTOM_Z_MM)
 
-        # Eight identical clamp occurrences share one definition.
-        if self.receiver:
-            clamp = Hub75TubeClampMaleFree(name="Clamp-Top--153")
-        else:
-            clamp = Hub75TubeClampFree(name="Clamp-Top--153")
-        clamp.at(x=CLAMP_STATIONS_MM[0], y=TUBE_Y_MM,
-                 z=TUBE_TOP_Z_MM, rotation=TOP_ROTATION)
-        for x in CLAMP_STATIONS_MM[1:]:
-            clamp.copy(name=f"Clamp-Top-{x:+g}").at(
-                x=x, y=TUBE_Y_MM, z=TUBE_TOP_Z_MM, rotation=TOP_ROTATION
-            )
+        # Each explicit instance starts at identity and shares compatible geometry.
+        Clamp = Hub75TubeClampMaleFree if self.receiver else Hub75TubeClampFree
         for x in CLAMP_STATIONS_MM:
-            clamp.copy(name=f"Clamp-Bottom-{x:+g}").at(
-                x=x, y=TUBE_Y_MM, z=TUBE_BOTTOM_Z_MM, rotation=BOTTOM_ROTATION
-            )
+            Clamp.instance(name=f"Clamp-Top-{x:+g}").at(
+                x=x, y=TUBE_Y_MM, z=TUBE_TOP_Z_MM, rotation=TOP_ROTATION)
+        for x in CLAMP_STATIONS_MM:
+            Clamp.instance(name=f"Clamp-Bottom-{x:+g}").at(
+                x=x, y=TUBE_Y_MM, z=TUBE_BOTTOM_Z_MM, rotation=BOTTOM_ROTATION)

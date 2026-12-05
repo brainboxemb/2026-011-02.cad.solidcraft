@@ -1,0 +1,65 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 552,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-edge-tube-receiver/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 552,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 463874,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/hub75-frame-coupler-edge-tube-receiver/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 553,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-frame-coupler-edge-tube-receiver/model.stl",
+            "format": "stl",
+            "chord": 0.04
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 553,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 887684,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/hub75-frame-coupler-edge-tube-receiver/model.stl\",\n  \"warnings\": [\n    \"Edge: face 15: smallest angle 12.64\u00b0, short of the 25\u00b0 asked (stopped by: Narrow)\",\n    \"Edge: face 18: smallest angle 4.65\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Edge: face 32: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 28.46\u00b0)\",\n    \"Edge: face 41: its shaping stopped at a bound (Points) with the 25\u00b0 asked reached (smallest angle 28.46\u00b0)\",\n    \"Edge: face 56: smallest angle 4.65\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Edge: face 73: smallest angle 1.21\u00b0, short of the 25\u00b0 asked (stopped by: Narrow, Corner)\",\n    \"Edge: face 75: smallest angle 4.94\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Edge: face 83: smallest angle 0.25\u00b0, short of the 25\u00b0 asked (stopped by: Narrow)\",\n    \"Edge: face 84: smallest angle 2.26\u00b0, short of the 25\u00b0 asked (stopped by: Narrow, Corner)\",\n    \"Edge: face 88: smallest angle 11.89\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\",\n    \"Edge: face 105: smallest angle 0.17\u00b0, short of the 25\u00b0 asked (stopped by: Narrow)\",\n    \"Edge: face 106: smallest angle 2.26\u00b0, short of the 25\u00b0 asked (stopped by: Narrow, Corner)\",\n    \"Edge: face 110: smallest angle 11.89\u00b0, short of the 25\u00b0 asked (stopped by: Corner)\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

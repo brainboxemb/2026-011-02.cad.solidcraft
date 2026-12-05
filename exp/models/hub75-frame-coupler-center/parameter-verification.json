@@ -11,15 +11,10 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d46",
-          "d57",
-          "d64",
-          "d75",
           "Feature:Rounded cross base",
           "Feature:Guides",
           "Feature:Seam foot",
-          "Feature:Seam tip",
-          "Feature:Rear reference marks"
+          "Feature:Seam tip"
         ],
         "uses": [],
         "value": 80.0
@@ -36,10 +31,6 @@
         "used_by": [
           "d38",
           "d39",
-          "d49",
-          "d56",
-          "d67",
-          "d74",
           "Feature:Rounded cross base",
           "Feature:Guides",
           "Feature:Seam foot",
@@ -58,10 +49,6 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d49",
-          "d56",
-          "d67",
-          "d74",
           "Feature:Rounded cross base",
           "Feature:Guides"
         ],
@@ -80,15 +67,7 @@
         "used_by": [
           "d1",
           "d18",
-          "d24",
-          "d42",
-          "d45",
-          "d51",
-          "d54",
-          "d60",
-          "d63",
-          "d69",
-          "d72"
+          "d24"
         ],
         "uses": [],
         "value": 3.0
@@ -174,15 +153,10 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d46",
-          "d57",
-          "d64",
-          "d75",
           "Feature:Rounded cross base",
           "Feature:Guides",
           "Feature:Seam foot",
-          "Feature:Seam tip",
-          "Feature:Rear reference marks"
+          "Feature:Seam tip"
         ],
         "uses": [],
         "value": 80.0
@@ -199,10 +173,6 @@
         "used_by": [
           "d38",
           "d39",
-          "d49",
-          "d56",
-          "d67",
-          "d74",
           "Feature:Rounded cross base",
           "Feature:Guides",
           "Feature:Seam foot",
@@ -221,10 +191,6 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d49",
-          "d56",
-          "d67",
-          "d74",
           "Feature:Rounded cross base",
           "Feature:Guides"
         ],
@@ -243,15 +209,7 @@
         "used_by": [
           "d1",
           "d18",
-          "d24",
-          "d42",
-          "d45",
-          "d51",
-          "d54",
-          "d60",
-          "d63",
-          "d69",
-          "d72"
+          "d24"
         ],
         "uses": [],
         "value": 3.0
@@ -938,597 +896,6 @@
         "used_by": [],
         "uses": [],
         "value": -11.0
-      },
-      "d40": {
-        "comment": "",
-        "display_value": 0.4,
-        "error": null,
-        "expression": "0.4",
-        "favorite": false,
-        "feature": "Extrude3",
-        "input": "Distance",
-        "name": "d40",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.4
-      },
-      "d41": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cylinder5",
-        "input": "Radius",
-        "name": "d41",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d42": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-        "favorite": false,
-        "feature": "Cylinder5",
-        "input": "Height",
-        "name": "d42",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 1.5
-      },
-      "d43": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cone1",
-        "input": "Radius",
-        "name": "d43",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d44": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "(2 mm) / 2",
-        "favorite": false,
-        "feature": "Cone1",
-        "input": "Top radius",
-        "name": "d44",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d45": {
-        "comment": "",
-        "display_value": 0.5,
-        "error": null,
-        "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-        "favorite": false,
-        "feature": "Cone1",
-        "input": "Height",
-        "name": "d45",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 0.5
-      },
-      "d46": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "favorite": false,
-        "feature": "RectangularPattern1",
-        "input": "Quantity",
-        "name": "d46",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [
-          "size_mm"
-        ],
-        "value": 2.0
-      },
-      "d47": {
-        "comment": "",
-        "display_value": 10.0,
-        "error": null,
-        "expression": "10",
-        "favorite": false,
-        "feature": "RectangularPattern1",
-        "input": "Spacing",
-        "name": "d47",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 10.0
-      },
-      "d48": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "2",
-        "favorite": false,
-        "feature": "RectangularPattern1",
-        "input": "Quantity 2",
-        "name": "d48",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [],
-        "value": 2.0
-      },
-      "d49": {
-        "comment": "",
-        "display_value": 15.0,
-        "error": null,
-        "expression": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-        "favorite": false,
-        "feature": "RectangularPattern1",
-        "input": "Spacing 2",
-        "name": "d49",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "fit_mm",
-          "wall_mm"
-        ],
-        "value": 15.0
-      },
-      "d50": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cylinder6",
-        "input": "Radius",
-        "name": "d50",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d51": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-        "favorite": false,
-        "feature": "Cylinder6",
-        "input": "Height",
-        "name": "d51",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 1.5
-      },
-      "d52": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cone2",
-        "input": "Radius",
-        "name": "d52",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d53": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "(2 mm) / 2",
-        "favorite": false,
-        "feature": "Cone2",
-        "input": "Top radius",
-        "name": "d53",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d54": {
-        "comment": "",
-        "display_value": 0.5,
-        "error": null,
-        "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-        "favorite": false,
-        "feature": "Cone2",
-        "input": "Height",
-        "name": "d54",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 0.5
-      },
-      "d55": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "2",
-        "favorite": false,
-        "feature": "RectangularPattern2",
-        "input": "Quantity",
-        "name": "d55",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [],
-        "value": 2.0
-      },
-      "d56": {
-        "comment": "",
-        "display_value": 15.0,
-        "error": null,
-        "expression": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-        "favorite": false,
-        "feature": "RectangularPattern2",
-        "input": "Spacing",
-        "name": "d56",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "fit_mm",
-          "wall_mm"
-        ],
-        "value": 15.0
-      },
-      "d57": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "favorite": false,
-        "feature": "RectangularPattern2",
-        "input": "Quantity 2",
-        "name": "d57",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [
-          "size_mm"
-        ],
-        "value": 2.0
-      },
-      "d58": {
-        "comment": "",
-        "display_value": 10.0,
-        "error": null,
-        "expression": "10",
-        "favorite": false,
-        "feature": "RectangularPattern2",
-        "input": "Spacing 2",
-        "name": "d58",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 10.0
-      },
-      "d59": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cylinder7",
-        "input": "Radius",
-        "name": "d59",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d60": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-        "favorite": false,
-        "feature": "Cylinder7",
-        "input": "Height",
-        "name": "d60",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 1.5
-      },
-      "d61": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cone3",
-        "input": "Radius",
-        "name": "d61",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d62": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "(2 mm) / 2",
-        "favorite": false,
-        "feature": "Cone3",
-        "input": "Top radius",
-        "name": "d62",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d63": {
-        "comment": "",
-        "display_value": 0.5,
-        "error": null,
-        "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-        "favorite": false,
-        "feature": "Cone3",
-        "input": "Height",
-        "name": "d63",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 0.5
-      },
-      "d64": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "favorite": false,
-        "feature": "RectangularPattern3",
-        "input": "Quantity",
-        "name": "d64",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [
-          "size_mm"
-        ],
-        "value": 2.0
-      },
-      "d65": {
-        "comment": "",
-        "display_value": 10.0,
-        "error": null,
-        "expression": "10",
-        "favorite": false,
-        "feature": "RectangularPattern3",
-        "input": "Spacing",
-        "name": "d65",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 10.0
-      },
-      "d66": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "2",
-        "favorite": false,
-        "feature": "RectangularPattern3",
-        "input": "Quantity 2",
-        "name": "d66",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [],
-        "value": 2.0
-      },
-      "d67": {
-        "comment": "",
-        "display_value": 15.0,
-        "error": null,
-        "expression": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-        "favorite": false,
-        "feature": "RectangularPattern3",
-        "input": "Spacing 2",
-        "name": "d67",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "fit_mm",
-          "wall_mm"
-        ],
-        "value": 15.0
-      },
-      "d68": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cylinder8",
-        "input": "Radius",
-        "name": "d68",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d69": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-        "favorite": false,
-        "feature": "Cylinder8",
-        "input": "Height",
-        "name": "d69",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 1.5
-      },
-      "d70": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cone4",
-        "input": "Radius",
-        "name": "d70",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d71": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "(2 mm) / 2",
-        "favorite": false,
-        "feature": "Cone4",
-        "input": "Top radius",
-        "name": "d71",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d72": {
-        "comment": "",
-        "display_value": 0.5,
-        "error": null,
-        "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-        "favorite": false,
-        "feature": "Cone4",
-        "input": "Height",
-        "name": "d72",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 0.5
-      },
-      "d73": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "2",
-        "favorite": false,
-        "feature": "RectangularPattern4",
-        "input": "Quantity",
-        "name": "d73",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [],
-        "value": 2.0
-      },
-      "d74": {
-        "comment": "",
-        "display_value": 15.0,
-        "error": null,
-        "expression": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-        "favorite": false,
-        "feature": "RectangularPattern4",
-        "input": "Spacing",
-        "name": "d74",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "fit_mm",
-          "wall_mm"
-        ],
-        "value": 15.0
-      },
-      "d75": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "favorite": false,
-        "feature": "RectangularPattern4",
-        "input": "Quantity 2",
-        "name": "d75",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [
-          "size_mm"
-        ],
-        "value": 2.0
-      },
-      "d76": {
-        "comment": "",
-        "display_value": 10.0,
-        "error": null,
-        "expression": "10",
-        "favorite": false,
-        "feature": "RectangularPattern4",
-        "input": "Spacing 2",
-        "name": "d76",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 10.0
       }
     }
   },
@@ -1536,7 +903,7 @@
     {
       "name": "Center",
       "closed": true,
-      "volume_mm3": 17601.70693333087,
+      "volume_mm3": 17837.386443570183,
       "minimum": [
         -40.0,
         -3.0,
@@ -1564,7 +931,7 @@
           "wall_mm": 2.0
         },
         "errors": [],
-        "recomputed": 37,
+        "recomputed": 23,
         "restored": 3
       },
       "after": {
@@ -1579,15 +946,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d46",
-              "d57",
-              "d64",
-              "d75",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
-              "Feature:Seam tip",
-              "Feature:Rear reference marks"
+              "Feature:Seam tip"
             ],
             "uses": [],
             "value": 60.0
@@ -1604,10 +966,6 @@
             "used_by": [
               "d38",
               "d39",
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
@@ -1626,10 +984,6 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides"
             ],
@@ -1648,15 +1002,7 @@
             "used_by": [
               "d1",
               "d18",
-              "d24",
-              "d42",
-              "d45",
-              "d51",
-              "d54",
-              "d60",
-              "d63",
-              "d69",
-              "d72"
+              "d24"
             ],
             "uses": [],
             "value": 2.0
@@ -1742,15 +1088,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d46",
-              "d57",
-              "d64",
-              "d75",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
-              "Feature:Seam tip",
-              "Feature:Rear reference marks"
+              "Feature:Seam tip"
             ],
             "uses": [],
             "value": 60.0
@@ -1767,10 +1108,6 @@
             "used_by": [
               "d38",
               "d39",
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
@@ -1789,10 +1126,6 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides"
             ],
@@ -1811,15 +1144,7 @@
             "used_by": [
               "d1",
               "d18",
-              "d24",
-              "d42",
-              "d45",
-              "d51",
-              "d54",
-              "d60",
-              "d63",
-              "d69",
-              "d72"
+              "d24"
             ],
             "uses": [],
             "value": 2.0
@@ -2506,597 +1831,6 @@
             "used_by": [],
             "uses": [],
             "value": -11.0
-          },
-          "d40": {
-            "comment": "",
-            "display_value": 0.4,
-            "error": null,
-            "expression": "0.4",
-            "favorite": false,
-            "feature": "Extrude3",
-            "input": "Distance",
-            "name": "d40",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 0.4
-          },
-          "d41": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder5",
-            "input": "Radius",
-            "name": "d41",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d42": {
-            "comment": "",
-            "display_value": 0.8,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder5",
-            "input": "Height",
-            "name": "d42",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.8
-          },
-          "d43": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone1",
-            "input": "Radius",
-            "name": "d43",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d44": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone1",
-            "input": "Top radius",
-            "name": "d44",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d45": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone1",
-            "input": "Height",
-            "name": "d45",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d46": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Quantity",
-            "name": "d46",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 1.0
-          },
-          "d47": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Spacing",
-            "name": "d47",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
-          },
-          "d48": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Quantity 2",
-            "name": "d48",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d49": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Spacing 2",
-            "name": "d49",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 10.0
-          },
-          "d50": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder6",
-            "input": "Radius",
-            "name": "d50",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d51": {
-            "comment": "",
-            "display_value": 0.8,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder6",
-            "input": "Height",
-            "name": "d51",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.8
-          },
-          "d52": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone2",
-            "input": "Radius",
-            "name": "d52",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d53": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone2",
-            "input": "Top radius",
-            "name": "d53",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d54": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone2",
-            "input": "Height",
-            "name": "d54",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d55": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Quantity",
-            "name": "d55",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d56": {
-            "comment": "",
-            "display_value": 15.0,
-            "error": null,
-            "expression": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Spacing",
-            "name": "d56",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 15.0
-          },
-          "d57": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Quantity 2",
-            "name": "d57",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 1.0
-          },
-          "d58": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Spacing 2",
-            "name": "d58",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
-          },
-          "d59": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder7",
-            "input": "Radius",
-            "name": "d59",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d60": {
-            "comment": "",
-            "display_value": 0.8,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder7",
-            "input": "Height",
-            "name": "d60",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.8
-          },
-          "d61": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone3",
-            "input": "Radius",
-            "name": "d61",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d62": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone3",
-            "input": "Top radius",
-            "name": "d62",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d63": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone3",
-            "input": "Height",
-            "name": "d63",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d64": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Quantity",
-            "name": "d64",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 1.0
-          },
-          "d65": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Spacing",
-            "name": "d65",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
-          },
-          "d66": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Quantity 2",
-            "name": "d66",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d67": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Spacing 2",
-            "name": "d67",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 10.0
-          },
-          "d68": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder8",
-            "input": "Radius",
-            "name": "d68",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d69": {
-            "comment": "",
-            "display_value": 0.8,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder8",
-            "input": "Height",
-            "name": "d69",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.8
-          },
-          "d70": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone4",
-            "input": "Radius",
-            "name": "d70",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d71": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone4",
-            "input": "Top radius",
-            "name": "d71",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d72": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone4",
-            "input": "Height",
-            "name": "d72",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d73": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Quantity",
-            "name": "d73",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d74": {
-            "comment": "",
-            "display_value": 15.0,
-            "error": null,
-            "expression": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Spacing",
-            "name": "d74",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 15.0
-          },
-          "d75": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Quantity 2",
-            "name": "d75",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 1.0
-          },
-          "d76": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Spacing 2",
-            "name": "d76",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
           }
         }
       },
@@ -3104,7 +1838,7 @@
         {
           "name": "Center",
           "closed": true,
-          "volume_mm3": 6720.503010737893,
+          "volume_mm3": 6803.942698422327,
           "minimum": [
             -30.0,
             -2.0,
@@ -3132,7 +1866,7 @@
           "wall_mm": 6.0
         },
         "errors": [],
-        "recomputed": 35,
+        "recomputed": 21,
         "restored": 5
       },
       "after": {
@@ -3147,15 +1881,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d46",
-              "d57",
-              "d64",
-              "d75",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
-              "Feature:Seam tip",
-              "Feature:Rear reference marks"
+              "Feature:Seam tip"
             ],
             "uses": [],
             "value": 100.0
@@ -3172,10 +1901,6 @@
             "used_by": [
               "d38",
               "d39",
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
@@ -3194,10 +1919,6 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides"
             ],
@@ -3216,15 +1937,7 @@
             "used_by": [
               "d1",
               "d18",
-              "d24",
-              "d42",
-              "d45",
-              "d51",
-              "d54",
-              "d60",
-              "d63",
-              "d69",
-              "d72"
+              "d24"
             ],
             "uses": [],
             "value": 4.0
@@ -3310,15 +2023,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d46",
-              "d57",
-              "d64",
-              "d75",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
-              "Feature:Seam tip",
-              "Feature:Rear reference marks"
+              "Feature:Seam tip"
             ],
             "uses": [],
             "value": 100.0
@@ -3335,10 +2043,6 @@
             "used_by": [
               "d38",
               "d39",
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
@@ -3357,10 +2061,6 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides"
             ],
@@ -3379,15 +2079,7 @@
             "used_by": [
               "d1",
               "d18",
-              "d24",
-              "d42",
-              "d45",
-              "d51",
-              "d54",
-              "d60",
-              "d63",
-              "d69",
-              "d72"
+              "d24"
             ],
             "uses": [],
             "value": 4.0
@@ -4074,597 +2766,6 @@
             "used_by": [],
             "uses": [],
             "value": -11.0
-          },
-          "d40": {
-            "comment": "",
-            "display_value": 0.4,
-            "error": null,
-            "expression": "0.4",
-            "favorite": false,
-            "feature": "Extrude3",
-            "input": "Distance",
-            "name": "d40",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 0.4
-          },
-          "d41": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder5",
-            "input": "Radius",
-            "name": "d41",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d42": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder5",
-            "input": "Height",
-            "name": "d42",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 1.5
-          },
-          "d43": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone1",
-            "input": "Radius",
-            "name": "d43",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d44": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone1",
-            "input": "Top radius",
-            "name": "d44",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d45": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone1",
-            "input": "Height",
-            "name": "d45",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d46": {
-            "comment": "",
-            "display_value": 3.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Quantity",
-            "name": "d46",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 3.0
-          },
-          "d47": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Spacing",
-            "name": "d47",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
-          },
-          "d48": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Quantity 2",
-            "name": "d48",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d49": {
-            "comment": "",
-            "display_value": 15.0,
-            "error": null,
-            "expression": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Spacing 2",
-            "name": "d49",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 15.0
-          },
-          "d50": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder6",
-            "input": "Radius",
-            "name": "d50",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d51": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder6",
-            "input": "Height",
-            "name": "d51",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 1.5
-          },
-          "d52": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone2",
-            "input": "Radius",
-            "name": "d52",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d53": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone2",
-            "input": "Top radius",
-            "name": "d53",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d54": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone2",
-            "input": "Height",
-            "name": "d54",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d55": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Quantity",
-            "name": "d55",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d56": {
-            "comment": "",
-            "display_value": 20.0,
-            "error": null,
-            "expression": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Spacing",
-            "name": "d56",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 20.0
-          },
-          "d57": {
-            "comment": "",
-            "display_value": 3.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Quantity 2",
-            "name": "d57",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 3.0
-          },
-          "d58": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Spacing 2",
-            "name": "d58",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
-          },
-          "d59": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder7",
-            "input": "Radius",
-            "name": "d59",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d60": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder7",
-            "input": "Height",
-            "name": "d60",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 1.5
-          },
-          "d61": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone3",
-            "input": "Radius",
-            "name": "d61",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d62": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone3",
-            "input": "Top radius",
-            "name": "d62",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d63": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone3",
-            "input": "Height",
-            "name": "d63",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d64": {
-            "comment": "",
-            "display_value": 3.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Quantity",
-            "name": "d64",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 3.0
-          },
-          "d65": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Spacing",
-            "name": "d65",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
-          },
-          "d66": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Quantity 2",
-            "name": "d66",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d67": {
-            "comment": "",
-            "display_value": 15.0,
-            "error": null,
-            "expression": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Spacing 2",
-            "name": "d67",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 15.0
-          },
-          "d68": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder8",
-            "input": "Radius",
-            "name": "d68",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d69": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder8",
-            "input": "Height",
-            "name": "d69",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 1.5
-          },
-          "d70": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone4",
-            "input": "Radius",
-            "name": "d70",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d71": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone4",
-            "input": "Top radius",
-            "name": "d71",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d72": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone4",
-            "input": "Height",
-            "name": "d72",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d73": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Quantity",
-            "name": "d73",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d74": {
-            "comment": "",
-            "display_value": 20.0,
-            "error": null,
-            "expression": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Spacing",
-            "name": "d74",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 20.0
-          },
-          "d75": {
-            "comment": "",
-            "display_value": 3.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Quantity 2",
-            "name": "d75",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 3.0
-          },
-          "d76": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Spacing 2",
-            "name": "d76",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
           }
         }
       },
@@ -4672,7 +2773,7 @@
         {
           "name": "Center",
           "closed": true,
-          "volume_mm3": 40710.612822102936,
+          "volume_mm3": 41058.94808746183,
           "minimum": [
             -50.0,
             -4.0,
@@ -4700,8 +2801,8 @@
           "wall_mm": 4.0
         },
         "errors": [],
-        "recomputed": 17,
-        "restored": 23
+        "recomputed": 0,
+        "restored": 26
       },
       "after": {
         "user": {
@@ -4715,15 +2816,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d46",
-              "d57",
-              "d64",
-              "d75",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
-              "Feature:Seam tip",
-              "Feature:Rear reference marks"
+              "Feature:Seam tip"
             ],
             "uses": [],
             "value": 80.0
@@ -4740,10 +2836,6 @@
             "used_by": [
               "d38",
               "d39",
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
@@ -4762,10 +2854,6 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides"
             ],
@@ -4784,15 +2872,7 @@
             "used_by": [
               "d1",
               "d18",
-              "d24",
-              "d42",
-              "d45",
-              "d51",
-              "d54",
-              "d60",
-              "d63",
-              "d69",
-              "d72"
+              "d24"
             ],
             "uses": [],
             "value": 3.0
@@ -4878,15 +2958,10 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d46",
-              "d57",
-              "d64",
-              "d75",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
-              "Feature:Seam tip",
-              "Feature:Rear reference marks"
+              "Feature:Seam tip"
             ],
             "uses": [],
             "value": 80.0
@@ -4903,10 +2978,6 @@
             "used_by": [
               "d38",
               "d39",
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides",
               "Feature:Seam foot",
@@ -4925,10 +2996,6 @@
             "source": "user",
             "unit": "mm",
             "used_by": [
-              "d49",
-              "d56",
-              "d67",
-              "d74",
               "Feature:Rounded cross base",
               "Feature:Guides"
             ],
@@ -4947,15 +3014,7 @@
             "used_by": [
               "d1",
               "d18",
-              "d24",
-              "d42",
-              "d45",
-              "d51",
-              "d54",
-              "d60",
-              "d63",
-              "d69",
-              "d72"
+              "d24"
             ],
             "uses": [],
             "value": 3.0
@@ -5642,597 +3701,6 @@
             "used_by": [],
             "uses": [],
             "value": -11.0
-          },
-          "d40": {
-            "comment": "",
-            "display_value": 0.4,
-            "error": null,
-            "expression": "0.4",
-            "favorite": false,
-            "feature": "Extrude3",
-            "input": "Distance",
-            "name": "d40",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 0.4
-          },
-          "d41": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder5",
-            "input": "Radius",
-            "name": "d41",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d42": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder5",
-            "input": "Height",
-            "name": "d42",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 1.5
-          },
-          "d43": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone1",
-            "input": "Radius",
-            "name": "d43",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d44": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone1",
-            "input": "Top radius",
-            "name": "d44",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d45": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone1",
-            "input": "Height",
-            "name": "d45",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d46": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Quantity",
-            "name": "d46",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 2.0
-          },
-          "d47": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Spacing",
-            "name": "d47",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
-          },
-          "d48": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Quantity 2",
-            "name": "d48",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d49": {
-            "comment": "",
-            "display_value": 15.0,
-            "error": null,
-            "expression": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern1",
-            "input": "Spacing 2",
-            "name": "d49",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 15.0
-          },
-          "d50": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder6",
-            "input": "Radius",
-            "name": "d50",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d51": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder6",
-            "input": "Height",
-            "name": "d51",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 1.5
-          },
-          "d52": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone2",
-            "input": "Radius",
-            "name": "d52",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d53": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone2",
-            "input": "Top radius",
-            "name": "d53",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d54": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone2",
-            "input": "Height",
-            "name": "d54",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d55": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Quantity",
-            "name": "d55",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d56": {
-            "comment": "",
-            "display_value": 15.0,
-            "error": null,
-            "expression": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Spacing",
-            "name": "d56",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 15.0
-          },
-          "d57": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Quantity 2",
-            "name": "d57",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 2.0
-          },
-          "d58": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern2",
-            "input": "Spacing 2",
-            "name": "d58",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
-          },
-          "d59": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder7",
-            "input": "Radius",
-            "name": "d59",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d60": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder7",
-            "input": "Height",
-            "name": "d60",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 1.5
-          },
-          "d61": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone3",
-            "input": "Radius",
-            "name": "d61",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d62": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone3",
-            "input": "Top radius",
-            "name": "d62",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d63": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone3",
-            "input": "Height",
-            "name": "d63",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d64": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Quantity",
-            "name": "d64",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 2.0
-          },
-          "d65": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Spacing",
-            "name": "d65",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
-          },
-          "d66": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Quantity 2",
-            "name": "d66",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d67": {
-            "comment": "",
-            "display_value": 15.0,
-            "error": null,
-            "expression": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern3",
-            "input": "Spacing 2",
-            "name": "d67",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 15.0
-          },
-          "d68": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cylinder8",
-            "input": "Radius",
-            "name": "d68",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d69": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-            "favorite": false,
-            "feature": "Cylinder8",
-            "input": "Height",
-            "name": "d69",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 1.5
-          },
-          "d70": {
-            "comment": "",
-            "display_value": 1.5,
-            "error": null,
-            "expression": "(3 mm) / 2",
-            "favorite": false,
-            "feature": "Cone4",
-            "input": "Radius",
-            "name": "d70",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.5
-          },
-          "d71": {
-            "comment": "",
-            "display_value": 1.0,
-            "error": null,
-            "expression": "(2 mm) / 2",
-            "favorite": false,
-            "feature": "Cone4",
-            "input": "Top radius",
-            "name": "d71",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 1.0
-          },
-          "d72": {
-            "comment": "",
-            "display_value": 0.5,
-            "error": null,
-            "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-            "favorite": false,
-            "feature": "Cone4",
-            "input": "Height",
-            "name": "d72",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "base_depth_mm"
-            ],
-            "value": 0.5
-          },
-          "d73": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "2",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Quantity",
-            "name": "d73",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [],
-            "value": 2.0
-          },
-          "d74": {
-            "comment": "",
-            "display_value": 15.0,
-            "error": null,
-            "expression": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Spacing",
-            "name": "d74",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [
-              "fit_mm",
-              "wall_mm"
-            ],
-            "value": 15.0
-          },
-          "d75": {
-            "comment": "",
-            "display_value": 2.0,
-            "error": null,
-            "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Quantity 2",
-            "name": "d75",
-            "source": "feature",
-            "unit": "",
-            "used_by": [],
-            "uses": [
-              "size_mm"
-            ],
-            "value": 2.0
-          },
-          "d76": {
-            "comment": "",
-            "display_value": 10.0,
-            "error": null,
-            "expression": "10",
-            "favorite": false,
-            "feature": "RectangularPattern4",
-            "input": "Spacing 2",
-            "name": "d76",
-            "source": "feature",
-            "unit": "mm",
-            "used_by": [],
-            "uses": [],
-            "value": 10.0
           }
         }
       },
@@ -6240,7 +3708,7 @@
         {
           "name": "Center",
           "closed": true,
-          "volume_mm3": 17601.70693333087,
+          "volume_mm3": 17837.386443570183,
           "minimum": [
             -40.0,
             -3.0,
@@ -6268,8 +3736,8 @@
       "wall_mm": 4.0
     },
     "errors": [],
-    "recomputed": 17,
-    "restored": 23
+    "recomputed": 0,
+    "restored": 26
   },
   "after": {
     "user": {
@@ -6283,15 +3751,10 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d46",
-          "d57",
-          "d64",
-          "d75",
           "Feature:Rounded cross base",
           "Feature:Guides",
           "Feature:Seam foot",
-          "Feature:Seam tip",
-          "Feature:Rear reference marks"
+          "Feature:Seam tip"
         ],
         "uses": [],
         "value": 80.0
@@ -6308,10 +3771,6 @@
         "used_by": [
           "d38",
           "d39",
-          "d49",
-          "d56",
-          "d67",
-          "d74",
           "Feature:Rounded cross base",
           "Feature:Guides",
           "Feature:Seam foot",
@@ -6330,10 +3789,6 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d49",
-          "d56",
-          "d67",
-          "d74",
           "Feature:Rounded cross base",
           "Feature:Guides"
         ],
@@ -6352,15 +3807,7 @@
         "used_by": [
           "d1",
           "d18",
-          "d24",
-          "d42",
-          "d45",
-          "d51",
-          "d54",
-          "d60",
-          "d63",
-          "d69",
-          "d72"
+          "d24"
         ],
         "uses": [],
         "value": 3.0
@@ -6446,15 +3893,10 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d46",
-          "d57",
-          "d64",
-          "d75",
           "Feature:Rounded cross base",
           "Feature:Guides",
           "Feature:Seam foot",
-          "Feature:Seam tip",
-          "Feature:Rear reference marks"
+          "Feature:Seam tip"
         ],
         "uses": [],
         "value": 80.0
@@ -6471,10 +3913,6 @@
         "used_by": [
           "d38",
           "d39",
-          "d49",
-          "d56",
-          "d67",
-          "d74",
           "Feature:Rounded cross base",
           "Feature:Guides",
           "Feature:Seam foot",
@@ -6493,10 +3931,6 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d49",
-          "d56",
-          "d67",
-          "d74",
           "Feature:Rounded cross base",
           "Feature:Guides"
         ],
@@ -6515,15 +3949,7 @@
         "used_by": [
           "d1",
           "d18",
-          "d24",
-          "d42",
-          "d45",
-          "d51",
-          "d54",
-          "d60",
-          "d63",
-          "d69",
-          "d72"
+          "d24"
         ],
         "uses": [],
         "value": 3.0
@@ -7210,597 +4636,6 @@
         "used_by": [],
         "uses": [],
         "value": -11.0
-      },
-      "d40": {
-        "comment": "",
-        "display_value": 0.4,
-        "error": null,
-        "expression": "0.4",
-        "favorite": false,
-        "feature": "Extrude3",
-        "input": "Distance",
-        "name": "d40",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.4
-      },
-      "d41": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cylinder5",
-        "input": "Radius",
-        "name": "d41",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d42": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-        "favorite": false,
-        "feature": "Cylinder5",
-        "input": "Height",
-        "name": "d42",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 1.5
-      },
-      "d43": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cone1",
-        "input": "Radius",
-        "name": "d43",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d44": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "(2 mm) / 2",
-        "favorite": false,
-        "feature": "Cone1",
-        "input": "Top radius",
-        "name": "d44",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d45": {
-        "comment": "",
-        "display_value": 0.5,
-        "error": null,
-        "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-        "favorite": false,
-        "feature": "Cone1",
-        "input": "Height",
-        "name": "d45",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 0.5
-      },
-      "d46": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "favorite": false,
-        "feature": "RectangularPattern1",
-        "input": "Quantity",
-        "name": "d46",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [
-          "size_mm"
-        ],
-        "value": 2.0
-      },
-      "d47": {
-        "comment": "",
-        "display_value": 10.0,
-        "error": null,
-        "expression": "10",
-        "favorite": false,
-        "feature": "RectangularPattern1",
-        "input": "Spacing",
-        "name": "d47",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 10.0
-      },
-      "d48": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "2",
-        "favorite": false,
-        "feature": "RectangularPattern1",
-        "input": "Quantity 2",
-        "name": "d48",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [],
-        "value": 2.0
-      },
-      "d49": {
-        "comment": "",
-        "display_value": 15.0,
-        "error": null,
-        "expression": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-        "favorite": false,
-        "feature": "RectangularPattern1",
-        "input": "Spacing 2",
-        "name": "d49",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "fit_mm",
-          "wall_mm"
-        ],
-        "value": 15.0
-      },
-      "d50": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cylinder6",
-        "input": "Radius",
-        "name": "d50",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d51": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-        "favorite": false,
-        "feature": "Cylinder6",
-        "input": "Height",
-        "name": "d51",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 1.5
-      },
-      "d52": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cone2",
-        "input": "Radius",
-        "name": "d52",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d53": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "(2 mm) / 2",
-        "favorite": false,
-        "feature": "Cone2",
-        "input": "Top radius",
-        "name": "d53",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d54": {
-        "comment": "",
-        "display_value": 0.5,
-        "error": null,
-        "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-        "favorite": false,
-        "feature": "Cone2",
-        "input": "Height",
-        "name": "d54",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 0.5
-      },
-      "d55": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "2",
-        "favorite": false,
-        "feature": "RectangularPattern2",
-        "input": "Quantity",
-        "name": "d55",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [],
-        "value": 2.0
-      },
-      "d56": {
-        "comment": "",
-        "display_value": 15.0,
-        "error": null,
-        "expression": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-        "favorite": false,
-        "feature": "RectangularPattern2",
-        "input": "Spacing",
-        "name": "d56",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "fit_mm",
-          "wall_mm"
-        ],
-        "value": 15.0
-      },
-      "d57": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "favorite": false,
-        "feature": "RectangularPattern2",
-        "input": "Quantity 2",
-        "name": "d57",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [
-          "size_mm"
-        ],
-        "value": 2.0
-      },
-      "d58": {
-        "comment": "",
-        "display_value": 10.0,
-        "error": null,
-        "expression": "10",
-        "favorite": false,
-        "feature": "RectangularPattern2",
-        "input": "Spacing 2",
-        "name": "d58",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 10.0
-      },
-      "d59": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cylinder7",
-        "input": "Radius",
-        "name": "d59",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d60": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-        "favorite": false,
-        "feature": "Cylinder7",
-        "input": "Height",
-        "name": "d60",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 1.5
-      },
-      "d61": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cone3",
-        "input": "Radius",
-        "name": "d61",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d62": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "(2 mm) / 2",
-        "favorite": false,
-        "feature": "Cone3",
-        "input": "Top radius",
-        "name": "d62",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d63": {
-        "comment": "",
-        "display_value": 0.5,
-        "error": null,
-        "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-        "favorite": false,
-        "feature": "Cone3",
-        "input": "Height",
-        "name": "d63",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 0.5
-      },
-      "d64": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "favorite": false,
-        "feature": "RectangularPattern3",
-        "input": "Quantity",
-        "name": "d64",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [
-          "size_mm"
-        ],
-        "value": 2.0
-      },
-      "d65": {
-        "comment": "",
-        "display_value": 10.0,
-        "error": null,
-        "expression": "10",
-        "favorite": false,
-        "feature": "RectangularPattern3",
-        "input": "Spacing",
-        "name": "d65",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 10.0
-      },
-      "d66": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "2",
-        "favorite": false,
-        "feature": "RectangularPattern3",
-        "input": "Quantity 2",
-        "name": "d66",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [],
-        "value": 2.0
-      },
-      "d67": {
-        "comment": "",
-        "display_value": 15.0,
-        "error": null,
-        "expression": "(2 * (round(((((9.9909375 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-        "favorite": false,
-        "feature": "RectangularPattern3",
-        "input": "Spacing 2",
-        "name": "d67",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "fit_mm",
-          "wall_mm"
-        ],
-        "value": 15.0
-      },
-      "d68": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cylinder8",
-        "input": "Radius",
-        "name": "d68",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d69": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(min(2 mm, (base_depth_mm - 0.7 mm)) - min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm))))",
-        "favorite": false,
-        "feature": "Cylinder8",
-        "input": "Height",
-        "name": "d69",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 1.5
-      },
-      "d70": {
-        "comment": "",
-        "display_value": 1.5,
-        "error": null,
-        "expression": "(3 mm) / 2",
-        "favorite": false,
-        "feature": "Cone4",
-        "input": "Radius",
-        "name": "d70",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d71": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "(2 mm) / 2",
-        "favorite": false,
-        "feature": "Cone4",
-        "input": "Top radius",
-        "name": "d71",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d72": {
-        "comment": "",
-        "display_value": 0.5,
-        "error": null,
-        "expression": "min(0.5 mm, min(2 mm, (base_depth_mm - 0.7 mm)))",
-        "favorite": false,
-        "feature": "Cone4",
-        "input": "Height",
-        "name": "d72",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "base_depth_mm"
-        ],
-        "value": 0.5
-      },
-      "d73": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "2",
-        "favorite": false,
-        "feature": "RectangularPattern4",
-        "input": "Quantity",
-        "name": "d73",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [],
-        "value": 2.0
-      },
-      "d74": {
-        "comment": "",
-        "display_value": 15.0,
-        "error": null,
-        "expression": "(2 * (round(((((12.6265625 mm + fit_mm) + wall_mm) / 2) / 2.5 mm)) * 2.5 mm))",
-        "favorite": false,
-        "feature": "RectangularPattern4",
-        "input": "Spacing",
-        "name": "d74",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "fit_mm",
-          "wall_mm"
-        ],
-        "value": 15.0
-      },
-      "d75": {
-        "comment": "",
-        "display_value": 2.0,
-        "error": null,
-        "expression": "(floor(((((size_mm / 2) - 4 mm) - 1.5 mm) / 10 mm)) - 1)",
-        "favorite": false,
-        "feature": "RectangularPattern4",
-        "input": "Quantity 2",
-        "name": "d75",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [
-          "size_mm"
-        ],
-        "value": 2.0
-      },
-      "d76": {
-        "comment": "",
-        "display_value": 10.0,
-        "error": null,
-        "expression": "10",
-        "favorite": false,
-        "feature": "RectangularPattern4",
-        "input": "Spacing 2",
-        "name": "d76",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 10.0
       }
     }
   },
@@ -7808,7 +4643,7 @@
     {
       "name": "Center",
       "closed": true,
-      "volume_mm3": 17601.70693333087,
+      "volume_mm3": 17837.386443570183,
       "minimum": [
         -40.0,
         -3.0,

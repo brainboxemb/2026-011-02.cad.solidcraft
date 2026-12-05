@@ -278,7 +278,7 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
       "commands": "models/hub75-frame-coupler-center/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -289,9 +289,9 @@
         "step": "models/hub75-frame-coupler-center/model.step",
         "stl": "models/hub75-frame-coupler-center/model.stl"
       },
-      "owner": "hub75-frame-coupler-center",
+      "owner": "hub75-frame-coupler",
       "priority": 20,
-      "root": "models/components/hub75_frame_coupler_center",
+      "root": "models/components/hub75_frame_coupler",
       "snapshot": {
         "camera": {
           "distance": 150,
@@ -300,7 +300,7 @@
           "target": [
             0,
             0,
-            0
+            -10
           ],
           "yaw": -0.62
         }
@@ -314,7 +314,7 @@
             "target": [
               0,
               0,
-              0
+              -10
             ],
             "yaw": 0
           },
@@ -329,7 +329,7 @@
             "target": [
               0,
               0,
-              0
+              -10
             ],
             "yaw": 3.14
           },
@@ -344,7 +344,7 @@
             "target": [
               0,
               0,
-              0
+              -10
             ],
             "yaw": -1.57
           },
@@ -352,7 +352,7 @@
           "path": "models/hub75-frame-coupler-center/side.png"
         }
       ],
-      "source": "models/components/hub75_frame_coupler_center/forge/model.py"
+      "source": "models/components/hub75_frame_coupler/forge/center/variants/plain.py"
     },
     {
       "artifact_options": {
@@ -363,105 +363,20 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-center-plain/solidcraft.json",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
+      "commands": "models/hub75-frame-coupler-corner-left/solidcraft.json",
       "dependencies": [],
       "drawings": [],
-      "id": "hub75-frame-coupler-center-plain",
+      "id": "hub75-frame-coupler-corner-left",
       "native": {
-        "png": "models/hub75-frame-coupler-center-plain/model.png",
-        "sc": "models/hub75-frame-coupler-center-plain/model.sc",
-        "step": "models/hub75-frame-coupler-center-plain/model.step",
-        "stl": "models/hub75-frame-coupler-center-plain/model.stl"
+        "png": "models/hub75-frame-coupler-corner-left/model.png",
+        "sc": "models/hub75-frame-coupler-corner-left/model.sc",
+        "step": "models/hub75-frame-coupler-corner-left/model.step",
+        "stl": "models/hub75-frame-coupler-corner-left/model.stl"
       },
-      "owner": "hub75-frame-coupler-center",
+      "owner": "hub75-frame-coupler",
       "priority": 20,
-      "root": "models/components/hub75_frame_coupler_center",
-      "snapshot": {
-        "camera": {
-          "distance": 150,
-          "fov": 0,
-          "pitch": 0.35,
-          "target": [
-            0,
-            0,
-            0
-          ],
-          "yaw": -0.62
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              0
-            ],
-            "yaw": 0
-          },
-          "name": "front.png",
-          "path": "models/hub75-frame-coupler-center-plain/front.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              0
-            ],
-            "yaw": 3.14
-          },
-          "name": "rear.png",
-          "path": "models/hub75-frame-coupler-center-plain/rear.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              0
-            ],
-            "yaw": -1.57
-          },
-          "name": "side.png",
-          "path": "models/hub75-frame-coupler-center-plain/side.png"
-        }
-      ],
-      "source": "models/components/hub75_frame_coupler_center/forge/variants/plain.py"
-    },
-    {
-      "artifact_options": {
-        "stl": {
-          "chord_mm": 0.04
-        }
-      },
-      "artifacts": [
-        "stl"
-      ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-left-patterned/solidcraft.json",
-      "dependencies": [],
-      "drawings": [],
-      "id": "hub75-frame-coupler-corner-left-patterned",
-      "native": {
-        "png": "models/hub75-frame-coupler-corner-left-patterned/model.png",
-        "sc": "models/hub75-frame-coupler-corner-left-patterned/model.sc",
-        "step": "models/hub75-frame-coupler-corner-left-patterned/model.step",
-        "stl": "models/hub75-frame-coupler-corner-left-patterned/model.stl"
-      },
-      "owner": "hub75-frame-coupler-corner-plain",
-      "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
+      "root": "models/components/hub75_frame_coupler",
       "snapshot": {
         "camera": {
           "distance": 150,
@@ -489,7 +404,7 @@
             "yaw": 0
           },
           "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-left-patterned/front.png"
+          "path": "models/hub75-frame-coupler-corner-left/front.png"
         },
         {
           "camera": {
@@ -504,7 +419,7 @@
             "yaw": 3.14
           },
           "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-left-patterned/rear.png"
+          "path": "models/hub75-frame-coupler-corner-left/rear.png"
         },
         {
           "camera": {
@@ -519,10 +434,10 @@
             "yaw": -1.57
           },
           "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-left-patterned/side.png"
+          "path": "models/hub75-frame-coupler-corner-left/side.png"
         }
       ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/left_patterned.py"
+      "source": "models/components/hub75_frame_coupler/forge/corner/left.py"
     },
     {
       "artifact_options": {
@@ -533,20 +448,20 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-left-plain/solidcraft.json",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
+      "commands": "models/hub75-frame-coupler-corner-left-tube/solidcraft.json",
       "dependencies": [],
       "drawings": [],
-      "id": "hub75-frame-coupler-corner-left-plain",
+      "id": "hub75-frame-coupler-corner-left-tube",
       "native": {
-        "png": "models/hub75-frame-coupler-corner-left-plain/model.png",
-        "sc": "models/hub75-frame-coupler-corner-left-plain/model.sc",
-        "step": "models/hub75-frame-coupler-corner-left-plain/model.step",
-        "stl": "models/hub75-frame-coupler-corner-left-plain/model.stl"
+        "png": "models/hub75-frame-coupler-corner-left-tube/model.png",
+        "sc": "models/hub75-frame-coupler-corner-left-tube/model.sc",
+        "step": "models/hub75-frame-coupler-corner-left-tube/model.step",
+        "stl": "models/hub75-frame-coupler-corner-left-tube/model.stl"
       },
-      "owner": "hub75-frame-coupler-corner-plain",
+      "owner": "hub75-frame-coupler",
       "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
+      "root": "models/components/hub75_frame_coupler",
       "snapshot": {
         "camera": {
           "distance": 150,
@@ -574,7 +489,7 @@
             "yaw": 0
           },
           "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-left-plain/front.png"
+          "path": "models/hub75-frame-coupler-corner-left-tube/front.png"
         },
         {
           "camera": {
@@ -589,7 +504,7 @@
             "yaw": 3.14
           },
           "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-left-plain/rear.png"
+          "path": "models/hub75-frame-coupler-corner-left-tube/rear.png"
         },
         {
           "camera": {
@@ -604,10 +519,10 @@
             "yaw": -1.57
           },
           "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-left-plain/side.png"
+          "path": "models/hub75-frame-coupler-corner-left-tube/side.png"
         }
       ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/left.py"
+      "source": "models/components/hub75_frame_coupler/forge/corner/left_tube.py"
     },
     {
       "artifact_options": {
@@ -618,20 +533,20 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-left-tube-medium/solidcraft.json",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
+      "commands": "models/hub75-frame-coupler-corner-left-tube-receiver/solidcraft.json",
       "dependencies": [],
       "drawings": [],
-      "id": "hub75-frame-coupler-corner-left-tube-medium",
+      "id": "hub75-frame-coupler-corner-left-tube-receiver",
       "native": {
-        "png": "models/hub75-frame-coupler-corner-left-tube-medium/model.png",
-        "sc": "models/hub75-frame-coupler-corner-left-tube-medium/model.sc",
-        "step": "models/hub75-frame-coupler-corner-left-tube-medium/model.step",
-        "stl": "models/hub75-frame-coupler-corner-left-tube-medium/model.stl"
+        "png": "models/hub75-frame-coupler-corner-left-tube-receiver/model.png",
+        "sc": "models/hub75-frame-coupler-corner-left-tube-receiver/model.sc",
+        "step": "models/hub75-frame-coupler-corner-left-tube-receiver/model.step",
+        "stl": "models/hub75-frame-coupler-corner-left-tube-receiver/model.stl"
       },
-      "owner": "hub75-frame-coupler-corner-plain",
+      "owner": "hub75-frame-coupler",
       "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
+      "root": "models/components/hub75_frame_coupler",
       "snapshot": {
         "camera": {
           "distance": 150,
@@ -659,7 +574,7 @@
             "yaw": 0
           },
           "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-medium/front.png"
+          "path": "models/hub75-frame-coupler-corner-left-tube-receiver/front.png"
         },
         {
           "camera": {
@@ -674,7 +589,7 @@
             "yaw": 3.14
           },
           "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-medium/rear.png"
+          "path": "models/hub75-frame-coupler-corner-left-tube-receiver/rear.png"
         },
         {
           "camera": {
@@ -689,10 +604,10 @@
             "yaw": -1.57
           },
           "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-medium/side.png"
+          "path": "models/hub75-frame-coupler-corner-left-tube-receiver/side.png"
         }
       ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/left_tube.py"
+      "source": "models/components/hub75_frame_coupler/forge/corner/left_tube_receiver.py"
     },
     {
       "artifact_options": {
@@ -703,20 +618,20 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-left-tube-patterned-medium/solidcraft.json",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
+      "commands": "models/hub75-frame-coupler-corner-right/solidcraft.json",
       "dependencies": [],
       "drawings": [],
-      "id": "hub75-frame-coupler-corner-left-tube-patterned-medium",
+      "id": "hub75-frame-coupler-corner-right",
       "native": {
-        "png": "models/hub75-frame-coupler-corner-left-tube-patterned-medium/model.png",
-        "sc": "models/hub75-frame-coupler-corner-left-tube-patterned-medium/model.sc",
-        "step": "models/hub75-frame-coupler-corner-left-tube-patterned-medium/model.step",
-        "stl": "models/hub75-frame-coupler-corner-left-tube-patterned-medium/model.stl"
+        "png": "models/hub75-frame-coupler-corner-right/model.png",
+        "sc": "models/hub75-frame-coupler-corner-right/model.sc",
+        "step": "models/hub75-frame-coupler-corner-right/model.step",
+        "stl": "models/hub75-frame-coupler-corner-right/model.stl"
       },
-      "owner": "hub75-frame-coupler-corner-plain",
+      "owner": "hub75-frame-coupler",
       "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
+      "root": "models/components/hub75_frame_coupler",
       "snapshot": {
         "camera": {
           "distance": 150,
@@ -744,7 +659,7 @@
             "yaw": 0
           },
           "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-patterned-medium/front.png"
+          "path": "models/hub75-frame-coupler-corner-right/front.png"
         },
         {
           "camera": {
@@ -759,7 +674,7 @@
             "yaw": 3.14
           },
           "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-patterned-medium/rear.png"
+          "path": "models/hub75-frame-coupler-corner-right/rear.png"
         },
         {
           "camera": {
@@ -774,10 +689,10 @@
             "yaw": -1.57
           },
           "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-patterned-medium/side.png"
+          "path": "models/hub75-frame-coupler-corner-right/side.png"
         }
       ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/left_tube_patterned.py"
+      "source": "models/components/hub75_frame_coupler/forge/corner/right.py"
     },
     {
       "artifact_options": {
@@ -788,20 +703,20 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-left-tube-receiver-medium/solidcraft.json",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
+      "commands": "models/hub75-frame-coupler-corner-right-tube/solidcraft.json",
       "dependencies": [],
       "drawings": [],
-      "id": "hub75-frame-coupler-corner-left-tube-receiver-medium",
+      "id": "hub75-frame-coupler-corner-right-tube",
       "native": {
-        "png": "models/hub75-frame-coupler-corner-left-tube-receiver-medium/model.png",
-        "sc": "models/hub75-frame-coupler-corner-left-tube-receiver-medium/model.sc",
-        "step": "models/hub75-frame-coupler-corner-left-tube-receiver-medium/model.step",
-        "stl": "models/hub75-frame-coupler-corner-left-tube-receiver-medium/model.stl"
+        "png": "models/hub75-frame-coupler-corner-right-tube/model.png",
+        "sc": "models/hub75-frame-coupler-corner-right-tube/model.sc",
+        "step": "models/hub75-frame-coupler-corner-right-tube/model.step",
+        "stl": "models/hub75-frame-coupler-corner-right-tube/model.stl"
       },
-      "owner": "hub75-frame-coupler-corner-plain",
+      "owner": "hub75-frame-coupler",
       "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
+      "root": "models/components/hub75_frame_coupler",
       "snapshot": {
         "camera": {
           "distance": 150,
@@ -829,7 +744,7 @@
             "yaw": 0
           },
           "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-receiver-medium/front.png"
+          "path": "models/hub75-frame-coupler-corner-right-tube/front.png"
         },
         {
           "camera": {
@@ -844,7 +759,7 @@
             "yaw": 3.14
           },
           "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-receiver-medium/rear.png"
+          "path": "models/hub75-frame-coupler-corner-right-tube/rear.png"
         },
         {
           "camera": {
@@ -859,10 +774,10 @@
             "yaw": -1.57
           },
           "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-receiver-medium/side.png"
+          "path": "models/hub75-frame-coupler-corner-right-tube/side.png"
         }
       ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/left_tube_receiver.py"
+      "source": "models/components/hub75_frame_coupler/forge/corner/right_tube.py"
     },
     {
       "artifact_options": {
@@ -873,20 +788,20 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-left-tube-receiver-patterned-medium/solidcraft.json",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
+      "commands": "models/hub75-frame-coupler-corner-right-tube-receiver/solidcraft.json",
       "dependencies": [],
       "drawings": [],
-      "id": "hub75-frame-coupler-corner-left-tube-receiver-patterned-medium",
+      "id": "hub75-frame-coupler-corner-right-tube-receiver",
       "native": {
-        "png": "models/hub75-frame-coupler-corner-left-tube-receiver-patterned-medium/model.png",
-        "sc": "models/hub75-frame-coupler-corner-left-tube-receiver-patterned-medium/model.sc",
-        "step": "models/hub75-frame-coupler-corner-left-tube-receiver-patterned-medium/model.step",
-        "stl": "models/hub75-frame-coupler-corner-left-tube-receiver-patterned-medium/model.stl"
+        "png": "models/hub75-frame-coupler-corner-right-tube-receiver/model.png",
+        "sc": "models/hub75-frame-coupler-corner-right-tube-receiver/model.sc",
+        "step": "models/hub75-frame-coupler-corner-right-tube-receiver/model.step",
+        "stl": "models/hub75-frame-coupler-corner-right-tube-receiver/model.stl"
       },
-      "owner": "hub75-frame-coupler-corner-plain",
+      "owner": "hub75-frame-coupler",
       "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
+      "root": "models/components/hub75_frame_coupler",
       "snapshot": {
         "camera": {
           "distance": 150,
@@ -914,7 +829,7 @@
             "yaw": 0
           },
           "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-receiver-patterned-medium/front.png"
+          "path": "models/hub75-frame-coupler-corner-right-tube-receiver/front.png"
         },
         {
           "camera": {
@@ -929,7 +844,7 @@
             "yaw": 3.14
           },
           "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-receiver-patterned-medium/rear.png"
+          "path": "models/hub75-frame-coupler-corner-right-tube-receiver/rear.png"
         },
         {
           "camera": {
@@ -944,10 +859,10 @@
             "yaw": -1.57
           },
           "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-left-tube-receiver-patterned-medium/side.png"
+          "path": "models/hub75-frame-coupler-corner-right-tube-receiver/side.png"
         }
       ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/left_tube_receiver_patterned.py"
+      "source": "models/components/hub75_frame_coupler/forge/corner/right_tube_receiver.py"
     },
     {
       "artifact_options": {
@@ -958,20 +873,20 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-right-patterned/solidcraft.json",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
+      "commands": "models/hub75-frame-coupler-edge/solidcraft.json",
       "dependencies": [],
       "drawings": [],
-      "id": "hub75-frame-coupler-corner-right-patterned",
+      "id": "hub75-frame-coupler-edge",
       "native": {
-        "png": "models/hub75-frame-coupler-corner-right-patterned/model.png",
-        "sc": "models/hub75-frame-coupler-corner-right-patterned/model.sc",
-        "step": "models/hub75-frame-coupler-corner-right-patterned/model.step",
-        "stl": "models/hub75-frame-coupler-corner-right-patterned/model.stl"
+        "png": "models/hub75-frame-coupler-edge/model.png",
+        "sc": "models/hub75-frame-coupler-edge/model.sc",
+        "step": "models/hub75-frame-coupler-edge/model.step",
+        "stl": "models/hub75-frame-coupler-edge/model.stl"
       },
-      "owner": "hub75-frame-coupler-corner-plain",
+      "owner": "hub75-frame-coupler",
       "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
+      "root": "models/components/hub75_frame_coupler",
       "snapshot": {
         "camera": {
           "distance": 150,
@@ -999,7 +914,7 @@
             "yaw": 0
           },
           "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-right-patterned/front.png"
+          "path": "models/hub75-frame-coupler-edge/front.png"
         },
         {
           "camera": {
@@ -1014,7 +929,7 @@
             "yaw": 3.14
           },
           "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-right-patterned/rear.png"
+          "path": "models/hub75-frame-coupler-edge/rear.png"
         },
         {
           "camera": {
@@ -1029,10 +944,10 @@
             "yaw": -1.57
           },
           "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-right-patterned/side.png"
+          "path": "models/hub75-frame-coupler-edge/side.png"
         }
       ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/right_patterned.py"
+      "source": "models/components/hub75_frame_coupler/forge/edge/model.py"
     },
     {
       "artifact_options": {
@@ -1043,20 +958,20 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-right-plain/solidcraft.json",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
+      "commands": "models/hub75-frame-coupler-edge-tube/solidcraft.json",
       "dependencies": [],
       "drawings": [],
-      "id": "hub75-frame-coupler-corner-right-plain",
+      "id": "hub75-frame-coupler-edge-tube",
       "native": {
-        "png": "models/hub75-frame-coupler-corner-right-plain/model.png",
-        "sc": "models/hub75-frame-coupler-corner-right-plain/model.sc",
-        "step": "models/hub75-frame-coupler-corner-right-plain/model.step",
-        "stl": "models/hub75-frame-coupler-corner-right-plain/model.stl"
+        "png": "models/hub75-frame-coupler-edge-tube/model.png",
+        "sc": "models/hub75-frame-coupler-edge-tube/model.sc",
+        "step": "models/hub75-frame-coupler-edge-tube/model.step",
+        "stl": "models/hub75-frame-coupler-edge-tube/model.stl"
       },
-      "owner": "hub75-frame-coupler-corner-plain",
+      "owner": "hub75-frame-coupler",
       "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
+      "root": "models/components/hub75_frame_coupler",
       "snapshot": {
         "camera": {
           "distance": 150,
@@ -1084,7 +999,7 @@
             "yaw": 0
           },
           "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-right-plain/front.png"
+          "path": "models/hub75-frame-coupler-edge-tube/front.png"
         },
         {
           "camera": {
@@ -1099,7 +1014,7 @@
             "yaw": 3.14
           },
           "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-right-plain/rear.png"
+          "path": "models/hub75-frame-coupler-edge-tube/rear.png"
         },
         {
           "camera": {
@@ -1114,10 +1029,10 @@
             "yaw": -1.57
           },
           "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-right-plain/side.png"
+          "path": "models/hub75-frame-coupler-edge-tube/side.png"
         }
       ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/right.py"
+      "source": "models/components/hub75_frame_coupler/forge/edge/tube.py"
     },
     {
       "artifact_options": {
@@ -1128,20 +1043,20 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-right-tube-medium/solidcraft.json",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
+      "commands": "models/hub75-frame-coupler-edge-tube-receiver/solidcraft.json",
       "dependencies": [],
       "drawings": [],
-      "id": "hub75-frame-coupler-corner-right-tube-medium",
+      "id": "hub75-frame-coupler-edge-tube-receiver",
       "native": {
-        "png": "models/hub75-frame-coupler-corner-right-tube-medium/model.png",
-        "sc": "models/hub75-frame-coupler-corner-right-tube-medium/model.sc",
-        "step": "models/hub75-frame-coupler-corner-right-tube-medium/model.step",
-        "stl": "models/hub75-frame-coupler-corner-right-tube-medium/model.stl"
+        "png": "models/hub75-frame-coupler-edge-tube-receiver/model.png",
+        "sc": "models/hub75-frame-coupler-edge-tube-receiver/model.sc",
+        "step": "models/hub75-frame-coupler-edge-tube-receiver/model.step",
+        "stl": "models/hub75-frame-coupler-edge-tube-receiver/model.stl"
       },
-      "owner": "hub75-frame-coupler-corner-plain",
+      "owner": "hub75-frame-coupler",
       "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
+      "root": "models/components/hub75_frame_coupler",
       "snapshot": {
         "camera": {
           "distance": 150,
@@ -1169,7 +1084,7 @@
             "yaw": 0
           },
           "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-medium/front.png"
+          "path": "models/hub75-frame-coupler-edge-tube-receiver/front.png"
         },
         {
           "camera": {
@@ -1184,7 +1099,7 @@
             "yaw": 3.14
           },
           "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-medium/rear.png"
+          "path": "models/hub75-frame-coupler-edge-tube-receiver/rear.png"
         },
         {
           "camera": {
@@ -1199,775 +1114,10 @@
             "yaw": -1.57
           },
           "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-medium/side.png"
+          "path": "models/hub75-frame-coupler-edge-tube-receiver/side.png"
         }
       ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/right_tube.py"
-    },
-    {
-      "artifact_options": {
-        "stl": {
-          "chord_mm": 0.04
-        }
-      },
-      "artifacts": [
-        "stl"
-      ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-right-tube-patterned-medium/solidcraft.json",
-      "dependencies": [],
-      "drawings": [],
-      "id": "hub75-frame-coupler-corner-right-tube-patterned-medium",
-      "native": {
-        "png": "models/hub75-frame-coupler-corner-right-tube-patterned-medium/model.png",
-        "sc": "models/hub75-frame-coupler-corner-right-tube-patterned-medium/model.sc",
-        "step": "models/hub75-frame-coupler-corner-right-tube-patterned-medium/model.step",
-        "stl": "models/hub75-frame-coupler-corner-right-tube-patterned-medium/model.stl"
-      },
-      "owner": "hub75-frame-coupler-corner-plain",
-      "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
-      "snapshot": {
-        "camera": {
-          "distance": 150,
-          "fov": 0,
-          "pitch": 0.35,
-          "target": [
-            0,
-            0,
-            -10
-          ],
-          "yaw": -0.62
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -10
-            ],
-            "yaw": 0
-          },
-          "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-patterned-medium/front.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -10
-            ],
-            "yaw": 3.14
-          },
-          "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-patterned-medium/rear.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -10
-            ],
-            "yaw": -1.57
-          },
-          "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-patterned-medium/side.png"
-        }
-      ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/right_tube_patterned.py"
-    },
-    {
-      "artifact_options": {
-        "stl": {
-          "chord_mm": 0.04
-        }
-      },
-      "artifacts": [
-        "stl"
-      ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-right-tube-receiver-medium/solidcraft.json",
-      "dependencies": [],
-      "drawings": [],
-      "id": "hub75-frame-coupler-corner-right-tube-receiver-medium",
-      "native": {
-        "png": "models/hub75-frame-coupler-corner-right-tube-receiver-medium/model.png",
-        "sc": "models/hub75-frame-coupler-corner-right-tube-receiver-medium/model.sc",
-        "step": "models/hub75-frame-coupler-corner-right-tube-receiver-medium/model.step",
-        "stl": "models/hub75-frame-coupler-corner-right-tube-receiver-medium/model.stl"
-      },
-      "owner": "hub75-frame-coupler-corner-plain",
-      "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
-      "snapshot": {
-        "camera": {
-          "distance": 150,
-          "fov": 0,
-          "pitch": 0.35,
-          "target": [
-            0,
-            0,
-            -10
-          ],
-          "yaw": -0.62
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -10
-            ],
-            "yaw": 0
-          },
-          "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-receiver-medium/front.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -10
-            ],
-            "yaw": 3.14
-          },
-          "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-receiver-medium/rear.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -10
-            ],
-            "yaw": -1.57
-          },
-          "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-receiver-medium/side.png"
-        }
-      ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/right_tube_receiver.py"
-    },
-    {
-      "artifact_options": {
-        "stl": {
-          "chord_mm": 0.04
-        }
-      },
-      "artifacts": [
-        "stl"
-      ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-corner-right-tube-receiver-patterned-medium/solidcraft.json",
-      "dependencies": [],
-      "drawings": [],
-      "id": "hub75-frame-coupler-corner-right-tube-receiver-patterned-medium",
-      "native": {
-        "png": "models/hub75-frame-coupler-corner-right-tube-receiver-patterned-medium/model.png",
-        "sc": "models/hub75-frame-coupler-corner-right-tube-receiver-patterned-medium/model.sc",
-        "step": "models/hub75-frame-coupler-corner-right-tube-receiver-patterned-medium/model.step",
-        "stl": "models/hub75-frame-coupler-corner-right-tube-receiver-patterned-medium/model.stl"
-      },
-      "owner": "hub75-frame-coupler-corner-plain",
-      "priority": 20,
-      "root": "models/components/hub75_frame_coupler_corner_plain",
-      "snapshot": {
-        "camera": {
-          "distance": 150,
-          "fov": 0,
-          "pitch": 0.35,
-          "target": [
-            0,
-            0,
-            -10
-          ],
-          "yaw": -0.62
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -10
-            ],
-            "yaw": 0
-          },
-          "name": "front.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-receiver-patterned-medium/front.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -10
-            ],
-            "yaw": 3.14
-          },
-          "name": "rear.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-receiver-patterned-medium/rear.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -10
-            ],
-            "yaw": -1.57
-          },
-          "name": "side.png",
-          "path": "models/hub75-frame-coupler-corner-right-tube-receiver-patterned-medium/side.png"
-        }
-      ],
-      "source": "models/components/hub75_frame_coupler_corner_plain/forge/right_tube_receiver_patterned.py"
-    },
-    {
-      "artifact_options": {
-        "stl": {
-          "chord_mm": 0.04
-        }
-      },
-      "artifacts": [
-        "stl"
-      ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-edge-patterned/solidcraft.json",
-      "dependencies": [],
-      "drawings": [],
-      "id": "hub75-frame-coupler-edge-patterned",
-      "native": {
-        "png": "models/hub75-frame-coupler-edge-patterned/model.png",
-        "sc": "models/hub75-frame-coupler-edge-patterned/model.sc",
-        "step": "models/hub75-frame-coupler-edge-patterned/model.step",
-        "stl": "models/hub75-frame-coupler-edge-patterned/model.stl"
-      },
-      "owner": "hub75-frame-coupler-edge-plain",
-      "priority": 20,
-      "root": "models/components/hub75_frame_coupler_edge_plain",
-      "snapshot": {
-        "camera": {
-          "distance": 150,
-          "fov": 0,
-          "pitch": 0.35,
-          "target": [
-            0,
-            0,
-            -18
-          ],
-          "yaw": -0.62
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 0
-          },
-          "name": "front.png",
-          "path": "models/hub75-frame-coupler-edge-patterned/front.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 3.14
-          },
-          "name": "rear.png",
-          "path": "models/hub75-frame-coupler-edge-patterned/rear.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": -1.57
-          },
-          "name": "side.png",
-          "path": "models/hub75-frame-coupler-edge-patterned/side.png"
-        }
-      ],
-      "source": "models/components/hub75_frame_coupler_edge_plain/forge/patterned.py"
-    },
-    {
-      "artifact_options": {
-        "stl": {
-          "chord_mm": 0.04
-        }
-      },
-      "artifacts": [
-        "stl"
-      ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-edge-plain/solidcraft.json",
-      "dependencies": [],
-      "drawings": [],
-      "id": "hub75-frame-coupler-edge-plain",
-      "native": {
-        "png": "models/hub75-frame-coupler-edge-plain/model.png",
-        "sc": "models/hub75-frame-coupler-edge-plain/model.sc",
-        "step": "models/hub75-frame-coupler-edge-plain/model.step",
-        "stl": "models/hub75-frame-coupler-edge-plain/model.stl"
-      },
-      "owner": "hub75-frame-coupler-edge-plain",
-      "priority": 20,
-      "root": "models/components/hub75_frame_coupler_edge_plain",
-      "snapshot": {
-        "camera": {
-          "distance": 150,
-          "fov": 0,
-          "pitch": 0.35,
-          "target": [
-            0,
-            0,
-            -18
-          ],
-          "yaw": -0.62
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 0
-          },
-          "name": "front.png",
-          "path": "models/hub75-frame-coupler-edge-plain/front.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 3.14
-          },
-          "name": "rear.png",
-          "path": "models/hub75-frame-coupler-edge-plain/rear.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": -1.57
-          },
-          "name": "side.png",
-          "path": "models/hub75-frame-coupler-edge-plain/side.png"
-        }
-      ],
-      "source": "models/components/hub75_frame_coupler_edge_plain/forge/model.py"
-    },
-    {
-      "artifact_options": {
-        "stl": {
-          "chord_mm": 0.04
-        }
-      },
-      "artifacts": [
-        "stl"
-      ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-edge-tube-medium/solidcraft.json",
-      "dependencies": [],
-      "drawings": [],
-      "id": "hub75-frame-coupler-edge-tube-medium",
-      "native": {
-        "png": "models/hub75-frame-coupler-edge-tube-medium/model.png",
-        "sc": "models/hub75-frame-coupler-edge-tube-medium/model.sc",
-        "step": "models/hub75-frame-coupler-edge-tube-medium/model.step",
-        "stl": "models/hub75-frame-coupler-edge-tube-medium/model.stl"
-      },
-      "owner": "hub75-frame-coupler-edge-plain",
-      "priority": 20,
-      "root": "models/components/hub75_frame_coupler_edge_plain",
-      "snapshot": {
-        "camera": {
-          "distance": 150,
-          "fov": 0,
-          "pitch": 0.35,
-          "target": [
-            0,
-            0,
-            -18
-          ],
-          "yaw": -0.62
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 0
-          },
-          "name": "front.png",
-          "path": "models/hub75-frame-coupler-edge-tube-medium/front.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 3.14
-          },
-          "name": "rear.png",
-          "path": "models/hub75-frame-coupler-edge-tube-medium/rear.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": -1.57
-          },
-          "name": "side.png",
-          "path": "models/hub75-frame-coupler-edge-tube-medium/side.png"
-        }
-      ],
-      "source": "models/components/hub75_frame_coupler_edge_plain/forge/tube.py"
-    },
-    {
-      "artifact_options": {
-        "stl": {
-          "chord_mm": 0.04
-        }
-      },
-      "artifacts": [
-        "stl"
-      ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-edge-tube-patterned-medium/solidcraft.json",
-      "dependencies": [],
-      "drawings": [],
-      "id": "hub75-frame-coupler-edge-tube-patterned-medium",
-      "native": {
-        "png": "models/hub75-frame-coupler-edge-tube-patterned-medium/model.png",
-        "sc": "models/hub75-frame-coupler-edge-tube-patterned-medium/model.sc",
-        "step": "models/hub75-frame-coupler-edge-tube-patterned-medium/model.step",
-        "stl": "models/hub75-frame-coupler-edge-tube-patterned-medium/model.stl"
-      },
-      "owner": "hub75-frame-coupler-edge-plain",
-      "priority": 20,
-      "root": "models/components/hub75_frame_coupler_edge_plain",
-      "snapshot": {
-        "camera": {
-          "distance": 150,
-          "fov": 0,
-          "pitch": 0.35,
-          "target": [
-            0,
-            0,
-            -18
-          ],
-          "yaw": -0.62
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 0
-          },
-          "name": "front.png",
-          "path": "models/hub75-frame-coupler-edge-tube-patterned-medium/front.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 3.14
-          },
-          "name": "rear.png",
-          "path": "models/hub75-frame-coupler-edge-tube-patterned-medium/rear.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": -1.57
-          },
-          "name": "side.png",
-          "path": "models/hub75-frame-coupler-edge-tube-patterned-medium/side.png"
-        }
-      ],
-      "source": "models/components/hub75_frame_coupler_edge_plain/forge/tube_patterned.py"
-    },
-    {
-      "artifact_options": {
-        "stl": {
-          "chord_mm": 0.04
-        }
-      },
-      "artifacts": [
-        "stl"
-      ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-edge-tube-receiver-medium/solidcraft.json",
-      "dependencies": [],
-      "drawings": [],
-      "id": "hub75-frame-coupler-edge-tube-receiver-medium",
-      "native": {
-        "png": "models/hub75-frame-coupler-edge-tube-receiver-medium/model.png",
-        "sc": "models/hub75-frame-coupler-edge-tube-receiver-medium/model.sc",
-        "step": "models/hub75-frame-coupler-edge-tube-receiver-medium/model.step",
-        "stl": "models/hub75-frame-coupler-edge-tube-receiver-medium/model.stl"
-      },
-      "owner": "hub75-frame-coupler-edge-plain",
-      "priority": 20,
-      "root": "models/components/hub75_frame_coupler_edge_plain",
-      "snapshot": {
-        "camera": {
-          "distance": 150,
-          "fov": 0,
-          "pitch": 0.35,
-          "target": [
-            0,
-            0,
-            -18
-          ],
-          "yaw": -0.62
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 0
-          },
-          "name": "front.png",
-          "path": "models/hub75-frame-coupler-edge-tube-receiver-medium/front.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 3.14
-          },
-          "name": "rear.png",
-          "path": "models/hub75-frame-coupler-edge-tube-receiver-medium/rear.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": -1.57
-          },
-          "name": "side.png",
-          "path": "models/hub75-frame-coupler-edge-tube-receiver-medium/side.png"
-        }
-      ],
-      "source": "models/components/hub75_frame_coupler_edge_plain/forge/tube_receiver.py"
-    },
-    {
-      "artifact_options": {
-        "stl": {
-          "chord_mm": 0.04
-        }
-      },
-      "artifacts": [
-        "stl"
-      ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
-      "commands": "models/hub75-frame-coupler-edge-tube-receiver-patterned-medium/solidcraft.json",
-      "dependencies": [],
-      "drawings": [],
-      "id": "hub75-frame-coupler-edge-tube-receiver-patterned-medium",
-      "native": {
-        "png": "models/hub75-frame-coupler-edge-tube-receiver-patterned-medium/model.png",
-        "sc": "models/hub75-frame-coupler-edge-tube-receiver-patterned-medium/model.sc",
-        "step": "models/hub75-frame-coupler-edge-tube-receiver-patterned-medium/model.step",
-        "stl": "models/hub75-frame-coupler-edge-tube-receiver-patterned-medium/model.stl"
-      },
-      "owner": "hub75-frame-coupler-edge-plain",
-      "priority": 20,
-      "root": "models/components/hub75_frame_coupler_edge_plain",
-      "snapshot": {
-        "camera": {
-          "distance": 150,
-          "fov": 0,
-          "pitch": 0.35,
-          "target": [
-            0,
-            0,
-            -18
-          ],
-          "yaw": -0.62
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 0
-          },
-          "name": "front.png",
-          "path": "models/hub75-frame-coupler-edge-tube-receiver-patterned-medium/front.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": 3.14
-          },
-          "name": "rear.png",
-          "path": "models/hub75-frame-coupler-edge-tube-receiver-patterned-medium/rear.png"
-        },
-        {
-          "camera": {
-            "distance": 145,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              -18
-            ],
-            "yaw": -1.57
-          },
-          "name": "side.png",
-          "path": "models/hub75-frame-coupler-edge-tube-receiver-patterned-medium/side.png"
-        }
-      ],
-      "source": "models/components/hub75_frame_coupler_edge_plain/forge/tube_receiver_patterned.py"
+      "source": "models/components/hub75_frame_coupler/forge/edge/tube_receiver.py"
     },
     {
       "artifact_options": {},
@@ -2036,7 +1186,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "6edf4c868b4734bf7c5ab9495f01472d7f4046ce",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
       "commands": "models/hub75-panel-basic/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -2047,9 +1197,9 @@
         "step": "models/hub75-panel-basic/model.step",
         "stl": null
       },
-      "owner": "hub75-panel-basic",
+      "owner": "hub75-panel",
       "priority": 20,
-      "root": "models/components/hub75_panel_basic",
+      "root": "models/components/hub75_panel",
       "snapshot": {
         "camera": {
           "distance": 460,
@@ -2064,7 +1214,7 @@
         }
       },
       "snapshots": [],
-      "source": "models/components/hub75_panel_basic/forge/model.py"
+      "source": "models/components/hub75_panel/basic/forge/model.py"
     },
     {
       "artifact_options": {
@@ -2075,7 +1225,7 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
       "commands": "models/hub75-tube-clamp/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -2160,7 +1310,7 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a",
+      "built_source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290",
       "commands": "models/hub75-tube-clamp-male/solidcraft.json",
       "dependencies": [],
       "drawings": [],
@@ -2473,5 +1623,5 @@
     "version": "0.54.1"
   },
   "source_ref": "exp",
-  "source_sha": "6edf4c868b4734bf7c5ab9495f01472d7f4046ce"
+  "source_sha": "838ff2c51b7d33c0844619b949fafd8b80611290"
 }

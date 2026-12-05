@@ -149,6 +149,26 @@ def _copy_model(candidate_scope: Path, published_scope: Path, model_id: str) -> 
     shutil.copytree(source, target)
 
 
+def _publication_plan(candidate: dict) -> tuple[dict, list[str]]:
+    """Exclude non-public qualification cases while retaining the CI plan intact."""
+    public = []
+    private = []
+    for row in candidate["models"]:
+        qualification = row.get("qualification_only", False)
+        if type(qualification) is not bool:
+            raise PublishError("invalid qualification-only marker")
+        if qualification:
+            case = row.get("id")
+            if not isinstance(case, str) or not case or Path(case).name != case or case in (".", ".."):
+                raise PublishError("invalid qualification case id")
+            private.append(case)
+        else:
+            public.append(row)
+    if set(private) & {row.get("id") for row in public}:
+        raise PublishError("qualification case collides with published model")
+    return {**candidate, "models": public}, private
+
+
 def _update_scope(
     *,
     worktree: Path,
@@ -158,6 +178,7 @@ def _update_scope(
     namespace: str,
     full: bool,
 ) -> None:
+    candidate_plan, private = _publication_plan(candidate_plan)
     published_scope = worktree / namespace
     existing_plan_path = published_scope / "build-plan.json"
     existing_plan = _read_plan(existing_plan_path) if existing_plan_path.is_file() else None
@@ -166,6 +187,10 @@ def _update_scope(
         if published_scope.exists():
             shutil.rmtree(published_scope)
         shutil.copytree(candidate_scope, published_scope)
+        for case in private:
+            case_path = published_scope / "models" / case
+            if case_path.is_dir():
+                shutil.rmtree(case_path)
         _write_plan(
             published_scope / "build-plan.json",
             _merge_plan(None, candidate_plan, active_ids=active_ids, full=True),
@@ -203,6 +228,7 @@ def _update_test_scope(
 ) -> None:
     """Materialize one complete rolling review scope from dev plus candidate."""
 
+    candidate_plan, _ = _publication_plan(candidate_plan)
     baseline_scope = worktree / baseline_namespace
     baseline_plan_path = baseline_scope / "build-plan.json"
     if not baseline_plan_path.is_file():

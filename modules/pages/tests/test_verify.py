@@ -4,11 +4,24 @@ import tempfile
 import unittest
 
 from cad_model_pages.verify import (
-    PagesVerificationError, _extra_source_files, _metadata_for_variant, verify,
+    PagesVerificationError, _extra_source_files, _metadata_for_variant, _source_metadata_by_id, verify,
 )
 
 
 class PagesVerifyTests(unittest.TestCase):
+    def test_qualification_only_sources_do_not_become_catalog_ids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            model = repo / "models" / "box"
+            model.mkdir(parents=True)
+            (model / "model.yml").write_text("title: Box\n", encoding="utf-8")
+            (model / "ci.yml").write_text(
+                "schema: 1\nid: box\nbuilder: forge\n"
+                "source: forge/model.py\nqualifications:\n"
+                "  - id: box-marked-check\n    source: forge/marked.py\n",
+                encoding="utf-8")
+            self.assertEqual(set(_source_metadata_by_id(repo)), {"box"})
+
     def test_verifies_durable_build_links_without_page_copies(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

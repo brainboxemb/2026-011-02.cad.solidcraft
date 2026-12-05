@@ -122,6 +122,16 @@ The owner remains discoverable and dependency-validated. A matching work-branch
 automatic selection on permanent lanes excludes it, and dependent expansion
 must not automatically re-add it.
 
+### model-local qualification cases
+
+A model owner may declare `qualifications` alongside `source` or `variants`.
+Each case uses the ordinary `{id, source}` contract (optionally `snapshot`),
+with a globally unique internal ID and an independent model-local expectation.
+The normal selected-owner build executes these cases and records their native
+evidence; they are not public product variants and never enter a generated
+build scope or Pages catalog. Keep public IDs under `variants` only. A parked
+owner remains parked for automatic selection, including its qualification cases.
+
 ### dev
 
 Ignore `build.yml`.

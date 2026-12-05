@@ -66,6 +66,7 @@ class ModelConfig:
     priority: int = _DEFAULT_MODEL_PRIORITY
     dependencies: tuple[str, ...] = ()
     process: bool = True
+    execution_dependencies: tuple[str, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -264,8 +265,9 @@ def _dependencies(
     *,
     owner_id: str,
     path: Path,
+    field: str = "dependencies",
 ) -> tuple[str, ...]:
-    raw = data.get("dependencies", [])
+    raw = data.get(field, [])
     if not isinstance(raw, list):
         raise BuildConfigError(f"dependencies must be a list: {path}")
     if not all(isinstance(item, str) and _ID.fullmatch(item) for item in raw):
@@ -280,6 +282,8 @@ def _dependencies(
 def _validate_dependencies(models: list[ModelConfig]) -> None:
     by_id = {model.id: model for model in models}
     for model in models:
+        if model.execution_dependencies is not None and not set(model.execution_dependencies) <= set(model.dependencies):
+            raise BuildConfigError(f"execution_dependencies must be a subset of dependencies: {model.root / 'ci.yml'}")
         unknown = [item for item in model.dependencies if item not in by_id]
         if unknown:
             raise BuildConfigError(
@@ -570,6 +574,10 @@ def discover_models(
                     data,
                     owner_id=owner_id,
                     path=path,
+                ),
+                execution_dependencies=(
+                    _dependencies(data, owner_id=owner_id, path=path, field="execution_dependencies")
+                    if "execution_dependencies" in data else None
                 ),
             )
         )

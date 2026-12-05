@@ -26,6 +26,17 @@ class ParallelTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "dependency order"):
             partition(list(reversed(rows)), 2, {})
 
+    def test_source_only_dependencies_do_not_require_same_worker(self):
+        a, b = row("a"), row("b", dependencies=["a"])
+        b["execution_dependencies"] = []
+        shards = partition([a, b], 2, {"a": 10, "b": 10})
+        self.assertEqual([[r["id"] for r in shard] for shard in shards], [["a"], ["b"]])
+        b["execution_dependencies"] = ["a"]
+        self.assertEqual(len(partition([a, b], 2, {})), 1)
+        b["execution_dependencies"] = ["missing"]
+        with self.assertRaisesRegex(ValueError, "subset"):
+            partition([a, b], 2, {})
+
     def test_invalid_inventory_or_weight_is_rejected(self):
         for rows, count, weights in (([row("a"), row("a")], 2, {}),
                                      ([row("a")], 0, {}),

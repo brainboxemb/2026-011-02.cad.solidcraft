@@ -1,13 +1,5 @@
-"""Standalone native component with locally bound root parameters."""
-from forge import component
+"""Standalone tube-interface Corner Coupler."""
 from models.components.hub75_frame_coupler.forge.appearance import SOURCE_RED
-from models.components.hub75_frame_coupler.forge.corner.tube_components import CornerTubeReceiverDefinition
+from models.components.hub75_frame_coupler.forge.corner.tube_components import CornerTubeReceiver
 
-
-@component
-class CornerTubeReceiver(CornerTubeReceiverDefinition):
-    pass
-
-
-model = CornerTubeReceiver(right=False, reference_pattern=False)
-model.with_appearance(SOURCE_RED)
+model = CornerTubeReceiver(right=False, reference_pattern=False).with_appearance(SOURCE_RED)

@@ -3,7 +3,7 @@ import math
 
 from forge import (
     Anchor, ArcBy, ArcTo, Axis, Close, Cylinder, Direction, Hole,
-    LineTo, Loft, Path2D, Plane, Sketch, Start, Vector, cadmath,
+    LineTo, Loft, Path2D, Plane, Sketch, Start, Vector, cadmath, component,
 )
 from models.components.hub75_frame_coupler.forge.center.center_coupler import (
     RIB_X_MM, BAY_RADIUS_MM, OUTER_RADIUS_MM, INNER_RADIUS_MM,
@@ -151,3 +151,6 @@ def _relief(seam, inside_x, top, bottom, r):
         ArcBy(through=(-d*r, -q*r), end=(-r, -r)),
         LineTo(inside_x, -span), LineTo(seam, -span), Close(),
     ]
+
+
+CornerCoupler = component(name="CornerCoupler")(CornerGeometry)

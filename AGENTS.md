@@ -132,6 +132,16 @@ evidence; they are not public product variants and never enter a generated
 build scope or Pages catalog. Keep public IDs under `variants` only. A parked
 owner remains parked for automatic selection, including its qualification cases.
 
+### Experimental verification split (#394)
+
+On Forge DEV exp, ordinary CI builds and verifies the native baseline. A work
+branch can explicitly use `verification: full` in matching `build.yml` for
+focused model qualification (required for activation and new native capability).
+A separate full catalog qualification run is dispatched after exp promotion;
+it does not publish artifacts or advance the incremental build baseline.
+Keep its exact source SHA and toolchain evidence distinct from build success.
+Production dev/main policy stays unchanged until separately promoted.
+
 ### dev
 
 Ignore `build.yml`.

@@ -124,3 +124,5 @@ above remains qualified until the complete new candidate passes.
 ## S100 consumer requalification
 
 Accepted S100 a9668ebd contains the bounded #493 shell lineage repair. Requalify the actual Pi model (including subsequent OUTER_FRONT, OUTER_RIGHT, OUTER_BOTTOM and RIM_TOP operations) with the existing independent STEP and six saved-edit contracts. No tolerance or geometry changes; no new Forge dependency beyond the approved S100 pin migration #464.
+
+Focused exact S100 run 47558756535 passed: five parameters, six saved edits, independent restored STEP (same bounds and volume 23844.172022030103 mm³), one native solid.pattern.rectangular and one sketch.pattern.rectangular. Native 13.67 s, host 31.30 s. Reconcile accepted pin-only squash 6f1f881d; re-run focused gate on this head before merge.

@@ -1,7 +1,7 @@
 """Second-generation five-panel cabinet with a lower storage compartment."""
 from forge import (
     Anchor, Box, Direction, Material, Plane, RoundedRectangle2D, Sketch,
-    SlotCenterToCenter2D, assembly, component,
+    SlotCenterToCenter2D, assembly, component, num,
 )
 from models.assemblies.hub75_wood_frame.forge.assemblies import (
     HUB75Panels, CornerBrackets, GlassFrame,
@@ -41,12 +41,17 @@ class SideBoard:
     def build(self):
         board = Box(self.thickness_mm, self.depth_mm, self.height_mm,
                     anchor=Anchor.FRONT_BOTTOM)
-        radius = HANDLE_SLOT_WIDTH_MM / 2
+        # The source defines the hand slot as fixed design geometry, not an
+        # editable parameter. Evaluate only these constant expressions.
+        radius_mm = num(HANDLE_SLOT_WIDTH_MM) / 2
+        center_y_mm = num(HANDLE_SLOT_CENTER_Y_MM)
+        bottom_mm = num(HANDLE_SLOT_BOTTOM_MM)
+        top_mm = num(HANDLE_SLOT_TOP_MM)
         with Sketch("Side hand slot", plane=Plane.YZ) as slot:
             SlotCenterToCenter2D(
-                (HANDLE_SLOT_CENTER_Y_MM, HANDLE_SLOT_BOTTOM_MM + radius),
-                (HANDLE_SLOT_CENTER_Y_MM, HANDLE_SLOT_TOP_MM - radius),
-                HANDLE_SLOT_WIDTH_MM,
+                (center_y_mm, bottom_mm + radius_mm),
+                (center_y_mm, top_mm - radius_mm),
+                num(HANDLE_SLOT_WIDTH_MM),
             )
         # The YZ plane bisects this centered-thickness board.
         return board - slot.extrude(self.thickness_mm + 2, dir=Direction.BOTH)

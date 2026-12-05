@@ -1,0 +1,19 @@
+# FlexBenchDog — S100 first native candidate
+
+The production source and camera metadata remain authoritative. The existing
+main STEP blob `cc7f2b938d999d4d460faeb823d158f07a5512b9` is retained
+byte-for-byte as an independent geometric reference, not generated from the
+candidate.
+
+Preserve the worktop datum Z=0, 20 mm insertion and working heights,
+native joined cone, three chamfers, two intersecting flex slots, four
+material-side fillets and nine independently recessed logo strips. Five
+editable dimensions retain the original nominal values and use the mm suffix.
+No physical material or fit claim is added.
+
+This is a focused execution probe only: `process: false` remains. Before
+activation, require independent STEP comparison, closed-body measurements
+and saved edit/reopen/restoration checks for the five input dimensions,
+including slot edge persistence. Derive volume from the retained production
+reference, not the candidate. Keep physical elastic preload/print behavior
+outside geometric parity. No new upstream issue or private API workaround.

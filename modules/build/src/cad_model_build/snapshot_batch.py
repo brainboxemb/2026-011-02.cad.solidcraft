@@ -8,6 +8,8 @@ import struct
 from contextlib import ExitStack
 from pathlib import Path
 import subprocess
+
+from .performance import native_command
 from time import perf_counter
 
 
@@ -115,8 +117,10 @@ def supports_snapshot_camera(camera: dict | None) -> bool:
 
 def query(backend, command: str, params: dict) -> dict:
     """Use the existing native transport, pending a public Forge lifecycle API."""
-    return backend._payload(backend._require_session().call(
-        "execute", {"command": command, "params": params}))
+    items = len(params["rays"]) if command == "view.pick" and "rays" in params else None
+    with native_command(command, items=items):
+        return backend._payload(backend._require_session().call(
+            "execute", {"command": command, "params": params}))
 
 
 def reset_document(engine, backend):
@@ -146,12 +150,16 @@ def reset_document(engine, backend):
     return after
 
 
-def export_model(backend, target: Path, *, format: str, quality=None):
+def export_model(backend, target: Path, *, format: str, quality=None, chord_mm=None):
     """Export current native geometry without launching another CLI."""
     target.parent.mkdir(parents=True, exist_ok=True)
     params = {"path": str(target.resolve()), "format": format}
     if quality is not None:
         params["quality"] = quality
+    if chord_mm is not None:
+        if quality is not None:
+            raise RuntimeError("STL quality and chord_mm are mutually exclusive")
+        params["chord"] = chord_mm
     query(backend, "file.export", params)
     if not target.is_file() or not target.stat().st_size:
         raise RuntimeError(f"SolidCraft produced no {format} artifact: {target}")

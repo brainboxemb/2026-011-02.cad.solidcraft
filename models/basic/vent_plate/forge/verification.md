@@ -1,9 +1,15 @@
 # Vent Plate qualification
 
-Preserve the original 120 × 80 × 4 mm plate at (0,0,0), R8 vertical
-fillets, and 18 through openings of 6 × 14 mm. The seed center is (21,19),
-with 16 × 22 mm pitch. Step0058's attached top sketch frame uses the
-corner origin (0,0,4); no half-width offsets are needed.
+Preserve the original 120 × 80 × 4 mm shape, R8 vertical fillets and
+18 through openings of 6 × 14 mm. At maintainer request, use Anchor.BOTTOM
+only: the plate is centered in XY with bounds (-60,-40,0) to (60,40,4).
+The seed offsets (21,19) remain measured from the left/front plate edges;
+subtract half the plate dimensions to get the centered seed (-39,-21).
+Pitch remains 16 × 22 mm. Geometry is unchanged apart from the deliberate
+XY origin translation. The independent wall-coordinate expectations are
+translated by (-60,-40) for the default and all nine existing edit states.
+Centered-frame native qualification passed in S62 run 47092295904
+and again in 47092775938.
 
 One rectangle, one through-all cut, and one native solid feature pattern
 referencing the applied cut. No feature context and no sketch pattern.

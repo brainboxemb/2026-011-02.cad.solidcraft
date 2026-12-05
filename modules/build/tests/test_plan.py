@@ -96,6 +96,20 @@ class BuildPlanTests(unittest.TestCase):
             )
 
     @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
+    def test_explicit_stl_chord_is_preserved_as_artifact_intent(self, _source_sha):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            model = ModelConfig(
+                id="box", root=repo / "models" / "box",
+                variants=(ModelVariant("box", Path("scpf/model.py")),),
+                artifacts=("stl",), snapshots=(), stl_chord_mm=0.04,
+            )
+            plan = resolve_plan(repo=repo, project=self.project(), models=(model,),
+                                selected_ids=("box",), source_ref="dev", namespace="dev")
+            self.assertEqual(plan["models"][0]["artifact_options"],
+                             {"stl": {"chord_mm": 0.04}})
+
+    @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
     def test_selected_owner_expands_all_variants_deterministically(self, _source_sha):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

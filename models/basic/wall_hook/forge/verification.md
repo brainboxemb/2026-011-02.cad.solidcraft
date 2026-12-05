@@ -41,3 +41,16 @@ while the SolidCraft 0.53 and 0.54.1 model.edges contract permits numbered
 repeated names. Reported upstream Forge DEV #253 with production replay's
 existing face-boundary implementation as reference. No geometry workaround;
 final chamfer, countersinks, exact comparison and saved edits remain unproven.
+
+## S94 independent consumer retest
+
+Reconcile this draft on accepted S94, preserve exact prior source history and
+use upstream's unchanged consumer geometry fixture (Git blob
+c3999106c2f17f558967256c2f7c3fd246b50824) with S66 XZ sign correction and
+restore source-only display color #FFD21A. Pinned original build/main STEP
+blob 21eb544aef8ff4e80de28eb5db09ba4c9ea92eed is retained byte-for-byte.
+The 2 mm³ first-pass mesh sanity bound is not the final BRep volume contract;
+exact independent STEP comparison separately requires <=0.05 mm deviation
+and <=0.05 mm³ difference. Tighten expected volume from independent STEP
+measurement and qualify saved edit/restore before proposing activation.
+Drawing parity remains outstanding; no geometry or drawing workaround.

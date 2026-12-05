@@ -18,11 +18,15 @@ generated:
 dependencies:
   forge:
     repository: brainboxemb/lib.py.cad.forge.DEV
-    version: 26f8e3c144872c92e1144ca3ce02035609798ec3
-    snapshot: step0060
+    version: 20199281e7d68dc9833647116fd748861955ae89
+    snapshot: step0094
   solidcraft:
     image: ghcr.io/brainboxemb/cad-solidcraft:v0.3.11
     version: 0.54.1
+
+# Experimental native qualification: three isolated persistent executors.
+execution:
+  native_workers: 3
 
 roots:
   modules: modules

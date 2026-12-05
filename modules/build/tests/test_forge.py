@@ -49,19 +49,34 @@ class ForgeBuildTests(unittest.TestCase):
             self.assertEqual(wheel.name, "scpf-0.0.0-py3-none-any.whl")
 
     @patch("cad_model_build.forge.subprocess.run")
-    def test_snapshot_wheel_uses_exact_commit_and_step_directory(self, run):
+    def test_snapshot_wheel_uses_exact_commit_and_root_package(self, run):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             ref = "a" * 40
             def fake_run(command, **_kwargs):
-                self.assertTrue(command[-1].endswith(f"@{ref}#subdirectory=step0042"))
-                (directory / "forge_dev_step0042-0.1.0-py3-none-any.whl").touch()
+                self.assertEqual(command[-1], f"git+https://github.com/brainboxemb/lib.py.cad.forge.DEV.git@{ref}")
+                (directory / "forge_dev-0.1.0-py3-none-any.whl").touch()
             run.side_effect = fake_run
             wheel = build_wheel(
-                ForgePin("brainboxemb/lib.py.cad.forge.DEV", ref, "step0042"),
+                ForgePin("brainboxemb/lib.py.cad.forge.DEV", ref, "step0083"),
                 directory,
             )
-            self.assertTrue(wheel.name.startswith("forge_dev_step0042-"))
+            self.assertTrue(wheel.name.startswith("forge_dev-"))
+
+    @patch("cad_model_build.forge.subprocess.run")
+    def test_dev_wheel_rejects_old_step_distribution(self, run):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+
+            def fake_run(command, **_kwargs):
+                (directory / "forge_dev_step0083-0.1.0-py3-none-any.whl").touch()
+
+            run.side_effect = fake_run
+            with self.assertRaisesRegex(RuntimeError, "expected one Forge wheel"):
+                build_wheel(
+                    ForgePin("brainboxemb/lib.py.cad.forge.DEV", "a" * 40, "step0083"),
+                    directory,
+                )
 
     def test_drawing_artifact_accepts_legacy_and_additive_metadata(self):
         legacy = {

@@ -19,6 +19,11 @@ changes:
 The bootstrap reads `dependencies.forge.version` from root `ci.yml`,
 installs SCPF directly from that release tag's `cadlib/` package and checks the installed package
 version plus the SolidCraft version qualified by that Forge release.
+On exp, Forge DEV S83+ installs the root distribution `forge-dev` directly
+from its exact commit SHA. `snapshot: stepXXXX` is a milestone label, not a
+subdirectory. Bootstrap checks the installed VCS commit; the pinned native
+runtime is checked in CI. Historical root snapshots use upstream
+`archive/steps` / `snapshot/stepXXXX` tags resolved to immutable commits.
 
 After bootstrap, models can be sent directly to an open SolidCraft GUI:
 
@@ -439,6 +444,61 @@ saved native `.sc` design. Pages reads only the resulting durable build-plan
 rows and never runs drawing export itself. A4 is Forge's default part sheet;
 models may explicitly request `iso-a3-part` when a larger sheet is needed.
 
+## Native performance and executor configuration
+
+Forge DEV on exp uses the root `ci.yml` setting:
+
+```yaml
+execution:
+  native_workers: 3
+```
+
+The supported range is 1–4; omitting the setting defaults to 1.
+More than one worker requires the Forge DEV snapshot adapter. All workers
+share one pinned Docker runtime and version probe, but each has a persistent
+build session and an independent verification session. Selected dependency-
+connected variants stay in the same worker in topological order; independent
+groups are allocated longest estimated duration first. Output paths remain
+exclusive to each variant, and incomplete or failed batches cannot publish.
+
+Every native run provides a CI job summary and a downloadable
+`cad-performance-<run-id>` artifact containing current reports when available:
+
+- `performance.json`: native elapsed time, requested/effective workers,
+  CPU metadata, model phases and direct RPC counts/timing;
+- `host-performance.json`: wheel, compile (release adapter), Docker pull/run
+  and total host pipeline timing;
+- `native-batch-sessions.json`: actual process starts and session evidence.
+
+Phase/RPC times are inclusive; summed worker times overlap and must not be
+interpreted as elapsed wall time. Compare exact pins, model inventories and
+runner environments before attributing differences to implementation changes.
+PR verification checks out the exact head at depth 1; permanent incremental
+builds and rolling publication retain full history.
+
+### Controlled S85 benchmark (#387)
+
+[Run 47358801890](https://github.com/brainboxemb/2026-011-02.cad.solidcraft/actions/runs/47358801890)
+used the same four-CPU runner, runtime and wheel, independent outputs and
+the sequence 1/3/2/4/1 workers. All five runs passed 14 variants, 93 native
+edits, 1274 verification rays and 30 native snapshots, with identical
+verification inventory signatures and unchanged geometry criteria.
+
+| Workers | Native elapsed (s) | Peak sampled cgroup memory (MB) |
+| --- | ---: | ---: |
+| 1 (mean of two) | 96.93 | 542 |
+| 2 | 58.82 | 810 |
+| 3 | 52.79 | 949 |
+| 4 | 51.10 | 1156 |
+
+Three workers reduce wall time by 45.5% relative to the serial mean.
+Four workers gain only another 1.70 s at increased CPU and memory cost.
+Therefore exp uses three workers, with the serial fallback retained.
+Batching independently reduced full-catalog view.pick calls from 637 to 65
+and model.faces calls from 163 to 96 without removing any rays or checks.
+Different CI runner timings do not establish an isolated batching speedup.
+STEP comparison tolerances and sampling remain unchanged.
+
 ## Pages
 
 Stable Pages use Hugo 0.169.0 with Hextra v0.13.0.
@@ -480,7 +540,23 @@ reference assets are copied into the generated site.
 
 The primary model layout is shared. Model-specific additions use optional
 `page.md` for background prose and declarative `extra_views` in metadata for
-reference/build images. Extra-view kinds distinguish ownership explicitly:
+reference/build images. An optional `source_files` list displays supplementary
+model-local Python files after the selected entry point from `ci.yml`:
+
+```yaml
+source_files:
+  - forge/geometry.py
+  - forge/helpers.py
+```
+
+Owner-level files apply to every variant; a variant's presentation metadata can
+append its own list. The order is preserved and repeated paths (including the
+entry point) are displayed only once. Paths are relative to the physical model
+directory and must refer to existing Python files within it. Each file is shown
+with its original path, syntax highlighting, copy button and GitHub link.
+This is presentation-only; it does not change Forge execution or build identity.
+
+Extra-view kinds distinguish ownership explicitly:
 `url` renders a normal external provenance/reference link, `asset` renders a
 source-owned local presentation asset, and `build` renders a durable generated
 snapshot. Remote images used visually on a model page must be acquired once,

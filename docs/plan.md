@@ -6,11 +6,28 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Step0060 candidate at 26f8e3c144872c92e1144ca3ce02035609798ec3
-with SolidCraft 0.54.1 / runtime v0.3.11. Upstream PR #248 and dev run
-47077415025 passed. Consumer run 47079639411 passed all five active models,
-110 module tests, 20 saved-design edits, six byte-identical PNGs and two
-persistent native processes with zero snapshot CLI starts.
+#406 plain Corner left/right independently pass S87 native saved edits and STEP
+comparisons (47376065042, 47376368809). Qualify the clean separate owner in
+full active catalog CI before activation. Native configuration/suppression
+upstream #399, original configured family, reference markings and tube
+interfaces remain unfinished. No main/dev changes.
+
+Accepted S82 baseline (#380, merged 963bcb5a) pins Forge DEV
+`1d27a6109fb659420ae7bffe3d06c7004fe9c839`, SolidCraft 0.54.1 / runtime
+v0.3.11. Eleven owners / thirteen variants passed regression 47322885957
+(90 saved edits); Center Coupler passed independent patterned STEP comparison
+47324050799 (0.011755 mm max deviation, tolerance 0.05 mm).
+Center enabled after final gate 47324768747; permanent exp CI passed.
+Retain the Edge/Corner family and other unqualified owners parked. Native configuration tables remain
+future work. No main/dev changes.
+
+S83 root-package migration: upstream #365, exact dev revision
+`18dd59b2926ea4f991f5db3cc06c491788217101`. The milestone label is provenance,
+not an install path. Install `forge-dev` at the repository root; preserve
+all native contracts and qualify the complete active catalog before merge.
+No modeling changes in this migration. Historical evidence remains immutable.
+
+Earlier migration evidence follows.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
 one closed body, bounds (-20,-15,0) to (20,15,10), volume 12000 mm³,
@@ -42,16 +59,73 @@ Plate with one sketch rectangle, through-all cut, and native solid feature
 pattern. S58 catalog CI 47067665303 passed all five models, including Vent Plate's
 12 user parameters, nine reopen edits and native command counts. Expanded native wall-position gate passed in 47068561456, including all
 nine edits. PR #336 integrated into exp as 5897a91d; Bracket and Vent Plate are enabled.
-Bolted Flange (#343 / draft #344) is parked on upstream Forge DEV #249;
-keep its approved source unchanged. Prepare Wall Hook independently while
-waiting for the composite placement fix. PR #345 readability changes passed
-and are integrated into exp. Wall Hook must preserve original geometry;
-qualify advanced features separately and retain drawing/appearance requirements.
-Explicitly select parked owners in build.yml for qualification; enable only
-after native artifact and geometry parity checks. Order: CSG Cube, Plate,
-Bracket, Vent Plate, Bolted Flange, Wall Hook, remaining basic models,
-components, subassemblies and assemblies. Keep main/dev unchanged.
+Bolted Flange (#343 / PR #344) independently qualified on Step0062 in
+47090727571: one closed body, 87289.15187999237 mm³, six bolts and central
+through bore, eight native parameters and eight save/reopen edits. Enable
+owner. Maintainer requested centered Vent Plate with edge-relative offsets
+and Bracket symmetric Y extrusion, symmetric holes and sketch-local ASCII.
+Centered versions passed all six owners in S62 run 47092775938;
+comment-only clarification passed in 47093116624. Maintainer requested
+Step0066 at 04488fadffb2bac52b591dd6450ae9850ade4bb2 (Forge DEV #268/#270;
+upstream permanent run 47098206196 green). Standard XZ local Up now
+maps to +Z; migrate Bracket to Down to preserve geometry and retain BOTH
+extrusion. Requalify all six owners on the shared pin; do not activate
+other parked models.
+S66 all six independently passed 47100016011 (113 tests, 28 saved edits),
+merged #344 as 4aa8ddf9; exp CI passed. Maintainer now requests MFT Rail
+Corner Bracket (#351 / PR #352) and Corner Insert (#353). Bracket is
+geometry-qualified: native FRONT + LEFT on the extruded Path2D support foot,
+14 parameters, six saved edits, four exact extrusions, one R18 fillet,
+three hole operations and two native patterns; independently compared to
+pinned production STEP, max surface deviation 0.006179 mm, volume difference
+1.46e-11 mm³, identical within 0.05 mm. Enable Bracket on exp; enable Insert (#353 / PR #354) after exact-head qualification. First run
+47111747459 passed six saved edits and native reference comparison
+(max deviation 4.34e-13 mm, volume difference 1.82e-12 mm³). Three native
+extrusions, two mirrors, two exact arcs and two R0.8 root edges in one
+fillet; add remaining two parameter edits to the final readiness gate. Material/appearance separately
+tracked in Forge DEV #281 (S69). S68 accepted upstream and permanent CI
+47109618903 green; CornerBracket can resume on a qualified newer pin after
+this isolated MFT work, no forced geometry approximation. Keep main/dev unchanged.
+#360 — accepted Step0070 2fe9ed89f56c48c2efeeef854a9750df6a4a4465.
+S69 permanent CI 47121017947 passed; S70 upstream permanent qualification
+47122340318 passed; consumer CI 47123180200 passed and #361 merged to exp. Combine #357 local face-relative
+screw and access holes with #359 centered insert and translated reference
+comparison, restore both native PETG assignments, requalify all eight active
+owners. Native mass/material/appearance checks on every saved edit. Keep
+both existing PRs intact until exact-head and upstream qualification pass;
+no main/dev changes. #291 and #294 remain non-blocking improvements.
+#362 — remove unnecessary diagonal-point and mirror helper functions in
+Corner Insert. Retain all existing native checks and exact reference.
 Open upstream API gaps rather than locally approximating geometry.
+
+#365 / PR #366 merged as 3fa33a77: MFT Rail Corner Bracket local bottom Z=0,
+four positive extrusions, unchanged 63.10 g PETG mass and ten saved edits
+passed CI 47131193892. Preserve this local frame in all integration work.
+Future Forge MFT assembly places bracket at negative total height; #291
+remains a nonblocking positioned-sketch follow-up.
+
+
+#398 — standard Edge plain geometry: independent retained component 85 reference
+and native S87 candidate pass (47373613271). Introduce a separate plain owner
+with its pinned source STEP and eight parameters; original nine-variant
+configured family stays parked and unchanged. Native configured Large panel-pin
+suppression, reference markings and tube interfaces remain separate work.
+
+### #350 — CornerBracket on Forge DEV (exp)
+
+PR #364: class-based CornerBracket with shared named XZ Path2D, independent
+production STEP, named chamfer edges, four exact local wedge cutters and
+four recessed fixing seats (16 native holes). S70 permanent run 47122340318
+and consumer run 47129066317 green. All three inner corner types are native
+qualified; default FILLET retains the original geometry (max 0.010313716 mm
+at 0.05 mm tolerance). SHARP publishes 18 parameters; FILLET and CHAMFER 19.
+CI 47130545105 passed 35 saved edits across three variants, four open
+bore axes per state, nine owners / 11 variants and 77 build module tests.
+Recheck on combined integration head before activation. Forge DEV #302 tracks
+future face-relative recessed hole selection; material is unspecified in
+production source, so no arbitrary physical assignment. Keep main/dev and
+legacy assembly consumers unchanged. #362 / PR #363 and #350 / PR #364 are reconciled on the new exp base;
+retain exact qualified model blobs and rerun combined CI.
 
 ### #250 — adopt Forge v0.26 / SolidCraft 0.50 configuration baseline
 

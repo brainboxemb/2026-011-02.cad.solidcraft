@@ -1,8 +1,14 @@
 schema: 1
 id: corner-bracket
 builder: forge
-source: scpf/model.py
-process: false
+variants:
+  - id: corner-bracket
+    source: forge/model.py
+  - id: corner-bracket-sharp
+    source: forge/variants/sharp.py
+  - id: corner-bracket-chamfer
+    source: forge/variants/chamfer.py
+process: true
 
 snapshot:
   camera:

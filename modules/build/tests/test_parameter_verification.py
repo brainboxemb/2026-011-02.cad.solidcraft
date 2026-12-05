@@ -1,6 +1,6 @@
 import unittest
 
-from cad_model_build.parameter_verification import verify_table
+from cad_model_build.parameter_verification import _edit_request, _verify_edit_result, verify_appearance, verify_presentation, verify_table
 
 
 class ParameterVerificationTests(unittest.TestCase):
@@ -27,3 +27,73 @@ class ParameterVerificationTests(unittest.TestCase):
         self.row["unit"] = "cm"
         with self.assertRaisesRegex(RuntimeError, "Incorrect native parameter"):
             verify_table(self.table, self.expected, [])
+
+
+    def test_native_presentation_checks_physical_mass_and_color(self):
+        body = {"volume_mm3": 1000}
+        expected = {"material": "PETG prototype", "density_g_cm3": 1.27,
+                    "color": "#30343B"}
+        measured = {"material": "PETG prototype", "volume_mm3": 1000,
+                    "mass_kg": 0.00127}
+        definition = {"name": "PETG prototype", "density_g_cm3": 1.27}
+        look = {"color": "#30343b"}
+        verify_presentation(body, measured, definition, look, expected)
+        for actual, material, appearance in (
+            ({**measured, "mass_kg": 0.002}, definition, look),
+            ({**measured, "material": "Other"}, definition, look),
+            (measured, {**definition, "density_g_cm3": 2}, look),
+            (measured, definition, {"color": "#FFFFFF"}),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "Native material/mass/appearance"):
+                verify_presentation(body, actual, material, appearance, expected)
+
+
+    def test_single_edit_preserves_native_request(self):
+        request, values = _edit_request(
+            {"name": "size_mm", "value": 60}, self.expected
+        )
+        self.assertEqual(request, {"name": "size_mm", "expression": 60})
+        self.assertEqual(values, {"size_mm": 60})
+
+    def test_coupled_dimensions_use_one_atomic_native_request(self):
+        expected = {**self.expected, "wall_mm": {"unit": "mm", "value": 4}}
+        changes = {"size_mm": 60, "wall_mm": 2}
+        request, values = _edit_request({"changes": changes}, expected)
+        self.assertEqual(request, {"changes": changes})
+        self.assertEqual(values, changes)
+        self.assertIsNot(values, changes)
+        self.assertEqual(expected["wall_mm"]["value"], 4)
+
+    def test_invalid_atomic_parameter_edit_rejected(self):
+        for edit in (
+            {"changes": {}},
+            {"changes": ["size_mm"]},
+            {"changes": {"unknown_mm": 1}},
+            {"changes": {"size_mm": 60}, "name": "size_mm", "value": 50},
+        ):
+            with self.subTest(edit=edit), self.assertRaises(RuntimeError):
+                _edit_request(edit, self.expected)
+
+
+    def test_native_cached_restore_is_valid_for_a_real_edit(self):
+        for result in (
+            {"errors": [], "recomputed": 1},
+            {"errors": [], "recomputed": 0, "restored": 2},
+        ):
+            _verify_edit_result(result, {"size_mm": 60}, self.expected)
+
+    def test_native_noop_or_error_is_rejected(self):
+        for result, value in (
+            ({"errors": [], "recomputed": 0}, 60),
+            ({"errors": [], "recomputed": 0, "restored": 2}, 50),
+            ({"errors": ["failure"], "recomputed": 1}, 60),
+        ):
+            with self.subTest(result=result), self.assertRaises(RuntimeError):
+                _verify_edit_result(result, {"size_mm": value}, self.expected)
+
+    def test_appearance_only_does_not_require_material(self):
+        expected = {"color": "#B80D0A"}
+        verify_appearance({"color": "#b80d0a"}, expected)
+        for actual in ({}, {"color": "#FFFFFF"}, None):
+            with self.assertRaisesRegex(RuntimeError, "Native appearance mismatch"):
+                verify_appearance(actual, expected)

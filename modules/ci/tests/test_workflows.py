@@ -34,6 +34,14 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertNotIn("actions-hugo", text)
         self.assertNotIn("deploy-pages", text)
 
+    def test_pr_exact_head_checkout_does_not_fetch_unused_history(self):
+        text = Path(".github/workflows/ci.yml").read_text(encoding="utf-8")
+        verify, remainder = text.split("  publish-test:", 1)
+        self.assertIn("ref: ${{ github.event.pull_request.head.sha }}", verify)
+        self.assertIn("fetch-depth: 1", verify)
+        self.assertNotIn("fetch-depth: 0", verify)
+        self.assertIn("fetch-depth: 0", remainder)
+
     def test_pages_are_dispatched_after_build_without_blocking_ci(self):
         ci = Path(".github/workflows/ci.yml").read_text(encoding="utf-8")
         pages = Path(".github/workflows/pages.yml").read_text(encoding="utf-8")

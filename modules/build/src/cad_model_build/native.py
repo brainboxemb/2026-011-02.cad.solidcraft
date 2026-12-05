@@ -5,6 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 import subprocess
 
+from .performance import phase
+
 
 def run_native_batch(
     *,
@@ -15,7 +17,8 @@ def run_native_batch(
     image: str,
     solidcraft_version: str,
 ) -> None:
-    subprocess.run(["docker", "pull", image], cwd=repo, check=True)
+    with phase("docker_pull"):
+        subprocess.run(["docker", "pull", image], cwd=repo, check=True)
 
     container_plan = "/output/" + plan_path.relative_to(output_root).as_posix()
     pythonpath = (
@@ -48,4 +51,5 @@ def run_native_batch(
         "--plan",
         container_plan,
     ]
-    subprocess.run(command, cwd=repo, check=True)
+    with phase("docker_run"):
+        subprocess.run(command, cwd=repo, check=True)

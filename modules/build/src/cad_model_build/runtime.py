@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import re
 import subprocess
 import tempfile
 from time import perf_counter
+
+from .performance import ModelProfile, phase, runtime_environment
 
 
 _VERSION = re.compile(r"(?<!\d)(\d+\.\d+\.\d+)(?!\d)")
@@ -290,6 +293,23 @@ def _export_drawings(
 
     return tuple(produced)
 
+def _stl_options(artifact_options: dict) -> tuple[str | None, float | None]:
+    """Validate the adapter boundary, including the native chord range."""
+    options = artifact_options.get("stl", {})
+    if not isinstance(options, dict) or set(options) - {"quality", "chord_mm"}:
+        raise RuntimeError("invalid STL artifact options")
+    quality = options.get("quality")
+    chord = options.get("chord_mm")
+    if quality is not None and (not isinstance(quality, str) or not quality):
+        raise RuntimeError("invalid STL quality")
+    if chord is not None:
+        if type(chord) not in (int, float) or not math.isfinite(chord) or not .001 <= chord <= 1000:
+            raise RuntimeError("invalid SolidCraft STL chord_mm: expected 0.001..1000 mm")
+        if quality is not None:
+            raise RuntimeError("STL quality and chord_mm are mutually exclusive")
+    return quality, chord
+
+
 def _export_stl(
     *,
     saved: Path,
@@ -297,9 +317,7 @@ def _export_stl(
     artifact_options: dict,
 ) -> None:
     """SolidCraft adapter for generic STL artifact intent."""
-    options = artifact_options.get("stl", {})
-    if not isinstance(options, dict) or set(options) - {"quality"}:
-        raise RuntimeError("invalid STL artifact options")
+    quality, chord = _stl_options(artifact_options)
 
     command = [
         "solidcraft-cli",
@@ -313,11 +331,10 @@ def _export_stl(
     # No generic quality means adapter-owned default behavior.  For the current
     # SolidCraft adapter that is deliberately expressed by omitting --quality,
     # leaving the pinned runtime to use its native default.
-    quality = options.get("quality")
     if quality is not None:
-        if not isinstance(quality, str) or not quality:
-            raise RuntimeError("invalid STL quality")
         command.extend(["--quality", quality])
+    if chord is not None:
+        command.extend(["--chord", str(chord)])
 
     subprocess.run(command, check=True)
     if not target.is_file() or target.stat().st_size == 0:
@@ -411,28 +428,30 @@ def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
     )
     _, backend = batch.session("build")
     export_start = len(backend.trace)
-    export_model(backend, step, format="step")
+    with phase("export_step"):
+        export_model(backend, step, format="step")
     required = [saved, step, png]
     if native.get("stl"):
         stl = output_root / native["stl"]
-        options = row.get("artifact_options", {}).get("stl", {})
-        if not isinstance(options, dict) or set(options) - {"quality"}:
-            raise RuntimeError("invalid STL artifact options")
-        export_model(backend, stl, format="stl", quality=options.get("quality"))
+        quality, chord = _stl_options(row.get("artifact_options", {}))
+        with phase("export_stl"):
+            export_model(backend, stl, format="stl", quality=quality, chord_mm=chord)
         required.append(stl)
     (output_root / row["commands"]).with_name("exports-session.json").write_text(
         json.dumps(list(backend.trace[export_start:]), indent=2, default=str) + "\n",
         encoding="utf-8")
     presentation_start = len(batch.native_snapshots)
     camera = row.get("snapshot", {}).get("camera")
-    if not batch.snapshot(png, camera):
-        _snapshot(saved, png, camera, runner=batch.run_snapshot_cli)
+    with phase("snapshot"):
+        if not batch.snapshot(png, camera):
+            _snapshot(saved, png, camera, runner=batch.run_snapshot_cli)
     for extra in row.get("snapshots", []):
         target = output_root / extra["path"]
         camera = extra.get("camera")
         exploded_view = extra.get("exploded_view")
-        if exploded_view or not batch.snapshot(target, camera):
-            _snapshot(saved, target, camera, exploded_view, runner=batch.run_snapshot_cli)
+        with phase("snapshot"):
+            if exploded_view or not batch.snapshot(target, camera):
+                _snapshot(saved, target, camera, exploded_view, runner=batch.run_snapshot_cli)
         required.append(target)
     for artifact in required:
         if not artifact.is_file() or artifact.stat().st_size == 0:
@@ -458,30 +477,80 @@ def run(plan_path: Path) -> None:
         raise RuntimeError("build plan SolidCraft version differs from runtime contract")
 
     output_root = plan_path.parent
+    workers = plan.get("execution", {}).get("native_workers", 1)
+    if type(workers) is not int or not 1 <= workers <= 4:
+        raise RuntimeError("native worker count must be an integer from 1 to 4")
     if plan.get("forge", {}).get("snapshot"):
-        from .snapshot_batch import SnapshotBatch
+        if workers > 1:
+            from .native_parallel import run_parallel
 
-        batch = SnapshotBatch(output_root)
-        started = perf_counter()
-        completed = False
-        try:
-            with batch:
-                for row in plan.get("models", []):
-                    _build_snapshot_one(output_root, row, batch)
-            completed = True
-        finally:
-            report = {"status": "passed" if completed else "failed",
-                      "process_starts": batch.starts, "models": batch.models,
-                      "snapshot_cli_invocations": batch.snapshot_process_starts,
-                      "native_snapshots": batch.native_snapshots,
-                      "version_probe_invocations": 1,
-                      "elapsed_seconds": perf_counter() - started}
-            (output_root / "native-batch-sessions.json").write_text(
-                json.dumps(report, indent=2) + "\n", encoding="utf-8")
-            print(f"Native batch sessions: {json.dumps(report)}", flush=True)
+            run_parallel(output_root, plan, workers)
+        else:
+            run_snapshot_batch(output_root, plan, output_root, version_probes=1)
     else:
+        if workers != 1:
+            raise RuntimeError("parallel native execution requires Forge DEV")
         for row in plan.get("models", []):
             _build_one(output_root, row)
+
+
+def run_snapshot_batch(output_root: Path, plan: dict, report_root: Path,
+                       *, version_probes: int) -> None:
+    """Execute a serial shard; retain one independent session pair per worker."""
+    from .snapshot_batch import SnapshotBatch
+
+    batch = SnapshotBatch(output_root)
+    started = perf_counter()
+    completed = False
+    profiles = []
+    try:
+        with batch:
+            for row in plan.get("models", []):
+                profile = ModelProfile()
+                model_started = perf_counter()
+                passed = False
+                try:
+                    with profile.activate():
+                        _build_snapshot_one(output_root, row, batch)
+                    batch.models[-1]["id"] = row["id"]
+                    passed = True
+                finally:
+                    profiles.append({
+                        "id": row["id"], "status": "passed" if passed else "failed",
+                        "elapsed_seconds": perf_counter() - model_started,
+                        **profile.report(),
+                    })
+        completed = True
+    finally:
+        report = {"status": "passed" if completed else "failed",
+                  "python_pid": os.getpid(),
+                  "process_starts": batch.starts, "models": batch.models,
+                  "snapshot_cli_invocations": batch.snapshot_process_starts,
+                  "native_snapshots": batch.native_snapshots,
+                  "version_probe_invocations": version_probes,
+                  "elapsed_seconds": perf_counter() - started}
+        performance = {
+            "schema": 1, "status": report["status"],
+            "source_sha": plan.get("source_sha"),
+            "forge": plan["forge"], "solidcraft": plan["solidcraft"],
+            "elapsed_seconds": report["elapsed_seconds"],
+            "requested_workers": plan.get("execution", {}).get("native_workers", 1),
+            "actual_workers": 1,
+            "environment": runtime_environment(),
+            "models": profiles,
+        }
+        write_reports(report_root, report, performance, log=bool(version_probes))
+
+
+def write_reports(root: Path, report: dict, performance: dict, *, log=True) -> None:
+    """Keep the original report names and machine-readable CI evidence."""
+    (root / "native-batch-sessions.json").write_text(
+        json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (root / "performance.json").write_text(
+        json.dumps(performance, indent=2) + "\n", encoding="utf-8")
+    if log:
+        print(f"Native performance: {json.dumps(performance)}", flush=True)
+        print(f"Native batch sessions: {json.dumps(report)}", flush=True)
 
 
 def main(argv=None) -> int:

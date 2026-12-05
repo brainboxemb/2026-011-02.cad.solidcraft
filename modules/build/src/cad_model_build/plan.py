@@ -124,6 +124,8 @@ def resolve_plan(
                             },
                         }
                         if model.stl_quality is not None
+                        else {"stl": {"chord_mm": model.stl_chord_mm}}
+                        if model.stl_chord_mm is not None
                         else {}
                     ),
                 }
@@ -134,6 +136,8 @@ def resolve_plan(
         "namespace": namespace,
         "source_ref": source_ref or namespace,
         "source_sha": built_source_sha,
+        **({"execution": {"native_workers": project.native_workers}}
+           if project.forge.snapshot else {}),
         "forge": {
             "repository": project.forge.repository,
             "version": project.forge.version,

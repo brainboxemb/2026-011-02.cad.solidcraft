@@ -35,6 +35,7 @@ class MechanicalFrame:
             name="Coupler-Center-Top",
         )
         center.with_appearance(SOURCE_RED)
+        center.at(y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM / 2)
 
         # Edge
         if self.receiver:
@@ -48,6 +49,10 @@ class MechanicalFrame:
                 name="Coupler-Edge-Top",
             )
         edge.with_appearance(SOURCE_RED)
+        edge.at(y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
+        edge.copy(name="Coupler-Edge-Bottom").at(
+            y=COUPLER_Y_MM, rotation=(0, 180, 0)
+        )
 
         # Left corner: one definition, two placements.
         if self.receiver:
@@ -61,6 +66,10 @@ class MechanicalFrame:
                 name="Coupler-Left-Top",
             )
         left.with_appearance(SOURCE_RED)
+        left.at(x=-PANEL_PITCH_MM, y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
+        left.copy(name="Coupler-Left-Bottom").at(
+            x=PANEL_PITCH_MM, y=COUPLER_Y_MM, rotation=(0, 180, 0)
+        )
 
         # Right corner: a separate definition, not an occurrence of left.
         # The partial-control omission is diagnostic-only.
@@ -76,22 +85,10 @@ class MechanicalFrame:
                     name="Coupler-Right-Top",
                 )
             right.with_appearance(SOURCE_RED)
-            right_bottom = right.copy(name="Coupler-Right-Bottom")
-
-        # Diagnostic ordering: create the mirrored definition and its copy
-        # before other linked copies or captured placements.
-        edge_bottom = edge.copy(name="Coupler-Edge-Bottom")
-        left_bottom = left.copy(name="Coupler-Left-Bottom")
-
-        # Place the couplers; geometry and poses are unchanged.
-        center.at(y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM / 2)
-        edge.at(y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
-        edge_bottom.at(y=COUPLER_Y_MM, rotation=(0, 180, 0))
-        left.at(x=-PANEL_PITCH_MM, y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
-        left_bottom.at(x=PANEL_PITCH_MM, y=COUPLER_Y_MM, rotation=(0, 180, 0))
-        if not self._partial_without_right:
             right.at(x=PANEL_PITCH_MM, y=COUPLER_Y_MM, z=FRAME_HEIGHT_MM)
-            right_bottom.at(x=-PANEL_PITCH_MM, y=COUPLER_Y_MM, rotation=(0, 180, 0))
+            right.copy(name="Coupler-Right-Bottom").at(
+                x=-PANEL_PITCH_MM, y=COUPLER_Y_MM, rotation=(0, 180, 0)
+            )
 
         # Tubes
         tube = Hub75FrameTube10mm(name="Tube-Top")

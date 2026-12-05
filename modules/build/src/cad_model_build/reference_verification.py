@@ -45,6 +45,33 @@ def verify_comparison(comparison: dict, contract: dict) -> None:
         raise RuntimeError(f"Production STEP comparison failed: {comparison}")
 
 
+def _same_bounds(candidate, reference, contract):
+    return all(
+        len(getattr(candidate, limit)) == len(getattr(reference, limit)) == 3
+        and all(math.isclose(a, b, rel_tol=0, abs_tol=contract["tolerance_mm"])
+                for a, b in zip(getattr(candidate, limit),
+                                getattr(reference, limit), strict=True))
+        for limit in ("minimum", "maximum")
+    )
+
+
+def _diagnostic_reference_pairs(candidates, references, contract):
+    """Observe uniquely located bodies after a strict match fails.
+
+    These pairs are only diagnostic; a volume mismatch can never pass the
+    production reference gate. Do not guess among ambiguous placements.
+    """
+    pairs = []
+    for candidate in candidates:
+        matches = [r for r in references if _same_bounds(candidate, r, contract)]
+        if len(matches) != 1:
+            continue
+        reference = matches[0]
+        if sum(_same_bounds(c, reference, contract) for c in candidates) == 1:
+            pairs.append((candidate, reference))
+    return pairs
+
+
 def match_reference_bodies(candidates, references, contract):
     """Match closed world-space solids without relying on names or import order."""
     count = contract["body_count"]
@@ -93,9 +120,18 @@ def _verify_multi_reference(engine, backend, candidates, contract, report):
     if any(current.get(body.name) != body for body in candidates):
         raise RuntimeError("STEP import changed a candidate body")
     references = [body for body in bodies if body.name not in names]
-    pairs = match_reference_bodies(candidates, references, contract)
     report["body_count"] = count
     report["pairs"] = []
+    try:
+        pairs = match_reference_bodies(candidates, references, contract)
+    except RuntimeError as error:
+        # Keep the gate strict, but expose every independently identified
+        # body and comparison rather than hiding later evidence.
+        report["matching_error"] = str(error)
+        report["candidate_inventory"] = [asdict(body) for body in candidates]
+        report["reference_inventory"] = [asdict(body) for body in references]
+        pairs = _diagnostic_reference_pairs(candidates, references, contract)
+    failures = []
     for candidate, reference in pairs:
         row = {"candidate": asdict(candidate), "reference": asdict(reference)}
         report["pairs"].append(row)
@@ -106,7 +142,20 @@ def _verify_multi_reference(engine, backend, candidates, contract, report):
                 "measure_regions": False,
             })
         row["comparison"] = comparison
-        verify_comparison(comparison, contract)
+        try:
+            verify_comparison(comparison, contract)
+        except RuntimeError:
+            row["status"] = "failed"
+            failures.append(candidate.name)
+        else:
+            row["status"] = "passed"
+    report["passed_pairs"] = sum(row["status"] == "passed" for row in report["pairs"])
+    if "matching_error" in report or failures:
+        raise RuntimeError(
+            f"Production STEP reference gate failed: {report['passed_pairs']}/{count} "
+            f"comparisons passed; matching={report.get('matching_error')}; "
+            f"failed bodies={failures}"
+        )
     report["status"] = "passed"
 
 
@@ -176,4 +225,4 @@ def verify_saved_reference(*, saved: Path, source: Path, batch: SnapshotBatch,
         evidence.with_name("reference-comparison-session.json").write_text(
             json.dumps(list(backend.trace[trace_start:]), indent=2, default=str) + "\n",
             encoding="utf-8")
-    print(f"Native production STEP comparison: {json.dumps(report)}", flush=True)
+        print(f"Native production STEP comparison: {json.dumps(report)}", flush=True)

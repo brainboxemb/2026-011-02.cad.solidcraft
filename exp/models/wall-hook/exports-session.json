@@ -1,0 +1,64 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 51,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/wall-hook/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 51,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 241123,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/wall-hook/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 52,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/wall-hook/model.stl",
+            "format": "stl"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 52,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 1646384,\n  \"format\": \"StlBinary\",\n  \"path\": \"/output/models/wall-hook/model.stl\",\n  \"warnings\": [\n    \"WallHook: face 2: smallest angle 0.67\u00b0, short of the 25\u00b0 asked (stopped by: Narrow, Corner)\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -2077,6 +2077,62 @@
       },
       "snapshots": [],
       "source": "models/basic/vent_plate/forge/model.py"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "6f52c756e52fff818d406785d74484074cd15596",
+      "commands": "models/wall-hook/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "wall-hook",
+      "native": {
+        "png": "models/wall-hook/model.png",
+        "sc": "models/wall-hook/model.sc",
+        "step": "models/wall-hook/model.step",
+        "stl": "models/wall-hook/model.stl"
+      },
+      "owner": "wall-hook",
+      "priority": 10,
+      "root": "models/basic/wall_hook",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 80,
+            "fov": 0,
+            "pitch": 0.18,
+            "target": [
+              14,
+              0,
+              17
+            ],
+            "yaw": -1.05
+          },
+          "name": "access.png",
+          "path": "models/wall-hook/access.png"
+        },
+        {
+          "camera": {
+            "distance": 90,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              0,
+              0,
+              28.5
+            ],
+            "yaw": 1.57
+          },
+          "name": "rear-holes.png",
+          "path": "models/wall-hook/rear-holes.png"
+        }
+      ],
+      "source": "models/basic/wall_hook/forge/model.py"
     }
   ],
   "namespace": "exp",
@@ -2086,5 +2142,5 @@
     "version": "0.54.1"
   },
   "source_ref": "exp",
-  "source_sha": "5839c9958330e582f7dc945b8dcc89054c26611d"
+  "source_sha": "6f52c756e52fff818d406785d74484074cd15596"
 }

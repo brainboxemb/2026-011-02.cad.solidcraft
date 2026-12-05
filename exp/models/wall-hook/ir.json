@@ -1,0 +1,1428 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "hole",
+        "source": {
+          "geometry": {
+            "type": "hole",
+            "source": {
+              "geometry": {
+                "type": "hole",
+                "source": {
+                  "geometry": {
+                    "type": "hole",
+                    "source": {
+                      "geometry": {
+                        "type": "edge_modifier",
+                        "kind": "chamfer",
+                        "source": {
+                          "geometry": {
+                            "type": "boolean",
+                            "operation": "cut",
+                            "left": {
+                              "geometry": {
+                                "type": "edge_modifier",
+                                "kind": "fillet",
+                                "source": {
+                                  "geometry": {
+                                    "type": "boolean",
+                                    "operation": "cut",
+                                    "left": {
+                                      "geometry": {
+                                        "type": "edge_modifier",
+                                        "kind": "fillet",
+                                        "source": {
+                                          "geometry": {
+                                            "type": "extrude",
+                                            "source": {
+                                              "type": "sketch",
+                                              "name": "Outline",
+                                              "plane": "XZ",
+                                              "entities": [
+                                                {
+                                                  "type": "contour",
+                                                  "vertices": [
+                                                    {
+                                                      "point": [
+                                                        0,
+                                                        0
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "rib_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 6.0
+                                                          }
+                                                        },
+                                                        0
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "rib_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 6.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "opening_width_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 20.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "rib_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 6.0
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "overall_height_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 57.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "parameter",
+                                                                "name": "opening_depth_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 25.0
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "short_tip_rise_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 10.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "short_outer_height_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 16.0
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex3"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "rib_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 6.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "opening_width_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 20.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "rib_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 6.0
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "overall_height_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 57.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "opening_depth_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 25.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "short_tip_rise_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 10.0
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex4"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "rib_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 6.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "opening_width_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 20.0
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "overall_height_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 57.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "opening_depth_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 25.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "short_tip_rise_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 10.0
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex5"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "rib_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 6.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "opening_width_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 20.0
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "overall_height_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 57.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "opening_depth_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 25.0
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex6"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "rib_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 6.0
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "overall_height_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 57.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "opening_depth_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 25.0
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex7"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "rib_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 6.0
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "overall_height_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 57.0
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex8"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        0,
+                                                        {
+                                                          "type": "parameter",
+                                                          "name": "overall_height_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 57.0
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex9"
+                                                    }
+                                                  ],
+                                                  "segments": [
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line1"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line2"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line3"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line4"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line5"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line6"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line7"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line8"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line9"
+                                                    }
+                                                  ],
+                                                  "position": [
+                                                    0,
+                                                    0
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "distance": {
+                                              "type": "parameter",
+                                              "name": "thickness_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 15.0
+                                              }
+                                            },
+                                            "direction": "both"
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ],
+                                          "name": "WallHook"
+                                        },
+                                        "size": {
+                                          "type": "parameter",
+                                          "name": "profile_fillet_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "edges": {
+                                          "kind": "parallel",
+                                          "faces": [],
+                                          "points": [],
+                                          "direction": [
+                                            0.0,
+                                            1.0,
+                                            0.0
+                                          ]
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "name": "WallHook"
+                                    },
+                                    "right": {
+                                      "geometry": {
+                                        "type": "extrude",
+                                        "source": {
+                                          "type": "sketch",
+                                          "name": "Window",
+                                          "plane": "XZ",
+                                          "entities": [
+                                            {
+                                              "type": "contour",
+                                              "vertices": [
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "parameter",
+                                                      "name": "rib_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 6.0
+                                                      }
+                                                    },
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "*",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "rib_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 6.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 1.4142135623730951
+                                                      }
+                                                    }
+                                                  ],
+                                                  "name": "vertex1"
+                                                },
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "overall_height_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 57.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "opening_depth_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 25.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "rib_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 6.0
+                                                            }
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "binary",
+                                                          "operator": "*",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "rib_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 6.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "literal",
+                                                            "value": 1.4142135623730951
+                                                          }
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "parameter",
+                                                        "name": "rib_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 6.0
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "overall_height_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 57.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "parameter",
+                                                          "name": "opening_depth_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 25.0
+                                                          }
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "parameter",
+                                                        "name": "rib_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 6.0
+                                                        }
+                                                      }
+                                                    }
+                                                  ],
+                                                  "name": "vertex2"
+                                                },
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "parameter",
+                                                      "name": "rib_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 6.0
+                                                      }
+                                                    },
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "overall_height_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 57.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "parameter",
+                                                          "name": "opening_depth_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 25.0
+                                                          }
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "parameter",
+                                                        "name": "rib_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 6.0
+                                                        }
+                                                      }
+                                                    }
+                                                  ],
+                                                  "name": "vertex3"
+                                                }
+                                              ],
+                                              "segments": [
+                                                {
+                                                  "type": "line",
+                                                  "name": "line1"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line2"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line3"
+                                                }
+                                              ],
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        "distance": {
+                                          "type": "parameter",
+                                          "name": "thickness_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 15.0
+                                          }
+                                        },
+                                        "direction": "both"
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "name": "WallHook"
+                                },
+                                "size": {
+                                  "type": "parameter",
+                                  "name": "window_fillet_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                "edges": {
+                                  "kind": "points",
+                                  "faces": [],
+                                  "points": [
+                                    [
+                                      6,
+                                      0,
+                                      8.485281374238571
+                                    ],
+                                    [
+                                      23.51471862576143,
+                                      0,
+                                      26
+                                    ],
+                                    [
+                                      6,
+                                      0,
+                                      26
+                                    ]
+                                  ]
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "name": "WallHook"
+                            },
+                            "right": {
+                              "geometry": {
+                                "type": "body_move",
+                                "source": {
+                                  "geometry": {
+                                    "type": "cylinder",
+                                    "diameter": {
+                                      "type": "parameter",
+                                      "name": "tool_access_diameter_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 8.0
+                                      }
+                                    },
+                                    "height": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "rib_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 6.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "opening_width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 20.0
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "rib_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 6.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "rib_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      }
+                                    },
+                                    "axis": "X"
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "anchor": "left"
+                                },
+                                "offset": [
+                                  {
+                                    "type": "parameter",
+                                    "name": "rib_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 6.0
+                                    }
+                                  },
+                                  0.0,
+                                  {
+                                    "type": "parameter",
+                                    "name": "lower_hole_from_bottom_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 17.0
+                                    }
+                                  }
+                                ]
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "name": "WallHook"
+                        },
+                        "size": {
+                          "type": "parameter",
+                          "name": "face_chamfer_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 1.5
+                          }
+                        },
+                        "edges": {
+                          "kind": "faces",
+                          "faces": [
+                            "front",
+                            "back"
+                          ],
+                          "points": []
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "name": "WallHook"
+                    },
+                    "diameter": {
+                      "type": "parameter",
+                      "name": "hole_diameter_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 4.2
+                      }
+                    },
+                    "depth": {
+                      "type": "parameter",
+                      "name": "rib_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 6.0
+                      }
+                    },
+                    "entry": [
+                      {
+                        "type": "parameter",
+                        "name": "rib_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 6.0
+                        }
+                      },
+                      0.0,
+                      {
+                        "type": "binary",
+                        "operator": "-",
+                        "left": {
+                          "type": "parameter",
+                          "name": "overall_height_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 57.0
+                          }
+                        },
+                        "right": {
+                          "type": "parameter",
+                          "name": "upper_hole_from_top_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 10.0
+                          }
+                        }
+                      }
+                    ],
+                    "direction": [
+                      -1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "options": {
+                      "type": "countersink",
+                      "diameter": {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "parameter",
+                          "name": "hole_diameter_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 4.2
+                          }
+                        },
+                        "right": {
+                          "type": "binary",
+                          "operator": "*",
+                          "left": {
+                            "type": "literal",
+                            "value": 2.0
+                          },
+                          "right": {
+                            "type": "parameter",
+                            "name": "front_hole_chamfer_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 1.0
+                            }
+                          }
+                        }
+                      },
+                      "angle": 90.0
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "WallHook"
+                },
+                "diameter": {
+                  "type": "parameter",
+                  "name": "hole_diameter_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 4.2
+                  }
+                },
+                "depth": {
+                  "type": "parameter",
+                  "name": "rib_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 6.0
+                  }
+                },
+                "entry": [
+                  0.0,
+                  0.0,
+                  {
+                    "type": "binary",
+                    "operator": "-",
+                    "left": {
+                      "type": "parameter",
+                      "name": "overall_height_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 57.0
+                      }
+                    },
+                    "right": {
+                      "type": "parameter",
+                      "name": "upper_hole_from_top_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 10.0
+                      }
+                    }
+                  }
+                ],
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "options": {
+                  "type": "countersink",
+                  "diameter": {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "parameter",
+                      "name": "hole_diameter_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 4.2
+                      }
+                    },
+                    "right": {
+                      "type": "binary",
+                      "operator": "*",
+                      "left": {
+                        "type": "literal",
+                        "value": 2.0
+                      },
+                      "right": {
+                        "type": "parameter",
+                        "name": "rear_hole_relief_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 0.3
+                        }
+                      }
+                    }
+                  },
+                  "angle": 90.0
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "name": "WallHook"
+            },
+            "diameter": {
+              "type": "parameter",
+              "name": "hole_diameter_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 4.2
+              }
+            },
+            "depth": {
+              "type": "parameter",
+              "name": "rib_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 6.0
+              }
+            },
+            "entry": [
+              {
+                "type": "parameter",
+                "name": "rib_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 6.0
+                }
+              },
+              0.0,
+              {
+                "type": "parameter",
+                "name": "lower_hole_from_bottom_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 17.0
+                }
+              }
+            ],
+            "direction": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "options": {
+              "type": "countersink",
+              "diameter": {
+                "type": "binary",
+                "operator": "+",
+                "left": {
+                  "type": "parameter",
+                  "name": "hole_diameter_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 4.2
+                  }
+                },
+                "right": {
+                  "type": "binary",
+                  "operator": "*",
+                  "left": {
+                    "type": "literal",
+                    "value": 2.0
+                  },
+                  "right": {
+                    "type": "parameter",
+                    "name": "front_hole_chamfer_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 1.0
+                    }
+                  }
+                }
+              },
+              "angle": 90.0
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "WallHook"
+        },
+        "diameter": {
+          "type": "parameter",
+          "name": "hole_diameter_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 4.2
+          }
+        },
+        "depth": {
+          "type": "parameter",
+          "name": "rib_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 6.0
+          }
+        },
+        "entry": [
+          0.0,
+          0.0,
+          {
+            "type": "parameter",
+            "name": "lower_hole_from_bottom_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 17.0
+            }
+          }
+        ],
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "options": {
+          "type": "countersink",
+          "diameter": {
+            "type": "binary",
+            "operator": "+",
+            "left": {
+              "type": "parameter",
+              "name": "hole_diameter_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 4.2
+              }
+            },
+            "right": {
+              "type": "binary",
+              "operator": "*",
+              "left": {
+                "type": "literal",
+                "value": 2.0
+              },
+              "right": {
+                "type": "parameter",
+                "name": "rear_hole_relief_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 0.3
+                }
+              }
+            }
+          },
+          "angle": 90.0
+        }
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "WallHook",
+      "appearance": "#FFD21A"
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "rib_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 6.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "opening_width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "overall_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 57.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "opening_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 25.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "short_tip_rise_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "short_outer_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 16.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 15.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "profile_fillet_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 2.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "window_fillet_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 2.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "tool_access_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 8.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "lower_hole_from_bottom_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 17.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "face_chamfer_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 1.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 4.2
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "upper_hole_from_top_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "front_hole_chamfer_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 1.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rear_hole_relief_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 0.3
+      }
+    }
+  ]
+}

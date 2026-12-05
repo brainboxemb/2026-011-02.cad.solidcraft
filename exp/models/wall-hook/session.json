@@ -1,0 +1,2032 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"b52bbff1020600400d23ac7b68ad9bf5-1\",\n  \"revision\": 3999786747554232\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"b52bbff1020600400d23ac7b68ad9bf5-2\",\n  \"revision\": 3999786747554234\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "rib_mm",
+            "expression": 6.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"name\": \"rib_mm\",\n  \"unit\": \"mm\",\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "opening_width_mm",
+            "expression": 20.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 20.0,\n  \"name\": \"opening_width_mm\",\n  \"unit\": \"mm\",\n  \"value\": 20.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "overall_height_mm",
+            "expression": 57.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 57.0,\n  \"name\": \"overall_height_mm\",\n  \"unit\": \"mm\",\n  \"value\": 57.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "opening_depth_mm",
+            "expression": 25.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 25.0,\n  \"name\": \"opening_depth_mm\",\n  \"unit\": \"mm\",\n  \"value\": 25.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "short_tip_rise_mm",
+            "expression": 10.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"name\": \"short_tip_rise_mm\",\n  \"unit\": \"mm\",\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "short_outer_height_mm",
+            "expression": 16.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 16.0,\n  \"name\": \"short_outer_height_mm\",\n  \"unit\": \"mm\",\n  \"value\": 16.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "thickness_mm",
+            "expression": 15.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 15.0,\n  \"name\": \"thickness_mm\",\n  \"unit\": \"mm\",\n  \"value\": 15.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "profile_fillet_mm",
+            "expression": 2.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"name\": \"profile_fillet_mm\",\n  \"unit\": \"mm\",\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "window_fillet_mm",
+            "expression": 2.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"name\": \"window_fillet_mm\",\n  \"unit\": \"mm\",\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "tool_access_diameter_mm",
+            "expression": 8.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 8.0,\n  \"name\": \"tool_access_diameter_mm\",\n  \"unit\": \"mm\",\n  \"value\": 8.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "lower_hole_from_bottom_mm",
+            "expression": 17.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 17.0,\n  \"name\": \"lower_hole_from_bottom_mm\",\n  \"unit\": \"mm\",\n  \"value\": 17.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "face_chamfer_mm",
+            "expression": 1.5,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.5,\n  \"name\": \"face_chamfer_mm\",\n  \"unit\": \"mm\",\n  \"value\": 1.5\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "hole_diameter_mm",
+            "expression": 4.2,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.2,\n  \"name\": \"hole_diameter_mm\",\n  \"unit\": \"mm\",\n  \"value\": 4.2\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "upper_hole_from_top_mm",
+            "expression": 10.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"name\": \"upper_hole_from_top_mm\",\n  \"unit\": \"mm\",\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "front_hole_chamfer_mm",
+            "expression": 1.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.0,\n  \"name\": \"front_hole_chamfer_mm\",\n  \"unit\": \"mm\",\n  \"value\": 1.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "rear_hole_relief_mm",
+            "expression": 0.3,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.3,\n  \"name\": \"rear_hole_relief_mm\",\n  \"unit\": \"mm\",\n  \"value\": 0.3\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Outline",
+            "plane": {
+              "origin": [
+                0,
+                -0.0,
+                0
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ],
+              "y_dir": [
+                0,
+                0,
+                1
+              ]
+            },
+            "frame": "component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"frame\": \"component\",\n  \"name\": \"Outline\",\n  \"projected\": null,\n  \"sketch\": 1,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                "rib_mm",
+                0
+              ],
+              [
+                "((rib_mm + opening_width_mm) + rib_mm)",
+                "(((overall_height_mm - opening_depth_mm) + short_tip_rise_mm) - short_outer_height_mm)"
+              ],
+              [
+                "((rib_mm + opening_width_mm) + rib_mm)",
+                "((overall_height_mm - opening_depth_mm) + short_tip_rise_mm)"
+              ],
+              [
+                "(rib_mm + opening_width_mm)",
+                "((overall_height_mm - opening_depth_mm) + short_tip_rise_mm)"
+              ],
+              [
+                "(rib_mm + opening_width_mm)",
+                "(overall_height_mm - opening_depth_mm)"
+              ],
+              [
+                "rib_mm",
+                "(overall_height_mm - opening_depth_mm)"
+              ],
+              [
+                "rib_mm",
+                "overall_height_mm"
+              ],
+              [
+                0,
+                "overall_height_mm"
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k1\"\n    ],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\",\n      \"l5\",\n      \"l6\",\n      \"l7\",\n      \"l8\",\n      \"l9\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"p3\",\n      \"p4\",\n      \"p5\",\n      \"p6\",\n      \"p7\",\n      \"p8\",\n      \"l1.start\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\",\n    \"l5\",\n    \"l6\",\n    \"l7\",\n    \"l8\",\n    \"l9\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 1,
+            "direction": "symmetric",
+            "operation": "new",
+            "distance": "thickness_mm",
+            "body_name": "WallHook"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"WallHook\"\n  ],\n  \"feature\": 2,\n  \"ms\": 6.929352,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "WallHook"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"WallHook\",\n  \"edges\": [\n    {\n      \"end\": [\n        0.0,\n        -7.5,\n        0.0\n      ],\n      \"index\": 0,\n      \"length\": 57.0,\n      \"mid\": [\n        0.0,\n        -7.5,\n        28.5\n      ],\n      \"name\": \"F2:side:l9|F2:top\",\n      \"start\": [\n        0.0,\n        -7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        0.0\n      ],\n      \"index\": 1,\n      \"length\": 6.0,\n      \"mid\": [\n        3.0,\n        -7.5,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F2:top\",\n      \"start\": [\n        0.0,\n        -7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        -7.5,\n        26.0\n      ],\n      \"index\": 2,\n      \"length\": 36.76955262170047,\n      \"mid\": [\n        19.0,\n        -7.5,\n        13.0\n      ],\n      \"name\": \"F2:side:l2|F2:top\",\n      \"start\": [\n        6.0,\n        -7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        -7.5,\n        42.0\n      ],\n      \"index\": 3,\n      \"length\": 16.0,\n      \"mid\": [\n        32.0,\n        -7.5,\n        34.0\n      ],\n      \"name\": \"F2:side:l3|F2:top\",\n      \"start\": [\n        32.0,\n        -7.5,\n        26.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        -7.5,\n        42.0\n      ],\n      \"index\": 4,\n      \"length\": 6.0,\n      \"mid\": [\n        29.0,\n        -7.5,\n        42.0\n      ],\n      \"name\": \"F2:side:l4|F2:top\",\n      \"start\": [\n        32.0,\n        -7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        -7.5,\n        32.0\n      ],\n      \"index\": 5,\n      \"length\": 10.0,\n      \"mid\": [\n        26.0,\n        -7.5,\n        37.0\n      ],\n      \"name\": \"F2:side:l5|F2:top\",\n      \"start\": [\n        26.0,\n        -7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        32.0\n      ],\n      \"index\": 6,\n      \"length\": 20.0,\n      \"mid\": [\n        16.0,\n        -7.5,\n        32.0\n      ],\n      \"name\": \"F2:side:l6|F2:top\",\n      \"start\": [\n        26.0,\n        -7.5,\n        32.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        57.0\n      ],\n      \"index\": 7,\n      \"length\": 25.0,\n      \"mid\": [\n        6.0,\n        -7.5,\n        44.5\n      ],\n      \"name\": \"F2:side:l7|F2:top\",\n      \"start\": [\n        6.0,\n        -7.5,\n        32.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        -7.5,\n        57.0\n      ],\n      \"index\": 8,\n      \"length\": 6.0,\n      \"mid\": [\n        3.0,\n        -7.5,\n        57.0\n      ],\n      \"name\": \"F2:side:l8|F2:top\",\n      \"start\": [\n        6.0,\n        -7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        57.0\n      ],\n      \"index\": 9,\n      \"length\": 15.0,\n      \"mid\": [\n        6.0,\n        0.0,\n        57.0\n      ],\n      \"name\": \"F2:side:l7|F2:side:l8\",\n      \"start\": [\n        6.0,\n        7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        7.5,\n        57.0\n      ],\n      \"index\": 10,\n      \"length\": 6.0,\n      \"mid\": [\n        3.0,\n        7.5,\n        57.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l8\",\n      \"start\": [\n        6.0,\n        7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        -7.5,\n        57.0\n      ],\n      \"index\": 11,\n      \"length\": 15.0,\n      \"mid\": [\n        0.0,\n        0.0,\n        57.0\n      ],\n      \"name\": \"F2:side:l8|F2:side:l9\",\n      \"start\": [\n        0.0,\n        7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        7.5,\n        0.0\n      ],\n      \"index\": 12,\n      \"length\": 57.0,\n      \"mid\": [\n        0.0,\n        7.5,\n        28.5\n      ],\n      \"name\": \"F2:bottom|F2:side:l9\",\n      \"start\": [\n        0.0,\n        7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        -7.5,\n        0.0\n      ],\n      \"index\": 13,\n      \"length\": 15.0,\n      \"mid\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F2:side:l9\",\n      \"start\": [\n        0.0,\n        7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        7.5,\n        0.0\n      ],\n      \"index\": 14,\n      \"length\": 6.0,\n      \"mid\": [\n        3.0,\n        7.5,\n        0.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l1\",\n      \"start\": [\n        0.0,\n        7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        0.0\n      ],\n      \"index\": 15,\n      \"length\": 15.0,\n      \"mid\": [\n        6.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F2:side:l2\",\n      \"start\": [\n        6.0,\n        7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        7.5,\n        26.0\n      ],\n      \"index\": 16,\n      \"length\": 36.76955262170047,\n      \"mid\": [\n        19.0,\n        7.5,\n        13.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l2\",\n      \"start\": [\n        6.0,\n        7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        -7.5,\n        26.0\n      ],\n      \"index\": 17,\n      \"length\": 15.0,\n      \"mid\": [\n        32.0,\n        0.0,\n        26.0\n      ],\n      \"name\": \"F2:side:l2|F2:side:l3\",\n      \"start\": [\n        32.0,\n        7.5,\n        26.0\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        7.5,\n        42.0\n      ],\n      \"index\": 18,\n      \"length\": 16.0,\n      \"mid\": [\n        32.0,\n        7.5,\n        34.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l3\",\n      \"start\": [\n        32.0,\n        7.5,\n        26.0\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        -7.5,\n        42.0\n      ],\n      \"index\": 19,\n      \"length\": 15.0,\n      \"mid\": [\n        32.0,\n        0.0,\n        42.0\n      ],\n      \"name\": \"F2:side:l3|F2:side:l4\",\n      \"start\": [\n        32.0,\n        7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        7.5,\n        42.0\n      ],\n      \"index\": 20,\n      \"length\": 6.0,\n      \"mid\": [\n        29.0,\n        7.5,\n        42.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l4\",\n      \"start\": [\n        32.0,\n        7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        -7.5,\n        42.0\n      ],\n      \"index\": 21,\n      \"length\": 15.0,\n      \"mid\": [\n        26.0,\n        0.0,\n        42.0\n      ],\n      \"name\": \"F2:side:l4|F2:side:l5\",\n      \"start\": [\n        26.0,\n        7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        7.5,\n        32.0\n      ],\n      \"index\": 22,\n      \"length\": 10.0,\n      \"mid\": [\n        26.0,\n        7.5,\n        37.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l5\",\n      \"start\": [\n        26.0,\n        7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        -7.5,\n        32.0\n      ],\n      \"index\": 23,\n      \"length\": 15.0,\n      \"mid\": [\n        26.0,\n        0.0,\n        32.0\n      ],\n      \"name\": \"F2:side:l5|F2:side:l6\",\n      \"start\": [\n        26.0,\n        7.5,\n        32.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        7.5,\n        32.0\n      ],\n      \"index\": 24,\n      \"length\": 20.0,\n      \"mid\": [\n        16.0,\n        7.5,\n        32.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l6\",\n      \"start\": [\n        26.0,\n        7.5,\n        32.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        32.0\n      ],\n      \"index\": 25,\n      \"length\": 15.0,\n      \"mid\": [\n        6.0,\n        0.0,\n        32.0\n      ],\n      \"name\": \"F2:side:l6|F2:side:l7\",\n      \"start\": [\n        6.0,\n        7.5,\n        32.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        7.5,\n        57.0\n      ],\n      \"index\": 26,\n      \"length\": 25.0,\n      \"mid\": [\n        6.0,\n        7.5,\n        44.5\n      ],\n      \"name\": \"F2:bottom|F2:side:l7\",\n      \"start\": [\n        6.0,\n        7.5,\n        32.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "WallHook"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"WallHook\",\n  \"faces\": [\n    {\n      \"area\": 895.9999999999991,\n      \"centroid\": [\n        11.927827380952381,\n        -7.5,\n        24.943824404761905\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        13.132037735886794,\n        -7.5,\n        24.867962264113206\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 90.0,\n      \"centroid\": [\n        3.0,\n        0.0,\n        57.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:side:l8\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        3.5777472107017556,\n        5.077747210701755,\n        57.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 855.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        28.5\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l9\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        0.9703240565827508,\n        50.47032405658275\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 90.0,\n      \"centroid\": [\n        3.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        2.422252789298244,\n        5.077747210701755,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 551.5432893255072,\n      \"centroid\": [\n        19.000000000000004,\n        0.0,\n        13.000000000000002\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        0.7071067811865475,\n        0.0,\n        -0.7071067811865475\n      ],\n      \"point\": [\n        10.263179776800134,\n        1.4709533408145452,\n        4.2631797768001345\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 240.0,\n      \"centroid\": [\n        32.0,\n        0.0,\n        34.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        32.0,\n        2.9658560997306544,\n        30.534143900269346\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 90.0,\n      \"centroid\": [\n        29.0,\n        0.0,\n        42.0\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        29.577747210701755,\n        5.077747210701755,\n        42.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 150.0,\n      \"centroid\": [\n        26.0,\n        0.0,\n        37.0\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        26.0,\n        4.013878188659973,\n        38.51387818865997\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 300.0,\n      \"centroid\": [\n        16.0,\n        0.0,\n        32.0\n      ],\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        21.0,\n        2.5,\n        32.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 375.0,\n      \"centroid\": [\n        6.0,\n        0.0,\n        44.5\n      ],\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F2:side:l7\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        6.0,\n        2.0773797371132514,\n        37.42262026288675\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 895.9999999999992,\n      \"centroid\": [\n        11.927827380952381,\n        7.5,\n        24.943824404761905\n      ],\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        13.132037735886794,\n        7.5,\n        24.867962264113206\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.fillet",
+          "params": {
+            "body": "WallHook",
+            "edges": [
+              {
+                "body": "WallHook",
+                "index": 9
+              },
+              {
+                "body": "WallHook",
+                "index": 11
+              },
+              {
+                "body": "WallHook",
+                "index": 13
+              },
+              {
+                "body": "WallHook",
+                "index": 15
+              },
+              {
+                "body": "WallHook",
+                "index": 17
+              },
+              {
+                "body": "WallHook",
+                "index": 19
+              },
+              {
+                "body": "WallHook",
+                "index": 21
+              },
+              {
+                "body": "WallHook",
+                "index": 23
+              },
+              {
+                "body": "WallHook",
+                "index": 25
+              }
+            ],
+            "tangent_chain": false,
+            "radius": "profile_fillet_mm",
+            "fit": "exact"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\"\n  ],\n  \"changed_bodies\": [\n    \"WallHook\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 18.851736000000002,\n  \"name\": \"Fillet1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Window",
+            "plane": {
+              "origin": [
+                0,
+                -0.0,
+                0
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ],
+              "y_dir": [
+                0,
+                0,
+                1
+              ]
+            },
+            "frame": "component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"frame\": \"component\",\n  \"name\": \"Window\",\n  \"projected\": null,\n  \"sketch\": 4,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                "rib_mm",
+                "(rib_mm * 1.4142135623730951)"
+              ],
+              [
+                "((((overall_height_mm - opening_depth_mm) - rib_mm) - (rib_mm * 1.4142135623730951)) + rib_mm)",
+                "((overall_height_mm - opening_depth_mm) - rib_mm)"
+              ],
+              [
+                "rib_mm",
+                "((overall_height_mm - opening_depth_mm) - rib_mm)"
+              ]
+            ],
+            "closed": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"p3\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 4\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 4,
+            "direction": "symmetric",
+            "operation": "new",
+            "distance": "thickness_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\",\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 5,\n  \"ms\": 2.821877,\n  \"name\": \"Extrude2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "WallHook",
+            "tools": [
+              "Body1"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\"\n  ],\n  \"changed_bodies\": [\n    \"WallHook\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 6,\n  \"ms\": 12.747849,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"Body1\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.fillet",
+          "params": {
+            "body": "WallHook",
+            "edges": [
+              [
+                6,
+                0,
+                8.485281374238571
+              ],
+              [
+                23.51471862576143,
+                0,
+                26
+              ],
+              [
+                6,
+                0,
+                26
+              ]
+            ],
+            "tangent_chain": false,
+            "radius": "window_fillet_mm",
+            "fit": "exact"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\"\n  ],\n  \"changed_bodies\": [\n    \"WallHook\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 42.910502,\n  \"name\": \"Fillet2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": "tool_access_diameter_mm",
+            "height": "(((rib_mm + opening_width_mm) + rib_mm) - rib_mm)",
+            "base": [
+              "((-(-((((rib_mm + opening_width_mm) + rib_mm) - rib_mm) * 0.5))) + ((((rib_mm + opening_width_mm) + rib_mm) - rib_mm) * -0.5))",
+              0.0,
+              0.0
+            ],
+            "axis": "X",
+            "operation": "new",
+            "body_name": "Cylinder6"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 38,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\",\n    \"Cylinder6\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Cylinder6\"\n  ],\n  \"feature\": 8,\n  \"ms\": 7.485657,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Cylinder6"
+            ],
+            "translate": [
+              "rib_mm",
+              0.0,
+              "lower_hole_from_bottom_mm"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 39,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\",\n    \"Cylinder6\"\n  ],\n  \"changed_bodies\": [\n    \"Cylinder6\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 9,\n  \"ms\": 0.06984,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "WallHook",
+            "tools": [
+              "Cylinder6"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 40,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\"\n  ],\n  \"changed_bodies\": [\n    \"WallHook\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 46.20789,\n  \"name\": \"Combine2\",\n  \"removed_bodies\": [\n    \"Cylinder6\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 41,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "WallHook"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 41,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"WallHook\",\n  \"edges\": [\n    {\n      \"end\": [\n        20.100505063388333,\n        -7.500000000000005,\n        22.585786437626904\n      ],\n      \"index\": 0,\n      \"length\": 15.000000000000005,\n      \"mid\": [\n        20.100505063388333,\n        -2.6645352591003757e-15,\n        22.585786437626904\n      ],\n      \"name\": \"F5:side:l1|F7:blend(F5:side:l1|F5:side:l2)\",\n      \"start\": [\n        20.100505063388333,\n        7.5,\n        22.585786437626904\n      ]\n    },\n    {\n      \"end\": [\n        18.686291501015237,\n        -7.499999999999998,\n        26.0\n      ],\n      \"index\": 1,\n      \"length\": 4.644554836071399,\n      \"mid\": [\n        20.534050566037813,\n        -7.499999999999998,\n        24.76536686473018\n      ],\n      \"name\": \"F2:top|F7:blend(F5:side:l1|F5:side:l2)\",\n      \"start\": [\n        20.100505063388333,\n        -7.499999999999998,\n        22.585786437626904\n      ]\n    },\n    {\n      \"end\": [\n        18.686291501015237,\n        -7.499999999999998,\n        26.0\n      ],\n      \"index\": 2,\n      \"length\": 14.999999999999998,\n      \"mid\": [\n        18.686291501015237,\n        8.881784197001252e-16,\n        26.0\n      ],\n      \"name\": \"F5:side:l2|F7:blend(F5:side:l1|F5:side:l2)\",\n      \"start\": [\n        18.686291501015237,\n        7.5,\n        26.0\n      ]\n    },\n    {\n      \"end\": [\n        20.100505063388333,\n        7.5,\n        22.585786437626904\n      ],\n      \"index\": 3,\n      \"length\": 4.644554836071399,\n      \"mid\": [\n        20.534050566037813,\n        7.5,\n        24.76536686473018\n      ],\n      \"name\": \"F2:bottom|F7:blend(F5:side:l1|F5:side:l2)\",\n      \"start\": [\n        18.686291501015237,\n        7.5,\n        26.0\n      ]\n    },\n    {\n      \"end\": [\n        8.0,\n        -7.5,\n        26.0\n      ],\n      \"index\": 4,\n      \"length\": 15.0,\n      \"mid\": [\n        8.0,\n        0.0,\n        26.0\n      ],\n      \"name\": \"F5:side:l2|F7:blend(F5:side:l2|F5:side:l3)\",\n      \"start\": [\n        8.0,\n        7.5,\n        26.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        24.0\n      ],\n      \"index\": 5,\n      \"length\": 3.121348485699958,\n      \"mid\": [\n        6.585786437626903,\n        -7.5,\n        25.414213562373096\n      ],\n      \"name\": \"F2:top|F7:blend(F5:side:l2|F5:side:l3)\",\n      \"start\": [\n        8.0,\n        -7.5,\n        26.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        24.0\n      ],\n      \"index\": 6,\n      \"length\": 15.0,\n      \"mid\": [\n        6.0,\n        0.0,\n        24.0\n      ],\n      \"name\": \"F5:side:l3|F7:blend(F5:side:l2|F5:side:l3)\",\n      \"start\": [\n        6.0,\n        7.5,\n        24.0\n      ]\n    },\n    {\n      \"end\": [\n        8.0,\n        7.5,\n        26.0\n      ],\n      \"index\": 7,\n      \"length\": 3.121348485699958,\n      \"mid\": [\n        6.585786437626903,\n        7.5,\n        25.414213562373096\n      ],\n      \"name\": \"F2:bottom|F7:blend(F5:side:l2|F5:side:l3)\",\n      \"start\": [\n        6.0,\n        7.5,\n        24.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        -7.5,\n        2.0\n      ],\n      \"index\": 8,\n      \"length\": 53.0,\n      \"mid\": [\n        0.0,\n        -7.5,\n        28.5\n      ],\n      \"name\": \"F2:side:l9|F2:top\",\n      \"start\": [\n        0.0,\n        -7.5,\n        55.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        -7.5,\n        2.0\n      ],\n      \"index\": 9,\n      \"length\": 3.1213484856999583,\n      \"mid\": [\n        0.5857864376269051,\n        -7.5,\n        0.585786437626905\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l1|F2:side:l9)\",\n      \"start\": [\n        2.0,\n        -7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        5.17157287525381,\n        -7.5,\n        0.0\n      ],\n      \"index\": 10,\n      \"length\": 3.17157287525381,\n      \"mid\": [\n        3.585786437626905,\n        -7.5,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F2:top\",\n      \"start\": [\n        2.0,\n        -7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        5.17157287525381,\n        -7.5,\n        0.0\n      ],\n      \"index\": 11,\n      \"length\": 1.560722576129026,\n      \"mid\": [\n        5.936939739983989,\n        -7.5,\n        0.15224093497742663\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        6.585786437626905,\n        -7.5,\n        0.5857864376269049\n      ]\n    },\n    {\n      \"end\": [\n        31.414213562373096,\n        -7.5,\n        25.414213562373096\n      ],\n      \"index\": 12,\n      \"length\": 35.112698372208094,\n      \"mid\": [\n        19.0,\n        -7.5,\n        13.0\n      ],\n      \"name\": \"F2:side:l2|F2:top\",\n      \"start\": [\n        6.585786437626905,\n        -7.5,\n        0.5857864376269051\n      ]\n    },\n    {\n      \"end\": [\n        31.414213562373096,\n        -7.5,\n        25.414213562373096\n      ],\n      \"index\": 13,\n      \"length\": 1.560722576129026,\n      \"mid\": [\n        31.847759065022572,\n        -7.5,\n        26.063060260016012\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l2|F2:side:l3)\",\n      \"start\": [\n        32.0,\n        -7.5,\n        26.82842712474619\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        -7.5,\n        40.0\n      ],\n      \"index\": 14,\n      \"length\": 13.171572875253808,\n      \"mid\": [\n        32.0,\n        -7.5,\n        33.41421356237309\n      ],\n      \"name\": \"F2:side:l3|F2:top\",\n      \"start\": [\n        32.0,\n        -7.5,\n        26.82842712474619\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        -7.5,\n        40.0\n      ],\n      \"index\": 15,\n      \"length\": 3.121348485699961,\n      \"mid\": [\n        31.414213562373092,\n        -7.5,\n        41.41421356237309\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        30.0,\n        -7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        28.0,\n        -7.5,\n        42.0\n      ],\n      \"index\": 16,\n      \"length\": 2.0,\n      \"mid\": [\n        29.0,\n        -7.5,\n        42.0\n      ],\n      \"name\": \"F2:side:l4|F2:top\",\n      \"start\": [\n        30.0,\n        -7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        28.0,\n        -7.5,\n        42.0\n      ],\n      \"index\": 17,\n      \"length\": 3.12134848569996,\n      \"mid\": [\n        26.58578643762691,\n        -7.5,\n        41.41421356237309\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l4|F2:side:l5)\",\n      \"start\": [\n        26.0,\n        -7.5,\n        40.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        -7.5,\n        34.0\n      ],\n      \"index\": 18,\n      \"length\": 6.0,\n      \"mid\": [\n        26.0,\n        -7.5,\n        37.0\n      ],\n      \"name\": \"F2:side:l5|F2:top\",\n      \"start\": [\n        26.0,\n        -7.5,\n        40.0\n      ]\n    },\n    {\n      \"end\": [\n        24.0,\n        -7.5,\n        32.0\n      ],\n      \"index\": 19,\n      \"length\": 3.1213484856999574,\n      \"mid\": [\n        25.414213562373096,\n        -7.5,\n        32.58578643762691\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        26.0,\n        -7.5,\n        34.0\n      ]\n    },\n    {\n      \"end\": [\n        8.0,\n        -7.5,\n        32.0\n      ],\n      \"index\": 20,\n      \"length\": 16.0,\n      \"mid\": [\n        16.0,\n        -7.5,\n        32.0\n      ],\n      \"name\": \"F2:side:l6|F2:top\",\n      \"start\": [\n        24.0,\n        -7.5,\n        32.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        34.0\n      ],\n      \"index\": 21,\n      \"length\": 3.121348485699958,\n      \"mid\": [\n        6.585786437626907,\n        -7.5,\n        32.58578643762691\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l6|F2:side:l7)\",\n      \"start\": [\n        8.0,\n        -7.5,\n        32.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        55.0\n      ],\n      \"index\": 22,\n      \"length\": 21.0,\n      \"mid\": [\n        6.0,\n        -7.5,\n        44.5\n      ],\n      \"name\": \"F2:side:l7|F2:top\",\n      \"start\": [\n        6.0,\n        -7.5,\n        34.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        55.0\n      ],\n      \"index\": 23,\n      \"length\": 3.1213484856999623,\n      \"mid\": [\n        5.4142135623731,\n        -7.5,\n        56.4142135623731\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l7|F2:side:l8)\",\n      \"start\": [\n        4.0,\n        -7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        2.0,\n        -7.5,\n        57.0\n      ],\n      \"index\": 24,\n      \"length\": 2.0,\n      \"mid\": [\n        3.0,\n        -7.5,\n        57.0\n      ],\n      \"name\": \"F2:side:l8|F2:top\",\n      \"start\": [\n        4.0,\n        -7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        2.0,\n        -7.5,\n        57.0\n      ],\n      \"index\": 25,\n      \"length\": 3.121348485699962,\n      \"mid\": [\n        0.5857864376269005,\n        -7.5,\n        56.4142135623731\n      ],\n      \"name\": \"F2:top|F3:blend(F2:side:l8|F2:side:l9)\",\n      \"start\": [\n        0.0,\n        -7.5,\n        55.0\n      ]\n    },\n    {\n      \"end\": [\n        8.0,\n        -7.5,\n        26.0\n      ],\n      \"index\": 26,\n      \"length\": 10.686291501015237,\n      \"mid\": [\n        13.343145750507619,\n        -7.5,\n        26.0\n      ],\n      \"name\": \"F2:top|F5:side:l2\",\n      \"start\": [\n        18.686291501015237,\n        -7.5,\n        26.0\n      ]\n    },\n    {\n      \"end\": [\n        20.100505063388333,\n        -7.5,\n        22.585786437626904\n      ],\n      \"index\": 27,\n      \"length\": 15.112698372208087,\n      \"mid\": [\n        14.757359312880714,\n        -7.5,\n        17.242640687119284\n      ],\n      \"name\": \"F2:top|F5:side:l1\",\n      \"start\": [\n        9.414213562373096,\n        -7.5,\n        11.899494936611667\n      ]\n    },\n    {\n      \"end\": [\n        9.414213562373096,\n        -7.5,\n        11.899494936611667\n      ],\n      \"index\": 28,\n      \"length\": 4.644554836071398,\n      \"mid\": [\n        7.23463313526982,\n        -7.5,\n        11.465949433962189\n      ],\n      \"name\": \"F2:top|F7:blend(F5:side:l1|F5:side:l3)\",\n      \"start\": [\n        6.0,\n        -7.5,\n        13.313708498984763\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        13.313708498984763\n      ],\n      \"index\": 29,\n      \"length\": 10.686291501015237,\n      \"mid\": [\n        6.0,\n        -7.5,\n        18.656854249492383\n      ],\n      \"name\": \"F2:top|F5:side:l3\",\n      \"start\": [\n        6.0,\n        -7.5,\n        24.0\n      ]\n    },\n    {\n      \"end\": [\n        4.0,\n        -7.5,\n        57.0\n      ],\n      \"index\": 30,\n      \"length\": 15.0,\n      \"mid\": [\n        4.0,\n        0.0,\n        57.0\n      ],\n      \"name\": \"F2:side:l8|F3:blend(F2:side:l7|F2:side:l8)\",\n      \"start\": [\n        4.0,\n        7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        2.0,\n        7.5,\n        57.0\n      ],\n      \"index\": 31,\n      \"length\": 2.0,\n      \"mid\": [\n        3.0,\n        7.5,\n        57.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l8\",\n      \"start\": [\n        4.0,\n        7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        2.0,\n        -7.5,\n        57.0\n      ],\n      \"index\": 32,\n      \"length\": 15.0,\n      \"mid\": [\n        2.0,\n        0.0,\n        57.0\n      ],\n      \"name\": \"F2:side:l8|F3:blend(F2:side:l8|F2:side:l9)\",\n      \"start\": [\n        2.0,\n        7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        -7.5,\n        55.0\n      ],\n      \"index\": 33,\n      \"length\": 15.0,\n      \"mid\": [\n        0.0,\n        0.0,\n        55.0\n      ],\n      \"name\": \"F2:side:l9|F3:blend(F2:side:l8|F2:side:l9)\",\n      \"start\": [\n        0.0,\n        7.5,\n        55.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        7.5,\n        2.0\n      ],\n      \"index\": 34,\n      \"length\": 53.0,\n      \"mid\": [\n        0.0,\n        7.5,\n        28.5\n      ],\n      \"name\": \"F2:bottom|F2:side:l9\",\n      \"start\": [\n        0.0,\n        7.5,\n        55.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        -7.5,\n        2.0\n      ],\n      \"index\": 35,\n      \"length\": 15.0,\n      \"mid\": [\n        0.0,\n        0.0,\n        2.0\n      ],\n      \"name\": \"F2:side:l9|F3:blend(F2:side:l1|F2:side:l9)\",\n      \"start\": [\n        0.0,\n        7.5,\n        2.0\n      ]\n    },\n    {\n      \"end\": [\n        2.0,\n        -7.5,\n        0.0\n      ],\n      \"index\": 36,\n      \"length\": 15.0,\n      \"mid\": [\n        2.0,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F3:blend(F2:side:l1|F2:side:l9)\",\n      \"start\": [\n        2.0,\n        7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        5.17157287525381,\n        7.5,\n        0.0\n      ],\n      \"index\": 37,\n      \"length\": 3.17157287525381,\n      \"mid\": [\n        3.585786437626905,\n        7.5,\n        0.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l1\",\n      \"start\": [\n        2.0,\n        7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        5.17157287525381,\n        -7.5,\n        0.0\n      ],\n      \"index\": 38,\n      \"length\": 15.0,\n      \"mid\": [\n        5.17157287525381,\n        0.0,\n        0.0\n      ],\n      \"name\": \"F2:side:l1|F3:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        5.17157287525381,\n        7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        6.585786437626905,\n        -7.5,\n        0.5857864376269049\n      ],\n      \"index\": 39,\n      \"length\": 15.0,\n      \"mid\": [\n        6.585786437626905,\n        0.0,\n        0.5857864376269049\n      ],\n      \"name\": \"F2:side:l2|F3:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        6.585786437626905,\n        7.5,\n        0.5857864376269049\n      ]\n    },\n    {\n      \"end\": [\n        31.414213562373096,\n        7.5,\n        25.414213562373096\n      ],\n      \"index\": 40,\n      \"length\": 35.112698372208094,\n      \"mid\": [\n        19.0,\n        7.5,\n        13.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l2\",\n      \"start\": [\n        6.585786437626905,\n        7.5,\n        0.5857864376269051\n      ]\n    },\n    {\n      \"end\": [\n        31.414213562373096,\n        -7.5,\n        25.414213562373096\n      ],\n      \"index\": 41,\n      \"length\": 15.0,\n      \"mid\": [\n        31.414213562373096,\n        0.0,\n        25.414213562373096\n      ],\n      \"name\": \"F2:side:l2|F3:blend(F2:side:l2|F2:side:l3)\",\n      \"start\": [\n        31.414213562373096,\n        7.5,\n        25.414213562373096\n      ]\n    },\n    {\n      \"end\": [\n        26.999999999999982,\n        -3.5876554756252364e-14,\n        20.999999999999982\n      ],\n      \"index\": 42,\n      \"length\": 4.262151833022751,\n      \"mid\": [\n        26.469403261955183,\n        1.9498384513988798,\n        20.46940326195518\n      ],\n      \"name\": \"F2:side:l2|F8:side#[F2:side:l2,F5:side:l1]~2\",\n      \"start\": [\n        25.301622449040714,\n        3.2714727726318586,\n        19.30162244904071\n      ]\n    },\n    {\n      \"end\": [\n        25.301622449040714,\n        3.2714727726318586,\n        19.30162244904071\n      ],\n      \"index\": 43,\n      \"length\": 26.171424838164544,\n      \"mid\": [\n        19.537357693144855,\n        -1.9413638248837461,\n        13.537357693144852\n      ],\n      \"name\": \"F2:side:l2|F8:side#[F2:side:l2,F5:side:l1]~1\",\n      \"start\": [\n        26.999999999999982,\n        -3.5876554756252364e-14,\n        20.999999999999982\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        -7.5,\n        26.82842712474619\n      ],\n      \"index\": 44,\n      \"length\": 15.0,\n      \"mid\": [\n        32.0,\n        0.0,\n        26.82842712474619\n      ],\n      \"name\": \"F2:side:l3|F3:blend(F2:side:l2|F2:side:l3)\",\n      \"start\": [\n        32.0,\n        7.5,\n        26.82842712474619\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        7.5,\n        40.0\n      ],\n      \"index\": 45,\n      \"length\": 13.171572875253808,\n      \"mid\": [\n        32.0,\n        7.5,\n        33.41421356237309\n      ],\n      \"name\": \"F2:bottom|F2:side:l3\",\n      \"start\": [\n        32.0,\n        7.5,\n        26.82842712474619\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        -7.5,\n        40.0\n      ],\n      \"index\": 46,\n      \"length\": 15.0,\n      \"mid\": [\n        32.0,\n        0.0,\n        40.0\n      ],\n      \"name\": \"F2:side:l3|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        32.0,\n        7.5,\n        40.0\n      ]\n    },\n    {\n      \"end\": [\n        30.0,\n        -7.5,\n        42.0\n      ],\n      \"index\": 47,\n      \"length\": 15.0,\n      \"mid\": [\n        30.0,\n        0.0,\n        42.0\n      ],\n      \"name\": \"F2:side:l4|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        30.0,\n        7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        28.0,\n        7.5,\n        42.0\n      ],\n      \"index\": 48,\n      \"length\": 2.0,\n      \"mid\": [\n        29.0,\n        7.5,\n        42.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l4\",\n      \"start\": [\n        30.0,\n        7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        28.0,\n        -7.5,\n        42.0\n      ],\n      \"index\": 49,\n      \"length\": 15.0,\n      \"mid\": [\n        28.0,\n        0.0,\n        42.0\n      ],\n      \"name\": \"F2:side:l4|F3:blend(F2:side:l4|F2:side:l5)\",\n      \"start\": [\n        28.0,\n        7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        -7.5,\n        40.0\n      ],\n      \"index\": 50,\n      \"length\": 15.0,\n      \"mid\": [\n        26.0,\n        0.0,\n        40.0\n      ],\n      \"name\": \"F2:side:l5|F3:blend(F2:side:l4|F2:side:l5)\",\n      \"start\": [\n        26.0,\n        7.5,\n        40.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        7.5,\n        34.0\n      ],\n      \"index\": 51,\n      \"length\": 6.0,\n      \"mid\": [\n        26.0,\n        7.5,\n        37.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l5\",\n      \"start\": [\n        26.0,\n        7.5,\n        40.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        -7.5,\n        34.0\n      ],\n      \"index\": 52,\n      \"length\": 15.0,\n      \"mid\": [\n        26.0,\n        0.0,\n        34.0\n      ],\n      \"name\": \"F2:side:l5|F3:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        26.0,\n        7.5,\n        34.0\n      ]\n    },\n    {\n      \"end\": [\n        24.0,\n        -7.5,\n        32.0\n      ],\n      \"index\": 53,\n      \"length\": 15.0,\n      \"mid\": [\n        24.0,\n        0.0,\n        32.0\n      ],\n      \"name\": \"F2:side:l6|F3:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        24.0,\n        7.5,\n        32.0\n      ]\n    },\n    {\n      \"end\": [\n        8.0,\n        7.5,\n        32.0\n      ],\n      \"index\": 54,\n      \"length\": 16.0,\n      \"mid\": [\n        16.0,\n        7.5,\n        32.0\n      ],\n      \"name\": \"F2:bottom|F2:side:l6\",\n      \"start\": [\n        24.0,\n        7.5,\n        32.0\n      ]\n    },\n    {\n      \"end\": [\n        8.0,\n        -7.5,\n        32.0\n      ],\n      \"index\": 55,\n      \"length\": 15.0,\n      \"mid\": [\n        8.0,\n        0.0,\n        32.0\n      ],\n      \"name\": \"F2:side:l6|F3:blend(F2:side:l6|F2:side:l7)\",\n      \"start\": [\n        8.0,\n        7.5,\n        32.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        34.0\n      ],\n      \"index\": 56,\n      \"length\": 15.0,\n      \"mid\": [\n        6.0,\n        0.0,\n        34.0\n      ],\n      \"name\": \"F2:side:l7|F3:blend(F2:side:l6|F2:side:l7)\",\n      \"start\": [\n        6.0,\n        7.5,\n        34.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        7.5,\n        55.0\n      ],\n      \"index\": 57,\n      \"length\": 21.0,\n      \"mid\": [\n        6.0,\n        7.5,\n        44.5\n      ],\n      \"name\": \"F2:bottom|F2:side:l7\",\n      \"start\": [\n        6.0,\n        7.5,\n        34.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        55.0\n      ],\n      \"index\": 58,\n      \"length\": 15.0,\n      \"mid\": [\n        6.0,\n        0.0,\n        55.0\n      ],\n      \"name\": \"F2:side:l7|F3:blend(F2:side:l7|F2:side:l8)\",\n      \"start\": [\n        6.0,\n        7.5,\n        55.0\n      ]\n    },\n    {\n      \"end\": [\n        0.0,\n        7.5,\n        55.0\n      ],\n      \"index\": 59,\n      \"length\": 3.1213484856999623,\n      \"mid\": [\n        0.5857864376269005,\n        7.5,\n        56.4142135623731\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l8|F2:side:l9)\",\n      \"start\": [\n        2.0,\n        7.5,\n        57.0\n      ]\n    },\n    {\n      \"end\": [\n        4.0,\n        7.5,\n        57.0\n      ],\n      \"index\": 60,\n      \"length\": 3.1213484856999623,\n      \"mid\": [\n        5.4142135623731,\n        7.5,\n        56.4142135623731\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l7|F2:side:l8)\",\n      \"start\": [\n        6.0,\n        7.5,\n        55.0\n      ]\n    },\n    {\n      \"end\": [\n        8.0,\n        7.5,\n        32.0\n      ],\n      \"index\": 61,\n      \"length\": 3.121348485699958,\n      \"mid\": [\n        6.585786437626907,\n        7.5,\n        32.58578643762691\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l6|F2:side:l7)\",\n      \"start\": [\n        6.0,\n        7.5,\n        34.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        7.5,\n        34.0\n      ],\n      \"index\": 62,\n      \"length\": 3.121348485699958,\n      \"mid\": [\n        25.414213562373096,\n        7.5,\n        32.58578643762691\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l5|F2:side:l6)\",\n      \"start\": [\n        24.0,\n        7.5,\n        32.0\n      ]\n    },\n    {\n      \"end\": [\n        26.0,\n        7.5,\n        40.0\n      ],\n      \"index\": 63,\n      \"length\": 3.1213484856999605,\n      \"mid\": [\n        26.58578643762691,\n        7.5,\n        41.41421356237309\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l4|F2:side:l5)\",\n      \"start\": [\n        28.0,\n        7.5,\n        42.0\n      ]\n    },\n    {\n      \"end\": [\n        30.0,\n        7.5,\n        42.0\n      ],\n      \"index\": 64,\n      \"length\": 3.121348485699961,\n      \"mid\": [\n        31.414213562373092,\n        7.5,\n        41.41421356237309\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l3|F2:side:l4)\",\n      \"start\": [\n        32.0,\n        7.5,\n        40.0\n      ]\n    },\n    {\n      \"end\": [\n        32.0,\n        7.5,\n        26.82842712474619\n      ],\n      \"index\": 65,\n      \"length\": 1.5607225761290264,\n      \"mid\": [\n        31.847759065022572,\n        7.5,\n        26.063060260016012\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l2|F2:side:l3)\",\n      \"start\": [\n        31.414213562373096,\n        7.5,\n        25.414213562373096\n      ]\n    },\n    {\n      \"end\": [\n        6.585786437626905,\n        7.5,\n        0.5857864376269049\n      ],\n      \"index\": 66,\n      \"length\": 1.560722576129026,\n      \"mid\": [\n        5.936939739983989,\n        7.5,\n        0.15224093497742708\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l1|F2:side:l2)\",\n      \"start\": [\n        5.17157287525381,\n        7.5,\n        0.0\n      ]\n    },\n    {\n      \"end\": [\n        2.0,\n        7.5,\n        0.0\n      ],\n      \"index\": 67,\n      \"length\": 3.1213484856999583,\n      \"mid\": [\n        0.585786437626905,\n        7.5,\n        0.5857864376269051\n      ],\n      \"name\": \"F2:bottom|F3:blend(F2:side:l1|F2:side:l9)\",\n      \"start\": [\n        0.0,\n        7.5,\n        2.0\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        7.499999999999999,\n        24.0\n      ],\n      \"index\": 68,\n      \"length\": 10.686291501015237,\n      \"mid\": [\n        6.0,\n        7.499999999999999,\n        18.656854249492383\n      ],\n      \"name\": \"F2:bottom|F5:side:l3\",\n      \"start\": [\n        6.0,\n        7.499999999999999,\n        13.313708498984763\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        7.5,\n        13.313708498984763\n      ],\n      \"index\": 69,\n      \"length\": 4.644554836071398,\n      \"mid\": [\n        7.234633135269821,\n        7.5,\n        11.465949433962189\n      ],\n      \"name\": \"F2:bottom|F7:blend(F5:side:l1|F5:side:l3)\",\n      \"start\": [\n        9.414213562373096,\n        7.5,\n        11.899494936611667\n      ]\n    },\n    {\n      \"end\": [\n        9.414213562373094,\n        7.5,\n        11.899494936611669\n      ],\n      \"index\": 70,\n      \"length\": 15.112698372208085,\n      \"mid\": [\n        14.757359312880713,\n        7.5,\n        17.242640687119287\n      ],\n      \"name\": \"F2:bottom|F5:side:l1\",\n      \"start\": [\n        20.10050506338833,\n        7.5,\n        22.585786437626904\n      ]\n    },\n    {\n      \"end\": [\n        18.68629150101524,\n        7.5,\n        26.0\n      ],\n      \"index\": 71,\n      \"length\": 10.68629150101524,\n      \"mid\": [\n        13.34314575050762,\n        7.5,\n        26.0\n      ],\n      \"name\": \"F2:bottom|F5:side:l2\",\n      \"start\": [\n        8.0,\n        7.5,\n        26.0\n      ]\n    },\n    {\n      \"end\": [\n        9.414213562373096,\n        -7.500000000000007,\n        11.899494936611667\n      ],\n      \"index\": 72,\n      \"length\": 15.000000000000007,\n      \"mid\": [\n        9.414213562373096,\n        -3.552713678800501e-15,\n        11.899494936611667\n      ],\n      \"name\": \"F5:side:l1|F7:blend(F5:side:l1|F5:side:l3)\",\n      \"start\": [\n        9.414213562373096,\n        7.5,\n        11.899494936611667\n      ]\n    },\n    {\n      \"end\": [\n        18.51471862576142,\n        -2.354891940641559e-14,\n        20.999999999999993\n      ],\n      \"index\": 73,\n      \"length\": 4.262151833022754,\n      \"mid\": [\n        17.984121887716615,\n        1.9498384513988916,\n        20.46940326195519\n      ],\n      \"name\": \"F5:side:l1|F8:side#[F2:side:l2,F5:side:l1]~2\",\n      \"start\": [\n        16.81634107480215,\n        3.271472772631873,\n        19.30162244904072\n      ]\n    },\n    {\n      \"end\": [\n        16.81634107480215,\n        3.271472772631873,\n        19.30162244904072\n      ],\n      \"index\": 74,\n      \"length\": 26.171424838164544,\n      \"mid\": [\n        11.052076318906293,\n        -1.9413638248837322,\n        13.53735769314486\n      ],\n      \"name\": \"F5:side:l1|F8:side#[F2:side:l2,F5:side:l1]~1\",\n      \"start\": [\n        18.51471862576142,\n        -2.354891940641559e-14,\n        20.999999999999993\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        -7.5,\n        13.313708498984763\n      ],\n      \"index\": 75,\n      \"length\": 5.947178384506838,\n      \"mid\": [\n        6.0,\n        -4.526410807746581,\n        13.313708498984763\n      ],\n      \"name\": \"F5:side:l3|F7:blend(F5:side:l1|F5:side:l3)~1\",\n      \"start\": [\n        6.0,\n        -1.552821615493162,\n        13.313708498984763\n      ]\n    },\n    {\n      \"end\": [\n        5.999999999999999,\n        1.552821615493159,\n        13.313708498984756\n      ],\n      \"index\": 76,\n      \"length\": 3.1683666526098815,\n      \"mid\": [\n        6.0,\n        0.0010864582163732095,\n        13.00547723872244\n      ],\n      \"name\": \"F5:side:l3|F8:side#[F5:side:l3,F7:blend(F5:side:l1|F5:side:l3)]\",\n      \"start\": [\n        6.000000000000001,\n        -1.5528216154931653,\n        13.31370849898476\n      ]\n    },\n    {\n      \"end\": [\n        6.0,\n        1.5528216154931602,\n        13.313708498984763\n      ],\n      \"index\": 77,\n      \"length\": 5.94717838450684,\n      \"mid\": [\n        6.0,\n        4.52641080774658,\n        13.313708498984763\n      ],\n      \"name\": \"F5:side:l3|F7:blend(F5:side:l1|F5:side:l3)~2\",\n      \"start\": [\n        6.0,\n        7.5,\n        13.313708498984763\n      ]\n    },\n    {\n      \"end\": [\n        5.9999999999999964,\n        1.5528216154931587,\n        13.313708498984761\n      ],\n      \"index\": 78,\n      \"length\": 3.168773006563056,\n      \"mid\": [\n        6.0247552363170875,\n        1.070603385056046e-6,\n        13.000005652967307\n      ],\n      \"name\": \"F7:blend(F5:side:l1|F5:side:l3)|F8:side#[F5:side:l3,F7:blend(F5:side:l1|F5:side:l3)]\",\n      \"start\": [\n        5.999999999999996,\n        -1.5528216154931633,\n        13.313708498984763\n      ]\n    },\n    {\n      \"end\": [\n        25.30162244904074,\n        3.2714727726319093,\n        19.301622449040696\n      ],\n      \"index\": 79,\n      \"length\": 8.485281374238571,\n      \"mid\": [\n        21.05898176192145,\n        3.2714727726319093,\n        19.301622449040696\n      ],\n      \"name\": \"F8:side#[F2:side:l2,F5:side:l1]\",\n      \"start\": [\n        16.816341074802168,\n        3.2714727726319093,\n        19.301622449040696\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 42,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "WallHook"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 42,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"WallHook\",\n  \"faces\": [\n    {\n      \"area\": 70.68583470577038,\n      \"centroid\": [\n        20.09318571927893,\n        4.3345476349027697e-16,\n        24.582754666029114\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          18.686291501015237,\n          7.5,\n          24.0\n        ],\n        \"radius\": 2.0000000000000027\n      },\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F7:blend(F5:side:l1|F5:side:l2)\",\n      \"plane_normal\": null,\n      \"point\": [\n        20.68534231501508,\n        4.229772949615798,\n        23.93838958654116\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 47.1238898038469,\n      \"centroid\": [\n        6.74340789719113,\n        5.50129199805932e-16,\n        25.256592102808874\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          -0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          7.9999999999999964,\n          7.5,\n          24.000000000000007\n        ],\n        \"radius\": 1.9999999999999931\n      },\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F7:blend(F5:side:l2|F5:side:l3)\",\n      \"plane_normal\": null,\n      \"point\": [\n        6.749994517707805,\n        1.6919252327879306,\n        25.561245110237167\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 750.617315730203,\n      \"centroid\": [\n        11.971401730270422,\n        -7.500000000000003,\n        25.75635934797919\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        1.206453660740305e-15,\n        -1.0,\n        1.5001645481728412e-29\n      ],\n      \"point\": [\n        2.96147800739745,\n        -7.5,\n        24.114100847144435\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 30.0,\n      \"centroid\": [\n        3.0,\n        0.0,\n        57.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l8\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        3.302775637731995,\n        -5.197224362268005,\n        57.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 795.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        28.5\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l9\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        -5.9575811200260045,\n        53.542418879973994\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 47.57359312880716,\n      \"centroid\": [\n        3.585786437626905,\n        -7.467827097233134e-17,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        2.90296289327857,\n        -5.40296289327857,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 455.6043485725879,\n      \"centroid\": [\n        18.387464880482128,\n        -0.0004030902249205044,\n        12.387464880482126\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        0.7071067811865475,\n        0.0,\n        -0.7071067811865475\n      ],\n      \"point\": [\n        10.425123193213377,\n        -0.25786262133174365,\n        4.425123193213377\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 197.57359312880712,\n      \"centroid\": [\n        32.0,\n        2.3694115223870176e-16,\n        33.41421356237309\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        32.0,\n        -4.518548733037452,\n        33.41421356237309\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 30.0,\n      \"centroid\": [\n        29.0,\n        0.0,\n        42.0\n      ],\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        29.302775637731994,\n        -5.197224362268005,\n        42.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 90.00000000000001,\n      \"centroid\": [\n        26.0,\n        0.0,\n        37.0\n      ],\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F2:side:l5\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        26.0,\n        -5.645898033750315,\n        38.85410196624969\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 240.0,\n      \"centroid\": [\n        16.0,\n        0.0,\n        32.0\n      ],\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F2:side:l6\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        22.639410298049853,\n        -5.860589701950147,\n        32.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 315.00000000000006,\n      \"centroid\": [\n        6.0,\n        0.0,\n        44.5\n      ],\n      \"exact\": true,\n      \"index\": 11,\n      \"name\": \"F2:side:l7\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        6.0,\n        -5.893398282201787,\n        35.39339828220179\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 750.617315730203,\n      \"centroid\": [\n        11.971401730270413,\n        7.5,\n        25.75635934797919\n      ],\n      \"exact\": true,\n      \"index\": 12,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        2.9614780073974503,\n        7.5,\n        24.11410084714444\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 47.12388980384689,\n      \"centroid\": [\n        5.256592102808873,\n        9.48498620355054e-16,\n        56.25659210280887\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          -0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          3.999999999999993,\n          7.5,\n          55.0\n        ],\n        \"radius\": 2.000000000000007\n      },\n      \"exact\": true,\n      \"index\": 13,\n      \"name\": \"F3:blend(F2:side:l7|F2:side:l8)\",\n      \"plane_normal\": null,\n      \"point\": [\n        5.543395442442067,\n        4.691925232787934,\n        56.27197897319455\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 47.12388980384691,\n      \"centroid\": [\n        0.7434078971911282,\n        1.7831774062675015e-15,\n        56.25659210280886\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          -0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          1.999999999999993,\n          7.5,\n          55.000000000000014\n        ],\n        \"radius\": 1.9999999999999856\n      },\n      \"exact\": true,\n      \"index\": 14,\n      \"name\": \"F3:blend(F2:side:l8|F2:side:l9)\",\n      \"plane_normal\": null,\n      \"point\": [\n        0.7499945177078002,\n        7.3080747672120685,\n        56.56124511023716\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 47.12388980384689,\n      \"centroid\": [\n        0.7434078971911293,\n        -1.3278980684970768e-16,\n        0.7434078971911297\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          2.0,\n          7.5,\n          2.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 15,\n      \"name\": \"F3:blend(F2:side:l1|F2:side:l9)\",\n      \"plane_normal\": null,\n      \"point\": [\n        0.4387548897628357,\n        -4.308074767212073,\n        0.7499945177078047\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 23.561944901923447,\n      \"centroid\": [\n        5.907809698212175,\n        -2.2763261922000903e-16,\n        0.22256707689543964\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          5.17157287525381,\n          7.5,\n          1.9999999999999971\n        ],\n        \"radius\": 1.9999999999999971\n      },\n      \"exact\": true,\n      \"index\": 16,\n      \"name\": \"F3:blend(F2:side:l1|F2:side:l2)\",\n      \"plane_normal\": null,\n      \"point\": [\n        6.127549185550347,\n        4.315067338434774,\n        0.2432674380680997\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 23.561944901923457,\n      \"centroid\": [\n        31.777432923104563,\n        -2.2383874223300886e-15,\n        26.092190301787834\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          30.000000000000004,\n          7.5,\n          26.828427124746188\n        ],\n        \"radius\": 1.999999999999994\n      },\n      \"exact\": true,\n      \"index\": 17,\n      \"name\": \"F3:blend(F2:side:l2|F2:side:l3)\",\n      \"plane_normal\": null,\n      \"point\": [\n        31.918174838937638,\n        4.684932661565232,\n        26.26220694913731\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 47.1238898038469,\n      \"centroid\": [\n        31.256592102808867,\n        1.7262674890461976e-15,\n        41.25659210280885\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          30.0,\n          7.5,\n          40.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 18,\n      \"name\": \"F3:blend(F2:side:l3|F2:side:l4)\",\n      \"plane_normal\": null,\n      \"point\": [\n        31.271978973194546,\n        -7.308074767212066,\n        41.54339544244207\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 47.12388980384689,\n      \"centroid\": [\n        26.743407897191126,\n        5.880691446201341e-16,\n        41.25659210280885\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          28.0,\n          7.5,\n          40.0\n        ],\n        \"radius\": 1.9999999999999964\n      },\n      \"exact\": true,\n      \"index\": 19,\n      \"name\": \"F3:blend(F2:side:l4|F2:side:l5)\",\n      \"plane_normal\": null,\n      \"point\": [\n        26.74999451770781,\n        1.6919252327879306,\n        41.56124511023717\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 47.1238898038469,\n      \"centroid\": [\n        25.25659210280887,\n        4.742493101775276e-16,\n        32.74340789719114\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          24.0,\n          7.5,\n          34.0\n        ],\n        \"radius\": 2.0000000000000036\n      },\n      \"exact\": true,\n      \"index\": 20,\n      \"name\": \"F3:blend(F2:side:l5|F2:side:l6)\",\n      \"plane_normal\": null,\n      \"point\": [\n        25.271978973194553,\n        1.3080747672120676,\n        32.45660455755793\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 47.12388980384691,\n      \"centroid\": [\n        6.743407897191133,\n        -2.466096412923144e-16,\n        32.74340789719115\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          -1.0,\n          0.0\n        ],\n        \"origin\": [\n          8.0,\n          7.5,\n          34.0\n        ],\n        \"radius\": 2.0\n      },\n      \"exact\": true,\n      \"index\": 21,\n      \"name\": \"F3:blend(F2:side:l6|F2:side:l7)\",\n      \"plane_normal\": null,\n      \"point\": [\n        6.728021026805456,\n        7.308074767212069,\n        32.45660455755793\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 155.60434857258764,\n      \"centroid\": [\n        14.86330675593116,\n        -0.0011742080799284754,\n        17.348588130169727\n      ],\n      \"exact\": true,\n      \"index\": 22,\n      \"name\": \"F5:side:l1\",\n      \"plane_normal\": [\n        -0.7071067811865466,\n        1.0373304363975613e-15,\n        0.7071067811865485\n      ],\n      \"point\": [\n        14.218998546324364,\n        -5.829085749949354,\n        16.704279920562936\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 160.29437251522856,\n      \"centroid\": [\n        13.343145750507619,\n        7.978925924219035e-16,\n        26.000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 23,\n      \"name\": \"F5:side:l2\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        17.39284903187029,\n        -2.793442469144945,\n        26.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 160.94915496569234,\n      \"centroid\": [\n        6.000000000000001,\n        0.00002846913291062423,\n        18.640354159431432\n      ],\n      \"exact\": true,\n      \"index\": 24,\n      \"name\": \"F5:side:l3\",\n      \"plane_normal\": [\n        1.0,\n        5.184550603235113e-16,\n        -2.18395160586308e-16\n      ],\n      \"point\": [\n        6.0,\n        2.5733497288138207,\n        17.41000834085162\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 70.02918505841474,\n      \"centroid\": [\n        7.419075942941881,\n        0.0010290999056099853,\n        11.89407879009235\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          -9.94683805918739e-16,\n          -1.0,\n          6.575786876004862e-46\n        ],\n        \"origin\": [\n          8.0,\n          7.5,\n          13.313708498984763\n        ],\n        \"radius\": 1.9999999999999996\n      },\n      \"exact\": true,\n      \"index\": 25,\n      \"name\": \"F7:blend(F5:side:l1|F5:side:l3)\",\n      \"plane_normal\": null,\n      \"point\": [\n        6.189076730304255,\n        -7.211838558982377,\n        12.464852261878313\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 0.04188541082810358,\n      \"centroid\": [\n        6.00825188397282,\n        0.0003787954613694798,\n        13.104602759572018\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          1.0,\n          -1.4528257586440977e-15,\n          -1.0221256947676478e-15\n        ],\n        \"origin\": [\n          6.0,\n          4.440892098500626e-16,\n          17.000000000000004\n        ],\n        \"radius\": 3.9999999999999987\n      },\n      \"exact\": true,\n      \"index\": 26,\n      \"name\": \"F8:side#[F5:side:l3,F7:blend(F5:side:l1|F5:side:l3)]\",\n      \"plane_normal\": null,\n      \"point\": [\n        6.012303019113347,\n        -0.004359084368093906,\n        13.000002375202776\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 213.25838103160106,\n      \"centroid\": [\n        18.760985587774517,\n        0.001973248993376631,\n        17.003626274893783\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          1.0,\n          -1.4528257586440977e-15,\n          -1.0221256947676478e-15\n        ],\n        \"origin\": [\n          6.0,\n          4.440892098500626e-16,\n          17.000000000000004\n        ],\n        \"radius\": 3.9999999999999987\n      },\n      \"exact\": true,\n      \"index\": 27,\n      \"name\": \"F8:side#[F2:side:l2,F5:side:l1]\",\n      \"plane_normal\": null,\n      \"point\": [\n        17.335193241724117,\n        -3.392322431364886,\n        14.88053107556191\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 43,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.chamfer",
+          "params": {
+            "body": "WallHook",
+            "edges": [
+              {
+                "body": "WallHook",
+                "index": 1
+              },
+              {
+                "body": "WallHook",
+                "index": 3
+              },
+              {
+                "body": "WallHook",
+                "index": 5
+              },
+              {
+                "body": "WallHook",
+                "index": 7
+              },
+              {
+                "body": "WallHook",
+                "index": 8
+              },
+              {
+                "body": "WallHook",
+                "index": 9
+              },
+              {
+                "body": "WallHook",
+                "index": 10
+              },
+              {
+                "body": "WallHook",
+                "index": 11
+              },
+              {
+                "body": "WallHook",
+                "index": 12
+              },
+              {
+                "body": "WallHook",
+                "index": 13
+              },
+              {
+                "body": "WallHook",
+                "index": 14
+              },
+              {
+                "body": "WallHook",
+                "index": 15
+              },
+              {
+                "body": "WallHook",
+                "index": 16
+              },
+              {
+                "body": "WallHook",
+                "index": 17
+              },
+              {
+                "body": "WallHook",
+                "index": 18
+              },
+              {
+                "body": "WallHook",
+                "index": 19
+              },
+              {
+                "body": "WallHook",
+                "index": 20
+              },
+              {
+                "body": "WallHook",
+                "index": 21
+              },
+              {
+                "body": "WallHook",
+                "index": 22
+              },
+              {
+                "body": "WallHook",
+                "index": 23
+              },
+              {
+                "body": "WallHook",
+                "index": 24
+              },
+              {
+                "body": "WallHook",
+                "index": 25
+              },
+              {
+                "body": "WallHook",
+                "index": 26
+              },
+              {
+                "body": "WallHook",
+                "index": 27
+              },
+              {
+                "body": "WallHook",
+                "index": 28
+              },
+              {
+                "body": "WallHook",
+                "index": 29
+              },
+              {
+                "body": "WallHook",
+                "index": 31
+              },
+              {
+                "body": "WallHook",
+                "index": 34
+              },
+              {
+                "body": "WallHook",
+                "index": 37
+              },
+              {
+                "body": "WallHook",
+                "index": 40
+              },
+              {
+                "body": "WallHook",
+                "index": 45
+              },
+              {
+                "body": "WallHook",
+                "index": 48
+              },
+              {
+                "body": "WallHook",
+                "index": 51
+              },
+              {
+                "body": "WallHook",
+                "index": 54
+              },
+              {
+                "body": "WallHook",
+                "index": 57
+              },
+              {
+                "body": "WallHook",
+                "index": 59
+              },
+              {
+                "body": "WallHook",
+                "index": 60
+              },
+              {
+                "body": "WallHook",
+                "index": 61
+              },
+              {
+                "body": "WallHook",
+                "index": 62
+              },
+              {
+                "body": "WallHook",
+                "index": 63
+              },
+              {
+                "body": "WallHook",
+                "index": 64
+              },
+              {
+                "body": "WallHook",
+                "index": 65
+              },
+              {
+                "body": "WallHook",
+                "index": 66
+              },
+              {
+                "body": "WallHook",
+                "index": 67
+              },
+              {
+                "body": "WallHook",
+                "index": 68
+              },
+              {
+                "body": "WallHook",
+                "index": 69
+              },
+              {
+                "body": "WallHook",
+                "index": 70
+              },
+              {
+                "body": "WallHook",
+                "index": 71
+              }
+            ],
+            "tangent_chain": false,
+            "distance": "face_chamfer_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 43,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\"\n  ],\n  \"changed_bodies\": [\n    \"WallHook\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 11,\n  \"ms\": 2696.698425,\n  \"name\": \"Chamfer1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 44,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.hole",
+          "params": {
+            "targets": [
+              "WallHook"
+            ],
+            "position": [
+              "rib_mm",
+              0.0,
+              "(overall_height_mm - upper_hole_from_top_mm)"
+            ],
+            "direction": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "diameter": "hole_diameter_mm",
+            "type": "countersink",
+            "cs_diameter": "(hole_diameter_mm + (2 * front_hole_chamfer_mm))",
+            "cs_angle": 90.0,
+            "depth": "rib_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 44,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\"\n  ],\n  \"changed_bodies\": [\n    \"WallHook\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 12,\n  \"ms\": 149.51403499999998,\n  \"name\": \"Hole1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 45,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.hole",
+          "params": {
+            "targets": [
+              "WallHook"
+            ],
+            "position": [
+              0.0,
+              0.0,
+              "(overall_height_mm - upper_hole_from_top_mm)"
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "diameter": "hole_diameter_mm",
+            "type": "countersink",
+            "cs_diameter": "(hole_diameter_mm + (2 * rear_hole_relief_mm))",
+            "cs_angle": 90.0,
+            "depth": "rib_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 45,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\"\n  ],\n  \"changed_bodies\": [\n    \"WallHook\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 13,\n  \"ms\": 481.081499,\n  \"name\": \"Hole2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 46,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.hole",
+          "params": {
+            "targets": [
+              "WallHook"
+            ],
+            "position": [
+              "rib_mm",
+              0.0,
+              "lower_hole_from_bottom_mm"
+            ],
+            "direction": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "diameter": "hole_diameter_mm",
+            "type": "countersink",
+            "cs_diameter": "(hole_diameter_mm + (2 * front_hole_chamfer_mm))",
+            "cs_angle": 90.0,
+            "depth": "rib_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 46,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\"\n  ],\n  \"changed_bodies\": [\n    \"WallHook\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 14,\n  \"ms\": 176.62471299999999,\n  \"name\": \"Hole3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 47,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.hole",
+          "params": {
+            "targets": [
+              "WallHook"
+            ],
+            "position": [
+              0.0,
+              0.0,
+              "lower_hole_from_bottom_mm"
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "diameter": "hole_diameter_mm",
+            "type": "countersink",
+            "cs_diameter": "(hole_diameter_mm + (2 * rear_hole_relief_mm))",
+            "cs_angle": 90.0,
+            "depth": "rib_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 47,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook\"\n  ],\n  \"changed_bodies\": [\n    \"WallHook\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 15,\n  \"ms\": 477.14660399999997,\n  \"name\": \"Hole4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 48,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.assign",
+          "params": {
+            "bodies": [
+              "WallHook"
+            ],
+            "color": "#FFD21A"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 48,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#ffd21a\",\n    \"name\": \"Custom\",\n    \"opacity\": 1.0\n  },\n  \"bodies\": [\n    \"WallHook\"\n  ],\n  \"components\": [],\n  \"faces\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 49,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 49,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          32.0,\n          7.500000000000013,\n          57.0\n        ],\n        \"min\": [\n          -2.873518416676876e-15,\n          -7.500000000000011,\n          -4.440892098500626e-16\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 82,\n      \"name\": \"WallHook\",\n      \"volume_mm3\": 10142.262488640548\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 10142.262488640548\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 50,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/output/models/wall-hook/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 50,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 479733,\n  \"name\": \"model\",\n  \"path\": \"/output/models/wall-hook/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

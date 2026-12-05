@@ -1,0 +1,372 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 72,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 72,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"4d660a4888420b7e82dcddc29db1654d-3\",\n  \"revision\": 1817427095257760\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 73,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 73,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 74,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 74,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"4d660a4888420b7e82dcddc29db1654d-4\",\n  \"revision\": 1817427095257762\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 75,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 75,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 76,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 76,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 77,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 77,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 78,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 78,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 79,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/wall-hook/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 79,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 15,\n  \"name\": \"model\",\n  \"path\": \"/output/models/wall-hook/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 80,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 80,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          32.0,\n          7.500000000000013,\n          57.0\n        ],\n        \"min\": [\n          -2.873518416676876e-15,\n          -7.500000000000011,\n          -4.440892098500626e-16\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 82,\n      \"name\": \"WallHook\",\n      \"volume_mm3\": 10142.262488640548\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 10142.262488640548\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 81,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.insert_step",
+          "params": {
+            "path": "/output/reference-19hiltma/production-reference.step",
+            "name": "ProductionReference",
+            "link": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 81,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"WallHook (2)\"\n  ],\n  \"component\": 16,\n  \"component_name\": \"ProductionReference\",\n  \"content_sha256\": \"572176e27b48a65108044f8291cd8410ce6ee273537e4b1c314ea2f1752d0f9c\",\n  \"created_bodies\": [\n    \"WallHook (2)\"\n  ],\n  \"exporter\": \"SolidCraft\",\n  \"exporter_up\": \"z\",\n  \"feature\": 20,\n  \"name\": \"ProductionReference\",\n  \"occurrence\": 17,\n  \"path\": \"/output/reference-19hiltma/production-reference.step\",\n  \"rigid_members\": 1,\n  \"subcomponents\": 1,\n  \"system\": \"SolidCraft\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 82,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 82,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          32.0,\n          7.500000000000013,\n          57.0\n        ],\n        \"min\": [\n          -2.873518416676876e-15,\n          -7.500000000000011,\n          -4.440892098500626e-16\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 82,\n      \"name\": \"WallHook\",\n      \"volume_mm3\": 10142.262488640548\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          32.00000000000003,\n          7.50000000000001,\n          57.000000000000014\n        ],\n        \"min\": [\n          -2.873518416676876e-15,\n          -7.5000000000000115,\n          -6.217248937900877e-15\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 82,\n      \"name\": \"WallHook (2)\",\n      \"volume_mm3\": 10142.262488640554\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 20284.5249772811\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 83,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.compare",
+          "params": {
+            "a": "WallHook",
+            "b": "WallHook (2)",
+            "tolerance": 0.05,
+            "spacing": 0.25,
+            "measure_regions": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 83,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"a\": {\n    \"area_mm2\": 4646.092650617345,\n    \"bbox\": {\n      \"max\": [\n        32.0,\n        7.500000000000013,\n        57.0\n      ],\n      \"min\": [\n        -2.873518416676876e-15,\n        -7.500000000000011,\n        -4.440892098500626e-16\n      ]\n    },\n    \"center_of_mass\": [\n      11.85660429478154,\n      -2.801297658012288e-16,\n      25.964540672156758\n    ],\n    \"closed\": true,\n    \"edges\": 192,\n    \"face_types\": {\n      \"cone\": 28,\n      \"cylinder\": 16,\n      \"plane\": 38\n    },\n    \"faces\": 82,\n    \"kernel\": {\n      \"edges\": 194,\n      \"faces\": 82,\n      \"shells\": 1,\n      \"vertices\": 114\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"WallHook\",\n    \"notes\": [],\n    \"vertices\": 112,\n    \"volume_mm3\": 10142.262488640548\n  },\n  \"b\": {\n    \"area_mm2\": 4646.092651784197,\n    \"bbox\": {\n      \"max\": [\n        32.00000000000003,\n        7.50000000000001,\n        57.000000000000014\n      ],\n      \"min\": [\n        -2.873518416676876e-15,\n        -7.5000000000000115,\n        -6.217248937900877e-15\n      ]\n    },\n    \"center_of_mass\": [\n      11.856604294781542,\n      4.016068090425037e-16,\n      25.964540672156755\n    ],\n    \"closed\": true,\n    \"edges\": 192,\n    \"face_types\": {\n      \"cone\": 28,\n      \"cylinder\": 16,\n      \"plane\": 38\n    },\n    \"faces\": 82,\n    \"kernel\": {\n      \"edges\": 194,\n      \"faces\": 82,\n      \"shells\": 1,\n      \"vertices\": 114\n    },\n    \"measured_by\": \"smlib\",\n    \"name\": \"WallHook (2)\",\n    \"notes\": [],\n    \"vertices\": 112,\n    \"volume_mm3\": 10142.262488640554\n  },\n  \"deviation\": {\n    \"a_to_b\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 4645.553060848495,\n      \"at\": [\n        8.270820143041695,\n        -1.4958130970442878,\n        11.335794844595796\n      ],\n      \"max_mm\": 0.004051730086450396,\n      \"mean_mm\": 0.000042129589004495686,\n      \"points\": 918811\n    },\n    \"b_to_a\": {\n      \"area_beyond_mm2\": 0.0,\n      \"area_mm2\": 4645.552181014662,\n      \"at\": [\n        6.014125575232258,\n        -1.033187422785102,\n        13.076437383362915\n      ],\n      \"max_mm\": 0.004175354684813317,\n      \"mean_mm\": 0.00004213198600120346,\n      \"points\": 919488\n    },\n    \"max_mm\": 0.004175354684813317\n  },\n  \"difference\": {\n    \"area_mm2\": 1.1668525985442102e-6,\n    \"bbox_max\": [\n      2.842170943040401e-14,\n      -3.552713678800501e-15,\n      1.4210854715202004e-14\n    ],\n    \"bbox_min\": [\n      0.0,\n      -8.881784197001252e-16,\n      -5.773159728050814e-15\n    ],\n    \"center_of_mass\": [\n      1.7763568394002505e-15,\n      6.817365748437325e-16,\n      -3.552713678800501e-15\n    ],\n    \"center_of_mass_distance_mm\": 4.030134347872276e-15,\n    \"volume_mm3\": 5.4569682106375694e-12,\n    \"volume_percent\": 5.380424946356335e-14\n  },\n  \"identical\": true,\n  \"only_in_a\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"only_in_b\": {\n    \"regions\": 0,\n    \"volume_mm3\": 0.0\n  },\n  \"regions\": [],\n  \"sampling\": {\n    \"chord_mm\": 0.0125,\n    \"spacing_mm\": 0.25,\n    \"triangles_a\": 3872,\n    \"triangles_b\": 3872\n  },\n  \"tolerance_mm\": 0.05,\n  \"unlisted_regions\": 0,\n  \"verdict\": \"identical within 0.05 mm (largest deviation 0.0042 mm)\",\n  \"warnings\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

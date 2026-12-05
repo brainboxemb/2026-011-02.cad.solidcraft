@@ -1,0 +1,187 @@
+{
+  "status": "passed",
+  "reference_git_blob": "21eb544aef8ff4e80de28eb5db09ba4c9ea92eed",
+  "reference_translation_mm": [
+    0,
+    0,
+    0
+  ],
+  "candidate": {
+    "name": "WallHook",
+    "closed": true,
+    "volume_mm3": 10142.262488640548,
+    "minimum": [
+      -2.873518416676876e-15,
+      -7.500000000000011,
+      -4.440892098500626e-16
+    ],
+    "maximum": [
+      32.0,
+      7.500000000000013,
+      57.0
+    ]
+  },
+  "reference": {
+    "name": "WallHook (2)",
+    "closed": true,
+    "volume_mm3": 10142.262488640554,
+    "minimum": [
+      -2.873518416676876e-15,
+      -7.5000000000000115,
+      -6.217248937900877e-15
+    ],
+    "maximum": [
+      32.00000000000003,
+      7.50000000000001,
+      57.000000000000014
+    ]
+  },
+  "comparison": {
+    "a": {
+      "area_mm2": 4646.092650617345,
+      "bbox": {
+        "max": [
+          32.0,
+          7.500000000000013,
+          57.0
+        ],
+        "min": [
+          -2.873518416676876e-15,
+          -7.500000000000011,
+          -4.440892098500626e-16
+        ]
+      },
+      "center_of_mass": [
+        11.85660429478154,
+        -2.801297658012288e-16,
+        25.964540672156758
+      ],
+      "closed": true,
+      "edges": 192,
+      "face_types": {
+        "cone": 28,
+        "cylinder": 16,
+        "plane": 38
+      },
+      "faces": 82,
+      "kernel": {
+        "edges": 194,
+        "faces": 82,
+        "shells": 1,
+        "vertices": 114
+      },
+      "measured_by": "smlib",
+      "name": "WallHook",
+      "notes": [],
+      "vertices": 112,
+      "volume_mm3": 10142.262488640548
+    },
+    "b": {
+      "area_mm2": 4646.092651784197,
+      "bbox": {
+        "max": [
+          32.00000000000003,
+          7.50000000000001,
+          57.000000000000014
+        ],
+        "min": [
+          -2.873518416676876e-15,
+          -7.5000000000000115,
+          -6.217248937900877e-15
+        ]
+      },
+      "center_of_mass": [
+        11.856604294781542,
+        4.016068090425037e-16,
+        25.964540672156755
+      ],
+      "closed": true,
+      "edges": 192,
+      "face_types": {
+        "cone": 28,
+        "cylinder": 16,
+        "plane": 38
+      },
+      "faces": 82,
+      "kernel": {
+        "edges": 194,
+        "faces": 82,
+        "shells": 1,
+        "vertices": 114
+      },
+      "measured_by": "smlib",
+      "name": "WallHook (2)",
+      "notes": [],
+      "vertices": 112,
+      "volume_mm3": 10142.262488640554
+    },
+    "deviation": {
+      "a_to_b": {
+        "area_beyond_mm2": 0.0,
+        "area_mm2": 4645.553060848495,
+        "at": [
+          8.270820143041695,
+          -1.4958130970442878,
+          11.335794844595796
+        ],
+        "max_mm": 0.004051730086450396,
+        "mean_mm": 4.2129589004495686e-05,
+        "points": 918811
+      },
+      "b_to_a": {
+        "area_beyond_mm2": 0.0,
+        "area_mm2": 4645.552181014662,
+        "at": [
+          6.014125575232258,
+          -1.033187422785102,
+          13.076437383362915
+        ],
+        "max_mm": 0.004175354684813317,
+        "mean_mm": 4.213198600120346e-05,
+        "points": 919488
+      },
+      "max_mm": 0.004175354684813317
+    },
+    "difference": {
+      "area_mm2": 1.1668525985442102e-06,
+      "bbox_max": [
+        2.842170943040401e-14,
+        -3.552713678800501e-15,
+        1.4210854715202004e-14
+      ],
+      "bbox_min": [
+        0.0,
+        -8.881784197001252e-16,
+        -5.773159728050814e-15
+      ],
+      "center_of_mass": [
+        1.7763568394002505e-15,
+        6.817365748437325e-16,
+        -3.552713678800501e-15
+      ],
+      "center_of_mass_distance_mm": 4.030134347872276e-15,
+      "volume_mm3": 5.4569682106375694e-12,
+      "volume_percent": 5.380424946356335e-14
+    },
+    "identical": true,
+    "only_in_a": {
+      "regions": 0,
+      "volume_mm3": 0.0
+    },
+    "only_in_b": {
+      "regions": 0,
+      "volume_mm3": 0.0
+    },
+    "regions": [],
+    "sampling": {
+      "chord_mm": 0.0125,
+      "spacing_mm": 0.25,
+      "triangles_a": 3872,
+      "triangles_b": 3872
+    },
+    "tolerance_mm": 0.05,
+    "unlisted_regions": 0,
+    "verdict": "identical within 0.05 mm (largest deviation 0.0042 mm)",
+    "warnings": []
+  }
+}

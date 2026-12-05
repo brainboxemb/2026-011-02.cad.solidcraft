@@ -43,6 +43,16 @@ def main():
             bodies=[asdict(b) for b in engine.measure()]
             (out/"candidate.json").write_text(json.dumps(bodies,indent=2)+"\n")
             print("PI FULL CANDIDATE "+json.dumps(bodies),flush=True)
+            for name in ("Pi ports","USB and Ethernet","Floor vents","Pi 4 engraving"):
+                info=query(backend,"sketch.inspect",{"sketch":name})
+                points=[p["world"] for p in info.get("points",[]) if "world" in p]
+                summary={"name":name,"plane":info.get("plane"),"world_plane":info.get("world_plane"),
+                         "bounds":[[min(p[i] for p in points) for i in range(3)],
+                                   [max(p[i] for p in points) for i in range(3)]] if points else None,
+                         "profiles":[{"area_mm2":p.get("area_mm2"),"centroid_sketch":p.get("centroid_sketch")}
+                                     for p in info.get("profiles",[])],"links":info.get("links")}
+                (out/(name.replace(" ","-")+".json")).write_text(json.dumps(info,indent=2)+"\n")
+                print("PI SKETCH "+json.dumps(summary),flush=True)
             engine.save(out/"candidate.sc")
             query(backend,"file.export_step",{"path":str((out/"candidate.step").resolve())})
         finally:

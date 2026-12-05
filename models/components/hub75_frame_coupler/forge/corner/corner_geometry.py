@@ -35,7 +35,6 @@ class CornerGeometry:
     screw_x_mm = 8
     right = False
     reference_pattern = False
-    _diagnostic_body_name = "Corner"  # Temporary #473 isolation only.
 
     def build(self):
         half = self.size_mm / 2
@@ -54,7 +53,7 @@ class CornerGeometry:
         with Sketch("Rounded Corner stock", plane=Plane.XZ, offset=self.base_depth_mm) as stock:
             Path2D(_stock(half, outside_x, arm_x, top, bottom, r, i))
         stock_body = stock.extrude(self.base_depth_mm+self.guide_depth_mm,
-                             dir=Direction.NEGATIVE, name=self._diagnostic_body_name)
+                             dir=Direction.NEGATIVE, name="Corner")
         body = stock_body
         support_z = -EDGE_SCREW_IN_MM-BUSHING_Z_MM
         support = Cylinder(r=BUSHING_RADIUS_MM+BUSHING_GAP_MM+self.wall_mm,

@@ -1,5 +1,5 @@
 """Fixed-Medium native mechanical placement probe, not Installed geometry."""
-from forge import component
+from forge import assembly
 from models.components.hub75_frame_coupler.forge.center.component import CenterCoupler
 from models.components.hub75_frame_coupler.forge.appearance import SOURCE_RED
 from models.components.hub75_frame_coupler.forge.edge.tube_components import EdgeTubeRail, EdgeTubeReceiver
@@ -21,12 +21,12 @@ TOP_ROTATION = (90,0,90)
 BOTTOM_ROTATION = (-90,0,90)
 
 
-@component
+@assembly
 class MechanicalFrame:
     receiver = False
     # Select optional rear markings here, not as separate catalog products.
     _reference_pattern = True  # Retained patterned reference qualification
-    _partial_without_right = True  # Isolate #436, diagnostic only
+    _partial_without_right = True  # Partial control, diagnostic only
 
     def build(self):
         edge_factory = EdgeTubeReceiver if self.receiver else EdgeTubeRail
@@ -44,7 +44,6 @@ class MechanicalFrame:
             if right and self._partial_without_right:
                 continue
             corner=corner_factory(right=right,reference_pattern=self._reference_pattern,
-                _diagnostic_body_name="Corner Right - Corner" if right else "Corner",
                 name=f"Coupler-{label}-Top")
             corner.with_appearance(SOURCE_RED)
             corner.at(x=x,y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)

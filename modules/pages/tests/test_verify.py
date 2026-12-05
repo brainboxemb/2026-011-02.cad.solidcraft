@@ -3,7 +3,9 @@ import json
 import tempfile
 import unittest
 
-from cad_model_pages.verify import PagesVerificationError, _extra_source_files, verify
+from cad_model_pages.verify import (
+    PagesVerificationError, _extra_source_files, _metadata_for_variant, verify,
+)
 
 
 class PagesVerifyTests(unittest.TestCase):
@@ -212,6 +214,17 @@ groups:
             ):
                 verify(repo=repo, site=site, build_scope=build)
 
+
+    def test_variant_presentation_has_its_own_required_parameters(self):
+        # The Hugo adapter and verifier both select the variant mapping.
+        # Owner metadata alone cannot supply its rendered dimensions.
+        root = {
+            "parameters": "owner-only dimensions",
+            "variants": {"basic": {"title": "Basic", "parameters": "Fixed envelope"}},
+        }
+        selected = _metadata_for_variant(root, "basic", Path("model.yml"))
+        self.assertEqual(selected["parameters"], "Fixed envelope")
+        self.assertEqual(selected["title"], "Basic")
 
     def test_extra_sources_combine_shared_and_variant_files(self):
         with tempfile.TemporaryDirectory() as tmp:

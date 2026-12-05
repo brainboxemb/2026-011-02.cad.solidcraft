@@ -1939,7 +1939,28 @@
     "body_count": 26,
     "tolerance_mm": 0.05,
     "volume_tolerance_mm3": 0.05,
-    "spacing_mm": 0.25
+    "spacing_mm": 0.25,
+    "source_correction": {
+      "file": "rear-board-source-correction.step",
+      "git_blob": "1ed9ff932287b1ec4dd885362351bff08e37a3ef",
+      "minimum": [
+        -422,
+        111,
+        82
+      ],
+      "maximum": [
+        422,
+        120,
+        456
+      ],
+      "historical_volume_mm3": 2840904,
+      "corrected_volume_mm3": 2662194.266447077,
+      "historical_deviation_mm": 50,
+      "missing_cut_regions": 2,
+      "historical_faces": 6,
+      "corrected_faces": 18,
+      "provenance": "Original production source 02cda9b13966053e248c0cd2316a713636918cd5, rear_board.py blob f71fa5277cebc368e5d85b71545f97caaa08a936; independently reconstructed with CadQuery 2.8.0 / OpenCASCADE by reference/hand_opening_oracle.py; original STEP unchanged. Diagnostic run 47573712942 identified exactly two material regions missing from the source-intended cuts."
+    }
   },
   "edits": [
     {

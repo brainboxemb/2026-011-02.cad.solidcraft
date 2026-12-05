@@ -1,7 +1,8 @@
 # V2 migration verification
 
-Status: native parametric qualification passed; production STEP reference
-gate remains failed. The model stays process-disabled.
+Status: native parametric qualification passed; historical STEP comparison
+25/26 passed. A separate independent source-correction candidate is pending
+native comparison; the model stays process-disabled.
 
 ## Independent design contract
 
@@ -44,3 +45,28 @@ The strict comparator now records all independently identifiable
 world-space pairs and continues comparisons after a failed match for
 diagnostic purposes; the same original gate still fails. Use the resulting
 report to confirm whether the discrepancy is limited to the rear board.
+
+## Exact historical discrepancy and independent correction candidate
+
+Run 47573712942 confirmed 25/26 physical body comparisons pass at the
+original 0.05 mm / 0.05 mm³ tolerances. Maximum passing deviation is
+0.010313716250117167 mm. RearBoard alone differs by exactly 50 mm and
+178709.73355292343 mm³, zero regions only in the candidate and two only
+in the original reference. The actual original build-plan pins source
+02cda9b13966053e248c0cd2316a713636918cd5, production Forge v0.27.0 and
+SolidCraft 0.50.0; the archived solidcraft.json includes both rounded
+rectangles and the symmetric extrude cut. The exact source rear_board.py
+blob is f71fa5277cebc368e5d85b71545f97caaa08a936.
+
+The supplemental rear-board-source-correction.step is a single closed
+world-space body reconstructed independently in CadQuery 2.8.0 using
+primitive CSG (not exported from the Forge model). It has 18 faces,
+volume 2662194.2664470766 mm³ and world bounds [-422,111,82]..[422,120,456].
+STEP export/reimport locally preserved volume, face count and validity.
+Pinned blob 1ed9ff932287b1ec4dd885362351bff08e37a3ef. The historical STEP
+is preserved byte-for-byte; the historical 25/26 result stays separately
+visible. A proposed correction contract requires exactly the historical
+defect signature, all 25 other pairs unchanged, and an additional strict
+native STEP comparison with the independent rear board using the same
+tolerances. Unexpected discrepancies are rejected. No activation or
+publication until candidate verification and review of this correction.

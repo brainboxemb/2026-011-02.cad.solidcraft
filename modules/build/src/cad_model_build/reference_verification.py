@@ -105,7 +105,73 @@ def match_reference_bodies(candidates, references, contract):
     return pairs
 
 
-def _verify_multi_reference(engine, backend, candidates, contract, report):
+def _verify_historical_correction(row, correction, contract):
+    """Require the exact documented original defect, not an arbitrary mismatch."""
+    if not isinstance(correction.get("provenance"), str) or not correction["provenance"]:
+        raise RuntimeError("Reference correction requires source provenance")
+    for role, volume_key in (("candidate", "corrected_volume_mm3"),
+                             ("reference", "historical_volume_mm3")):
+        body = row[role]
+        if (not body["closed"]
+                or not math.isclose(body["volume_mm3"], correction[volume_key],
+                                    rel_tol=0, abs_tol=contract["volume_tolerance_mm3"])
+                or any(not math.isclose(a, b, rel_tol=0, abs_tol=contract["tolerance_mm"])
+                       for limit in ("minimum", "maximum")
+                       for a, b in zip(body[limit], correction[limit], strict=True))):
+            raise RuntimeError("Historical correction body signature mismatch")
+    comparison = row["comparison"]
+    # This contract covers a documented missing subtraction in an old export.
+    # Require exactly the original missing material, never accept additions.
+    if (comparison.get("identical") is not False
+            or not math.isclose(comparison["deviation"]["max_mm"],
+                                correction["historical_deviation_mm"], rel_tol=0,
+                                abs_tol=contract["tolerance_mm"])
+            or not math.isclose(comparison["difference"]["volume_mm3"],
+                                correction["historical_volume_mm3"] - correction["corrected_volume_mm3"],
+                                rel_tol=0, abs_tol=contract["volume_tolerance_mm3"])
+            or comparison["only_in_a"]["regions"] != 0
+            or comparison["only_in_b"]["regions"] != correction["missing_cut_regions"]
+            or comparison.get("unlisted_regions") != 0
+            or comparison["a"]["faces"] != correction["corrected_faces"]
+            or comparison["b"]["faces"] != correction["historical_faces"]):
+        raise RuntimeError("Historical STEP discrepancy does not match the documented missing cut")
+
+
+def _compare_source_correction(engine, backend, source, target, row, correction, contract):
+    """Strictly compare the one corrected body against independent pinned STEP."""
+    _verify_historical_correction(row, correction, contract)
+    data = reference_bytes(source, correction)
+    target.write_bytes(data)
+    before = {body.name: body for body in engine.measure()}
+    with phase("reference_import"):
+        imported = query(backend, "file.insert_step", {
+            "path": str(target.resolve()), "name": "SourceCorrection", "link": False,
+        })
+    if imported["content_sha256"] != hashlib.sha256(data).hexdigest():
+        raise RuntimeError("Native correction import digest mismatch")
+    after = {body.name: body for body in engine.measure()}
+    if len(after) != len(before) + 1 or any(after.get(name) != body for name, body in before.items()):
+        raise RuntimeError("Source correction changed the original body inventory")
+    (reference,) = [body for name, body in after.items() if name not in before]
+    candidate = before[row["candidate"]["name"]]
+    if (not reference.closed or not _same_bounds(candidate, reference, contract)
+            or not math.isclose(candidate.volume_mm3, reference.volume_mm3, rel_tol=0,
+                                abs_tol=contract["volume_tolerance_mm3"])):
+        raise RuntimeError("Independent source correction body mismatch")
+    with phase("reference_compare"):
+        comparison = query(backend, "inspect.compare", {
+            "a": candidate.name, "b": reference.name,
+            "tolerance": contract["tolerance_mm"], "spacing": contract["spacing_mm"],
+            "measure_regions": False,
+        })
+    verify_comparison(comparison, contract)
+    return {"status": "passed", "git_blob": correction["git_blob"],
+            "provenance": correction["provenance"], "reference": asdict(reference),
+            "candidate": asdict(candidate), "comparison": comparison}
+
+
+def _verify_multi_reference(engine, backend, candidates, contract, report, *,
+                            source=None, correction_target=None):
     """Require every physical body to match and compare; never merge solids."""
     count = contract["body_count"]
     if type(count) is not int or count < 2 or len(candidates) != count:
@@ -150,6 +216,22 @@ def _verify_multi_reference(engine, backend, candidates, contract, report):
         else:
             row["status"] = "passed"
     report["passed_pairs"] = sum(row["status"] == "passed" for row in report["pairs"])
+    correction = contract.get("source_correction")
+    if correction is not None:
+        # Keep the original result visible and require one, and only one,
+        # exact historical defect with a separate strict independent match.
+        report["historical_status"] = "failed" if "matching_error" in report or failures else "passed"
+        if (source is None or correction_target is None
+                or len(pairs) != count or len(failures) != 1
+                or report["passed_pairs"] != count - 1
+                or "matching_error" not in report):
+            raise RuntimeError("Expected exactly one documented historical reference correction")
+        (row,) = [row for row in report["pairs"] if row["status"] == "failed"]
+        report["source_correction"] = _compare_source_correction(
+            engine, backend, source, correction_target, row, correction, contract)
+        report["accepted_pairs"] = count
+        report["status"] = "passed"
+        return
     if "matching_error" in report or failures:
         raise RuntimeError(
             f"Production STEP reference gate failed: {report['passed_pairs']}/{count} "
@@ -190,7 +272,10 @@ def verify_saved_reference(*, saved: Path, source: Path, batch: SnapshotBatch,
             if imported["content_sha256"] != hashlib.sha256(data).hexdigest():
                 raise RuntimeError("Native reference import digest mismatch")
             if multi:
-                _verify_multi_reference(engine, backend, candidates, contract, report)
+                _verify_multi_reference(
+                    engine, backend, candidates, contract, report, source=source,
+                    correction_target=Path(tmp) / "source-correction.step",
+                )
             else:
                 bodies = engine.measure()
                 if len(bodies) != 2:

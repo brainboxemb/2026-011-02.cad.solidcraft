@@ -1,5 +1,6 @@
 """Independent V2 hand openings: primitive CSG in CadQuery 2.8.0, no Forge imports."""
 from math import isclose, pi
+from pathlib import Path
 import cadquery as cq
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 
@@ -64,5 +65,28 @@ def main():
         print("rear", w, t, h, lower, body.Volume())
 
 
+def export_rear_reference(path: Path):
+    """Export the independently rebuilt baseline rear board at its original pose."""
+    from OCP.Interface import Interface_Static
+    from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
+
+    body = rear_board(844, 9, 374, 70).translate((0, 111, 82))
+    assert body.isValid() and len(body.Faces()) == 18
+    writer = STEPControl_Writer()
+    assert Interface_Static.SetIVal_s("write.surfacecurve.mode", 0)
+    writer.Transfer(body.wrapped, STEPControl_AsIs)
+    writer.Write(str(path))
+    reread = cq.importers.importStep(str(path)).val()
+    assert reread.isValid() and len(reread.Faces()) == 18
+    assert isclose(reread.Volume(), body.Volume(), rel_tol=0, abs_tol=1e-6)
+
+
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export-rear-reference", type=Path)
+    args = parser.parse_args()
     main()
+    if args.export_rear_reference:
+        export_rear_reference(args.export_rear_reference)

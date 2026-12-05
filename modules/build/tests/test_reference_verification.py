@@ -6,7 +6,8 @@ import unittest
 from unittest.mock import patch
 
 from cad_model_build.reference_verification import (
-    _verify_multi_reference, match_reference_bodies, reference_bytes, reference_translation,
+    _verify_historical_correction, _verify_multi_reference, match_reference_bodies,
+    reference_bytes, reference_translation,
     verify_comparison,
 )
 
@@ -105,3 +106,31 @@ class ReferenceVerificationTests(unittest.TestCase):
         self.assertEqual(report["passed_pairs"], 1)
         self.assertIn("matching_error", report)
         self.assertEqual([row["status"] for row in report["pairs"]], ["failed", "passed"])
+
+
+    def test_historical_correction_requires_exact_missing_cut_signature(self):
+        from copy import deepcopy
+
+        correction = {"minimum": [-1, 0, 0], "maximum": [1, 1, 2],
+                      "historical_volume_mm3": 4, "corrected_volume_mm3": 3,
+                      "historical_deviation_mm": 1, "missing_cut_regions": 2,
+                      "historical_faces": 6, "corrected_faces": 18,
+                      "provenance": "source revision and independently reconstructed STEP"}
+        a = {"minimum": [-1, 0, 0], "maximum": [1, 1, 2],
+             "closed": True, "volume_mm3": 3}
+        row = {"candidate": a, "reference": {**a, "volume_mm3": 4},
+               "comparison": {"identical": False, "deviation": {"max_mm": 1},
+                              "difference": {"volume_mm3": 1},
+                              "only_in_a": {"regions": 0}, "only_in_b": {"regions": 2},
+                              "unlisted_regions": 0, "a": {"faces": 18}, "b": {"faces": 6}}}
+        contract = {"tolerance_mm": 0.05, "volume_tolerance_mm3": 0.05}
+        _verify_historical_correction(row, correction, contract)
+        for key, value in (("only_in_a", {"regions": 1}), ("only_in_b", {"regions": 3}),
+                           ("difference", {"volume_mm3": 0.9}),
+                           ("deviation", {"max_mm": 1.1}), ("unlisted_regions", 1)):
+            changed = deepcopy(row)
+            changed["comparison"][key] = value
+            with self.assertRaises(RuntimeError):
+                _verify_historical_correction(changed, correction, contract)
+        with self.assertRaises(RuntimeError):
+            _verify_historical_correction(row, {**correction, "historical_volume_mm3": 4.1}, contract)

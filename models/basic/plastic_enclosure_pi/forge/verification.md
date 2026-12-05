@@ -78,3 +78,34 @@ was exported from corrected source replay before Forge execution; retained
 verbatim, verified by blob digest. Previous production STEP/replay remain
 historical evidence, not the current acceptance target. No diagnostic runner
 or workflow hooks remain in the integration candidate.
+
+## Sketch-based mounting posts (#452; qualified)
+
+Use a sketch pattern before extrusion, not a feature pattern after extrusion
+(as in the recording). One inner-floor sketch, two concentric seed circles,
+two 2 x 2 sketch patterns and one 4 mm join. Default extrusion of the
+patterned concentric circles filled all four bores: run 47542385656 built
+successfully but measured 23922.71183836985 rather than 23844.172022030103
+mm³, a difference of exactly 4 × π × 1.25² × 4 mm³. Retain explicit annular
+profile selection until the generic default-selection gap is resolved.
+Preserve the floor below each bore. The first attempt (ba10afdc, run
+47539609184) failed on ambiguous inner-floor shell lineage, plausibly at the
+later engraving after the post bores split the floor into separate faces.
+Detached XY text at wall_mm (60b4e025, run 47542239982) is rejected:
+Text requires finite attached extrusion of one text entity. Try the unique
+opening rim plane with an inward cut ending 0.6 mm below the floor, retaining
+symbolic height and thickness. The letter outlines are within the opening
+and away from posts; qualify against the same source geometry and saved edits.
+The restored STEP, nominal and cumulative saved-edit expectations, material
+and tolerances remain unchanged. Require zero plastic.boss, five extrusions
+and three rectangular sketch patterns including ventilation. Qualification passed; no Forge pin change. Historical sections above retain provenance.
+
+Final model source e348a923, CI run 47542648261: all 103 module tests,
+one closed body, volume 23844.172022030103 mm³, nominal STEP maximum surface
+deviation 0.0000018093083182089582 mm against the unchanged restored reference,
+all six saved parameter edits including restore, and native command-count
+contract passed. Native wall time 21.38 s (execute 2.16 s). The three fixed
+connector rectangles are explicitly authored without a Python loop. The
+engraving uses the unique rim face with depth height_mm - wall_mm + 0.6;
+all saved geometry checks passed. Explicit annular profile selection remains
+a known limitation of patterned concentric circles, not an API redesign.

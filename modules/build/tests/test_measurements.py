@@ -24,3 +24,8 @@ class MeasurementTests(unittest.TestCase):
     def test_missing_body(self):
         with self.assertRaisesRegex(RuntimeError, "Expected 1 bodies"):
             verify_measurements([], self.expected)
+
+    def test_unordered_mismatch_reports_expected_and_closest_body(self):
+        actual = dict(self.body, name="Shifted", minimum=[-20, -15, -5])
+        with self.assertRaisesRegex(RuntimeError, r"wanted=.*closest=.*Shifted"):
+            verify_measurements([actual], dict(self.expected, unordered_bodies=True))

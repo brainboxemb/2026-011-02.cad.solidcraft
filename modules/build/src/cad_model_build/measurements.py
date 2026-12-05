@@ -20,7 +20,17 @@ def verify_measurements(measured: list[dict], expected: dict) -> None:
                     continue
                 matches.append(actual)
             if len(matches) != 1:
-                raise RuntimeError(f"Body {index}: expected one geometric match, got {len(matches)}")
+                nearest = sorted(
+                    remaining,
+                    key=lambda actual: sum(
+                        abs(a - b) for key in ("minimum", "maximum")
+                        for a, b in zip(actual[key], wanted[key])
+                    ),
+                )[:2]
+                raise RuntimeError(
+                    f"Body {index}: expected one geometric match, got {len(matches)}; "
+                    f"wanted={wanted}; closest={nearest}"
+                )
             remaining.remove(matches[0])
         return
     for index, (actual, wanted) in enumerate(zip(measured, bodies, strict=True)):

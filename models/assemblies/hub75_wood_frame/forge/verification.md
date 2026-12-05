@@ -46,3 +46,13 @@ default STEP probe. The twenty-state edit contract remains in parent
 4a400ef5; this commit deliberately runs only default/reopened assembly and
 original STEP parity before further edit diagnostics. Restore edit checks
 before activation. No source geometry change.
+
+Run 47566047676 passed all 23 original production STEP body comparisons,
+max deviation 0.010314 mm, max absolute volume difference 2.4011e-10 mm³.
+Native 112.06 s, including 215 million two-way sample points at the
+existing 0.25 mm spacing. Default/reopened assembly and material checks
+passed. Restore the complete twenty-state edit contract. Run the previously
+failing frame thickness edit last, preserving its exact independent bounds
+and volume oracle. Improve unordered body mismatch diagnostics (closest
+world bounds) without changing the acceptance gate. The owner remains
+process-disabled until native edit qualification is complete.

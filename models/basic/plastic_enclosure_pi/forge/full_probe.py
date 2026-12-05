@@ -33,7 +33,8 @@ class PlasticEnclosurePi:
         enclosure = enclosure.fillet(self.corner_radius_mm, edges=Edges.VERTICAL)
         enclosure = enclosure.shell(self.wall_mm, open=Faces.TOP)
 
-        enclosure = enclosure.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP))
+        # Original native point pick propagated along the tangent outer rim.
+        enclosure = enclosure.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP), tangent_chain=True)
 
         # Native bosses on the observed shell inner-floor lineage.
         for x,y in ((-39,-24.5),(19,-24.5),(-39,24.5),(19,24.5)):

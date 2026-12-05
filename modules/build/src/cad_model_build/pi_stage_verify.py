@@ -96,3 +96,4 @@ def verify(root,out,source,reference_volume):
         previous=delta
     (out/"stage-comparison.json").write_text(json.dumps(comparison,indent=2)+"\n")
     print("PI STAGE COMPARISON "+json.dumps(comparison),flush=True)
+    assert all(abs(row["delta_mm3"])<=.05 and row["source_bounds"]==row["candidate_bounds"] for row in comparison), comparison

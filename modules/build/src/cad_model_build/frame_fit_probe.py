@@ -22,6 +22,9 @@ def main():
     verify_display(args.plan.parent,records,source.parent)
     from .name_scope_verify import verify as verify_names
     verify_names(args.plan.parent,source.parent)
+    from .name_scope_verify import verify_explicit_body_scope
+    body_scope_ok=verify_explicit_body_scope(args.plan.parent,source.parent)
+    print("FULL DISPLAY DIAGNOSTIC: unique right stock body name only (#473); local sketch names unchanged",flush=True)
     verify_display(args.plan.parent,records,source.parent,full=True)
     out=args.plan.parent/"frame-fit-oracle"
     plain=module.generate(out/"plain-reference",patterned=False)
@@ -40,6 +43,7 @@ def main():
             "commands_removed":before["total"]-after["total"]}
     (out/"pattern-option-comparison.json").write_text(json.dumps(comparison,indent=2)+"\n")
     print("DISPLAY PATTERN OPTION COMPARISON "+json.dumps(comparison),flush=True)
+    assert body_scope_ok, "#473 remains blocked; full unique-body-name probes are diagnostic only"
 
 if __name__=="__main__":
     main()

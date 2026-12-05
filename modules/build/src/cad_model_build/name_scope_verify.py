@@ -58,3 +58,52 @@ def verify(root,sources):
             (out/f"name-scope-{label}.json").write_text(json.dumps({
                 "status":"passed","before":before,"after":after},indent=2)+"\n")
             print("LOCAL SKETCH NAME QUALIFIED "+label,flush=True)
+
+
+def verify_explicit_body_scope(root,sources):
+    """Separate #473 diagnostic; never mistake an expected rejection for qualification."""
+    out=root/"frame-fit-oracle"
+    with SnapshotBatch(root) as batch:
+        engine,backend=batch.session("build")
+        reset_document(engine,backend)
+        model=engine.load_file_model(sources/"name_scope_body_duplicate.py")
+        (out/"body-name-scope-ir.json").write_text(json.dumps(model.to_dict(),indent=2)+"\n")
+        try:
+            result=engine.execute(model)
+        except ForgeError as exc:
+            trace=list(backend.trace)
+            (out/"body-name-scope-trace.json").write_text(json.dumps(trace,indent=2,default=str)+"\n")
+            if "Native body did not preserve requested name" not in str(exc):
+                raise
+            requests=[row["request"] for row in trace if "request" in row]
+            req=next(r for r in reversed(requests) if r.get("params",{}).get("arguments",{}).get("command")=="solid.extrude")
+            assert req["params"]["arguments"]["params"]["body_name"]=="LocalBody"
+            response=next(row["response"] for row in trace if row.get("response",{}).get("id")==req["id"])
+            payload=json.loads(next(item["text"] for item in response["result"]["content"] if item["type"]=="text"))
+            assert len(payload["created_bodies"])==1 and payload["created_bodies"]!=["LocalBody"],payload
+            assert "LocalBody" in payload["bodies"],payload
+            print("LOCAL BODY NAME BLOCKED #473 "+json.dumps({"request":req,"response":payload}),flush=True)
+            return False
+        assert not result.simulated
+        def check():
+            bodies=sorted(engine.measure(),key=lambda b:b.minimum)
+            assert len(bodies)==3 and all(b.closed for b in bodies)
+            for b,x,w,h,d in zip(bodies,(-40,0,40),(10,10,12),(8,8,6),(3,3,4),strict=True):
+                assert close(b.volume_mm3,w*h*d,.0001)
+                assert all(close(v,e) for v,e in zip(b.minimum,(x-w/2,-h/2,0),strict=True))
+                assert all(close(v,e) for v,e in zip(b.maximum,(x+w/2,h/2,d),strict=True))
+            mass=query(backend,"assembly.mass_properties",{"every_placement":True})
+            rows=[o for o in mass["occurrences"] if o["bodies"]]
+            counts={}
+            for o in rows:
+                counts[o["component"]]=counts.get(o["component"],0)+1
+            assert sorted(counts.values())==[1,2],counts
+            return sorted(json.dumps({k:o.get(k) for k in ("occurrence","component","name","path","frame")},sort_keys=True) for o in rows)
+        before=check()
+        saved=out/"body-name-scope.sc"
+        engine.save(saved)
+        reset_document(engine,backend)
+        query(backend,"doc.open",{"path":str(saved.resolve())})
+        assert check()==before
+        print("LOCAL BODY NAME QUALIFIED #473",flush=True)
+        return True

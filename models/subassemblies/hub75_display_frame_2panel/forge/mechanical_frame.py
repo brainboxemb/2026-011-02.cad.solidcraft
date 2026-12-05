@@ -43,7 +43,9 @@ class MechanicalFrame:
         for right, label, x in ((False,"Left",-PANEL_PITCH_MM),(True,"Right",PANEL_PITCH_MM)):
             if right and self._partial_without_right:
                 continue
-            corner=corner_factory(right=right,reference_pattern=self._reference_pattern,name=f"Coupler-{label}-Top")
+            corner=corner_factory(right=right,reference_pattern=self._reference_pattern,
+                _diagnostic_body_name="Corner Right - Corner" if right else "Corner",
+                name=f"Coupler-{label}-Top")
             corner.with_appearance(SOURCE_RED)
             corner.at(x=x,y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)
             corner.copy(name=f"Coupler-{label}-Bottom").at(x=-x,y=COUPLER_Y_MM,rotation=(0,180,0))

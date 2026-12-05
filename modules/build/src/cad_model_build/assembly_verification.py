@@ -127,7 +127,8 @@ def observe_assembly(backend, measured, contract, *, tolerance_mm, tolerance_mm3
             faces = query(backend, "model.faces", {"body": body["name"]})["faces"]
             axes = verify_local_cylinder_axes(faces, expected["frame"],
                                               expected["local_cylinder_axes"], tolerance_mm)
-            cylinder_axes.append({"body": body["name"], "axes": axes})
+            cylinder_axes.append({"body": body["name"], "axes": axes,
+                                  "native_lines": native_cylinder_lines(faces, tolerance_mm)})
         if "color" not in expected:
             continue
         look = query(backend, "appearance.list", {"body": body["name"]})["body"]["appearance"]
@@ -178,6 +179,17 @@ def physical_assembly_change(before, after, *, tolerance_mm, tolerance_mm3):
             for limit in ("minimum", "maximum")
             for a, b in zip(old[limit], new_geometry[name][limit], strict=True)
         )
+    # A local bore can move without changing any occurrence pose, bounds or
+    # volume. Only compare independently queried native face evidence, not
+    # the expected axis list (the latter might select a different subset).
+    def lines(report):
+        return {row["body"]: row["native_lines"]
+                for row in report.get("cylinder_axes", []) if "native_lines" in row}
+
+    old_lines, new_lines = lines(before), lines(after)
+    if old_lines and old_lines.keys() == new_lines.keys():
+        changed |= any(not _same_cylinder_lines(old_lines[name], new_lines[name], tolerance_mm)
+                       for name in old_lines)
     return changed
 
 
@@ -223,13 +235,6 @@ def verify_local_cylinder_axes(faces, frame, expected, tolerance):
     Axial origins may differ along the same line and split faces are allowed.
     Radius and transverse center must agree; volume cannot detect moved bores.
     """
-    def dot(a, b):
-        return sum(x * y for x, y in zip(a, b, strict=True))
-
-    def perpendicular(point, direction):
-        along = dot(point, direction)
-        return tuple(p - along * d for p, d in zip(point, direction, strict=True))
-
     observed = []
     for wall in expected:
         direction = frame[wall["axis"]]
@@ -237,14 +242,59 @@ def verify_local_cylinder_axes(faces, frame, expected, tolerance):
             wall["point_mm"][j] * frame[axis][i]
             for j, axis in enumerate(("x", "y", "z"))
         ) for i in range(3))
-        center = perpendicular(point, direction)
+        center = _perpendicular(point, direction)
         matches = [cylinder for face in faces if (cylinder := face.get("cylinder"))
                    and _near(cylinder["radius"], wall["radius_mm"], tolerance)
-                   and _near(abs(dot(cylinder["axis"], direction)), 1, 1e-8)
+                   and _near(abs(_dot(cylinder["axis"], direction)), 1, 1e-8)
                    and all(_near(a, b, tolerance) for a, b in zip(
-                       perpendicular(cylinder["origin"], direction), center, strict=True))]
+                       _perpendicular(cylinder["origin"], direction), center, strict=True))]
         if not matches:
             raise RuntimeError(f"Expected local cylinder axis {wall} at world {point}")
         observed.append({"axis": direction, "point_mm": point,
                          "radius_mm": wall["radius_mm"]})
     return observed
+
+
+def _dot(a, b):
+    return sum(x * y for x, y in zip(a, b, strict=True))
+
+
+def _perpendicular(point, direction):
+    along = _dot(point, direction)
+    return tuple(p - along * d for p, d in zip(point, direction, strict=True))
+
+
+def _same_cylinder_line(a, b, tolerance):
+    return (_near(a["radius_mm"], b["radius_mm"], tolerance)
+            and all(_near(x, y, 1e-8) for x, y in zip(a["axis"], b["axis"], strict=True))
+            and all(_near(x, y, tolerance) for x, y in zip(
+                a["center_mm"], b["center_mm"], strict=True)))
+
+
+def _same_cylinder_lines(a, b, tolerance):
+    remaining = list(b)
+    for line in a:
+        matches = [i for i, candidate in enumerate(remaining)
+                   if _same_cylinder_line(line, candidate, tolerance)]
+        if len(matches) != 1:
+            return False
+        remaining.pop(matches[0])
+    return not remaining
+
+
+def native_cylinder_lines(faces, tolerance):
+    """Observe all distinct cylinder lines; ignore axial origin and face splits."""
+    result = []
+    for face in faces:
+        cylinder = face.get("cylinder")
+        if not cylinder:
+            continue
+        direction = tuple(cylinder["axis"])
+        if next(v for v in direction if abs(v) > 1e-8) < 0:
+            direction = tuple(-v for v in direction)
+        line = {"axis": direction,
+                "center_mm": _perpendicular(cylinder["origin"], direction),
+                "radius_mm": cylinder["radius"]}
+        if not any(_same_cylinder_line(line, previous, tolerance) for previous in result):
+            result.append(line)
+    return result

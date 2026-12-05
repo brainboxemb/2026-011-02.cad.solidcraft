@@ -425,6 +425,7 @@ def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
         saved=saved,
         commands=output_root / row["commands"],
         batch=batch,
+        verification=row.get("verification", "full"),
     )
     _, backend = batch.session("build")
     export_start = len(backend.trace)
@@ -532,6 +533,7 @@ def run_snapshot_batch(output_root: Path, plan: dict, report_root: Path,
         performance = {
             "schema": 1, "status": report["status"],
             "source_sha": plan.get("source_sha"),
+            "verification": plan.get("verification", "full"),
             "forge": plan["forge"], "solidcraft": plan["solidcraft"],
             "elapsed_seconds": report["elapsed_seconds"],
             "requested_workers": plan.get("execution", {}).get("native_workers", 1),

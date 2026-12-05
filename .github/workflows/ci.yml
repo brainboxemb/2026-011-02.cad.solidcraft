@@ -1,4 +1,5 @@
 name: CI
+run-name: ${{ inputs.mode == 'qualification' && format('Catalog qualification {0}', github.sha) || format('CI {0}', github.ref_name) }}
 
 on:
   pull_request:
@@ -6,9 +7,19 @@ on:
   push:
     branches: [dev, main, exp]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Independent catalog qualification or ordinary CI
+        type: choice
+        options: [build, qualification]
+        default: build
+      source_sha:
+        description: Exact promoted SHA for qualification
+        type: string
+        required: false
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ inputs.mode == 'qualification' && 'qualification' || 'build' }}
   cancel-in-progress: true
 
 jobs:
@@ -140,7 +151,7 @@ jobs:
 
   build:
     name: build
-    if: github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main' || github.ref_name == 'exp')
+    if: inputs.mode != 'qualification' && github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main' || github.ref_name == 'exp')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -149,7 +160,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
 
       - name: Resolve exact source
@@ -219,3 +230,67 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
+
+  schedule-qualification:
+    if: inputs.mode != 'qualification' && github.event_name != 'pull_request' && github.ref_name == 'exp'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch independent full-catalog regression
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: >-
+          gh workflow run ci.yml --repo "${{ github.repository }}" --ref exp
+          -f mode=qualification -f source_sha="$SOURCE_SHA"
+
+  qualification:
+    if: inputs.mode == 'qualification'
+    name: full-catalog-qualification
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Require exact dispatched revision
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          test "$SOURCE_SHA" = "$GITHUB_SHA"
+      - name: Check out qualified source
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Qualify all active catalog owners
+        env:
+          PYTHONPATH: modules/ci/src
+        run: python -m cad_model_ci --qualification
+      - name: Summarize native performance
+        if: always()
+        env:
+          PYTHONPATH: modules/build/src
+        run: >-
+          python -m cad_model_build.performance_summary
+          --root build --summary "$GITHUB_STEP_SUMMARY"
+          --github-output "$GITHUB_OUTPUT"
+      - name: Retain immutable qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: catalog-qualification-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/*/build-plan.json
+            build/*/performance.json
+            build/*/host-performance.json
+            build/*/native-batch-sessions.json
+            build/*/models/*/*verification*.json
+            build/*/models/*/reference-comparison.json
+          if-no-files-found: warn

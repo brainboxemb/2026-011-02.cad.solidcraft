@@ -25,6 +25,8 @@ def render(root: Path) -> str:
         sessions = _load(scope / "native-batch-sessions.json")
         lines.extend([f"### Scope: {scope.name}", ""])
         if host is not None:
+            if "verification" in host:
+                lines.extend([f"Verification profile: **{host['verification']}**.", ""])
             lines.extend([f"Host status: **{host['status']}**; wheel/runtime pipeline: "
                           f"**{host['elapsed_seconds']:.2f} s**.", "",
                           "| Host phase | Seconds |", "|---|---:|"])

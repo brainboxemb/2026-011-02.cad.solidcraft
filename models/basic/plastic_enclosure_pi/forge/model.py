@@ -1,7 +1,7 @@
 """Native parametric Raspberry Pi 4 enclosure, restoring the intended ports and original floor ventilation."""
 
 from forge import (
-    BOTTOM, Axis, Boss, Box, Direction, Edges, Faces, Rectangle2D, Sketch, Text2D, component,
+    BOTTOM, Axis, Box, Circle2D, Edges, Faces, Rectangle2D, Sketch, Text2D, component,
 )
 
 
@@ -36,17 +36,25 @@ class PlasticEnclosurePi:
         # Original native point pick propagated along the tangent outer rim.
         enclosure = enclosure.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP), tangent_chain=True)
 
-        # Native bosses on the observed shell inner-floor lineage.
-        for x,y in ((-39,-24.5),(19,-24.5),(-39,24.5),(19,24.5)):
-            enclosure = enclosure + Boss(d=6,h=4,hole_d=2.5).on(
-                enclosure.face(Faces.INNER_BOTTOM), x=x, y=y
-            )
+        # Sketch pattern: four annular mounting posts on the floor.
+        # Both concentric circles use the same 2 x 2 rectangular grid.
+        with Sketch("Mounting posts", plane=enclosure.face(Faces.INNER_BOTTOM)) as posts:
+            outer = Circle2D(d=6).move(x=-39, y=-24.5)
+            bore = Circle2D(d=2.5).move(x=-39, y=-24.5)
+            posts.rectangular_pattern(outer, count=(2, 2), spacing=(58, 49))
+            posts.rectangular_pattern(bore, count=(2, 2), spacing=(58, 49))
+
+        # Patterned nested circles currently require annular profile selection.
+        enclosure = enclosure + posts.extrude(
+            4, profiles=[(-37, -24.5), (21, -24.5), (-37, 24.5), (21, 24.5)]
+        )
 
         # Original connector centers before SCPF Change0018 changed the
         # rectangle origin from lower-left to center.
         with Sketch("Pi ports", plane=enclosure.face(Faces.OUTER_FRONT)) as ports:
-            for x,width in ((-31.3,10),(-16.5,8),(-3,8)):
-                Rectangle2D(width,4).move(x=x,y=9.5)
+            Rectangle2D(10, 4).move(x=-31.3, y=9.5)
+            Rectangle2D(8, 4).move(x=-16.5, y=9.5)
+            Rectangle2D(8, 4).move(x=-3, y=9.5)
         enclosure = enclosure - ports.extrude(-self.wall_mm)
 
         with Sketch("USB and Ethernet", plane=enclosure.face(Faces.OUTER_RIGHT)) as end_ports:
@@ -65,14 +73,13 @@ class PlasticEnclosurePi:
                 spacing=self.VENT_PITCH_MM,
                 direction=Axis.Y,
             )
-        enclosure = enclosure - vents.extrude(
-            self.wall_mm, dir=Direction.NEGATIVE
-        )
+        enclosure = enclosure - vents.extrude(through_all=True)
 
-        # Engraving last: the remaining floor can split at glyph counters.
-        with Sketch("Pi 4 engraving", plane=enclosure.face(Faces.INNER_BOTTOM)) as label:
+        # Engrave from the top opening to the inner floor. The rim plane
+        # stays unique when the annular posts divide the floor face.
+        with Sketch("Pi 4 engraving", plane=enclosure.face(Faces.RIM_TOP)) as label:
             Text2D("Pi 4",height=6,font="DejaVu Sans Bold").move(x=-9,y=18)
-        enclosure = enclosure - label.extrude(-0.6)
+        enclosure = enclosure - label.extrude(-(self.height_mm - self.wall_mm + 0.6))
 
         if self.material is not None:
             enclosure = enclosure.with_material(**self.material)

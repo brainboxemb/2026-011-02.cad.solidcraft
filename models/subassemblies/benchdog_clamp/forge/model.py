@@ -336,8 +336,10 @@ class BenchdogClamp:
             hinge_height_mm=self.hinge_height_mm,
             hinge_outer_radius_mm=self.hinge_outer_radius_mm,
             hinge_left_shift_mm=self.hinge_left_shift_mm,
-        ).at(y=-6.0, z=final_z_shift)
-        left_arm.copy(name="RightArm").at(y=6.0, z=final_z_shift)
+        )
+        right_arm = left_arm.copy(name="RightArm")
+        left_arm.at(y=-6.0, z=final_z_shift)
+        right_arm.at(y=6.0, z=final_z_shift)
 
         BenchdogClampHingePin.instance(
             name="Pin",

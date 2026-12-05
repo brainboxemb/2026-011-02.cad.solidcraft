@@ -45,7 +45,8 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
                 raise RuntimeError("Assembly occurrence identity changed after reopen")
         report["edits"] = []
         previous_assembly = report.get("before_assembly")
-        for edit in edits:
+        for authored_edit in edits:
+            edit = expand_placement_edit(contract, authored_edit)
             zero_counter_issue = _zero_counter_issue(contract, edit)
             request, values = _edit_request(edit, expected)
             prior_table = report.get("after", report["before"])
@@ -135,6 +136,48 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
         evidence.with_name("reopen-session.json").write_text(
             json.dumps(list(backend.trace[trace_start:]), indent=2, default=str) + "\n", encoding="utf-8")
     print(f"Native parameter verification: {json.dumps(report)}", flush=True)
+
+
+def expand_placement_edit(contract: dict, edit: dict) -> dict:
+    """Resolve named changes against one independent assembly baseline.
+
+    Omitted placements/fields retain baseline expectations, not the preceding
+    edit. An empty map restores the baseline. All native assertions still run.
+    """
+    if "placement_changes" not in edit:
+        return edit
+    changes = edit["placement_changes"]
+    if ("bodies" in edit or "assembly" in edit or "assembly" not in contract
+            or not isinstance(changes, dict)):
+        raise RuntimeError("Invalid compact assembly edit")
+    baseline = contract["assembly"]
+    placements = baseline["placements"]
+    body_fields = ("closed", "minimum", "maximum", "volume_mm3")
+    allowed = {"minimum", "maximum", "volume_mm3", "frame",
+               "origin", "local_cylinder_axes"}
+    labels = [p.get("label") for p in placements]
+    if (any(not isinstance(label, str) or not label for label in labels)
+            or len(set(labels)) != len(labels)
+            or any("bodies" in p or not set(body_fields) <= p.keys() for p in placements)):
+        raise RuntimeError("Compact edits require unique single-body placement labels")
+    if [{k: p[k] for k in body_fields} for p in placements] != contract["bodies"]:
+        raise RuntimeError("Compact edit baseline body/placement mismatch")
+    if not changes.keys() <= set(labels):
+        raise RuntimeError("Unknown compact edit placement")
+    expanded = []
+    for p in placements:
+        patch = changes.get(p["label"], {})
+        if (not isinstance(patch, dict) or not patch.keys() <= allowed
+                or ("origin" in patch and "frame" in patch)):
+            raise RuntimeError("Invalid compact placement fields")
+        row = {**p, **{k: v for k, v in patch.items() if k != "origin"}}
+        if "origin" in patch:
+            row["frame"] = {**p["frame"], "origin": patch["origin"]}
+        expanded.append(row)
+    result = {k: v for k, v in edit.items() if k != "placement_changes"}
+    result["bodies"] = [{k: p[k] for k in body_fields} for p in expanded]
+    result["assembly"] = {**baseline, "placements": expanded}
+    return result
 
 
 def verify_table(table: dict, expected: dict, forbidden: list[str]) -> None:

@@ -24,3 +24,11 @@ requires an accepted Forge revision exporting RenderDetail and fresh full
 catalog CI. Confirm the Basic fixed parameter table and world planar faces
 after the wrapper rotation, and the new detail body identity/reopen behavior.
 Do not merge the draft while the enum is unavailable or the tests are unproven.
+
+Source-only build module CI 47556159682 passed all 120 tests. Use the normal
+focused CI with exact unaccepted Forge #503 head 09942087e9e2aa8660d764c4797dc3c4358a773f to test
+the two actual panel models, without changing exp's accepted pin. This is
+candidate evidence only; the S99 marker is the base marker of the draft, not
+an accepted RenderDetail release. Replace the pin with the accepted upstream
+milestone before full qualification/merge. No compatibility enum or private
+Forge API.

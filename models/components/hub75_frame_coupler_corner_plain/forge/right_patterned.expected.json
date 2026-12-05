@@ -1,0 +1,144 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        -40.00000000000001,
+        -3.0000000000000004,
+        -40
+      ],
+      "maximum": [
+        19.5,
+        6.000000000000002,
+        19.5
+      ],
+      "volume_mm3": 12668.65336402624
+    }
+  ],
+  "parameters": {
+    "size_mm": {
+      "unit": "mm",
+      "value": 80
+    },
+    "wall_mm": {
+      "unit": "mm",
+      "value": 4
+    },
+    "base_depth_mm": {
+      "unit": "mm",
+      "value": 3
+    },
+    "guide_depth_mm": {
+      "unit": "mm",
+      "value": 6
+    },
+    "fit_mm": {
+      "unit": "mm",
+      "value": 0.25
+    },
+    "screw_d_mm": {
+      "unit": "mm",
+      "value": 3.4
+    },
+    "screw_x_mm": {
+      "unit": "mm",
+      "value": 8
+    }
+  },
+  "edits": [
+    {
+      "changes": {
+        "size_mm": 60,
+        "wall_mm": 2,
+        "base_depth_mm": 2,
+        "guide_depth_mm": 4
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -30,
+            -2,
+            -30
+          ],
+          "maximum": [
+            19.5,
+            4.4,
+            19.5
+          ],
+          "volume_mm3": 5639.345840625337
+        }
+      ]
+    },
+    {
+      "changes": {
+        "size_mm": 100,
+        "wall_mm": 6,
+        "base_depth_mm": 4,
+        "guide_depth_mm": 10
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -50.00000000000002,
+            -4,
+            -50.00000000000005
+          ],
+          "maximum": [
+            19.5,
+            10.000000000000004,
+            19.5
+          ],
+          "volume_mm3": 27377.588106675605
+        }
+      ]
+    },
+    {
+      "changes": {
+        "size_mm": 80,
+        "wall_mm": 4,
+        "base_depth_mm": 3,
+        "guide_depth_mm": 6
+      },
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            -40.00000000000001,
+            -3.0000000000000004,
+            -40
+          ],
+          "maximum": [
+            19.5,
+            6.000000000000002,
+            19.5
+          ],
+          "volume_mm3": 12668.65336402624
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "color": "#B80D0A"
+  },
+  "native_commands": {
+    "solid.extrude": 2,
+    "solid.loft": 1,
+    "solid.hole": 3,
+    "solid.mirror": 1,
+    "solid.pattern.rectangular": 2,
+    "sketch.pattern.rectangular": 8,
+    "solid.cone": 2,
+    "solid.revolve": 0
+  },
+  "reference_step": {
+    "file": "right-patterned-reference.step",
+    "git_blob": "f6332f954b92562778bf2dc4d51c2772dd55ae10",
+    "tolerance_mm": 0.05,
+    "volume_tolerance_mm3": 0.05,
+    "spacing_mm": 0.25
+  }
+}

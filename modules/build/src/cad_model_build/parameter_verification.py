@@ -7,6 +7,7 @@ from math import hypot, isclose, pi
 from pathlib import Path
 
 from .measurements import verify_measurements
+from .performance import phase
 from .snapshot_batch import SnapshotBatch, query as _query, reset_document
 
 
@@ -17,59 +18,43 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
     trace_start = len(backend.trace)
     report = {}
     try:
-        reset_document(engine, backend)
-        _query(backend, "doc.open", {"path": str(saved.resolve())})
+        with phase("verify_document_reset_open"):
+            reset_document(engine, backend)
+            _query(backend, "doc.open", {"path": str(saved.resolve())})
         before = [asdict(body) for body in engine.measure()]
         verify_measurements(before, contract)
         report["before"] = _parameter_table(backend)
         report["before_geometry"] = before
         verify_table(report["before"], contract["parameters"],
                      contract.get("forbidden_parameters", []))
-        if "holes" in contract:
-            report["before_holes"] = _verify_holes(backend, before, contract["holes"],
-                                                   contract["tolerance_mm"])
-        if "cylindrical_walls" in contract:
-            report["before_cylindrical_walls"] = _verify_cylindrical_walls(
-                backend, before, contract["cylindrical_walls"], contract["tolerance_mm"])
-        if "conical_faces" in contract:
-            report["before_conical_faces"] = _verify_conical_faces(
-                backend, before, contract["conical_faces"], contract["tolerance_mm"])
-        if "planar_faces" in contract:
-            report["before_planar_faces"] = _verify_planar_faces(
-                backend, before, contract["planar_faces"], contract["tolerance_mm"])
+        _verify_state_geometry(backend, before, contract, contract, "before", report)
         edits = contract.get("edits", [contract["edit"]] if "edit" in contract else [])
         expected = {name: dict(row) for name, row in contract["parameters"].items()}
+        if "appearance" in contract:
+            report["before_appearance"] = _verify_appearance(backend, before, contract["appearance"])
         if "presentation" in contract:
             report["before_presentation"] = _verify_presentation(backend, before, contract["presentation"])
         report["edits"] = []
         for edit in edits:
-            changed = _query(backend, "parameters.change",
-                             {"name": edit["name"], "expression": edit["value"]})
+            request, values = _edit_request(edit, expected)
+            with phase("parameter_edit"):
+                changed = _query(backend, "parameters.change", request)
             report["change"] = changed
-            if changed["errors"] or changed["recomputed"] < 1:
-                raise RuntimeError(f"Native parameter edit failed: {changed}")
+            _verify_edit_result(changed, values, expected)
             report["after"] = _parameter_table(backend)
-            expected[edit["name"]]["value"] = edit["value"]
+            for name, value in values.items():
+                expected[name]["value"] = value
             verify_table(report["after"], expected, contract.get("forbidden_parameters", []))
             after = [asdict(body) for body in engine.measure()]
             report["after_geometry"] = after
             verify_measurements(after, {**contract, "bodies": edit["bodies"]})
-            if "holes" in edit:
-                report["after_holes"] = _verify_holes(backend, after, edit["holes"],
-                                                      contract["tolerance_mm"])
-            if "cylindrical_walls" in edit:
-                report["after_cylindrical_walls"] = _verify_cylindrical_walls(
-                    backend, after, edit["cylindrical_walls"], contract["tolerance_mm"])
-            if "conical_faces" in edit:
-                report["after_conical_faces"] = _verify_conical_faces(
-                    backend, after, edit["conical_faces"], contract["tolerance_mm"])
-            if "planar_faces" in edit:
-                report["after_planar_faces"] = _verify_planar_faces(
-                    backend, after, edit["planar_faces"], contract["tolerance_mm"])
+            _verify_state_geometry(backend, after, edit, contract, "after", report)
+            if "appearance" in contract:
+                report["after_appearance"] = _verify_appearance(backend, after, contract["appearance"])
             if "presentation" in contract:
                 report["after_presentation"] = _verify_presentation(backend, after, contract["presentation"])
             report["edits"].append({key: report[key] for key in
-                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces", "after_presentation") if key in report})
+                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces", "after_presentation", "after_appearance") if key in report})
         report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
@@ -92,6 +77,34 @@ def verify_table(table: dict, expected: dict, forbidden: list[str]) -> None:
             raise RuntimeError(f"Incorrect native parameter {name}: {row}")
 
 
+def _edit_request(edit: dict, expected: dict) -> tuple[dict, dict]:
+    """Build one atomic edit request without accepting unknown user parameters.
+
+    A row can change several coupled dimensions in one native recomputation.
+    Preserve the existing single-parameter contract and request form.
+    """
+    if "changes" in edit:
+        values = edit["changes"]
+        if ("name" in edit or "value" in edit or not isinstance(values, dict)
+                or not values):
+            raise RuntimeError("Expected one nonempty atomic parameter change map")
+        request = {"changes": dict(values)}
+    else:
+        values = {edit["name"]: edit["value"]}
+        request = {"name": edit["name"], "expression": edit["value"]}
+    if not set(values) <= set(expected):
+        raise RuntimeError("Parameter edit names must be declared user parameters")
+    return request, dict(values)
+
+
+def _verify_edit_result(changed: dict, values: dict, expected: dict) -> None:
+    """Require a real native edit; a cached feature restore is also valid."""
+    if (changed["errors"]
+            or not any(values[name] != expected[name]["value"] for name in values)
+            or (changed["recomputed"] < 1 and changed.get("restored", 0) < 1)):
+        raise RuntimeError(f"Native parameter edit failed: {changed}")
+
+
 def _parameter_table(backend) -> dict:
     table = {}
     for kind in ("user", "all"):
@@ -102,12 +115,30 @@ def _parameter_table(backend) -> dict:
     return table
 
 
-def _verify_holes(backend, bodies: list[dict], expected: dict, tolerance: float) -> list:
-    """Check distinct cylindrical bore centers using actual native face geometry."""
+def _verify_state_geometry(backend, bodies: list[dict], expected: dict,
+                           contract: dict, prefix: str, report: dict) -> None:
+    """Share one face observation only within the current unchanged document."""
+    checks = (
+        ("holes", verify_hole_centers),
+        ("cylindrical_walls", None),
+        ("conical_faces", verify_conical_faces),
+        ("planar_faces", verify_planar_faces),
+    )
+    if not any(key in expected for key, _ in checks):
+        return
     if len(bodies) != 1:
-        raise RuntimeError("Hole position verification requires one body")
+        raise RuntimeError("Native face verification requires one body")
+    tolerance = contract["tolerance_mm"]
     faces = _query(backend, "model.faces", {"body": bodies[0]["name"]})["faces"]
-    return verify_hole_centers(faces, expected, tolerance)
+    for key, verify in checks:
+        if key not in expected:
+            continue
+        if key == "cylindrical_walls":
+            value = _verify_cylindrical_walls(
+                backend, bodies, expected[key], tolerance, faces=faces)
+        else:
+            value = verify(faces, expected[key], tolerance)
+        report[f"{prefix}_{key}"] = value
 
 
 def verify_hole_centers(faces: list[dict], expected: dict, tolerance: float) -> list:
@@ -130,15 +161,6 @@ def verify_hole_centers(faces: list[dict], expected: dict, tolerance: float) -> 
     ):
         raise RuntimeError(f"Expected bore centers {wanted}, got {centers}")
     return sorted(centers)
-
-
-def _verify_planar_faces(backend, bodies: list[dict], expected: list[dict],
-                         tolerance: float) -> list:
-    """Check selected internal planar faces of the native solid."""
-    if len(bodies) != 1:
-        raise RuntimeError("Planar face verification requires one body")
-    faces = _query(backend, "model.faces", {"body": bodies[0]["name"]})["faces"]
-    return verify_planar_faces(faces, expected, tolerance)
 
 
 def verify_planar_faces(faces: list[dict], expected: list[dict], tolerance: float) -> list:
@@ -181,13 +203,16 @@ def _wall_frame(wall: dict) -> tuple[int, list[int], list[float]]:
 
 
 def _verify_cylindrical_walls(backend, bodies: list[dict], expected: list[dict],
-                              tolerance: float) -> list:
+                              tolerance: float, *, faces=None) -> list:
     """Check cylindrical surface geometry and axial clearance on one body."""
     if len(bodies) != 1:
         raise RuntimeError("Cylindrical wall verification requires one body")
     body = bodies[0]["name"]
-    faces = _query(backend, "model.faces", {"body": body})["faces"]
+    if faces is None:
+        faces = _query(backend, "model.faces", {"body": body})["faces"]
     observed = verify_cylindrical_walls(faces, expected, tolerance)
+    through = []
+    rays = []
     for wall in expected:
         if not wall.get("through", False):
             continue
@@ -197,18 +222,24 @@ def _verify_cylindrical_walls(backend, bodies: list[dict], expected: list[dict],
         origin = [0, 0, 0]
         for i, coord in zip(transverse, wall["center_mm"], strict=True):
             origin[i] = coord
-        rays = []
+        through.append(wall)
         for axial, sign in ((high + 1, -1), (low - 1, 1)):
             point = list(origin)
             point[axis] = axial
             direction = [0, 0, 0]
             direction[axis] = sign
             rays.append({"origin": point, "dir": direction})
-        hits = _query(backend, "view.pick", {"rays": rays, "bodies": [body],
-                                            "clouds": False})
-        if (hits.get("frame") != "rays" or hits.get("warnings")
-                or hits.get("hits") != [None, None]):
-            raise RuntimeError(f"Expected open through bore at {wall['center_mm']}, got {hits}")
+    if rays:
+        result = _query(backend, "view.pick", {"rays": rays, "bodies": [body],
+                                              "clouds": False})
+        hits = result.get("hits")
+        if (result.get("frame") != "rays" or result.get("warnings")
+                or not isinstance(hits, list) or len(hits) != len(rays)):
+            raise RuntimeError(f"Expected open through bore ray batch of {len(rays)}, got {result}")
+        for index, wall in enumerate(through):
+            pair = hits[2 * index:2 * index + 2]
+            if pair != [None, None]:
+                raise RuntimeError(f"Expected open through bore at {wall['center_mm']}, got {pair}")
     return observed
 
 
@@ -265,15 +296,6 @@ def verify_cylindrical_walls(faces: list[dict], expected: list[dict],
                          "axial_center_mm": axial_center, "centroid_mm": centroid})
     return observed
 
-def _verify_conical_faces(backend, bodies: list[dict], expected: list[dict],
-                          tolerance: float) -> list:
-    """Check exact native conical geometry on the single target solid."""
-    if len(bodies) != 1:
-        raise RuntimeError("Conical face verification requires one body")
-    faces = _query(backend, "model.faces", {"body": bodies[0]["name"]})["faces"]
-    return verify_conical_faces(faces, expected, tolerance)
-
-
 def verify_conical_faces(faces: list[dict], expected: list[dict],
                          tolerance: float) -> list:
     """Match cone apex, signed opening axis, half-angle and trimmed area."""
@@ -325,3 +347,19 @@ def verify_presentation(body: dict, measured: dict, definition: dict,
                            rel_tol=1e-7, abs_tol=1e-9)
             or str(appearance.get("color")).upper() != expected["color"].upper()):
         raise RuntimeError(f"Native material/mass/appearance mismatch: {measured}, {definition}, {appearance}")
+
+
+def _verify_appearance(backend, bodies: list[dict], expected: dict) -> dict:
+    """Verify saved display color without assigning a physical material."""
+    if len(bodies) != 1:
+        raise RuntimeError("Appearance verification requires one body")
+    response = _query(backend, "appearance.list", {"body": bodies[0]["name"]})
+    appearance = response["body"]["appearance"]
+    verify_appearance(appearance, expected)
+    return appearance
+
+
+def verify_appearance(appearance: dict, expected: dict) -> None:
+    """Reject missing or different display color independently of material."""
+    if not isinstance(appearance, dict) or str(appearance.get("color")).upper() != expected["color"].upper():
+        raise RuntimeError(f"Native appearance mismatch: {appearance}")

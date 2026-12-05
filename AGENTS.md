@@ -227,3 +227,24 @@ Forge compiler/API behavior remains owned by
 
 Normal repository CI/build/merge/cleanup behavior is inherited from the
 accepted template architecture and remains local to this repository.
+
+## Forge DEV consumer pin (exp only)
+
+From S83 the upstream repository has one active root package (`src/forge`,
+`pyproject.toml`, distribution `forge-dev`). Install from the exact accepted
+commit in `dependencies.forge.version`, without a subdirectory. The
+`snapshot: stepXXXX` field identifies the milestone in build evidence and
+selects the native DEV adapter; it is not a filesystem path. Historical
+standalone snapshots are archived upstream on `archive/steps` and tagged
+`snapshot/stepXXXX`; resolve an exact commit before pinning. Never use a
+moving branch as a consumer pin. Requalify all active exp owners when changing
+this pin. Production release installation from `cadlib/` is unchanged.
+
+## Forge model authoring boundary (exp)
+
+Normal model sources, including imported model helpers, use only documented
+public Forge APIs. Do not import forge.frontend, forge.ir, forge.backend, or
+other internal implementation modules, even for typing or temporary fixes.
+A missing public capability is an upstream issue, not permission to bypass
+it. Keep the affected model or variant unqualified or defer it; never merge
+an internal API workaround just to obtain green CI.

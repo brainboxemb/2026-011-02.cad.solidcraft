@@ -4,14 +4,13 @@ group: display-case
 priority: 10
 title: CornerBracket
 source_files:
-  - forge/geometry.py
+  - forge/corner_bracket.py
 tagline: 24 mm plywood corner bracket with four exact recessed M5 fixing seats
 description: >
   The CornerBracket is designed for standalone use and wooden HUB75 assemblies.
   A shared Forge geometry class provides a named six-segment profile and native
   arm-end bevels, 0.6 mm tip relief, and an R4 inner fillet by default. Sharp and
-  chamfered inner corners are separate create-time choices. Broad-face chamfers
-  and four local triangular arm-tip wedge cuts remain editable. Four fixing seats use separate flat head recess,
+  chamfered inner corners are separate create-time choices. Broad-face chamfers and continuous native print-face edge relief remain editable. Four fixing seats reuse one authored native composition with separate flat head recess,
   90° transition, through-bore and 0.2 mm edge-relief features instead of one
   oversized countersink.
 parameters: 24 mm width, 12 mm wall, 60 mm arms; four Ø5.4 bores with Ø10.4 × 1 mm head seats
@@ -20,18 +19,31 @@ stages:
   - Extrude — symmetric 24 mm body
   - Inner corner — rounded R4 by default; sharp or chamfered alternatives
   - Chamfer — native arm-end bevels, outside broad-face edges and inside print-face relief
-  - Arm-tip wedges — subtract four locally rotated triangular-prism relief cutters
   - Bolt seats — four Ø5.4 through bores with Ø10.4 × 1 mm flat head recesses
   - Edge relief — separate 0.2 mm outside and inside hole-edge flats
 extra_views:
   title: Arm-tip relief review
-  note: Dedicated durable build views expose the horizontal and vertical wedge corrections.
+  note: Dedicated durable build views expose the native chamfer junctions at both arm tips.
   items:
     - kind: build
       src: horizontal-tip.png
-      alt: CornerBracket horizontal arm-tip wedge relief
+      alt: CornerBracket horizontal arm-tip chamfer junction
       caption: Horizontal arm tip
     - kind: build
       src: vertical-tip.png
-      alt: CornerBracket vertical arm-tip wedge relief
+      alt: CornerBracket vertical arm-tip chamfer junction
       caption: Vertical arm tip
+
+variants:
+  corner-bracket:
+    title: CornerBracket — Fillet
+    tagline: Rounded inner corner (default)
+    parameters: R4 inner corner; 24 mm width, 12 mm wall, 60 mm arms
+  corner-bracket-sharp:
+    title: CornerBracket — Sharp
+    tagline: Sharp inner corner, without an inner fillet or chamfer
+    parameters: Sharp inner corner; 24 mm width, 12 mm wall, 60 mm arms
+  corner-bracket-chamfer:
+    title: CornerBracket — Chamfer
+    tagline: Beveled inner corner
+    parameters: 4 mm inner chamfer; 24 mm width, 12 mm wall, 60 mm arms

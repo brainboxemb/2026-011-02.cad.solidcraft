@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -122,6 +123,11 @@ class PipelineTests(unittest.TestCase):
             )
             compile_plan.assert_called_once()
             run_native.assert_called_once()
+            profile = json.loads((repo / "build/dev/host-performance.json").read_text())
+            self.assertEqual(profile["status"], "passed")
+            self.assertEqual(profile["variant_count"], 1)
+            self.assertIn("forge_wheel", profile["phases"])
+            self.assertIn("forge_compile", profile["phases"])
 
 
 if __name__ == "__main__":

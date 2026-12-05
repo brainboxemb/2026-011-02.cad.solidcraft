@@ -1,0 +1,126 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "bodies": [
+    {
+      "closed": true,
+      "volume_mm3": 11150.298530399898,
+      "minimum": [
+        -40.00000000000001,
+        -3.0000000000000004,
+        -40
+      ],
+      "maximum": [
+        19.5,
+        6.000000000000002,
+        19.5
+      ]
+    }
+  ],
+  "parameters": {
+    "size_mm": {
+      "unit": "mm",
+      "value": 80
+    },
+    "wall_mm": {
+      "unit": "mm",
+      "value": 4
+    },
+    "base_depth_mm": {
+      "unit": "mm",
+      "value": 3
+    },
+    "guide_depth_mm": {
+      "unit": "mm",
+      "value": 6
+    },
+    "fit_mm": {
+      "unit": "mm",
+      "value": 0.25
+    },
+    "screw_d_mm": {
+      "unit": "mm",
+      "value": 3.4
+    },
+    "screw_x_mm": {
+      "unit": "mm",
+      "value": 8
+    },
+    "dovetail_fit_mm": {
+      "unit": "mm",
+      "value": 0.2
+    }
+  },
+  "appearance": {
+    "color": "#B80D0A"
+  },
+  "reference_step": {
+    "file": "right-tube-receiver-reference.step",
+    "git_blob": "8f7c6aa57375918b7cd463ecf40a3c8f1f443598",
+    "tolerance_mm": 0.05,
+    "volume_tolerance_mm3": 0.05,
+    "spacing_mm": 0.25
+  },
+  "edits": [
+    {
+      "name": "dovetail_fit_mm",
+      "value": 0.1,
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 11156.750000874945,
+          "minimum": [
+            -40.00000000000001,
+            -3.0000000000000004,
+            -40
+          ],
+          "maximum": [
+            19.5,
+            6.000000000000002,
+            19.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dovetail_fit_mm",
+      "value": 0.3,
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 11138.590275724911,
+          "minimum": [
+            -40.00000000000001,
+            -3.0000000000000004,
+            -40
+          ],
+          "maximum": [
+            19.5,
+            6.000000000000013,
+            19.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dovetail_fit_mm",
+      "value": 0.2,
+      "bodies": [
+        {
+          "closed": true,
+          "volume_mm3": 11150.298530399898,
+          "minimum": [
+            -40.00000000000001,
+            -3.0000000000000004,
+            -40
+          ],
+          "maximum": [
+            19.5,
+            6.000000000000002,
+            19.5
+          ]
+        }
+      ]
+    }
+  ]
+}

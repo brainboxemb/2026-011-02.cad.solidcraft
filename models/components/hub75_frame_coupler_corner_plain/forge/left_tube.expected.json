@@ -1,0 +1,60 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "bodies": [
+    {
+      "closed": true,
+      "volume_mm3": 11288.770235304111,
+      "minimum": [
+        -19.5,
+        -3.0000000000000004,
+        -40
+      ],
+      "maximum": [
+        40,
+        6.000000000000013,
+        19.5
+      ]
+    }
+  ],
+  "parameters": {
+    "size_mm": {
+      "unit": "mm",
+      "value": 80
+    },
+    "wall_mm": {
+      "unit": "mm",
+      "value": 4
+    },
+    "base_depth_mm": {
+      "unit": "mm",
+      "value": 3
+    },
+    "guide_depth_mm": {
+      "unit": "mm",
+      "value": 6
+    },
+    "fit_mm": {
+      "unit": "mm",
+      "value": 0.25
+    },
+    "screw_d_mm": {
+      "unit": "mm",
+      "value": 3.4
+    },
+    "screw_x_mm": {
+      "unit": "mm",
+      "value": 8
+    }
+  },
+  "appearance": {
+    "color": "#B80D0A"
+  },
+  "reference_step": {
+    "file": "left-tube-reference.step",
+    "git_blob": "d7283bd0d6755fe575f3b4120cd5891cbc9fc608",
+    "tolerance_mm": 0.05,
+    "volume_tolerance_mm3": 0.05,
+    "spacing_mm": 0.25
+  }
+}

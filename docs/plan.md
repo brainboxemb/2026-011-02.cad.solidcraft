@@ -6,13 +6,37 @@ This file contains unfinished work only.
 
 ### #331 — Forge DEV catalog migration (exp only)
 
-Step0066 at 04488fadffb2bac52b591dd6450ae9850ade4bb2 with SolidCraft
-0.54.1 / runtime v0.3.11 is the accepted exp baseline. Seven owners are
-geometry-qualified and published, including MFT Rail Corner Bracket in
-47110886466 (75 build-module tests, 34 saved edits; merged #352 as c4e42dbf).
-The eighth candidate MFT Rail Corner Insert passed initial geometry and
-reference qualification; final eight-edit readiness gate pending. MFT material/appearance
-qualification is separate, pending Forge DEV S69 (#281).
+Accepted S94 pin `20199281e7d68dc9833647116fd748861955ae89` via #437 at
+`a4c2ed38e1066cd245d6f4297bfb2d4dcfc6326a`; full PR run 47500027682 passed
+35 variants, 34 native parameter contracts / 140 edits and 24 independent
+STEP comparisons (max 0.012465336 mm). Keep diagnostic #431/#435/#436
+separate. S94 requalified linked panels and partial native display; full
+native frame still requires #435/#436 upstream confirmation. Fixed cabinet
+panel envelope reuse passed 47500240652; qualify a separate basic envelope
+owner without activating the detailed hub75-panel or cabinet owners.
+
+#406 plain Corner left/right independently pass S87 native saved edits and STEP
+comparisons (47376065042, 47376368809). Qualify the clean separate owner in
+full active catalog CI before activation. Native configuration/suppression
+upstream #399, original configured family, reference markings and tube
+interfaces remain unfinished. No main/dev changes.
+
+Accepted S82 baseline (#380, merged 963bcb5a) pins Forge DEV
+`1d27a6109fb659420ae7bffe3d06c7004fe9c839`, SolidCraft 0.54.1 / runtime
+v0.3.11. Eleven owners / thirteen variants passed regression 47322885957
+(90 saved edits); Center Coupler passed independent patterned STEP comparison
+47324050799 (0.011755 mm max deviation, tolerance 0.05 mm).
+Center enabled after final gate 47324768747; permanent exp CI passed.
+Retain the Edge/Corner family and other unqualified owners parked. Native configuration tables remain
+future work. No main/dev changes.
+
+S83 root-package migration: upstream #365, exact dev revision
+`18dd59b2926ea4f991f5db3cc06c491788217101`. The milestone label is provenance,
+not an install path. Install `forge-dev` at the repository root; preserve
+all native contracts and qualify the complete active catalog before merge.
+No modeling changes in this migration. Historical evidence remains immutable.
+
+Earlier migration evidence follows.
 Park every model owner with process: false until qualified; retain sources and metadata.
 Simple Box qualified independently on S45 in consumer CI run 46930503803:
 one closed body, bounds (-20,-15,0) to (20,15,10), volume 12000 mm³,
@@ -88,6 +112,13 @@ four positive extrusions, unchanged 63.10 g PETG mass and ten saved edits
 passed CI 47131193892. Preserve this local frame in all integration work.
 Future Forge MFT assembly places bracket at negative total height; #291
 remains a nonblocking positioned-sketch follow-up.
+
+
+#398 — standard Edge plain geometry: independent retained component 85 reference
+and native S87 candidate pass (47373613271). Introduce a separate plain owner
+with its pinned source STEP and eight parameters; original nine-variant
+configured family stays parked and unchanged. Native configured Large panel-pin
+suppression, reference markings and tube interfaces remain separate work.
 
 ### #350 — CornerBracket on Forge DEV (exp)
 

@@ -11,9 +11,8 @@ description: >
   placement belongs to the assembly rather than to separate physical owners.
 parameters: 360 mm default length; Ø10 mm OD; Ø8 mm ID; 1 mm wall; editable length
 stages:
-  - Sketch the native Ø10 outer profile on the YZ plane
-  - Extrude symmetrically along local X to the editable tube length
-  - Cut the concentric native Ø8 bore through the full length
+  - Sketch both concentric Ø10 and Ø8 boundaries on the YZ plane
+  - Extrude the annulus symmetrically along local X to the editable tube length
   - Apply aluminum material metadata and appearance
 extra_views:
   title: Tube profile review

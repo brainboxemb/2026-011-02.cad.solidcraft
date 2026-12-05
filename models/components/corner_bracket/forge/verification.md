@@ -106,3 +106,71 @@ No material assignment is invented: the production CornerBracket source
 has no declared material/density/color contract. The three variants are
 retained in the experimental owner to keep their regression coverage.
 The legacy production model and assembly imports remain untouched.
+
+## Readable seat and arm-tip authoring — #374
+
+No geometry change. The seat operations are explicit per arm and repeat
+only over two bolt positions. Replace four independently transformed wedge
+extrusions with one positive-side cutter for each arm and an exact XZ
+reflection of each cutter. Reflection is equivalent to the prior negative-Y
+rotations and signed distances; native copy/mirror must preserve the symbolic
+cut length, arm length and half-width dependencies. Expect three extrusions,
+two native mirrors and four Boolean cuts in every variant. Keep all existing
+volume, bounds, bore, cone, ray and STEP tolerances unchanged. Native CI
+must prove the new history and 35 saved edits before acceptance.
+
+Model source organization: corner_bracket.py holds the reusable geometry;
+model.py is the default fillet entry; variants/sharp.py and variants/chamfer.py
+are alternate construction choices, each with its own adjacent independent
+expected JSON. The default expected JSON and production-reference.step stay
+beside model.py because the existing build adapter reads sibling contracts
+and a sibling pinned STEP. No duplicate geometry. S70 requires locally
+declared decorated roots to bind editable parameters, so the three tiny
+entry scripts are retained until that upstream contract changes.
+
+## Native design replacement — maintainer correction
+
+The maintainer explicitly rejects triangle/wedge repair, even though its mirrored
+implementation passed CI. That previous result is historical evidence only.
+Apply outside/arm-end bevels first, then the broad side bevel, then one native
+print-relief chamfer over the complete exposed mounting-face perimeter including
+the side-bevel-generated junction edges. No local cutter solids, mirrors, repair
+Booleans or overshoot offsets. The operation must resolve corner intersections
+natively. Preserve all fixing-seat operations. First attempt intentionally retains
+the old independent geometry contracts and pinned STEP to detect whether this
+native design is geometrically equivalent; command counts alone are changed.
+If geometry differs, investigate the intended edge setbacks and junction shape
+independently rather than fitting expected volumes or widening tolerances.
+An unsupported selector or kernel failure is a Forge issue, not permission
+to restore the repair wedges. Keep draft until design and native checks pass.
+
+## S75 native qualification
+
+Forge DEV #317 / #321 resolves operation/profile edges with Edges.between.
+Consumer proof PR #378, run 47162528093, on S75 feature head 2068c567:
+FILLET 35136.38448349048 mm³, CHAMFER 35246.19666124542 mm³,
+SHARP 35053.32842228122 mm³. All 35 cumulative saved edits passed;
+16 native hole operations and 16 cylindrical walls per variant. One
+extrusion, no repair solid, no Boolean combine, no mirror. FILLET uses
+one fillet and four chamfers, CHAMFER five chamfers, SHARP four.
+The retained production STEP comparison passed unchanged: max deviation
+0.010313716250066083 mm (limit 0.05 mm), signed volume difference
+-2.9103830456733704e-11 mm³. All prior independent geometry and edit
+expectations remain intact. Historical mirrored-wedge experiments above
+are superseded by this native construction and not used by the source.
+Pin the accepted S75 merge c7ceb2d441d209a06920b261684da44b1fa1b10b and requalify all
+12 active variants on the actual integration candidate before merge.
+
+## Reusable hole composition candidate (#333)
+
+Forge DEV PR brainboxemb/lib.py.cad.forge.DEV#341 provides the approved
+composition-first public API. Candidate pin d6a44bfe18d5f578b00c88d831ee8019d963b957 / step0078 is a review
+pin only, not a released upstream version. The four local ordered drilling
+operations are authored once, copied, rotated and positioned on both arms.
+All three variants use the same source. Keep every accepted expected geometry,
+parameter, edit (12 + 11 + 12), command count and STEP tolerance unchanged.
+Do not merge until the upstream step is accepted and this branch has been
+repinned to the accepted revision and requalified against the active catalog.
+Focused native qualification subsequently passed on review pin 3201dcd0dcdb1749a877dfbff2c847bc4f11c4f3 (run 47193070988): FILLET 35136.38448349048 mm³, CHAMFER 35246.19666124542 mm³, SHARP 35053.32842228122 mm³. All 35 cumulative saved edits and 16 native holes per variant passed. Independent STEP maximum deviation 0.010313716250066083 mm (limit 0.05 mm). Shared geometry source shortened by 24 lines. Full active catalog candidate qualification uses latest test-corrected review pin; final acceptance still requires the accepted upstream revision.
+
+Forge DEV #341 full exact-head qualification 47194175247 passed and S78 merged to dev at e402dc8c7adfc4d0448b8d6194b174804d0603b2. This candidate pins that accepted snapshot and requalifies the complete active catalog before integration. Permanent upstream qualification and catalog acceptance remain separate checks.

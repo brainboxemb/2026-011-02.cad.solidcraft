@@ -4,7 +4,7 @@ from enum import Enum
 
 from forge import (
     Close, CountersinkHole, Direction, Down, Edges, Faces, Hole, Left,
-    Path2D, Plane, Right, Sketch, Start, Up, Vector,
+    Path2D, Plane, Right, Sketch, Start, Up, Vector, component,
 )
 
 
@@ -14,7 +14,8 @@ class CornerType(Enum):
     CHAMFER = "chamfer"
 
 
-class CornerBracketGeometry:
+@component
+class CornerBracket:
     arm_width_mm = 24
     arm_height_mm = 12
     horizontal_arm_length_mm = 60

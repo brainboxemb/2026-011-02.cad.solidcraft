@@ -27,6 +27,7 @@ from forge import (
     Start,
     Vector,
     cadmath,
+    component,
 )
 
 # Fixed panel-interface dimensions from the retained SolidCraft design.
@@ -78,7 +79,8 @@ REF_LANE_GRID_MM = 2.5
 
 
 
-class CenterCouplerGeometry:
+@component
+class CenterCoupler:
     """Join four panel corners around the centered XZ mounting datum."""
 
     reference_pattern = True

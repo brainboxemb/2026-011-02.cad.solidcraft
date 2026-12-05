@@ -15,6 +15,7 @@ description: >
 parameters: Fixed measured envelope; no editable native parameters
 source_files:
   - basic/forge/component.py
+  - basic/forge/materials.py
 stages:
   - Build the measured rectangular envelope with bottom Z datum
   - Apply the original material and appearance at component level

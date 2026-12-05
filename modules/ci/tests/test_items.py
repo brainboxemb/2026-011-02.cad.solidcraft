@@ -134,6 +134,9 @@ variants:
     source: scpf/model.py
   - id: guide-rail-makita
     source: scpf/makita.py
+    snapshot:
+      camera:
+        yaw: -0.5
 """,
                 encoding="utf-8",
             )
@@ -143,6 +146,31 @@ variants:
             self.assertEqual(models[0].id, "guide-rail")
             self.assertIsNone(models[0].source)
             self.assertIn("models/components/rail/**", models[0].watch)
+
+    def test_qualification_sources_stay_inside_the_owner(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            model = repo / "models" / "box"
+            (model / "forge").mkdir(parents=True)
+            for name in ("model.py", "marked.py"):
+                (model / "forge" / name).write_text("object()\n", encoding="utf-8")
+            path = model / "ci.yml"
+            raw = """schema: 1
+id: box
+builder: forge
+source: forge/model.py
+qualifications:
+  - id: box-marked-check
+    source: forge/marked.py
+"""
+            path.write_text(raw, encoding="utf-8")
+            self.assertEqual([m.id for m in discover_models(repo, self.project())], ["box"])
+            for bad in (raw.replace("box-marked-check", "box"),
+                        raw.replace("forge/marked.py", "../marked.py"),
+                        raw.replace("forge/marked.py", "forge/missing.py")):
+                path.write_text(bad, encoding="utf-8")
+                with self.assertRaises(Exception):
+                    discover_models(repo, self.project())
 
     def test_model_dependencies_are_discovered_and_validated(self):
         with tempfile.TemporaryDirectory() as tmp:

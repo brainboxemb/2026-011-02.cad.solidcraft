@@ -49,6 +49,8 @@ class SnapshotSpec:
 class ModelVariant:
     id: str
     source: Path
+    snapshot_camera: dict[str, object] | None = None
+    qualification_only: bool = False
 
 
 @dataclass(frozen=True)
@@ -322,17 +324,19 @@ def _variant_list(
     model_root: Path,
     data: dict[str, Any],
     path: Path,
+    field: str = "variants",
 ) -> tuple[ModelVariant, ...]:
-    raw = data.get("variants")
+    raw = data.get(field)
     if not isinstance(raw, list) or not raw:
-        raise BuildConfigError(f"variants must be a non-empty list: {path}")
+        raise BuildConfigError(f"{field} must be a non-empty list: {path}")
 
     result: list[ModelVariant] = []
     local_ids: set[str] = set()
     for index, item in enumerate(raw):
-        if not isinstance(item, dict) or set(item) != {"id", "source"}:
+        if (not isinstance(item, dict) or not {"id", "source"} <= set(item)
+                or set(item) - {"id", "source", "snapshot"}):
             raise BuildConfigError(
-                f"variants[{index}] must contain only id and source: {path}"
+                f"{field}[{index}] must contain id and source, optionally snapshot: {path}"
             )
         variant_id = item.get("id")
         if not isinstance(variant_id, str) or not _ID.fullmatch(variant_id):
@@ -341,12 +345,13 @@ def _variant_list(
             raise BuildConfigError(f"duplicate variant id {variant_id!r}: {path}")
         local_ids.add(variant_id)
 
-        source = _relative(item.get("source"), f"variants[{index}].source", path)
+        source = _relative(item.get("source"), f"{field}[{index}].source", path)
         if not (model_root / source).is_file():
             raise BuildConfigError(
                 f"variant source does not exist: {model_root / source}"
             )
-        result.append(ModelVariant(variant_id, source))
+        result.append(ModelVariant(variant_id, source, _primary_snapshot_camera(item, path),
+                                   qualification_only=field == "qualifications"))
 
     return tuple(result)
 
@@ -365,13 +370,18 @@ def _variants(
             f"exactly one of source or variants is required: {path}"
         )
     if has_source:
-        return _source_variant(
+        variants = _source_variant(
             owner_id=owner_id,
             model_root=model_root,
             data=data,
             path=path,
         )
-    return _variant_list(model_root=model_root, data=data, path=path)
+    else:
+        variants = _variant_list(model_root=model_root, data=data, path=path)
+    if "qualifications" in data:
+        variants += _variant_list(model_root=model_root, data=data, path=path,
+                                  field="qualifications")
+    return variants
 
 
 def load_project(repo: Path) -> ProjectConfig:
@@ -576,4 +586,5 @@ def active_variant_ids(models: tuple[ModelConfig, ...]) -> set[str]:
         variant.id
         for model in models
         for variant in model.variants
+        if not variant.qualification_only
     }

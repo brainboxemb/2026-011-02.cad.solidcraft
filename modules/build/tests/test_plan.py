@@ -143,6 +143,44 @@ class BuildPlanTests(unittest.TestCase):
 
 
     @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
+    def test_qualification_case_is_built_in_the_normal_plan(self, _source_sha):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            owner = ModelConfig(
+                id="box", root=repo / "models" / "box",
+                variants=(ModelVariant("box", Path("forge/model.py")),
+                          ModelVariant("box-marked-check", Path("forge/marked.py"),
+                                       qualification_only=True)),
+                artifacts=(), snapshots=(),
+            )
+            plan = resolve_plan(repo=repo, project=self.project(), models=(owner,),
+                                selected_ids=("box",), namespace="dev")
+            self.assertEqual([r["id"] for r in plan["models"]], ["box", "box-marked-check"])
+            self.assertNotIn("qualification_only", plan["models"][0])
+            self.assertIs(plan["models"][1]["qualification_only"], True)
+            self.assertEqual(plan["models"][1]["native"]["sc"],
+                             "models/box-marked-check/model.sc")
+
+    @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
+    def test_variant_camera_overrides_owner_camera(self, _source_sha):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            model = ModelConfig(
+                id="panel", root=repo / "models" / "panel",
+                variants=(
+                    ModelVariant("panel-detail", Path("forge/detail.py"), {"target": [0, 0, 7.25]}),
+                    ModelVariant("panel-basic", Path("forge/basic.py")),
+                ),
+                artifacts=(), snapshots=(), snapshot_camera={"target": [0, 0, 160]},
+            )
+            plan = resolve_plan(repo=repo, project=self.project(), models=(model,),
+                                selected_ids=("panel",), namespace="dev")
+            self.assertEqual(
+                {row["id"]: row["snapshot"]["camera"] for row in plan["models"]},
+                {"panel-basic": {"target": [0, 0, 160]}, "panel-detail": {"target": [0, 0, 7.25]}},
+            )
+
+    @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
     def test_selected_owners_are_ordered_by_priority_then_id(self, _source_sha):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

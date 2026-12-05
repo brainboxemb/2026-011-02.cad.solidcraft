@@ -1,11 +1,5 @@
-"""Standalone native component with locally bound root parameters."""
-from forge import component
-from models.components.hub75_frame_coupler.forge.edge.tube_components import EdgeTubeReceiverDefinition
+"""Standalone tube-interface Edge Coupler."""
+from models.components.hub75_frame_coupler.forge.appearance import SOURCE_RED
+from models.components.hub75_frame_coupler.forge.edge.tube_components import EdgeTubeReceiver
 
-
-@component
-class EdgeTubeReceiver(EdgeTubeReceiverDefinition):
-    pass
-
-
-model = EdgeTubeReceiver(reference_pattern=True)
+model = EdgeTubeReceiver(reference_pattern=True).with_appearance(SOURCE_RED)

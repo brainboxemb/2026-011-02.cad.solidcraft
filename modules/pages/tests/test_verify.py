@@ -3,10 +3,25 @@ import json
 import tempfile
 import unittest
 
-from cad_model_pages.verify import PagesVerificationError, _extra_source_files, verify
+from cad_model_pages.verify import (
+    PagesVerificationError, _extra_source_files, _metadata_for_variant, _source_metadata_by_id, verify,
+)
 
 
 class PagesVerifyTests(unittest.TestCase):
+    def test_qualification_only_sources_do_not_become_catalog_ids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            model = repo / "models" / "box"
+            model.mkdir(parents=True)
+            (model / "model.yml").write_text("title: Box\n", encoding="utf-8")
+            (model / "ci.yml").write_text(
+                "schema: 1\nid: box\nbuilder: forge\n"
+                "source: forge/model.py\nqualifications:\n"
+                "  - id: box-marked-check\n    source: forge/marked.py\n",
+                encoding="utf-8")
+            self.assertEqual(set(_source_metadata_by_id(repo)), {"box"})
+
     def test_verifies_durable_build_links_without_page_copies(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -212,6 +227,17 @@ groups:
             ):
                 verify(repo=repo, site=site, build_scope=build)
 
+
+    def test_variant_presentation_has_its_own_required_parameters(self):
+        # The Hugo adapter and verifier both select the variant mapping.
+        # Owner metadata alone cannot supply its rendered dimensions.
+        root = {
+            "parameters": "owner-only dimensions",
+            "variants": {"basic": {"title": "Basic", "parameters": "Fixed envelope"}},
+        }
+        selected = _metadata_for_variant(root, "basic", Path("model.yml"))
+        self.assertEqual(selected["parameters"], "Fixed envelope")
+        self.assertEqual(selected["title"], "Basic")
 
     def test_extra_sources_combine_shared_and_variant_files(self):
         with tempfile.TemporaryDirectory() as tmp:

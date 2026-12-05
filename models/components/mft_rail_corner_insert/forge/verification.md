@@ -110,3 +110,30 @@ mass preserved. Bracket: ten saved edits; insert: eight saved edits and
 historical STEP deviation 4.334e-13 mm. No geometry changes or extra native
 parameters. Generic application remains in build() until Forge DEV #314
 supports component-level assignment. Recheck on reconciled exp head.
+
+## S95 semantic join edge selection (Forge DEV #294)
+
+Use the accepted S94 public ordered named-operand join selector with
+Faces.RIGHT/BACK on CornerInsert and LipY/LipX. Remove the numeric mid-height
+picks only; retain all geometry, mirrored lips/lugs, material, independent
+translated STEP blob and eight saved edit contracts unchanged. Both exact
+concave cylindrical roots and all cap planes must still match. No coordinate
+fallback, no new model or variant. Run complete S95 catalog before integration.
+
+Focused actual consumer evidence 47511679245: all eight saved edits passed,
+retained STEP max deviation 4.33432265474349e-13 mm, volume difference
+2.7284841053187847e-12 mm³. Full 26-variant gate green before Pi integration;
+rerun combined catalog against the accepted 27-variant baseline.
+
+## S95 reusable geometry / standalone material — #371
+
+The geometry now resides in `mft_rail_corner_insert.py`, with no material or
+appearance fields or assignment. The standalone `model.py` selects the
+existing PETG prototype through public typed Material and component-level
+with_material. The temporary locally decorated subclass preserves automatic
+native root parameter binding pending Forge DEV #464. No new physical material
+choice, geometry change or altered expectations. The focused run 47514520547
+at 328c0a10 passed all 8 saved edits, original geometry and physical
+presentation contracts. Full active catalog regression remains the integration
+gate. Constructor material sugar and manufacturing classification remain
+low priority upstream (#314), not prerequisites for this split.

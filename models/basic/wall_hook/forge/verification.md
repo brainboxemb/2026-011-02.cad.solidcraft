@@ -69,3 +69,13 @@ Y=0 axes; assert full wall area/axial centroid and clear rays in both X
 directions. Qualify 4.4/4.2 diameter, 0.8/1.0 entry, 0.4/0.3 wall relief,
 upper hole offset 11/10, and restore. Face chamfer edit and drawing parity
 remain separate; owner stays parked.
+
+## S100 requalification
+
+The already qualified S94 candidate c411f888 / 47504285862 is retained
+without geometry changes, including original STEP and eight saved edits.
+Reconcile with accepted S100 exp and run the actual consumer before
+activation. No new upstream issue; the independent #253 evidence already
+shows the numbered edge-adjacency blocker resolved. Native drawing parity
+is separate and the original source drawing remains retained in production
+history. Do not claim a new drawing is generated.

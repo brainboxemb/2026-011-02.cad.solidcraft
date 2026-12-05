@@ -9,6 +9,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .measurements import verify_measurements
+from .assembly_verification import observe_assembly
 from .performance import phase
 from .parameter_verification import verify_saved_parameters
 from .snapshot_batch import SnapshotBatch, reset_document
@@ -46,10 +47,21 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
         print(f"Native geometry verified: {expectation}", flush=True)
     if expectation.is_file():
         contract = json.loads(expectation.read_text(encoding="utf-8"))
+        assembly_before = None
+        if "assembly" in contract:
+            assembly_before = observe_assembly(
+                backend, measured, contract["assembly"],
+                tolerance_mm=contract["tolerance_mm"],
+                tolerance_mm3=contract["tolerance_mm3"],
+            )
+            _write(commands.with_name("assembly-verification.json"), assembly_before)
+            if "parameters" not in contract:
+                raise RuntimeError("Assembly contract requires explicit parameters (empty for fixed models)")
         if "parameters" in contract:
             with phase("parameter_verification"):
                 verify_saved_parameters(saved=saved, batch=batch, contract=contract,
-                                        evidence=commands.with_name("parameter-verification.json"))
+                                        evidence=commands.with_name("parameter-verification.json"),
+                                        assembly_before=assembly_before)
         if "reference_step" in contract:
             with phase("reference_verification"):
                 verify_saved_reference(saved=saved, source=source, batch=batch,

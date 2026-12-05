@@ -1,5 +1,5 @@
 """Sample plate: three native sketches and one applied hole-cut pattern."""
-from forge import Circle2D, Cylinder, Edges, Faces, Rectangle2D, Sketch, component, half
+from forge import Anchor, Circle2D, Cylinder, Edges, Faces, Plane, Rectangle2D, Sketch, component, half
 
 
 @component
@@ -22,11 +22,11 @@ class SamplePlate:
             source_cut, count=(2, 1), spacing=(self.width_mm - 24, 1)
         )
 
-        plate = plate + Cylinder(d=24, h=14).on(plate.face(Faces.TOP))
+        plate = plate + Cylinder(d=24, h=14, anchor=Anchor.BOTTOM).at(z=self.thickness_mm)
 
-        with Sketch("Bore", plane=plate.face(Faces.TOP)) as bore:
+        with Sketch("Bore", plane=Plane.XY, offset=self.thickness_mm + 14) as bore:
             Circle2D(d=12)
-        return plate - bore.extrude(through_all=True)
+        return plate - bore.extrude(-(self.thickness_mm + 14))
 
 
 model = SamplePlate.instance()

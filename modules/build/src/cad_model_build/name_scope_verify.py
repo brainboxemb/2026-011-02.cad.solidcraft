@@ -107,3 +107,51 @@ def verify_explicit_body_scope(root,sources):
         assert check()==before
         print("LOCAL BODY NAME QUALIFIED #473",flush=True)
         return True
+
+
+def verify_nested_mirror_owner(root, sources):
+    """Check actual membership separately from Forge's declared result."""
+    out=root/"frame-fit-oracle"
+    with SnapshotBatch(root) as batch:
+        engine,backend=batch.session("build")
+        reset_document(engine,backend)
+        model=engine.load_file_model(sources/"nested_mirror_owner_probe.py")
+        (out/"nested-mirror-ir.json").write_text(json.dumps(model.to_dict(),indent=2)+"\n")
+        start=len(backend.trace)
+        try:
+            result=engine.execute(model)
+            assert not result.simulated
+        finally:
+            (out/"nested-mirror-trace.json").write_text(json.dumps(list(backend.trace[start:]),indent=2,default=str)+"\n")
+        first=next(c for c in result.created_components if c.name=="First")
+        second=next(c for c in result.created_components if c.name=="Second")
+        group=next(c for c in result.created_components if c.name=="Mechanical")
+        linked=next(c for c in result.created_occurrences if c.component==second.component)
+        def check():
+            tree=query(backend,"component.list",{})
+            mass=query(backend,"assembly.mass_properties",{"every_placement":True})
+            by_id={x["id"]:x for x in tree["components"]}
+            rows=[o for o in mass["occurrences"] if o["bodies"]]
+            bodies=sorted(engine.measure(),key=lambda b:b.minimum)
+            expected=((-40,240),(40,288),(80,288))
+            ok=(set(by_id[first.component]["bodies"])==set(first.bodies)
+                and set(by_id[second.component]["bodies"])==set(second.bodies)
+                and not by_id[group.component]["bodies"]
+                and len(rows)==len(bodies)==3
+                and {o["occurrence"] for o in rows}=={first.occurrence,second.occurrence,linked.occurrence}
+                and all(b.closed and close(b.volume_mm3,v,.0001)
+                        and close((b.minimum[0]+b.maximum[0])/2,x)
+                        for b,(x,v) in zip(bodies,expected)))
+            evidence={"ok":ok,"components":tree,"mass":mass,"bodies":[asdict(b) for b in bodies]}
+            print("NESTED MIRROR OWNER "+json.dumps({"ok":ok,"group":by_id[group.component]["bodies"],
+                "second":by_id[second.component]["bodies"],"expected":second.bodies,
+                "body_count":len(bodies)}),flush=True)
+            return evidence
+        before=check()
+        saved=out/"nested-mirror-owner.sc"
+        engine.save(saved)
+        reset_document(engine,backend)
+        query(backend,"doc.open",{"path":str(saved.resolve())})
+        after=check()
+        (out/"nested-mirror-owner.json").write_text(json.dumps({"before":before,"after":after},indent=2)+"\n")
+        return before["ok"] and after["ok"]

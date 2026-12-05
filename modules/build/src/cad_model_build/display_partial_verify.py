@@ -53,6 +53,7 @@ def verify(root,records,sources,*,full=False,patterned=True):
                 (out/f"{family}-display-{mode}-failure-trace.json").write_text(json.dumps(trace,indent=2,default=str))
                 print(tag+" FAILURE "+json.dumps(trace[-5:],default=str),flush=True)
                 raise
+            (out/f"{family}-display-{mode}-execute-trace.json").write_text(json.dumps(list(backend.trace[trace_start:]),indent=2,default=str)+"\n")
             elapsed=perf_counter()-started
             assert not result.simulated
             commands=Counter(row["request"]["params"]["arguments"]["command"]
@@ -84,6 +85,8 @@ def verify(root,records,sources,*,full=False,patterned=True):
                 print(tag+" INVENTORY "+json.dumps({"family":family,"stage":stage,
                     "bodies":len(bodies),"placements":len(rows),"mechanical":len(mechanical_rows),
                     "panel":len(panel_rows),"definitions":len({o["component"] for o in rows})}),flush=True)
+                if len(bodies)!=total_count or len(mechanical_rows)!=mechanical_count:
+                    print(tag+" OWNER MISMATCH "+json.dumps({"missing_labels":sorted(set(mechanical)-set(observed)),"body_owners":[{"component":o["component"],"occurrence":o["occurrence"],"origin":o["frame"]["origin"],"bodies":[b["name"] for b in o["bodies"]]} for o in rows]}),flush=True)
                 assert len(bodies)==len(rows)==total_count and all(b["closed"] for b in bodies)
                 assert len(mechanical_rows)==len(observed)==mechanical_count and set(observed)==set(mechanical)
                 presentation=verify_presentation(backend, observed)

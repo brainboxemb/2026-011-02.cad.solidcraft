@@ -82,3 +82,5 @@ with eight linked occurrences and the same three root parameters. It uses
 the unchanged shared component and the original source placement formulae.
 The full 24-state cabinet contract is retained unchanged. This diagnostic
 is not an additional public model and cannot activate the cabinet.
+
+Run 47566901316 selected a qualification-only ID directly and executed no native models; it is not evidence. Select the parked owner explicitly with a temporary diagnostic source entry, then restore forge/model.py before any integration.

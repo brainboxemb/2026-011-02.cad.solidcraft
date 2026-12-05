@@ -4008,8 +4008,146 @@
       }
     ]
   },
+  "placement_labels": {
+    "Coupler-Center-Top": {
+      "path": [
+        2,
+        4,
+        6
+      ],
+      "component": 5
+    },
+    "Coupler-Edge-Top": {
+      "path": [
+        2,
+        4,
+        30
+      ],
+      "component": 29
+    },
+    "Coupler-Left-Top": {
+      "path": [
+        2,
+        4,
+        84
+      ],
+      "component": 83
+    },
+    "Coupler-Right-Top": {
+      "path": [
+        2,
+        4,
+        106
+      ],
+      "component": 105
+    },
+    "Coupler-Edge-Bottom": {
+      "path": [
+        2,
+        4,
+        211
+      ],
+      "component": 29
+    },
+    "Coupler-Left-Bottom": {
+      "path": [
+        2,
+        4,
+        212
+      ],
+      "component": 83
+    },
+    "Coupler-Right-Bottom": {
+      "path": [
+        2,
+        4,
+        213
+      ],
+      "component": 105
+    },
+    "Tube-Top": {
+      "path": [
+        2,
+        4,
+        130
+      ],
+      "component": 129
+    },
+    "Clamp-Top--153": {
+      "path": [
+        2,
+        4,
+        134
+      ],
+      "component": 133
+    },
+    "Clamp-Top--20": {
+      "path": [
+        2,
+        4,
+        215
+      ],
+      "component": 133
+    },
+    "Clamp-Top-+20": {
+      "path": [
+        2,
+        4,
+        216
+      ],
+      "component": 133
+    },
+    "Clamp-Top-+153": {
+      "path": [
+        2,
+        4,
+        217
+      ],
+      "component": 133
+    },
+    "Tube-Bottom": {
+      "path": [
+        2,
+        4,
+        214
+      ],
+      "component": 129
+    },
+    "Clamp-Bottom--153": {
+      "path": [
+        2,
+        4,
+        218
+      ],
+      "component": 133
+    },
+    "Clamp-Bottom--20": {
+      "path": [
+        2,
+        4,
+        219
+      ],
+      "component": 133
+    },
+    "Clamp-Bottom-+20": {
+      "path": [
+        2,
+        4,
+        220
+      ],
+      "component": 133
+    },
+    "Clamp-Bottom-+153": {
+      "path": [
+        2,
+        4,
+        221
+      ],
+      "component": 133
+    }
+  },
   "interference": {
-    "boolean_ms": 2150.019,
+    "boolean_ms": 2082.41,
     "budget_exceeded": false,
     "budget_s": 120.0,
     "checked": 33,
@@ -4408,7 +4546,7 @@
         "volume_mm3": 57.22517029727881
       }
     ],
-    "ms": 921.632,
+    "ms": 879.145,
     "pairs_candidate": 46,
     "pairs_cleared": 20,
     "pairs_excluded": 0,
@@ -4418,58 +4556,58 @@
     "slowest": [
       {
         "a": "Box",
+        "b": "Edge",
+        "boolean_ms": 188.758,
+        "ms": 188.767,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Box",
         "b": "Center",
-        "boolean_ms": 188.905,
-        "ms": 188.909,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Box",
-        "b": "Edge",
-        "boolean_ms": 181.128,
-        "ms": 181.134,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Box",
-        "b": "Edge (Hub75TubeDisplay:1/MechanicalFrame:1/EdgeTubeReceiver:2)",
-        "boolean_ms": 180.203,
-        "ms": 180.209,
+        "boolean_ms": 181.775,
+        "ms": 181.784,
         "tessellate_ms": 0.0
       },
       {
         "a": "Box (Hub75TubeDisplay:1/Hub75Panel:2)",
         "b": "Edge (Hub75TubeDisplay:1/MechanicalFrame:1/EdgeTubeReceiver:2)",
-        "boolean_ms": 175.814,
-        "ms": 175.818,
+        "boolean_ms": 170.827,
+        "ms": 170.831,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Box",
+        "b": "Edge (Hub75TubeDisplay:1/MechanicalFrame:1/EdgeTubeReceiver:2)",
+        "boolean_ms": 168.144,
+        "ms": 168.15,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Box (Hub75TubeDisplay:1/Hub75Panel:2)",
+        "b": "Center",
+        "boolean_ms": 159.628,
+        "ms": 159.638,
         "tessellate_ms": 0.0
       },
       {
         "a": "Box (Hub75TubeDisplay:1/Hub75Panel:2)",
         "b": "Edge",
-        "boolean_ms": 174.511,
-        "ms": 174.514,
+        "boolean_ms": 159.358,
+        "ms": 159.364,
         "tessellate_ms": 0.0
       },
       {
         "a": "Box (Hub75TubeDisplay:1/Hub75Panel:2)",
         "b": "Corner (Hub75TubeDisplay:1/MechanicalFrame:1/CornerTubeReceiver:3)",
-        "boolean_ms": 167.876,
-        "ms": 167.879,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Box (Hub75TubeDisplay:1/Hub75Panel:2)",
-        "b": "Center",
-        "boolean_ms": 166.491,
-        "ms": 166.494,
+        "boolean_ms": 158.038,
+        "ms": 158.047,
         "tessellate_ms": 0.0
       },
       {
         "a": "Box (Hub75TubeDisplay:1/Hub75Panel:2)",
         "b": "Corner (2)",
-        "boolean_ms": 148.131,
-        "ms": 148.134,
+        "boolean_ms": 139.415,
+        "ms": 139.425,
         "tessellate_ms": 0.0
       }
     ],

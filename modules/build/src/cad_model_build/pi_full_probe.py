@@ -62,7 +62,9 @@ def main():
     with SnapshotBatch(root) as batch:
         verify_saved_reference(saved=out/"candidate.sc",source=source,batch=batch,
                                contract=contract,evidence=out/"comparison.json")
-    print("PI FULL DEFAULT STEP QUALIFIED; SAVED EDITS REMAIN",flush=True)
+    print("PI FULL DEFAULT STEP QUALIFIED",flush=True)
+    from .pi_edit_verify import verify as verify_edits
+    verify_edits(root,out,source,body.volume_mm3)
 
 
 if __name__=="__main__":

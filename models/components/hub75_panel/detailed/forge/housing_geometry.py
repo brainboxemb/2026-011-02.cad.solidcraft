@@ -5,8 +5,8 @@ Separate connector envelopes and orientation marks are future work.
 """
 from math import sqrt
 from forge import (
-    Anchor, ArcTo, Box, Close, Cylinder, Direction, Hole, LineTo, Loft,
-    Path2D, Plane, Polygon2D, Rectangle2D, Sketch, Start, Vector, component,
+    Anchor, ArcTo, Close, Cylinder, Direction, Hole, LineTo,
+    Path2D, Plane, Polygon2D, Sketch, Start, TaperedBox, Vector, component,
 )
 
 SIDE_SCALE = 0.998125
@@ -26,7 +26,8 @@ PIN_DIAMETER_MM = 3
 PIN_HEIGHT_MM = 3
 
 
-class HousingGeometry:
+@component
+class Hub75PanelHousing:
     width_mm = 159.7
     height_mm = 319.71
     depth_mm = 14.5
@@ -40,15 +41,12 @@ class HousingGeometry:
     hole_diameter_mm = 3
 
     def build(self):
-        # Straight front and exact two-section rear loft.
-        body = Box(self.width_mm, self.height_mm, self.front_depth_mm,
-                   anchor=Anchor.BOTTOM)
-        with Sketch("Panel rear start", plane=Plane.XY, offset=self.front_depth_mm) as start:
-            Rectangle2D(self.width_mm, self.height_mm)
-        with Sketch("Panel rear perimeter", plane=Plane.XY, offset=self.depth_mm) as end:
-            Rectangle2D(self.width_mm-2*self.rear_inset_mm,
-                        self.height_mm-2*self.rear_inset_mm)
-        body = body + Loft([start,end])
+        # Equal inset on all four sides: one native drafted upper extrusion.
+        body = TaperedBox(
+            self.width_mm, self.height_mm, self.depth_mm,
+            from_z=self.front_depth_mm, inset=self.rear_inset_mm,
+            anchor=Anchor.BOTTOM, name="Box",
+        )
         h = self.height_mm/2
         q = h/2
         rib = self.rear_crossbar_mm*END_SCALE/2
@@ -121,5 +119,3 @@ class HousingGeometry:
             ArcTo(through=(-x-Q*r,bottom+r-Q*r),end=(-x,bottom)),Close(),
         ])
 
-
-Hub75PanelHousing = component(name="Hub75PanelHousing")(HousingGeometry)

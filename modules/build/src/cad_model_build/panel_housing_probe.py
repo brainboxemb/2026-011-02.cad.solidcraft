@@ -6,7 +6,7 @@ from pathlib import Path
 from .runtime import run
 from .parameter_verification import verify_saved_parameters
 from .reference_verification import verify_saved_reference
-from .snapshot_batch import SnapshotBatch
+from .snapshot_batch import SnapshotBatch, query, reset_document
 
 
 def main():
@@ -27,7 +27,17 @@ def main():
         engine,backend=preflight.session("build")
         try:
             candidate=engine.load_file_model(source.with_name("housing.py"))
-            engine.execute(candidate)
+            result=engine.execute(candidate)
+            assert not result.simulated
+            commands=[row["request"]["params"]["arguments"] for row in backend.trace
+                      if "request" in row and "command" in row["request"].get("params",{}).get("arguments",{})]
+            drafts=[c["params"] for c in commands if c["command"]=="solid.extrude" and "taper" in c["params"]]
+            assert len(drafts)==1 and drafts[0]["operation"]=="join",drafts
+            assert not any(c["command"]=="solid.loft" for c in commands)
+            angle=drafts[0]["taper"]
+            assert isinstance(angle,str) and all(name in angle for name in ("rear_inset_mm","depth_mm","front_depth_mm")),drafts
+            (out/"native-taper.json").write_text(json.dumps(drafts,indent=2)+"\n")
+            print("HOUSING NATIVE TAPER "+json.dumps(drafts),flush=True)
         except Exception:
             (out/"candidate-failure-trace.json").write_text(json.dumps(backend.trace,indent=2,default=str))
             print("PANEL CANDIDATE FAILURE TAIL "+json.dumps(backend.trace[-4:],default=str),flush=True)
@@ -56,6 +66,26 @@ def main():
         verify_saved_reference(saved=saved,source=out/"unused.py",batch=batch,
             contract=reference,evidence=out/"comparison.json")
         verify_saved_parameters(saved=saved,batch=batch,contract=contract,evidence=out/"edits.json")
+    # Independently compare every edited native saved/reopened design to the
+    # unchanged numeric source replay, not just its volume or default STEP.
+    edited=[]
+    with SnapshotBatch(root) as batch:
+        engine,backend=batch.session("build")
+        reset_document(engine,backend)
+        query(backend,"doc.open",{"path":str(saved.resolve())})
+        for state,edit in zip(("depth","rail","bore","restored"),contract["edits"],strict=True):
+            changed=query(backend,"parameters.change",{"changes":edit["changes"]})
+            assert not changed["errors"] and (changed["recomputed"]>0 or changed.get("restored",0)>0),changed
+            destination=out/f"native-taper-{state}.sc"
+            engine.save(destination)
+            edited.append((state,destination))
+        for state,destination in edited:
+            evidence=out/f"native-taper-{state}-reference"
+            evidence.mkdir(exist_ok=True)
+            verify_saved_reference(saved=destination,source=out/"unused.py",batch=batch,
+                contract={**reference,"file":f"{state}.step","git_blob":records[state]["step_git_blob"]},
+                evidence=evidence/"comparison.json")
+            print("PANEL NATIVE TAPER EDIT STEP QUALIFIED "+state,flush=True)
     print("PANEL HOUSING QUALIFIED",flush=True)
     from .panel_single_cut_verify import verify as verify_single_cut
     verify_single_cut(root,out,source,contract,reference)

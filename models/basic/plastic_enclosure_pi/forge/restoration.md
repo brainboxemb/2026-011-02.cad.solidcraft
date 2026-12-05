@@ -19,3 +19,17 @@ unchanged. The restored replay alters exactly nine rectangle commands,
 independently of the Forge model. It retains all other source operations.
 The diagnostic candidate is NOT qualified until native default and six
 saved/reopened states pass the existing tolerances and command contracts.
+
+## Restored geometry qualification — 2026-12-05
+
+Independent native diagnostic run 47521106617, exact source 1ca133af,
+passed all seven STEP comparisons (default, five cumulative edits, atomic
+restore), native material, command counts and saved parameters. Default
+max surface deviation 0.0000018093083182 mm; all edited states <=
+0.010657222249 mm (unchanged 0.05 mm tolerance); absolute volume delta
+< 0.00000000005 mm³. Nominal solid volume 23844.172022030103 mm³.
+New independent STEP blob f4da31253e08aed2ce2bd698beef67992d97cc4b
+was exported from corrected source replay before Forge execution; retained
+verbatim, verified by blob digest. Previous production STEP/replay remain
+historical evidence, not the current acceptance target. No diagnostic runner
+or workflow hooks remain in the integration candidate.

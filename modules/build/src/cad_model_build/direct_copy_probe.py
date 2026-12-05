@@ -9,7 +9,7 @@ from .snapshot_batch import SnapshotBatch, query, reset_document
 from .runtime import run
 
 
-def case(engine, backend, out, *, mirror, remove, collision, active='parent', explicit_parent=False, legacy_order=False, flat=False):
+def case(engine, backend, out, *, mirror, remove, collision, active='parent', explicit_parent=False, legacy_order=False, flat=False, by_component=False):
     reset_document(engine, backend)
     calls = []
 
@@ -77,7 +77,7 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
         rpc("component.activate", component=0)
     before = membership()
     assert owners_ok(before), before
-    copy_params = ({"component": second["component"]} if legacy_order
+    copy_params = ({"component": second["component"]} if by_component
                    else {"occurrence": second["occurrence"]})
     if explicit_parent:
         copy_params["parent"] = parent["component"]
@@ -119,7 +119,7 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
     reopened = check()
     report = {"mirror": mirror, "remove": remove, "collision": collision,
               "active_context": active, "explicit_parent": explicit_parent,
-              "legacy_order": legacy_order, "flat": flat,
+              "legacy_order": legacy_order, "flat": flat, "by_component": by_component,
               "parent": parent["component"], "child": second["component"],
               "expected_child_bodies": sorted(names), "copy": linked,
               "before": before, "immediate": immediate,
@@ -131,7 +131,7 @@ def case(engine, backend, out, *, mirror, remove, collision, active='parent', ex
     print("DIRECT COPY CONTROL "+json.dumps({
         "mirror": mirror, "remove": remove, "collision": collision,
         "active_context": active, "explicit_parent": explicit_parent,
-              "legacy_order": legacy_order, "flat": flat,
+              "legacy_order": legacy_order, "flat": flat, "by_component": by_component,
         "child": second["component"], "parent": parent["component"],
         "before": before, "after_copy": immediate,
         "immediate_ok": report["immediate_ok"],
@@ -150,18 +150,17 @@ def main():
     results = {}
     with SnapshotBatch(args.plan.parent) as batch:
         engine, backend = batch.session("build")
-        for label, mirror, legacy_order, flat in (
-            ("nested-dev-mirror", True, False, False),
-            ("nested-legacy-order-mirror", True, True, False),
-            ("flat-legacy-order-mirror", True, True, True),
-            ("nested-legacy-order-direct", False, True, False),
-            ("flat-legacy-order-direct", False, True, True),
+        for label, legacy_order, by_component in (
+            ("move-first-by-occurrence", False, False),
+            ("move-first-by-component", False, True),
+            ("copy-first-by-occurrence", True, False),
+            ("copy-first-by-component", True, True),
         ):
             try:
                 results[label] = case(engine, backend, out/label,
-                    mirror=mirror, remove=mirror, collision=False,
-                    active="root" if legacy_order else "parent",
-                    legacy_order=legacy_order, flat=flat)
+                    mirror=True, remove=True, collision=False,
+                    active="root", legacy_order=legacy_order,
+                    by_component=by_component)
             except Exception as exc:
                 results[label] = False
                 print("DIRECT COPY ERROR "+json.dumps(

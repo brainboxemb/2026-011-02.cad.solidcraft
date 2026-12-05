@@ -92,3 +92,17 @@ class AssemblyVerificationTests(unittest.TestCase):
         after = copy.deepcopy(before)
         after["mass"]["occurrences"][0]["bodies"][0]["volume_mm3"] = 9
         self.assertTrue(physical_assembly_change(before, after, tolerance_mm=0.0001, tolerance_mm3=0.05))
+
+    def test_wrong_parent_rejected(self):
+        for placement in self.contract["placements"]:
+            placement["parent_definition"] = "root"
+        self.tree["components"][1]["parent"] = 0
+        self.verify()
+        self.tree["components"][1]["parent"] = 9
+        with self.assertRaisesRegex(RuntimeError, "native placement"):
+            self.verify()
+
+    def test_invalid_counters_rejected_even_with_physical_change(self):
+        for response in ({"recomputed": -1}, {"recomputed": True}, {"recomputed": 1, "restored": -1}):
+            with self.subTest(response=response), self.assertRaises(RuntimeError):
+                _verify_edit_counters(response, physical_change=True)

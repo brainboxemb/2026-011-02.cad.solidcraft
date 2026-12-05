@@ -42,6 +42,8 @@ def verify_assembly(measured, tree, mass, interference, contract, *, tolerance_m
     for p in wanted:
         matches = [o for o in remaining
                    if definitions[o["component"]]["name"] == p["definition"]
+                   and ("parent_definition" not in p or definitions.get(
+                       definitions[o["component"]].get("parent"), {}).get("name") == p["parent_definition"])
                    and _frame_matches(o["frame"], p["frame"], tolerance_mm)
                    and _near(o["bodies"][0]["volume_mm3"], p["volume_mm3"], tolerance_mm3)]
         if len(matches) != 1:

@@ -201,6 +201,36 @@ variants:
                 {"guide-rail", "guide-rail-makita"},
             )
 
+    def test_variant_snapshot_camera_is_optional(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            write_project(repo)
+            model = repo / "models" / "panel"
+            write_source(model, "forge/model.py")
+            config = model / "ci.yml"
+            raw = """schema: 1
+id: panel
+builder: forge
+variants:
+  - id: panel-detail
+    source: forge/model.py
+    snapshot:
+      camera:
+        target: [0, 0, 7.25]
+  - id: panel-basic
+    source: forge/model.py
+snapshot:
+  camera:
+    target: [0, 0, 160]
+"""
+            config.write_text(raw, encoding="utf-8")
+            (owner,) = discover_models(repo, load_project(repo))
+            self.assertEqual(owner.variants[0].snapshot_camera, {"target": [0, 0, 7.25]})
+            self.assertIsNone(owner.variants[1].snapshot_camera)
+            config.write_text(raw.replace("[0, 0, 7.25]", "[0, 0]"), encoding="utf-8")
+            with self.assertRaises(BuildConfigError):
+                discover_models(repo, load_project(repo))
+
     def test_source_and_variants_are_mutually_exclusive(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

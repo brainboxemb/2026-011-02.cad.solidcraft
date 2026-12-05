@@ -30,3 +30,11 @@ before accepting missing counter telemetry. Record the discrepancy explicitly
 and reopen every edited native assembly. No parameter-value-only, identity-only
 or unchanged-geometry fallback. This is a proposed qualification-contract
 correction for review, not a claim that SolidCraft telemetry is fixed (#494).
+
+Exact S99 normal build a491dbc2 / 47552627052 passed both panel variants,
+111 build tests, 28 Pages tests, all six independent saved edits and reopen.
+Rail changes explicitly report the telemetry discrepancy; all physical gates
+pass. The final candidate also verifies direct parent definition and retains
+separate variant camera framing (Basic unchanged, Detailed local XY/Z).
+Full active catalog regression required because shared verification/config
+modules changed. No geometry or numerical acceptance tolerance changes.

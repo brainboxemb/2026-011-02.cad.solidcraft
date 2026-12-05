@@ -52,8 +52,9 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
             report["change"] = changed
             # Only fully verified assembly contracts may provide physical
             # evidence in lieu of missing native recomputation telemetry.
-            _verify_edit_request_result(changed, values, expected)
-            if "assembly" not in contract:
+            if "assembly" in contract:
+                _verify_edit_request_result(changed, values, expected)
+            else:
                 _verify_edit_result(changed, values, expected)
             report["after"] = _parameter_table(backend)
             for name, value in values.items():
@@ -88,7 +89,7 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
                     "independently_observed_physical_change": observed_change,
                 }
                 if report["after_edit_telemetry"]["counter_discrepancy"]:
-                    print(f"Native edit telemetry discrepancy (#494): {changed}", flush=True)
+                    print(f"Native edit telemetry discrepancy: {changed}", flush=True)
 
                 # Reopen each edited native assembly and recheck all expectations.
                 edit_file = evidence.with_name("assembly-edit.sc")
@@ -157,7 +158,10 @@ def _verify_edit_request_result(changed: dict, values: dict, expected: dict) -> 
 
 
 def _verify_edit_counters(changed: dict, *, physical_change: bool = False) -> None:
-    if changed["recomputed"] < 1 and changed.get("restored", 0) < 1 and not physical_change:
+    recomputed, restored = changed["recomputed"], changed.get("restored", 0)
+    if (type(recomputed) is not int or type(restored) is not int
+            or min(recomputed, restored) < 0
+            or (not (recomputed or restored) and not physical_change)):
         raise RuntimeError(f"Native parameter edit failed: {changed}")
 
 

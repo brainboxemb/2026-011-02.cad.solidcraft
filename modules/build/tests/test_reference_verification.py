@@ -1,10 +1,11 @@
+from dataclasses import dataclass
 from hashlib import sha1
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from cad_model_build.reference_verification import (
-    reference_bytes, reference_translation, verify_comparison,
+    match_reference_bodies, reference_bytes, reference_translation, verify_comparison,
 )
 
 
@@ -40,3 +41,28 @@ class ReferenceVerificationTests(unittest.TestCase):
                          {"deviation": {"max_mm": float("nan")}}):
             with self.assertRaises(RuntimeError):
                 verify_comparison({**report, **override}, contract)
+
+    def test_multi_body_matching_uses_world_pose_not_order_or_name(self):
+        @dataclass(frozen=True)
+        class Body:
+            name: str
+            minimum: tuple
+            maximum: tuple
+            volume_mm3: float = 1.0
+            closed: bool = True
+
+        a = Body("left", (-2, 0, 0), (-1, 1, 1))
+        b = Body("right", (1, 0, 0), (2, 1, 1))
+        ra = Body("import2", a.minimum, a.maximum)
+        rb = Body("import1", b.minimum, b.maximum)
+        contract = {"body_count": 2, "tolerance_mm": 0.05, "volume_tolerance_mm3": 0.05}
+        self.assertEqual(match_reference_bodies([a, b], [rb, ra], contract),
+                         [(a, ra), (b, rb)])
+        for refs in ([ra], [ra, ra], [ra, Body("wrong", b.minimum, b.maximum, 1.1)],
+                     [ra, Body("open", b.minimum, b.maximum, closed=False)],
+                     [ra, Body("shifted", (1.2, 0, 0), (2.2, 1, 1))]):
+            with self.assertRaises(RuntimeError):
+                match_reference_bodies([a, b], refs, contract)
+        for count in (True, 1, 3):
+            with self.assertRaises(RuntimeError):
+                match_reference_bodies([a, b], [ra, rb], {**contract, "body_count": count})

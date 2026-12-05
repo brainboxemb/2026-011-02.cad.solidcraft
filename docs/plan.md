@@ -8,21 +8,20 @@ and exact CI/PR records remain the source of acceptance evidence.
 
 Current accepted exp baseline: Forge DEV Step0100
 `a9668ebd386b1858b1803d767fb71b290a026807`, SolidCraft 0.54.1 / runtime
-v0.3.11. Wall Hook #349 squash 6f52c756, combined exact-head gate
-47562666886 passed 37 public + 2 internal variants, 38 parameter contracts,
-149 saved edits and 17 independent STEP comparisons. Permanent publication
-is separate. Earlier completed work and exact run references are in
-[migration-history.md](migration-history.md).
+v0.3.11. FlexBenchDog #469 squash c7d76180, full gate 47563546933
+passed 38 public + 2 internal variants, 39 native parameter contracts,
+159 saved edits and 18 independent STEP comparisons. Permanent build inventory
+and exp Pages verified. Earlier evidence is in [migration-history.md](migration-history.md).
 
 ### Current delivery order
 
-1. Verify Wall Hook permanent publication (47563380674). FlexBenchDog #469
-   focused S100 gate 47563235919 passed independent STEP and ten saved
-   edit/restore states; run full activation gate, then check permanent
-   build inventory and Pages, including STL and underside camera.
+1. Benchdog Clamp #470: focused native qualification 47564514787 passed
+   eight edits/restores with independent reopened assembly checks, and
+   47565071479 passed six individual STEP comparisons. Full catalog gate
+   and permanent build/Pages verification required for activation.
 2. Continue remaining catalog owners by actual source dependency, not by
-   adding placeholder geometry. Benchdog Clamp and wooden HUB75 assemblies
-   are next candidates for source review and native assembly qualification.
+   adding placeholder geometry. Wooden HUB75 assemblies are next candidates
+   for source review and native assembly qualification.
    MFT assembly requires native MountingRailM8 sheet metal (Forge #413).
    Hinge needs native revolute joint parity (#412); do not substitute a
    static pose as a qualified joint. Plastic enclosure needs associative

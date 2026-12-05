@@ -36,3 +36,13 @@ assembly states to identify precisely which of the twenty changes report
 zero counters. Every edit still requires the source-derived physical
 change and save/reopen checks; narrow the exceptions to observed cases
 before activation. No generic gate relaxation.
+
+Run 47565818144 independently passed opening width, opening height and
+cabinet depth edits/restores (six states, all zero native counters with
+physical change). The frame thickness edit failed geometric match for body
+5. This is not a telemetry exception. Reconcile accepted Benchdog Clamp
+92f0bae5 and use its generic native multi-body comparator for a separate
+default STEP probe. The twenty-state edit contract remains in parent
+4a400ef5; this commit deliberately runs only default/reopened assembly and
+original STEP parity before further edit diagnostics. Restore edit checks
+before activation. No source geometry change.

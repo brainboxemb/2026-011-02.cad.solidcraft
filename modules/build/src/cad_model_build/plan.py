@@ -85,6 +85,7 @@ def resolve_plan(
                 {
                     "id": variant.id,
                     "owner": model.id,
+                    **({"qualification_only": True} if variant.qualification_only else {}),
                     "priority": model.priority,
                     "dependencies": list(model.dependencies),
                     "built_source_sha": built_source_sha,

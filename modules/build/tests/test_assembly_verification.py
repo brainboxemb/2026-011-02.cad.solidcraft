@@ -180,3 +180,52 @@ class AssemblyVerificationTests(unittest.TestCase):
         self.assertTrue(observed())
         after["mass"]["occurrences"][0]["bodies"][1]["name"] = "unexpected"
         self.assertFalse(observed())
+
+
+    def test_equal_display_names_can_identify_distinct_definitions(self):
+        self.tree["components"].append({"id": 4, "name": "Part", "bodies": ["copy"]})
+        self.mass["occurrences"][1]["component"] = 4
+        self.contract["placements"][0]["definition_key"] = "left"
+        self.contract["placements"][1]["definition_key"] = "right"
+        self.verify()
+        self.contract["placements"][1]["definition_key"] = "left"
+        with self.assertRaisesRegex(RuntimeError, "shared component definitions"):
+            self.verify()
+
+    def test_linked_groups_cannot_be_exchanged(self):
+        self.tree["components"].append({"id": 4, "name": "Part", "bodies": ["copy"]})
+        self.mass["occurrences"][1]["component"] = 4
+        # Each group needs two linked occurrences, not merely two definitions
+        # with the same display name.
+        for index, row in enumerate(copy.deepcopy(self.mass["occurrences"])):
+            x = 20 + index * 10
+            row.update(occurrence=10+index, path=[10+index], frame=frame(x))
+            row["bodies"][0]["name"] = f"extra{index}"
+            self.mass["occurrences"].append(row)
+            self.bodies.append({"name": f"extra{index}", "closed": True,
+                                "volume_mm3": 8, "minimum": [x-1,-1,0],
+                                "maximum": [x+1,1,2]})
+            self.contract["placements"].append({"definition": "Part",
+                "frame": frame(x), "volume_mm3": 8})
+        self.interference["checked"] = 4
+        for index, placement in enumerate(self.contract["placements"]):
+            placement["definition_key"] = "left" if index % 2 == 0 else "right"
+        self.verify()
+        self.mass["occurrences"][2]["component"] = 4
+        self.mass["occurrences"][3]["component"] = 1
+        with self.assertRaisesRegex(RuntimeError, "Expected linked placements"):
+            self.verify()
+
+    def test_contact_requires_exact_occurrence_pair(self):
+        for label, p in zip(("seed", "copy"), self.contract["placements"], strict=True):
+            p["label"] = label
+        self.contract["contacts"] = [{"placements": ["seed", "copy"], "volume_mm3": 1}]
+        self.interference["interferences"] = [{
+            "a_part": {"component": "Part", "path_ids": [2]},
+            "b_part": {"component": "Part", "path_ids": [3]},
+            "volume_mm3": 1,
+        }]
+        self.verify()
+        self.interference["interferences"][0]["b_part"]["path_ids"] = [5]
+        with self.assertRaisesRegex(RuntimeError, "Unexpected contact count"):
+            self.verify()

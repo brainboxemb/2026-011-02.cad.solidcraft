@@ -19,3 +19,5 @@ with saved edit/reopen checks. Third-party original STEP files are absent
 from the repository; this qualifies the retained measured approximation,
 not official manufacturing geometry. Leave the existing owner parked
 until independent qualification and activation review. No upstream change.
+
+Focused S100 run 47559670250 passed both variants, all six saved length edits, original aluminium material/appearance, native command counts (one extrusion each), exact default volumes 268064.22 / 276769.0773 mm³, one parameter per variant. Native 2.49 s, host 17.86 s, 120 build / 28 Pages tests. Reconcile accepted display integration 45d028a3 before activation gate. No geometry changes.

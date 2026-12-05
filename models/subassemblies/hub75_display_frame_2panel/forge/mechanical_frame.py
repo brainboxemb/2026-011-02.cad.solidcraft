@@ -36,14 +36,14 @@ class MechanicalFrame:
                                name="Coupler-Center-Top")
         center.with_appearance(SOURCE_RED)
         center.at(y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM/2)
-        edge = edge_factory(reference_pattern=self._reference_pattern,_feature_prefix="Edge - ",name="Coupler-Edge-Top")
+        edge = edge_factory(reference_pattern=self._reference_pattern,name="Coupler-Edge-Top")
         edge.with_appearance(SOURCE_RED)
         edge.at(y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)
         edge.copy(name="Coupler-Edge-Bottom").at(y=COUPLER_Y_MM,rotation=(0,180,0))
         for right, label, x in ((False,"Left",-PANEL_PITCH_MM),(True,"Right",PANEL_PITCH_MM)):
             if right and self._partial_without_right:
                 continue
-            corner=corner_factory(right=right,reference_pattern=self._reference_pattern,_feature_prefix=f"Corner {label} - ",name=f"Coupler-{label}-Top")
+            corner=corner_factory(right=right,reference_pattern=self._reference_pattern,name=f"Coupler-{label}-Top")
             corner.with_appearance(SOURCE_RED)
             corner.at(x=x,y=COUPLER_Y_MM,z=FRAME_HEIGHT_MM)
             corner.copy(name=f"Coupler-{label}-Bottom").at(x=-x,y=COUPLER_Y_MM,rotation=(0,180,0))

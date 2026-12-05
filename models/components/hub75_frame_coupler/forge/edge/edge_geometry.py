@@ -9,7 +9,7 @@ import math
 from forge import (
     Anchor, ArcBy, ArcTo, Axis, Box, Close, Cylinder, Direction, Hole,
     LineTo, Loft, Path2D, Plane, RoundedRectangle2D, Sketch, Start,
-    Vector, cadmath,
+    Vector, cadmath, component,
 )
 from models.components.hub75_frame_coupler.forge.center.center_coupler import (
     RIB_X_MM, BAY_RADIUS_MM, OUTER_RADIUS_MM, INNER_RADIUS_MM,
@@ -43,7 +43,6 @@ class EdgeGeometry:
     screw_x_mm = 8
     key_height_mm = 4
     reference_pattern = False
-    _feature_prefix = ""  # Temporary #435 diagnostic only
 
     def build(self):
         half = self.size_mm / 2
@@ -65,12 +64,12 @@ class EdgeGeometry:
             INNER_RADIUS_MM,
             cadmath.min(half-arm_x, half-cadmath.max(cadmath.abs(top), cadmath.abs(bottom)))-0.01,
         )
-        with Sketch(self._feature_prefix+"Rounded stock", plane=Plane.XZ, offset=self.base_depth_mm) as stock:
+        with Sketch("Rounded stock", plane=Plane.XZ, offset=self.base_depth_mm) as stock:
             right = Path2D(_stock_half(half, arm_x, top, bottom, outer, inner))
             stock.mirror(right, Axis.Y)
         stock_body = stock.extrude(
             self.base_depth_mm + self.guide_depth_mm,
-            dir=Direction.NEGATIVE, name=self._feature_prefix+"Edge",
+            dir=Direction.NEGATIVE, name="Edge",
         )
         # Remove the outward arm above the panel edge.
         clip = Box(self.size_mm+2, self.base_depth_mm+self.guide_depth_mm+2,
@@ -93,7 +92,7 @@ class EdgeGeometry:
             body = cut_reference_marks(body, stock_body.front, self.base_depth_mm, (
                 (Axis.X, -1, 10), (Axis.X, 1, 10),
                 (Axis.Y, -1, 10), (Axis.Y, 1, 2),
-            ), prefix=self._feature_prefix)
+            ))
             body = cut_edge_reference_holes(
                 body, self.size_mm, self.base_depth_mm, arm_x, -bottom,
             )
@@ -107,9 +106,9 @@ class EdgeGeometry:
         depth = self.guide_depth_mm + GUIDE_MARGIN_MM
         radius = BAY_RADIUS_MM - self.fit_mm
         taper = 0.1 * cadmath.min(depth, TAPER_LENGTH_MM)
-        with Sketch(self._feature_prefix+"Rib clearance foot", plane=Plane.XZ) as foot:
+        with Sketch("Rib clearance foot", plane=Plane.XZ) as foot:
             Path2D(_rib_path(inside_x, inside_top, inside_bottom, radius))
-        with Sketch(self._feature_prefix+"Rib clearance tip", plane=Plane.XZ, offset=-depth) as tip:
+        with Sketch("Rib clearance tip", plane=Plane.XZ, offset=-depth) as tip:
             Path2D(_rib_path(inside_x, inside_top+taper, inside_bottom, radius))
         return Loft([foot, tip])
 
@@ -148,7 +147,7 @@ class EdgeGeometry:
         # Historical stock back datum is at +guide_depth in Y. Its local
         # vertical axis is -Z; cut inward to Y=0, not through the rear base.
         # This is the same interval as source feature 138, traversed in reverse.
-        with Sketch(self._feature_prefix+"Rounded guide ends", plane=stock_body.back) as ends:
+        with Sketch("Rounded guide ends", plane=stock_body.back) as ends:
             for frame in (
                 lambda s, t: (s, -(inside_bottom-t)),
                 lambda s, t: (inside_x+t, s),
@@ -163,9 +162,9 @@ class EdgeGeometry:
         width = SEAM_WIDTH_MM-2*self.fit_mm
         taper = 2*TAPER_INSET_MM*cadmath.min(self.key_height_mm, TAPER_LENGTH_MM)/TAPER_LENGTH_MM
         tip_width = width-taper
-        with Sketch(self._feature_prefix+"Seam foot", plane=Plane.XZ, offset=SEAM_OVERLAP_MM) as foot:
+        with Sketch("Seam foot", plane=Plane.XZ, offset=SEAM_OVERLAP_MM) as foot:
             RoundedRectangle2D(width, half, radius=cadmath.min(KEY_END_RADIUS_MM, width/2-0.01)).move(y=-half/2)
-        with Sketch(self._feature_prefix+"Seam tip", plane=Plane.XZ, offset=-self.key_height_mm-SEAM_OVERLAP_MM) as tip:
+        with Sketch("Seam tip", plane=Plane.XZ, offset=-self.key_height_mm-SEAM_OVERLAP_MM) as tip:
             RoundedRectangle2D(tip_width, half, radius=cadmath.min(KEY_END_RADIUS_MM, tip_width/2-0.01)).move(y=-half/2)
         return Loft([foot, tip])
 
@@ -233,3 +232,5 @@ def _tip_cut(half, wall, outer, radius, frame):
         ArcTo(through=frame(*tip_mid), end=frame(*a)), Close(),
     ]
 
+
+EdgeCoupler = component(name="EdgeCoupler")(EdgeGeometry)

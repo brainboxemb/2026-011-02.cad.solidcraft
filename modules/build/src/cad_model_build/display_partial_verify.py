@@ -52,30 +52,7 @@ def verify(root,records,sources,*,full=False,patterned=True):
                 trace=list(backend.trace)
                 (out/f"{family}-display-{mode}-failure-trace.json").write_text(json.dumps(trace,indent=2,default=str))
                 print(tag+" FAILURE "+json.dumps(trace[-5:],default=str),flush=True)
-                # Record only the precise pre-existing #436 rejection as an
-                # unresolved negative diagnostic. All other failures are fatal.
-                if not full or exc.code!="BACKEND_INVALID_RESPONSE" or "Operation did not consume only its tool and update its target" not in str(exc):
-                    raise
-                requests=[row["request"] for row in trace if "request" in row]
-                request=next(r for r in reversed(requests)
-                             if r.get("params",{}).get("arguments",{}).get("command")=="solid.remove")
-                response=next(row["response"] for row in trace
-                              if row.get("response",{}).get("id")==request["id"])
-                payload=json.loads(next(item["text"] for item in response["result"]["content"] if item["type"]=="text"))
-                target=request["params"]["arguments"]["params"]["bodies"]
-                assert len(target)==1 and payload["removed_bodies"]==target
-                assert len(payload["changed_bodies"])==1 and not payload["created_bodies"]
-                survivor=payload["changed_bodies"][0]
-                assert survivor not in target and survivor in payload["bodies"]
-                assert "Corner Right" in target[0] and "Corner Right" in survivor
-                # A failed Forge session is intentionally poisoned. Retain the
-                # observed native response only; close it before the next case.
-                (out/f"{family}-display-{mode}-blocked.json").write_text(json.dumps({
-                    "status":"blocked","issue":436,"error":str(exc),"remove_request":request,
-                    "remove_response":payload},indent=2)+"\n")
-                print(tag+" BLOCKED "+json.dumps({"family":family,"issue":436,"patterned":patterned,
-                    "removed":target,"changed":payload["changed_bodies"]}),flush=True)
-                continue
+                raise
             elapsed=perf_counter()-started
             assert not result.simulated
             commands=Counter(row["request"]["params"]["arguments"]["command"]

@@ -1,4 +1,4 @@
-"""Complete fixed-Medium native display diagnostic, prefixes retained only for #435."""
+"""Complete fixed-Medium native display diagnostic."""
 from forge import component
 from models.subassemblies.hub75_display_frame_2panel.forge.display_partial_geometry import DisplayPartialGeometry
 

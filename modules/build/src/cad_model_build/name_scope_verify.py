@@ -1,4 +1,4 @@
-"""S94 recheck of component-local sketch names without backend changes."""
+"""S96 qualification of component-local sketch names without backend changes."""
 from dataclasses import asdict
 import json
 from forge import ForgeError
@@ -20,16 +20,7 @@ def verify(root,sources):
             except ForgeError as exc:
                 trace=list(backend.trace)
                 (out/f"name-scope-{label}-trace.json").write_text(json.dumps(trace,indent=2,default=str))
-                if not duplicate or exc.code!="BACKEND_COMMAND_FAILED" or "another feature is called `Profile`" not in str(exc):
-                    raise
-                requests=[row["request"] for row in trace if "request" in row]
-                command=next(r for r in reversed(requests)
-                             if r.get("params",{}).get("arguments",{}).get("command")=="sketch.create")
-                assert command["params"]["arguments"]["params"]["name"]=="Profile"
-                (out/f"name-scope-{label}.json").write_text(json.dumps({
-                    "status":"blocked","issue":435,"error":str(exc),"command":command},indent=2)+"\n")
-                print("LOCAL SKETCH NAME BLOCKED #435 "+str(exc),flush=True)
-                continue
+                raise
             assert not result.simulated
             def check():
                 bodies=sorted(engine.measure(),key=lambda b:b.minimum)

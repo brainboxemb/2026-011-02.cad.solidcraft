@@ -7,9 +7,9 @@ from models.components.hub75_frame_coupler.forge.center.center_coupler import (
 )
 
 
-def cut_reference_marks(body, rear_face, base_depth_mm, rays, *, prefix=""):
+def cut_reference_marks(body, rear_face, base_depth_mm, rays):
     """Fixed retained tick profiles, clipped by the actual stock."""
-    with Sketch(prefix+"Rear reference marks", plane=rear_face) as marks:
+    with Sketch("Rear reference marks", plane=rear_face) as marks:
         Rectangle2D(REF_CROSS_MM, REF_WIDTH_MM)
         Rectangle2D(REF_WIDTH_MM, REF_CROSS_MM)
         for axis, sign, last_tick_index in rays:

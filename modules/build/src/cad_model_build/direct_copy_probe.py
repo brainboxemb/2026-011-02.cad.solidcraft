@@ -9,7 +9,7 @@ from .snapshot_batch import SnapshotBatch, query, reset_document
 from .runtime import run
 
 
-def case(engine, backend, out, *, mirror, remove, collision):
+def case(engine, backend, out, *, mirror, remove, collision, active='parent', explicit_parent=False):
     reset_document(engine, backend)
     calls = []
 
@@ -69,10 +69,18 @@ def case(engine, backend, out, *, mirror, remove, collision):
                 and set(owners[str(second["component"])]) == names
                 and not owners[str(parent["component"])])
 
+    if active == "child":
+        rpc("component.activate", component=second["component"])
+    elif active == "root":
+        rpc("component.activate", component=0)
     before = membership()
     assert owners_ok(before), before
-    linked = rpc("occurrence.copy", occurrence=second["occurrence"])
+    copy_params = {"occurrence": second["occurrence"]}
+    if explicit_parent:
+        copy_params["parent"] = parent["component"]
+    linked = rpc("occurrence.copy", **copy_params)
     immediate = membership()
+    rpc("component.activate", component=parent["component"])
     move(linked["occurrence"], 80)
     rpc("component.activate", component=root["component"])
     rpc("component.activate", component=0)
@@ -104,6 +112,7 @@ def case(engine, backend, out, *, mirror, remove, collision):
     rpc("doc.open", path=str(out.with_suffix(".sc").resolve()))
     reopened = check()
     report = {"mirror": mirror, "remove": remove, "collision": collision,
+              "active_context": active, "explicit_parent": explicit_parent,
               "parent": parent["component"], "child": second["component"],
               "expected_child_bodies": sorted(names), "copy": linked,
               "before": before, "immediate": immediate,
@@ -114,6 +123,7 @@ def case(engine, backend, out, *, mirror, remove, collision):
     out.with_suffix(".json").write_text(json.dumps(report, indent=2)+"\n")
     print("DIRECT COPY CONTROL "+json.dumps({
         "mirror": mirror, "remove": remove, "collision": collision,
+        "active_context": active, "explicit_parent": explicit_parent,
         "child": second["component"], "parent": parent["component"],
         "before": before, "after_copy": immediate,
         "immediate_ok": report["immediate_ok"],
@@ -132,15 +142,17 @@ def main():
     results = {}
     with SnapshotBatch(args.plan.parent) as batch:
         engine, backend = batch.session("build")
-        for label, mirror, remove, collision in (
-            ("ordinary", False, False, False),
-            ("mirror-retained", True, False, False),
-            ("mirror-removed-unique", True, True, False),
-            ("mirror-removed-collision", True, True, True),
+        for label, mirror, remove, collision, active, explicit_parent in (
+            ("ordinary", False, False, False, "parent", False),
+            ("mirror-removed-parent", True, True, False, "parent", False),
+            ("mirror-removed-explicit-parent", True, True, False, "parent", True),
+            ("mirror-removed-active-child", True, True, False, "child", True),
+            ("mirror-removed-active-root", True, True, False, "root", True),
         ):
             try:
                 results[label] = case(engine, backend, out/label,
-                    mirror=mirror, remove=remove, collision=collision)
+                    mirror=mirror, remove=remove, collision=collision,
+                    active=active, explicit_parent=explicit_parent)
             except Exception as exc:
                 results[label] = False
                 print("DIRECT COPY ERROR "+json.dumps(

@@ -79,3 +79,10 @@ activation. No new upstream issue; the independent #253 evidence already
 shows the numbered edge-adjacency blocker resolved. Native drawing parity
 is separate and the original source drawing remains retained in production
 history. Do not claim a new drawing is generated.
+
+Exact S100 run 47561127291 green: sixteen native parameters, eight saved
+hole edits and restorations, native chamfer/countersinks, original yellow
+appearance, exact production STEP, volume 10142.262488640548 mm³. Native
+23.39 s, host 38.07 s. Preserve the existing geometry and output cameras.
+The prior page text describing generated drawings is corrected for exp;
+retain the byte-identical production drawing inspection as reference.

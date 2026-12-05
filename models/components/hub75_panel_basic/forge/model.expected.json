@@ -1,0 +1,64 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.01,
+  "bodies": [
+    {
+      "closed": true,
+      "minimum": [
+        -79.85,
+        -7.25,
+        0
+      ],
+      "maximum": [
+        79.85,
+        7.25,
+        319.71
+      ],
+      "volume_mm3": 740336.4615
+    }
+  ],
+  "parameters": {},
+  "planar_faces": [
+    {
+      "axis": "x",
+      "interval_mm": [
+        -500,
+        500
+      ],
+      "coordinates_mm": [
+        -79.85,
+        79.85
+      ]
+    },
+    {
+      "axis": "y",
+      "interval_mm": [
+        -500,
+        500
+      ],
+      "coordinates_mm": [
+        -7.25,
+        7.25
+      ]
+    },
+    {
+      "axis": "z",
+      "interval_mm": [
+        -500,
+        500
+      ],
+      "coordinates_mm": [
+        0,
+        319.71
+      ]
+    }
+  ],
+  "presentation": {
+    "material": "LED panel envelope",
+    "density_g_cm3": 1.2,
+    "color": "#242B32"
+  },
+  "native_commands": {
+    "solid.box": 1
+  }
+}

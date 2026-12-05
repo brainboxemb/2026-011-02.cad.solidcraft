@@ -1,6 +1,6 @@
 schema: 1
-branch: feature/394-async-qualification
-modules: all
-models: all
+branch: feature/394-semantic-cabinet-checks
+modules: [ci, build]
+models: [hub75-wood-frame]
 tasks: [test, build]
-verification: baseline
+verification: focused

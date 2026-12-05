@@ -96,8 +96,8 @@ def verification_mode(project, branch, selection, *, qualification=False):
         project.stable_branch, project.development_branch,
     }
     if not experimental:
-        if selection.verification == "baseline":
-            raise ValueError("baseline verification is restricted to Forge DEV exp")
+        if selection.verification in ("baseline", "focused"):
+            raise ValueError("focused/baseline verification is restricted to Forge DEV exp")
         return "full"
     return selection.verification or "baseline"
 

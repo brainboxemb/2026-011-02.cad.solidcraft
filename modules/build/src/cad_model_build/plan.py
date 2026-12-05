@@ -62,7 +62,7 @@ def resolve_plan(
     forge_ref: str | None = None,
     verification: str = "full",
 ) -> dict:
-    if verification not in ("baseline", "full"):
+    if verification not in ("baseline", "focused", "full"):
         raise BuildConfigError("invalid verification mode")
     allowed = {
         project.stable_branch,

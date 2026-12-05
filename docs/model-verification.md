@@ -32,3 +32,13 @@ defects and retain the independent reference STEP.
   persistence and linked-instance checks; do not silently lower tolerances.
 
 Initial PR retains all existing native assertions and is not a CI speed claim.
+
+## Focused model-owned Python tests (prototype)
+
+`verification: focused` runs `model.verify.py` next to the selected source.
+A named `test_*` function receives a native probe; its single `edit(name, value)`
+opens the unmodified saved baseline and applies the parameter in SolidCraft.
+Assertions read actual world geometry and only request local features when
+needed. No edited-file save/reopen, no generic repeated interference/color
+checks, no STEP regression. Full qualification remains available independently.
+Only single-body labelled assembly placements are supported in this pilot.

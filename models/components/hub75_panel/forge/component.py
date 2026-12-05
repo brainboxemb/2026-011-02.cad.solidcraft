@@ -1,12 +1,13 @@
-"""Reusable measured v2 HUB75 housing in stable local XY/Z coordinates.
+"""One purchased HUB75 panel with optional geometric detail.
 
-The retained source's final presentation rotation is not part of this body.
-Connectors and orientation marks are separate reusable components.
+Local XY is the panel face; Z is depth from the front face.
+The Basic and Detailed representations use the same local datum.
 """
 from math import sqrt
 from forge import (
-    Anchor, ArcTo, Close, Cylinder, Direction, Hole, LineTo,
-    Path2D, Plane, Polygon2D, Sketch, Start, TaperedBox, Vector, component,
+    Anchor, ArcTo, Box, Close, Cylinder, Direction, Hole, LineTo,
+    Path2D, Plane, Polygon2D, RenderDetail, Sketch, Start, TaperedBox, Vector,
+    component,
 )
 
 SIDE_SCALE = 0.998125
@@ -27,7 +28,9 @@ PIN_HEIGHT_MM = 3
 
 
 @component
-class Hub75PanelHousing:
+class Hub75Panel:
+    render_detail = RenderDetail.DETAILED
+
     width_mm = 159.7
     height_mm = 319.71
     depth_mm = 14.5
@@ -41,6 +44,55 @@ class Hub75PanelHousing:
     hole_diameter_mm = 3
 
     def build(self):
+        if self.render_detail == RenderDetail.BASIC:
+            return Box(self.width_mm, self.height_mm, self.depth_mm,
+                       anchor=Anchor.BOTTOM).with_appearance("#242B32")
+        if self.render_detail != RenderDetail.DETAILED:
+            raise ValueError("Unsupported HUB75 panel render detail")
+
+        # The panel owns its housing and every geometric detail directly.
+        self._housing().with_appearance("#B8B8B8")
+
+        # Rear data connector envelopes, including the shallow recess.
+        data_z = self.front_depth_mm + 0.63
+        for y in (-113.5, 113.5):
+            data = Box(27.90, 9.50, 10.64, anchor=Anchor.BOTTOM).at(y=y, z=data_z)
+            recess = Box(21.762, 5.89, 0.80, anchor=Anchor.BOTTOM).at(
+                y=y, z=data_z + 10.24)
+            data = data - recess
+
+        # Rear power connector envelope.
+        Box(13, 20, 7, anchor=Anchor.BOTTOM).at(
+            x=self.width_mm * (0.5 - 53 / 160),
+            y=self.height_mm * (128 / 320 - 0.5),
+            z=self.front_depth_mm + 1,
+        )
+
+        # White printed orientation marks, not separate components.
+        lower_y = (
+            self.rear_end_rail_mm * END_SCALE + self.height_mm / 4
+            - self.rear_crossbar_mm * END_SCALE / 2
+        ) / 2 - self.height_mm / 2
+        right_x = self.width_mm / 2 - self.rear_side_rail_mm * SIDE_SCALE - 21
+        for label, y in (("Upper", 113.5), ("Lower", lower_y)):
+            with Sketch(f"{label} down mark", plane=Plane.XY,
+                        offset=self.front_depth_mm) as mark:
+                Polygon2D([
+                    (-1.68, 7.56), (1.68, 7.56), (1.68, -2.10),
+                    (4.20, -2.10), (0, -7.56), (-4.20, -2.10), (-1.68, -2.10),
+                ]).move(x=-38, y=y)
+            mark.extrude(0.10).with_appearance("#FFFFFF")
+
+        for label, y in (("Upper", self.height_mm / 8), ("Lower", lower_y)):
+            with Sketch(f"{label} right mark", plane=Plane.XY,
+                        offset=self.front_depth_mm) as mark:
+                Polygon2D([
+                    (-9, -2), (-9, 2), (2.5, 2), (2.5, 5),
+                    (9, 0), (2.5, -5), (2.5, -2),
+                ]).move(x=right_x, y=y)
+            mark.extrude(0.10).with_appearance("#FFFFFF")
+
+    def _housing(self):
         # Equal inset on all four sides: one native drafted upper extrusion.
         body = TaperedBox(
             self.width_mm, self.height_mm, self.depth_mm,

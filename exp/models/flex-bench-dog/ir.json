@@ -1,0 +1,1221 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "FlexBenchDog",
+      "objects": [
+        {
+          "geometry": {
+            "type": "boolean",
+            "operation": "cut",
+            "left": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "boolean",
+                    "operation": "cut",
+                    "left": {
+                      "geometry": {
+                        "type": "boolean",
+                        "operation": "cut",
+                        "left": {
+                          "geometry": {
+                            "type": "boolean",
+                            "operation": "cut",
+                            "left": {
+                              "geometry": {
+                                "type": "boolean",
+                                "operation": "cut",
+                                "left": {
+                                  "geometry": {
+                                    "type": "boolean",
+                                    "operation": "cut",
+                                    "left": {
+                                      "geometry": {
+                                        "type": "boolean",
+                                        "operation": "cut",
+                                        "left": {
+                                          "geometry": {
+                                            "type": "boolean",
+                                            "operation": "cut",
+                                            "left": {
+                                              "geometry": {
+                                                "type": "edge_modifier",
+                                                "kind": "chamfer",
+                                                "source": {
+                                                  "geometry": {
+                                                    "type": "edge_modifier",
+                                                    "kind": "fillet",
+                                                    "source": {
+                                                      "geometry": {
+                                                        "type": "boolean",
+                                                        "operation": "cut",
+                                                        "left": {
+                                                          "geometry": {
+                                                            "type": "boolean",
+                                                            "operation": "cut",
+                                                            "left": {
+                                                              "geometry": {
+                                                                "type": "edge_modifier",
+                                                                "kind": "chamfer",
+                                                                "source": {
+                                                                  "geometry": {
+                                                                    "type": "boolean",
+                                                                    "operation": "join",
+                                                                    "left": {
+                                                                      "geometry": {
+                                                                        "type": "boolean",
+                                                                        "operation": "join",
+                                                                        "left": {
+                                                                          "geometry": {
+                                                                            "type": "edge_modifier",
+                                                                            "kind": "chamfer",
+                                                                            "source": {
+                                                                              "geometry": {
+                                                                                "type": "cylinder",
+                                                                                "diameter": {
+                                                                                  "type": "parameter",
+                                                                                  "name": "rim_diameter_mm",
+                                                                                  "unit": "mm",
+                                                                                  "expression": {
+                                                                                    "type": "literal",
+                                                                                    "value": 22.0
+                                                                                  }
+                                                                                },
+                                                                                "height": 1.5,
+                                                                                "axis": "Z"
+                                                                              },
+                                                                              "position": [
+                                                                                0.0,
+                                                                                0.0,
+                                                                                0.0
+                                                                              ],
+                                                                              "anchor": "bottom",
+                                                                              "name": "FlexBenchDog"
+                                                                            },
+                                                                            "size": 1.0,
+                                                                            "edges": {
+                                                                              "kind": "faces",
+                                                                              "faces": [
+                                                                                "bottom"
+                                                                              ],
+                                                                              "points": []
+                                                                            }
+                                                                          },
+                                                                          "position": [
+                                                                            0.0,
+                                                                            0.0,
+                                                                            0.0
+                                                                          ],
+                                                                          "name": "FlexBenchDog"
+                                                                        },
+                                                                        "right": {
+                                                                          "geometry": {
+                                                                            "type": "cylinder",
+                                                                            "diameter": {
+                                                                              "type": "parameter",
+                                                                              "name": "hole_diameter_mm",
+                                                                              "unit": "mm",
+                                                                              "expression": {
+                                                                                "type": "literal",
+                                                                                "value": 20.0
+                                                                              }
+                                                                            },
+                                                                            "height": 18.5,
+                                                                            "axis": "Z"
+                                                                          },
+                                                                          "position": [
+                                                                            0.0,
+                                                                            0.0,
+                                                                            1.5
+                                                                          ],
+                                                                          "anchor": "bottom"
+                                                                        }
+                                                                      },
+                                                                      "position": [
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0
+                                                                      ],
+                                                                      "name": "FlexBenchDog"
+                                                                    },
+                                                                    "right": {
+                                                                      "geometry": {
+                                                                        "type": "cone",
+                                                                        "diameter": {
+                                                                          "type": "binary",
+                                                                          "operator": "+",
+                                                                          "left": {
+                                                                            "type": "parameter",
+                                                                            "name": "hole_diameter_mm",
+                                                                            "unit": "mm",
+                                                                            "expression": {
+                                                                              "type": "literal",
+                                                                              "value": 20.0
+                                                                            }
+                                                                          },
+                                                                          "right": {
+                                                                            "type": "parameter",
+                                                                            "name": "interference_mm",
+                                                                            "unit": "mm",
+                                                                            "expression": {
+                                                                              "type": "literal",
+                                                                              "value": 0.2
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        "height": 20.0,
+                                                                        "top_diameter": {
+                                                                          "type": "parameter",
+                                                                          "name": "hole_diameter_mm",
+                                                                          "unit": "mm",
+                                                                          "expression": {
+                                                                            "type": "literal",
+                                                                            "value": 20.0
+                                                                          }
+                                                                        },
+                                                                        "axis": "Z"
+                                                                      },
+                                                                      "position": [
+                                                                        0.0,
+                                                                        0.0,
+                                                                        -20.0
+                                                                      ],
+                                                                      "anchor": "bottom"
+                                                                    }
+                                                                  },
+                                                                  "position": [
+                                                                    0.0,
+                                                                    0.0,
+                                                                    0.0
+                                                                  ],
+                                                                  "name": "FlexBenchDog"
+                                                                },
+                                                                "size": 1.0,
+                                                                "edges": {
+                                                                  "kind": "faces",
+                                                                  "faces": [
+                                                                    "bottom"
+                                                                  ],
+                                                                  "points": []
+                                                                }
+                                                              },
+                                                              "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                              ],
+                                                              "name": "FlexBenchDog"
+                                                            },
+                                                            "right": {
+                                                              "geometry": {
+                                                                "type": "extrude",
+                                                                "source": {
+                                                                  "type": "sketch",
+                                                                  "name": "Flex slot X",
+                                                                  "plane": "XY",
+                                                                  "entities": [
+                                                                    {
+                                                                      "type": "rectangle2d",
+                                                                      "length": {
+                                                                        "type": "binary",
+                                                                        "operator": "+",
+                                                                        "left": {
+                                                                          "type": "binary",
+                                                                          "operator": "+",
+                                                                          "left": {
+                                                                            "type": "parameter",
+                                                                            "name": "hole_diameter_mm",
+                                                                            "unit": "mm",
+                                                                            "expression": {
+                                                                              "type": "literal",
+                                                                              "value": 20.0
+                                                                            }
+                                                                          },
+                                                                          "right": {
+                                                                            "type": "parameter",
+                                                                            "name": "interference_mm",
+                                                                            "unit": "mm",
+                                                                            "expression": {
+                                                                              "type": "literal",
+                                                                              "value": 0.2
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        "right": {
+                                                                          "type": "literal",
+                                                                          "value": 2.0
+                                                                        }
+                                                                      },
+                                                                      "width": {
+                                                                        "type": "parameter",
+                                                                        "name": "slot_width_mm",
+                                                                        "unit": "mm",
+                                                                        "expression": {
+                                                                          "type": "literal",
+                                                                          "value": 1.5
+                                                                        }
+                                                                      },
+                                                                      "position": [
+                                                                        0,
+                                                                        0
+                                                                      ]
+                                                                    }
+                                                                  ],
+                                                                  "offset": -20.0
+                                                                },
+                                                                "distance": 16.0,
+                                                                "direction": null
+                                                              },
+                                                              "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                              ]
+                                                            }
+                                                          },
+                                                          "position": [
+                                                            0.0,
+                                                            0.0,
+                                                            0.0
+                                                          ],
+                                                          "name": "FlexBenchDog"
+                                                        },
+                                                        "right": {
+                                                          "geometry": {
+                                                            "type": "extrude",
+                                                            "source": {
+                                                              "type": "sketch",
+                                                              "name": "Flex slot Y",
+                                                              "plane": "XY",
+                                                              "entities": [
+                                                                {
+                                                                  "type": "rectangle2d",
+                                                                  "length": {
+                                                                    "type": "parameter",
+                                                                    "name": "slot_width_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 1.5
+                                                                    }
+                                                                  },
+                                                                  "width": {
+                                                                    "type": "binary",
+                                                                    "operator": "+",
+                                                                    "left": {
+                                                                      "type": "binary",
+                                                                      "operator": "+",
+                                                                      "left": {
+                                                                        "type": "parameter",
+                                                                        "name": "hole_diameter_mm",
+                                                                        "unit": "mm",
+                                                                        "expression": {
+                                                                          "type": "literal",
+                                                                          "value": 20.0
+                                                                        }
+                                                                      },
+                                                                      "right": {
+                                                                        "type": "parameter",
+                                                                        "name": "interference_mm",
+                                                                        "unit": "mm",
+                                                                        "expression": {
+                                                                          "type": "literal",
+                                                                          "value": 0.2
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "right": {
+                                                                      "type": "literal",
+                                                                      "value": 2.0
+                                                                    }
+                                                                  },
+                                                                  "position": [
+                                                                    0,
+                                                                    0
+                                                                  ]
+                                                                }
+                                                              ],
+                                                              "offset": -20.0
+                                                            },
+                                                            "distance": 16.0,
+                                                            "direction": null
+                                                          },
+                                                          "position": [
+                                                            0.0,
+                                                            0.0,
+                                                            0.0
+                                                          ]
+                                                        }
+                                                      },
+                                                      "position": [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                      ],
+                                                      "name": "FlexBenchDog"
+                                                    },
+                                                    "size": {
+                                                      "type": "parameter",
+                                                      "name": "slot_corner_radius_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 0.5
+                                                      }
+                                                    },
+                                                    "edges": {
+                                                      "kind": "points",
+                                                      "faces": [],
+                                                      "points": [
+                                                        [
+                                                          0.75,
+                                                          0.75,
+                                                          -12.0
+                                                        ],
+                                                        [
+                                                          -0.75,
+                                                          0.75,
+                                                          -12.0
+                                                        ],
+                                                        [
+                                                          -0.75,
+                                                          -0.75,
+                                                          -12.0
+                                                        ],
+                                                        [
+                                                          0.75,
+                                                          -0.75,
+                                                          -12.0
+                                                        ]
+                                                      ]
+                                                    }
+                                                  },
+                                                  "position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "name": "FlexBenchDog"
+                                                },
+                                                "size": 0.6,
+                                                "edges": {
+                                                  "kind": "points",
+                                                  "faces": [],
+                                                  "points": [
+                                                    [
+                                                      10,
+                                                      0,
+                                                      20.0
+                                                    ]
+                                                  ]
+                                                }
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ],
+                                              "name": "FlexBenchDog"
+                                            },
+                                            "right": {
+                                              "geometry": {
+                                                "type": "extrude",
+                                                "source": {
+                                                  "type": "sketch",
+                                                  "name": "Top logo rib 1",
+                                                  "plane": "XY",
+                                                  "entities": [
+                                                    {
+                                                      "type": "contour",
+                                                      "vertices": [
+                                                        {
+                                                          "point": [
+                                                            -0.11163126113028762,
+                                                            4.409314624144388
+                                                          ],
+                                                          "name": "vertex1"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            3.9093146241443884,
+                                                            2.1116312611302877
+                                                          ],
+                                                          "name": "vertex2"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            3.6116312611302877,
+                                                            1.590685375855612
+                                                          ],
+                                                          "name": "vertex3"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            -0.4093146241443879,
+                                                            3.888368738869712
+                                                          ],
+                                                          "name": "vertex4"
+                                                        }
+                                                      ],
+                                                      "segments": [
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line1"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line2"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line3"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line4"
+                                                        }
+                                                      ],
+                                                      "position": [
+                                                        0,
+                                                        0
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "offset": 20.0
+                                                },
+                                                "distance": -0.6,
+                                                "direction": null
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ]
+                                            }
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ],
+                                          "name": "FlexBenchDog"
+                                        },
+                                        "right": {
+                                          "geometry": {
+                                            "type": "extrude",
+                                            "source": {
+                                              "type": "sketch",
+                                              "name": "Top logo rib 2",
+                                              "plane": "XY",
+                                              "entities": [
+                                                {
+                                                  "type": "contour",
+                                                  "vertices": [
+                                                    {
+                                                      "point": [
+                                                        3.8,
+                                                        2.3
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        3.8,
+                                                        -2.3
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        3.2,
+                                                        -2.3
+                                                      ],
+                                                      "name": "vertex3"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        3.2,
+                                                        2.3
+                                                      ],
+                                                      "name": "vertex4"
+                                                    }
+                                                  ],
+                                                  "segments": [
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line1"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line2"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line3"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line4"
+                                                    }
+                                                  ],
+                                                  "position": [
+                                                    0,
+                                                    0
+                                                  ]
+                                                }
+                                              ],
+                                              "offset": 20.0
+                                            },
+                                            "distance": -0.6,
+                                            "direction": null
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "name": "FlexBenchDog"
+                                    },
+                                    "right": {
+                                      "geometry": {
+                                        "type": "extrude",
+                                        "source": {
+                                          "type": "sketch",
+                                          "name": "Top logo rib 3",
+                                          "plane": "XY",
+                                          "entities": [
+                                            {
+                                              "type": "contour",
+                                              "vertices": [
+                                                {
+                                                  "point": [
+                                                    3.9093146241443884,
+                                                    -2.1116312611302877
+                                                  ],
+                                                  "name": "vertex1"
+                                                },
+                                                {
+                                                  "point": [
+                                                    -0.11163126113028762,
+                                                    -4.409314624144388
+                                                  ],
+                                                  "name": "vertex2"
+                                                },
+                                                {
+                                                  "point": [
+                                                    -0.4093146241443879,
+                                                    -3.888368738869712
+                                                  ],
+                                                  "name": "vertex3"
+                                                },
+                                                {
+                                                  "point": [
+                                                    3.6116312611302877,
+                                                    -1.590685375855612
+                                                  ],
+                                                  "name": "vertex4"
+                                                }
+                                              ],
+                                              "segments": [
+                                                {
+                                                  "type": "line",
+                                                  "name": "line1"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line2"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line3"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line4"
+                                                }
+                                              ],
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            }
+                                          ],
+                                          "offset": 20.0
+                                        },
+                                        "distance": -0.6,
+                                        "direction": null
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "name": "FlexBenchDog"
+                                },
+                                "right": {
+                                  "geometry": {
+                                    "type": "extrude",
+                                    "source": {
+                                      "type": "sketch",
+                                      "name": "Top logo rib 4",
+                                      "plane": "XY",
+                                      "entities": [
+                                        {
+                                          "type": "contour",
+                                          "vertices": [
+                                            {
+                                              "point": [
+                                                0.11163126113028762,
+                                                -4.409314624144388
+                                              ],
+                                              "name": "vertex1"
+                                            },
+                                            {
+                                              "point": [
+                                                -3.9093146241443884,
+                                                -2.1116312611302877
+                                              ],
+                                              "name": "vertex2"
+                                            },
+                                            {
+                                              "point": [
+                                                -3.6116312611302877,
+                                                -1.590685375855612
+                                              ],
+                                              "name": "vertex3"
+                                            },
+                                            {
+                                              "point": [
+                                                0.4093146241443879,
+                                                -3.888368738869712
+                                              ],
+                                              "name": "vertex4"
+                                            }
+                                          ],
+                                          "segments": [
+                                            {
+                                              "type": "line",
+                                              "name": "line1"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line2"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line3"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line4"
+                                            }
+                                          ],
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        }
+                                      ],
+                                      "offset": 20.0
+                                    },
+                                    "distance": -0.6,
+                                    "direction": null
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "name": "FlexBenchDog"
+                            },
+                            "right": {
+                              "geometry": {
+                                "type": "extrude",
+                                "source": {
+                                  "type": "sketch",
+                                  "name": "Top logo rib 5",
+                                  "plane": "XY",
+                                  "entities": [
+                                    {
+                                      "type": "contour",
+                                      "vertices": [
+                                        {
+                                          "point": [
+                                            -3.8,
+                                            -2.3
+                                          ],
+                                          "name": "vertex1"
+                                        },
+                                        {
+                                          "point": [
+                                            -3.8,
+                                            2.3
+                                          ],
+                                          "name": "vertex2"
+                                        },
+                                        {
+                                          "point": [
+                                            -3.2,
+                                            2.3
+                                          ],
+                                          "name": "vertex3"
+                                        },
+                                        {
+                                          "point": [
+                                            -3.2,
+                                            -2.3
+                                          ],
+                                          "name": "vertex4"
+                                        }
+                                      ],
+                                      "segments": [
+                                        {
+                                          "type": "line",
+                                          "name": "line1"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line2"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line3"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line4"
+                                        }
+                                      ],
+                                      "position": [
+                                        0,
+                                        0
+                                      ]
+                                    }
+                                  ],
+                                  "offset": 20.0
+                                },
+                                "distance": -0.6,
+                                "direction": null
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "name": "FlexBenchDog"
+                        },
+                        "right": {
+                          "geometry": {
+                            "type": "extrude",
+                            "source": {
+                              "type": "sketch",
+                              "name": "Top logo rib 6",
+                              "plane": "XY",
+                              "entities": [
+                                {
+                                  "type": "contour",
+                                  "vertices": [
+                                    {
+                                      "point": [
+                                        -3.9093146241443884,
+                                        2.1116312611302877
+                                      ],
+                                      "name": "vertex1"
+                                    },
+                                    {
+                                      "point": [
+                                        0.11163126113028762,
+                                        4.409314624144388
+                                      ],
+                                      "name": "vertex2"
+                                    },
+                                    {
+                                      "point": [
+                                        0.4093146241443879,
+                                        3.888368738869712
+                                      ],
+                                      "name": "vertex3"
+                                    },
+                                    {
+                                      "point": [
+                                        -3.6116312611302877,
+                                        1.590685375855612
+                                      ],
+                                      "name": "vertex4"
+                                    }
+                                  ],
+                                  "segments": [
+                                    {
+                                      "type": "line",
+                                      "name": "line1"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line2"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line3"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line4"
+                                    }
+                                  ],
+                                  "position": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              ],
+                              "offset": 20.0
+                            },
+                            "distance": -0.6,
+                            "direction": null
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "name": "FlexBenchDog"
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "extrude",
+                        "source": {
+                          "type": "sketch",
+                          "name": "Top logo rib 7",
+                          "plane": "XY",
+                          "entities": [
+                            {
+                              "type": "contour",
+                              "vertices": [
+                                {
+                                  "point": [
+                                    -0.3,
+                                    -0.3
+                                  ],
+                                  "name": "vertex1"
+                                },
+                                {
+                                  "point": [
+                                    -0.3,
+                                    4.3
+                                  ],
+                                  "name": "vertex2"
+                                },
+                                {
+                                  "point": [
+                                    0.3,
+                                    4.3
+                                  ],
+                                  "name": "vertex3"
+                                },
+                                {
+                                  "point": [
+                                    0.3,
+                                    -0.3
+                                  ],
+                                  "name": "vertex4"
+                                }
+                              ],
+                              "segments": [
+                                {
+                                  "type": "line",
+                                  "name": "line1"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line2"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line3"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line4"
+                                }
+                              ],
+                              "position": [
+                                0,
+                                0
+                              ]
+                            }
+                          ],
+                          "offset": 20.0
+                        },
+                        "distance": -0.6,
+                        "direction": null
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "FlexBenchDog"
+                },
+                "right": {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Top logo rib 8",
+                      "plane": "XY",
+                      "entities": [
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                -0.11163126113028762,
+                                0.4093146241443879
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                3.9093146241443884,
+                                -1.8883687388697126
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                3.6116312611302877,
+                                -2.409314624144388
+                              ],
+                              "name": "vertex3"
+                            },
+                            {
+                              "point": [
+                                -0.4093146241443879,
+                                -0.11163126113028762
+                              ],
+                              "name": "vertex4"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line3"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line4"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ],
+                      "offset": 20.0
+                    },
+                    "distance": -0.6,
+                    "direction": null
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "name": "FlexBenchDog"
+            },
+            "right": {
+              "geometry": {
+                "type": "extrude",
+                "source": {
+                  "type": "sketch",
+                  "name": "Top logo rib 9",
+                  "plane": "XY",
+                  "entities": [
+                    {
+                      "type": "contour",
+                      "vertices": [
+                        {
+                          "point": [
+                            0.4093146241443879,
+                            -0.11163126113028762
+                          ],
+                          "name": "vertex1"
+                        },
+                        {
+                          "point": [
+                            -3.6116312611302877,
+                            -2.409314624144388
+                          ],
+                          "name": "vertex2"
+                        },
+                        {
+                          "point": [
+                            -3.9093146241443884,
+                            -1.8883687388697126
+                          ],
+                          "name": "vertex3"
+                        },
+                        {
+                          "point": [
+                            0.11163126113028762,
+                            0.4093146241443879
+                          ],
+                          "name": "vertex4"
+                        }
+                      ],
+                      "segments": [
+                        {
+                          "type": "line",
+                          "name": "line1"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line2"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line3"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line4"
+                        }
+                      ],
+                      "position": [
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "offset": 20.0
+                },
+                "distance": -0.6,
+                "direction": null
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "FlexBenchDog"
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "rim_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 22.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "hole_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "interference_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 0.2
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "slot_width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 1.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "slot_corner_radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 0.5
+      }
+    }
+  ]
+}

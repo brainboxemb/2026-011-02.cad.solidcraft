@@ -1,0 +1,999 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_diameter_mm",
+        "expression": 22.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_diameter_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "interference_mm",
+        "expression": 0.2,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_width_mm",
+        "expression": 1.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_corner_radius_mm",
+        "expression": 0.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "FlexBenchDog",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "rim_diameter_mm",
+        "height": 1.5,
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "FlexBenchDog"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "FlexBenchDog"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "FlexBenchDog"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "FlexBenchDog",
+        "edges": [
+          {
+            "body": "FlexBenchDog",
+            "index": 1
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_diameter_mm",
+        "height": 18.5,
+        "base": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "axis": "Z",
+        "operation": "join",
+        "targets": [
+          "FlexBenchDog"
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "diameter": "(hole_diameter_mm + interference_mm)",
+        "height": 20.0,
+        "top_diameter": "hole_diameter_mm",
+        "base": [
+          "(-((min((-((hole_diameter_mm + interference_mm) * 0.5)), (-(hole_diameter_mm * 0.5))) + max(((hole_diameter_mm + interference_mm) * 0.5), (hole_diameter_mm * 0.5))) * 0.5))",
+          "(-((min((-((hole_diameter_mm + interference_mm) * 0.5)), (-(hole_diameter_mm * 0.5))) + max(((hole_diameter_mm + interference_mm) * 0.5), (hole_diameter_mm * 0.5))) * 0.5))",
+          -20.0
+        ],
+        "axis": "Z",
+        "operation": "join",
+        "targets": [
+          "FlexBenchDog"
+        ]
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "FlexBenchDog"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "FlexBenchDog"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "FlexBenchDog",
+        "edges": [
+          {
+            "body": "FlexBenchDog",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Flex slot X",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            -20.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "corner": [
+          "(0 mm + (((hole_diameter_mm + interference_mm) + 2 mm)) / 2)",
+          "(0 mm + (slot_width_mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 8
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 8,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 16.0
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body1"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Flex slot Y",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            -20.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "corner": [
+          "(0 mm + (slot_width_mm) / 2)",
+          "(0 mm + (((hole_diameter_mm + interference_mm) + 2 mm)) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 11
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 11,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 16.0
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "FlexBenchDog",
+        "edges": [
+          [
+            0.75,
+            0.75,
+            -12.0
+          ],
+          [
+            -0.75,
+            0.75,
+            -12.0
+          ],
+          [
+            -0.75,
+            -0.75,
+            -12.0
+          ],
+          [
+            0.75,
+            -0.75,
+            -12.0
+          ]
+        ],
+        "tangent_chain": false,
+        "radius": "slot_corner_radius_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "FlexBenchDog",
+        "edges": [
+          [
+            10,
+            0,
+            20.0
+          ]
+        ],
+        "tangent_chain": false,
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Top logo rib 1",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            20.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -0.11163126113028762,
+            4.409314624144388
+          ],
+          [
+            3.9093146241443884,
+            2.1116312611302877
+          ],
+          [
+            3.6116312611302877,
+            1.590685375855612
+          ],
+          [
+            -0.4093146241443879,
+            3.888368738869712
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 16,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Top logo rib 2",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            20.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            3.8,
+            2.3
+          ],
+          [
+            3.8,
+            -2.3
+          ],
+          [
+            3.2,
+            -2.3
+          ],
+          [
+            3.2,
+            2.3
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 19,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Top logo rib 3",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            20.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            3.9093146241443884,
+            -2.1116312611302877
+          ],
+          [
+            -0.11163126113028762,
+            -4.409314624144388
+          ],
+          [
+            -0.4093146241443879,
+            -3.888368738869712
+          ],
+          [
+            3.6116312611302877,
+            -1.590685375855612
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 22,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body5"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Top logo rib 4",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            20.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0.11163126113028762,
+            -4.409314624144388
+          ],
+          [
+            -3.9093146241443884,
+            -2.1116312611302877
+          ],
+          [
+            -3.6116312611302877,
+            -1.590685375855612
+          ],
+          [
+            0.4093146241443879,
+            -3.888368738869712
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 25,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body6"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Top logo rib 5",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            20.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -3.8,
+            -2.3
+          ],
+          [
+            -3.8,
+            2.3
+          ],
+          [
+            -3.2,
+            2.3
+          ],
+          [
+            -3.2,
+            -2.3
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 28,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Top logo rib 6",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            20.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -3.9093146241443884,
+            2.1116312611302877
+          ],
+          [
+            0.11163126113028762,
+            4.409314624144388
+          ],
+          [
+            0.4093146241443879,
+            3.888368738869712
+          ],
+          [
+            -3.6116312611302877,
+            1.590685375855612
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 31,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body8"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Top logo rib 7",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            20.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            4.3
+          ],
+          [
+            0.3,
+            4.3
+          ],
+          [
+            0.3,
+            -0.3
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 34,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body9"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Top logo rib 8",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            20.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -0.11163126113028762,
+            0.4093146241443879
+          ],
+          [
+            3.9093146241443884,
+            -1.8883687388697126
+          ],
+          [
+            3.6116312611302877,
+            -2.409314624144388
+          ],
+          [
+            -0.4093146241443879,
+            -0.11163126113028762
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 37,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body10"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Top logo rib 9",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            20.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0.4093146241443879,
+            -0.11163126113028762
+          ],
+          [
+            -3.6116312611302877,
+            -2.409314624144388
+          ],
+          [
+            -3.9093146241443884,
+            -1.8883687388697126
+          ],
+          [
+            0.11163126113028762,
+            0.4093146241443879
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 40,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body11"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}

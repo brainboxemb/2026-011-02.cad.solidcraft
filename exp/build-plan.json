@@ -271,6 +271,47 @@
     },
     {
       "artifact_options": {},
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "c7d76180cdcdefb4298b93328366150d588c92b4",
+      "commands": "models/flex-bench-dog/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "id": "flex-bench-dog",
+      "native": {
+        "png": "models/flex-bench-dog/model.png",
+        "sc": "models/flex-bench-dog/model.sc",
+        "step": "models/flex-bench-dog/model.step",
+        "stl": "models/flex-bench-dog/model.stl"
+      },
+      "owner": "flex-bench-dog",
+      "priority": 20,
+      "root": "models/components/flex_bench_dog",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 42,
+            "fov": 0,
+            "pitch": -1.35,
+            "target": [
+              0,
+              0,
+              -18
+            ],
+            "yaw": -0.45
+          },
+          "name": "underside.png",
+          "path": "models/flex-bench-dog/underside.png"
+        }
+      ],
+      "source": "models/components/flex_bench_dog/forge/model.py"
+    },
+    {
+      "artifact_options": {},
       "artifacts": [],
       "built_source_sha": "8174d3ab111245fe7840d97fdfa096716ad39a96",
       "commands": "models/guide-rail/solidcraft.json",
@@ -2142,5 +2183,5 @@
     "version": "0.54.1"
   },
   "source_ref": "exp",
-  "source_sha": "6f52c756e52fff818d406785d74484074cd15596"
+  "source_sha": "c7d76180cdcdefb4298b93328366150d588c92b4"
 }

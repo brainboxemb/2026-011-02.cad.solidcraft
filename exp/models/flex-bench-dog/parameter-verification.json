@@ -1,0 +1,6460 @@
+{
+  "before": {
+    "user": {
+      "rim_diameter_mm": {
+        "comment": "",
+        "display_value": 22.0,
+        "error": null,
+        "expression": "22",
+        "favorite": false,
+        "name": "rim_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 22.0
+      },
+      "hole_diameter_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "hole_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d4",
+          "d6",
+          "d7",
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "interference_mm": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "0.2",
+        "favorite": false,
+        "name": "interference_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d6",
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 0.2
+      },
+      "slot_width_mm": {
+        "comment": "",
+        "display_value": 1.5,
+        "error": null,
+        "expression": "1.5",
+        "favorite": false,
+        "name": "slot_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 1.5
+      },
+      "slot_corner_radius_mm": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "0.5",
+        "favorite": false,
+        "name": "slot_corner_radius_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12"
+        ],
+        "uses": [],
+        "value": 0.5
+      }
+    },
+    "all": {
+      "rim_diameter_mm": {
+        "comment": "",
+        "display_value": 22.0,
+        "error": null,
+        "expression": "22",
+        "favorite": false,
+        "name": "rim_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 22.0
+      },
+      "hole_diameter_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "hole_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d4",
+          "d6",
+          "d7",
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "interference_mm": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "0.2",
+        "favorite": false,
+        "name": "interference_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d6",
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 0.2
+      },
+      "slot_width_mm": {
+        "comment": "",
+        "display_value": 1.5,
+        "error": null,
+        "expression": "1.5",
+        "favorite": false,
+        "name": "slot_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 1.5
+      },
+      "slot_corner_radius_mm": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "0.5",
+        "favorite": false,
+        "name": "slot_corner_radius_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12"
+        ],
+        "uses": [],
+        "value": 0.5
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 11.0,
+        "error": null,
+        "expression": "(rim_diameter_mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Radius",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rim_diameter_mm"
+        ],
+        "value": 11.0
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 1.5,
+        "error": null,
+        "expression": "1.5",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Height",
+        "name": "d2",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.5
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "feature": "Chamfer1",
+        "input": "Distance",
+        "name": "d3",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.0
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "(hole_diameter_mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Radius",
+        "name": "d4",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hole_diameter_mm"
+        ],
+        "value": 10.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 18.5,
+        "error": null,
+        "expression": "18.5",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Height",
+        "name": "d5",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 18.5
+      },
+      "d6": {
+        "comment": "",
+        "display_value": 10.1,
+        "error": null,
+        "expression": "((hole_diameter_mm + interference_mm)) / 2",
+        "favorite": false,
+        "feature": "Cone1",
+        "input": "Radius",
+        "name": "d6",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hole_diameter_mm",
+          "interference_mm"
+        ],
+        "value": 10.1
+      },
+      "d7": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "(hole_diameter_mm) / 2",
+        "favorite": false,
+        "feature": "Cone1",
+        "input": "Top radius",
+        "name": "d7",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hole_diameter_mm"
+        ],
+        "value": 10.0
+      },
+      "d8": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "feature": "Cone1",
+        "input": "Height",
+        "name": "d8",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 20.0
+      },
+      "d9": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "feature": "Chamfer2",
+        "input": "Distance",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.0
+      },
+      "d10": {
+        "comment": "",
+        "display_value": 16.0,
+        "error": null,
+        "expression": "16",
+        "favorite": false,
+        "feature": "Extrude1",
+        "input": "Distance",
+        "name": "d10",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 16.0
+      },
+      "d11": {
+        "comment": "",
+        "display_value": 16.0,
+        "error": null,
+        "expression": "16",
+        "favorite": false,
+        "feature": "Extrude2",
+        "input": "Distance",
+        "name": "d11",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 16.0
+      },
+      "d12": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "slot_corner_radius_mm",
+        "favorite": false,
+        "feature": "Fillet1",
+        "input": "Radius",
+        "name": "d12",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "slot_corner_radius_mm"
+        ],
+        "value": 0.5
+      },
+      "d13": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Chamfer3",
+        "input": "Distance",
+        "name": "d13",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d14": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude3",
+        "input": "Distance",
+        "name": "d14",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d15": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude4",
+        "input": "Distance",
+        "name": "d15",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d16": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude5",
+        "input": "Distance",
+        "name": "d16",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d17": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude6",
+        "input": "Distance",
+        "name": "d17",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d18": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude7",
+        "input": "Distance",
+        "name": "d18",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d19": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude8",
+        "input": "Distance",
+        "name": "d19",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d20": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude9",
+        "input": "Distance",
+        "name": "d20",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d21": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude10",
+        "input": "Distance",
+        "name": "d21",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d22": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude11",
+        "input": "Distance",
+        "name": "d22",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      }
+    }
+  },
+  "before_geometry": [
+    {
+      "name": "FlexBenchDog",
+      "closed": true,
+      "volume_mm3": 11711.20266687805,
+      "minimum": [
+        -11.0,
+        -11.000000000000002,
+        -20.000000000000014
+      ],
+      "maximum": [
+        11.000000000000002,
+        11.0,
+        20.000000000000018
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "change": {
+        "display_value": 19.9,
+        "errors": [],
+        "expression": "19.9",
+        "name": "hole_diameter_mm",
+        "recomputed": 29,
+        "restored": 9,
+        "value": 19.9
+      },
+      "after": {
+        "user": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 19.9,
+            "error": null,
+            "expression": "19.9",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 19.9
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          }
+        },
+        "all": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 19.9,
+            "error": null,
+            "expression": "19.9",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 19.9
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          },
+          "d1": {
+            "comment": "",
+            "display_value": 11.0,
+            "error": null,
+            "expression": "(rim_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Radius",
+            "name": "d1",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "rim_diameter_mm"
+            ],
+            "value": 11.0
+          },
+          "d2": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Height",
+            "name": "d2",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.5
+          },
+          "d3": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer1",
+            "input": "Distance",
+            "name": "d3",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d4": {
+            "comment": "",
+            "display_value": 9.95,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Radius",
+            "name": "d4",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 9.95
+          },
+          "d5": {
+            "comment": "",
+            "display_value": 18.5,
+            "error": null,
+            "expression": "18.5",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Height",
+            "name": "d5",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 18.5
+          },
+          "d6": {
+            "comment": "",
+            "display_value": 10.05,
+            "error": null,
+            "expression": "((hole_diameter_mm + interference_mm)) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Radius",
+            "name": "d6",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm",
+              "interference_mm"
+            ],
+            "value": 10.05
+          },
+          "d7": {
+            "comment": "",
+            "display_value": 9.95,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Top radius",
+            "name": "d7",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 9.95
+          },
+          "d8": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Height",
+            "name": "d8",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 20.0
+          },
+          "d9": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer2",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d10": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude1",
+            "input": "Distance",
+            "name": "d10",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d11": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude2",
+            "input": "Distance",
+            "name": "d11",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d12": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "slot_corner_radius_mm",
+            "favorite": false,
+            "feature": "Fillet1",
+            "input": "Radius",
+            "name": "d12",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "slot_corner_radius_mm"
+            ],
+            "value": 0.5
+          },
+          "d13": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Chamfer3",
+            "input": "Distance",
+            "name": "d13",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d14": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d14",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d15": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude4",
+            "input": "Distance",
+            "name": "d15",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d16": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude5",
+            "input": "Distance",
+            "name": "d16",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d17": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude6",
+            "input": "Distance",
+            "name": "d17",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d18": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude7",
+            "input": "Distance",
+            "name": "d18",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d19": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude8",
+            "input": "Distance",
+            "name": "d19",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d20": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude9",
+            "input": "Distance",
+            "name": "d20",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d21": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude10",
+            "input": "Distance",
+            "name": "d21",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d22": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude11",
+            "input": "Distance",
+            "name": "d22",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          }
+        }
+      },
+      "after_geometry": [
+        {
+          "name": "FlexBenchDog",
+          "closed": true,
+          "volume_mm3": 11595.25770582559,
+          "minimum": [
+            -11.0,
+            -11.000000000000002,
+            -20.000000000000014
+          ],
+          "maximum": [
+            11.000000000000002,
+            11.0,
+            20.00000000000002
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "display_value": 20.0,
+        "errors": [],
+        "expression": "20",
+        "name": "hole_diameter_mm",
+        "recomputed": 17,
+        "restored": 21,
+        "value": 20.0
+      },
+      "after": {
+        "user": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          }
+        },
+        "all": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          },
+          "d1": {
+            "comment": "",
+            "display_value": 11.0,
+            "error": null,
+            "expression": "(rim_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Radius",
+            "name": "d1",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "rim_diameter_mm"
+            ],
+            "value": 11.0
+          },
+          "d2": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Height",
+            "name": "d2",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.5
+          },
+          "d3": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer1",
+            "input": "Distance",
+            "name": "d3",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d4": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Radius",
+            "name": "d4",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d5": {
+            "comment": "",
+            "display_value": 18.5,
+            "error": null,
+            "expression": "18.5",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Height",
+            "name": "d5",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 18.5
+          },
+          "d6": {
+            "comment": "",
+            "display_value": 10.1,
+            "error": null,
+            "expression": "((hole_diameter_mm + interference_mm)) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Radius",
+            "name": "d6",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm",
+              "interference_mm"
+            ],
+            "value": 10.1
+          },
+          "d7": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Top radius",
+            "name": "d7",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d8": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Height",
+            "name": "d8",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 20.0
+          },
+          "d9": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer2",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d10": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude1",
+            "input": "Distance",
+            "name": "d10",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d11": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude2",
+            "input": "Distance",
+            "name": "d11",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d12": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "slot_corner_radius_mm",
+            "favorite": false,
+            "feature": "Fillet1",
+            "input": "Radius",
+            "name": "d12",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "slot_corner_radius_mm"
+            ],
+            "value": 0.5
+          },
+          "d13": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Chamfer3",
+            "input": "Distance",
+            "name": "d13",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d14": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d14",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d15": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude4",
+            "input": "Distance",
+            "name": "d15",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d16": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude5",
+            "input": "Distance",
+            "name": "d16",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d17": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude6",
+            "input": "Distance",
+            "name": "d17",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d18": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude7",
+            "input": "Distance",
+            "name": "d18",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d19": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude8",
+            "input": "Distance",
+            "name": "d19",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d20": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude9",
+            "input": "Distance",
+            "name": "d20",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d21": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude10",
+            "input": "Distance",
+            "name": "d21",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d22": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude11",
+            "input": "Distance",
+            "name": "d22",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          }
+        }
+      },
+      "after_geometry": [
+        {
+          "name": "FlexBenchDog",
+          "closed": true,
+          "volume_mm3": 11711.20266687805,
+          "minimum": [
+            -11.0,
+            -11.000000000000002,
+            -20.000000000000014
+          ],
+          "maximum": [
+            11.000000000000002,
+            11.0,
+            20.000000000000018
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "display_value": 0.3,
+        "errors": [],
+        "expression": "0.3",
+        "name": "interference_mm",
+        "recomputed": 19,
+        "restored": 18,
+        "value": 0.3
+      },
+      "after": {
+        "user": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.3,
+            "error": null,
+            "expression": "0.3",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.3
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          }
+        },
+        "all": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.3,
+            "error": null,
+            "expression": "0.3",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.3
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          },
+          "d1": {
+            "comment": "",
+            "display_value": 11.0,
+            "error": null,
+            "expression": "(rim_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Radius",
+            "name": "d1",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "rim_diameter_mm"
+            ],
+            "value": 11.0
+          },
+          "d2": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Height",
+            "name": "d2",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.5
+          },
+          "d3": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer1",
+            "input": "Distance",
+            "name": "d3",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d4": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Radius",
+            "name": "d4",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d5": {
+            "comment": "",
+            "display_value": 18.5,
+            "error": null,
+            "expression": "18.5",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Height",
+            "name": "d5",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 18.5
+          },
+          "d6": {
+            "comment": "",
+            "display_value": 10.15,
+            "error": null,
+            "expression": "((hole_diameter_mm + interference_mm)) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Radius",
+            "name": "d6",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm",
+              "interference_mm"
+            ],
+            "value": 10.15
+          },
+          "d7": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Top radius",
+            "name": "d7",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d8": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Height",
+            "name": "d8",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 20.0
+          },
+          "d9": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer2",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d10": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude1",
+            "input": "Distance",
+            "name": "d10",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d11": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude2",
+            "input": "Distance",
+            "name": "d11",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d12": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "slot_corner_radius_mm",
+            "favorite": false,
+            "feature": "Fillet1",
+            "input": "Radius",
+            "name": "d12",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "slot_corner_radius_mm"
+            ],
+            "value": 0.5
+          },
+          "d13": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Chamfer3",
+            "input": "Distance",
+            "name": "d13",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d14": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d14",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d15": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude4",
+            "input": "Distance",
+            "name": "d15",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d16": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude5",
+            "input": "Distance",
+            "name": "d16",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d17": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude6",
+            "input": "Distance",
+            "name": "d17",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d18": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude7",
+            "input": "Distance",
+            "name": "d18",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d19": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude8",
+            "input": "Distance",
+            "name": "d19",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d20": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude9",
+            "input": "Distance",
+            "name": "d20",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d21": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude10",
+            "input": "Distance",
+            "name": "d21",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d22": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude11",
+            "input": "Distance",
+            "name": "d22",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          }
+        }
+      },
+      "after_geometry": [
+        {
+          "name": "FlexBenchDog",
+          "closed": true,
+          "volume_mm3": 11739.843677204653,
+          "minimum": [
+            -11.0,
+            -11.000000000000002,
+            -20.000000000000004
+          ],
+          "maximum": [
+            11.000000000000002,
+            11.0,
+            20.000000000000018
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "display_value": 0.2,
+        "errors": [],
+        "expression": "0.2",
+        "name": "interference_mm",
+        "recomputed": 0,
+        "restored": 37,
+        "value": 0.2
+      },
+      "after": {
+        "user": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          }
+        },
+        "all": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          },
+          "d1": {
+            "comment": "",
+            "display_value": 11.0,
+            "error": null,
+            "expression": "(rim_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Radius",
+            "name": "d1",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "rim_diameter_mm"
+            ],
+            "value": 11.0
+          },
+          "d2": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Height",
+            "name": "d2",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.5
+          },
+          "d3": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer1",
+            "input": "Distance",
+            "name": "d3",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d4": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Radius",
+            "name": "d4",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d5": {
+            "comment": "",
+            "display_value": 18.5,
+            "error": null,
+            "expression": "18.5",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Height",
+            "name": "d5",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 18.5
+          },
+          "d6": {
+            "comment": "",
+            "display_value": 10.1,
+            "error": null,
+            "expression": "((hole_diameter_mm + interference_mm)) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Radius",
+            "name": "d6",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm",
+              "interference_mm"
+            ],
+            "value": 10.1
+          },
+          "d7": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Top radius",
+            "name": "d7",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d8": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Height",
+            "name": "d8",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 20.0
+          },
+          "d9": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer2",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d10": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude1",
+            "input": "Distance",
+            "name": "d10",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d11": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude2",
+            "input": "Distance",
+            "name": "d11",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d12": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "slot_corner_radius_mm",
+            "favorite": false,
+            "feature": "Fillet1",
+            "input": "Radius",
+            "name": "d12",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "slot_corner_radius_mm"
+            ],
+            "value": 0.5
+          },
+          "d13": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Chamfer3",
+            "input": "Distance",
+            "name": "d13",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d14": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d14",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d15": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude4",
+            "input": "Distance",
+            "name": "d15",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d16": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude5",
+            "input": "Distance",
+            "name": "d16",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d17": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude6",
+            "input": "Distance",
+            "name": "d17",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d18": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude7",
+            "input": "Distance",
+            "name": "d18",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d19": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude8",
+            "input": "Distance",
+            "name": "d19",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d20": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude9",
+            "input": "Distance",
+            "name": "d20",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d21": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude10",
+            "input": "Distance",
+            "name": "d21",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d22": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude11",
+            "input": "Distance",
+            "name": "d22",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          }
+        }
+      },
+      "after_geometry": [
+        {
+          "name": "FlexBenchDog",
+          "closed": true,
+          "volume_mm3": 11711.20266687805,
+          "minimum": [
+            -11.0,
+            -11.000000000000002,
+            -20.000000000000014
+          ],
+          "maximum": [
+            11.000000000000002,
+            11.0,
+            20.000000000000018
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "display_value": 22.2,
+        "errors": [],
+        "expression": "22.2",
+        "name": "rim_diameter_mm",
+        "recomputed": 18,
+        "restored": 22,
+        "value": 22.2
+      },
+      "after": {
+        "user": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.2,
+            "error": null,
+            "expression": "22.2",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.2
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          }
+        },
+        "all": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.2,
+            "error": null,
+            "expression": "22.2",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.2
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          },
+          "d1": {
+            "comment": "",
+            "display_value": 11.1,
+            "error": null,
+            "expression": "(rim_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Radius",
+            "name": "d1",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "rim_diameter_mm"
+            ],
+            "value": 11.1
+          },
+          "d2": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Height",
+            "name": "d2",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.5
+          },
+          "d3": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer1",
+            "input": "Distance",
+            "name": "d3",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d4": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Radius",
+            "name": "d4",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d5": {
+            "comment": "",
+            "display_value": 18.5,
+            "error": null,
+            "expression": "18.5",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Height",
+            "name": "d5",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 18.5
+          },
+          "d6": {
+            "comment": "",
+            "display_value": 10.1,
+            "error": null,
+            "expression": "((hole_diameter_mm + interference_mm)) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Radius",
+            "name": "d6",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm",
+              "interference_mm"
+            ],
+            "value": 10.1
+          },
+          "d7": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Top radius",
+            "name": "d7",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d8": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Height",
+            "name": "d8",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 20.0
+          },
+          "d9": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer2",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d10": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude1",
+            "input": "Distance",
+            "name": "d10",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d11": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude2",
+            "input": "Distance",
+            "name": "d11",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d12": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "slot_corner_radius_mm",
+            "favorite": false,
+            "feature": "Fillet1",
+            "input": "Radius",
+            "name": "d12",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "slot_corner_radius_mm"
+            ],
+            "value": 0.5
+          },
+          "d13": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Chamfer3",
+            "input": "Distance",
+            "name": "d13",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d14": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d14",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d15": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude4",
+            "input": "Distance",
+            "name": "d15",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d16": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude5",
+            "input": "Distance",
+            "name": "d16",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d17": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude6",
+            "input": "Distance",
+            "name": "d17",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d18": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude7",
+            "input": "Distance",
+            "name": "d18",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d19": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude8",
+            "input": "Distance",
+            "name": "d19",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d20": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude9",
+            "input": "Distance",
+            "name": "d20",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d21": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude10",
+            "input": "Distance",
+            "name": "d21",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d22": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude11",
+            "input": "Distance",
+            "name": "d22",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          }
+        }
+      },
+      "after_geometry": [
+        {
+          "name": "FlexBenchDog",
+          "closed": true,
+          "volume_mm3": 11721.302887259342,
+          "minimum": [
+            -11.100000000000001,
+            -11.100000000000001,
+            -20.000000000000014
+          ],
+          "maximum": [
+            11.100000000000001,
+            11.100000000000003,
+            20.000000000000018
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "display_value": 22.0,
+        "errors": [],
+        "expression": "22",
+        "name": "rim_diameter_mm",
+        "recomputed": 0,
+        "restored": 40,
+        "value": 22.0
+      },
+      "after": {
+        "user": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          }
+        },
+        "all": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          },
+          "d1": {
+            "comment": "",
+            "display_value": 11.0,
+            "error": null,
+            "expression": "(rim_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Radius",
+            "name": "d1",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "rim_diameter_mm"
+            ],
+            "value": 11.0
+          },
+          "d2": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Height",
+            "name": "d2",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.5
+          },
+          "d3": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer1",
+            "input": "Distance",
+            "name": "d3",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d4": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Radius",
+            "name": "d4",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d5": {
+            "comment": "",
+            "display_value": 18.5,
+            "error": null,
+            "expression": "18.5",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Height",
+            "name": "d5",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 18.5
+          },
+          "d6": {
+            "comment": "",
+            "display_value": 10.1,
+            "error": null,
+            "expression": "((hole_diameter_mm + interference_mm)) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Radius",
+            "name": "d6",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm",
+              "interference_mm"
+            ],
+            "value": 10.1
+          },
+          "d7": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Top radius",
+            "name": "d7",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d8": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Height",
+            "name": "d8",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 20.0
+          },
+          "d9": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer2",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d10": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude1",
+            "input": "Distance",
+            "name": "d10",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d11": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude2",
+            "input": "Distance",
+            "name": "d11",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d12": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "slot_corner_radius_mm",
+            "favorite": false,
+            "feature": "Fillet1",
+            "input": "Radius",
+            "name": "d12",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "slot_corner_radius_mm"
+            ],
+            "value": 0.5
+          },
+          "d13": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Chamfer3",
+            "input": "Distance",
+            "name": "d13",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d14": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d14",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d15": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude4",
+            "input": "Distance",
+            "name": "d15",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d16": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude5",
+            "input": "Distance",
+            "name": "d16",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d17": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude6",
+            "input": "Distance",
+            "name": "d17",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d18": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude7",
+            "input": "Distance",
+            "name": "d18",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d19": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude8",
+            "input": "Distance",
+            "name": "d19",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d20": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude9",
+            "input": "Distance",
+            "name": "d20",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d21": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude10",
+            "input": "Distance",
+            "name": "d21",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d22": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude11",
+            "input": "Distance",
+            "name": "d22",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          }
+        }
+      },
+      "after_geometry": [
+        {
+          "name": "FlexBenchDog",
+          "closed": true,
+          "volume_mm3": 11711.20266687805,
+          "minimum": [
+            -11.0,
+            -11.000000000000002,
+            -20.000000000000014
+          ],
+          "maximum": [
+            11.000000000000002,
+            11.0,
+            20.000000000000018
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "display_value": 1.6,
+        "errors": [],
+        "expression": "1.6",
+        "name": "slot_width_mm",
+        "recomputed": 17,
+        "restored": 18,
+        "value": 1.6
+      },
+      "after": {
+        "user": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.6,
+            "error": null,
+            "expression": "1.6",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.6
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          }
+        },
+        "all": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.6,
+            "error": null,
+            "expression": "1.6",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.6
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          },
+          "d1": {
+            "comment": "",
+            "display_value": 11.0,
+            "error": null,
+            "expression": "(rim_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Radius",
+            "name": "d1",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "rim_diameter_mm"
+            ],
+            "value": 11.0
+          },
+          "d2": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Height",
+            "name": "d2",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.5
+          },
+          "d3": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer1",
+            "input": "Distance",
+            "name": "d3",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d4": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Radius",
+            "name": "d4",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d5": {
+            "comment": "",
+            "display_value": 18.5,
+            "error": null,
+            "expression": "18.5",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Height",
+            "name": "d5",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 18.5
+          },
+          "d6": {
+            "comment": "",
+            "display_value": 10.1,
+            "error": null,
+            "expression": "((hole_diameter_mm + interference_mm)) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Radius",
+            "name": "d6",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm",
+              "interference_mm"
+            ],
+            "value": 10.1
+          },
+          "d7": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Top radius",
+            "name": "d7",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d8": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Height",
+            "name": "d8",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 20.0
+          },
+          "d9": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer2",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d10": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude1",
+            "input": "Distance",
+            "name": "d10",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d11": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude2",
+            "input": "Distance",
+            "name": "d11",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d12": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "slot_corner_radius_mm",
+            "favorite": false,
+            "feature": "Fillet1",
+            "input": "Radius",
+            "name": "d12",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "slot_corner_radius_mm"
+            ],
+            "value": 0.5
+          },
+          "d13": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Chamfer3",
+            "input": "Distance",
+            "name": "d13",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d14": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d14",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d15": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude4",
+            "input": "Distance",
+            "name": "d15",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d16": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude5",
+            "input": "Distance",
+            "name": "d16",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d17": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude6",
+            "input": "Distance",
+            "name": "d17",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d18": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude7",
+            "input": "Distance",
+            "name": "d18",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d19": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude8",
+            "input": "Distance",
+            "name": "d19",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d20": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude9",
+            "input": "Distance",
+            "name": "d20",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d21": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude10",
+            "input": "Distance",
+            "name": "d21",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d22": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude11",
+            "input": "Distance",
+            "name": "d22",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          }
+        }
+      },
+      "after_geometry": [
+        {
+          "name": "FlexBenchDog",
+          "closed": true,
+          "volume_mm3": 11652.170704473443,
+          "minimum": [
+            -11.0,
+            -11.000000000000002,
+            -20.00000000000002
+          ],
+          "maximum": [
+            11.000000000000002,
+            11.0,
+            20.000000000000018
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "display_value": 1.5,
+        "errors": [],
+        "expression": "1.5",
+        "name": "slot_width_mm",
+        "recomputed": 0,
+        "restored": 35,
+        "value": 1.5
+      },
+      "after": {
+        "user": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          }
+        },
+        "all": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          },
+          "d1": {
+            "comment": "",
+            "display_value": 11.0,
+            "error": null,
+            "expression": "(rim_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Radius",
+            "name": "d1",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "rim_diameter_mm"
+            ],
+            "value": 11.0
+          },
+          "d2": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Height",
+            "name": "d2",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.5
+          },
+          "d3": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer1",
+            "input": "Distance",
+            "name": "d3",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d4": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Radius",
+            "name": "d4",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d5": {
+            "comment": "",
+            "display_value": 18.5,
+            "error": null,
+            "expression": "18.5",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Height",
+            "name": "d5",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 18.5
+          },
+          "d6": {
+            "comment": "",
+            "display_value": 10.1,
+            "error": null,
+            "expression": "((hole_diameter_mm + interference_mm)) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Radius",
+            "name": "d6",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm",
+              "interference_mm"
+            ],
+            "value": 10.1
+          },
+          "d7": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Top radius",
+            "name": "d7",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d8": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Height",
+            "name": "d8",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 20.0
+          },
+          "d9": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer2",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d10": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude1",
+            "input": "Distance",
+            "name": "d10",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d11": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude2",
+            "input": "Distance",
+            "name": "d11",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d12": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "slot_corner_radius_mm",
+            "favorite": false,
+            "feature": "Fillet1",
+            "input": "Radius",
+            "name": "d12",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "slot_corner_radius_mm"
+            ],
+            "value": 0.5
+          },
+          "d13": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Chamfer3",
+            "input": "Distance",
+            "name": "d13",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d14": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d14",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d15": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude4",
+            "input": "Distance",
+            "name": "d15",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d16": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude5",
+            "input": "Distance",
+            "name": "d16",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d17": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude6",
+            "input": "Distance",
+            "name": "d17",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d18": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude7",
+            "input": "Distance",
+            "name": "d18",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d19": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude8",
+            "input": "Distance",
+            "name": "d19",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d20": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude9",
+            "input": "Distance",
+            "name": "d20",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d21": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude10",
+            "input": "Distance",
+            "name": "d21",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d22": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude11",
+            "input": "Distance",
+            "name": "d22",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          }
+        }
+      },
+      "after_geometry": [
+        {
+          "name": "FlexBenchDog",
+          "closed": true,
+          "volume_mm3": 11711.20266687805,
+          "minimum": [
+            -11.0,
+            -11.000000000000002,
+            -20.000000000000014
+          ],
+          "maximum": [
+            11.000000000000002,
+            11.0,
+            20.000000000000018
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "display_value": 0.6,
+        "errors": [],
+        "expression": "0.6",
+        "name": "slot_corner_radius_mm",
+        "recomputed": 11,
+        "restored": 18,
+        "value": 0.6
+      },
+      "after": {
+        "user": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.6
+          }
+        },
+        "all": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.6
+          },
+          "d1": {
+            "comment": "",
+            "display_value": 11.0,
+            "error": null,
+            "expression": "(rim_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Radius",
+            "name": "d1",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "rim_diameter_mm"
+            ],
+            "value": 11.0
+          },
+          "d2": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Height",
+            "name": "d2",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.5
+          },
+          "d3": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer1",
+            "input": "Distance",
+            "name": "d3",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d4": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Radius",
+            "name": "d4",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d5": {
+            "comment": "",
+            "display_value": 18.5,
+            "error": null,
+            "expression": "18.5",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Height",
+            "name": "d5",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 18.5
+          },
+          "d6": {
+            "comment": "",
+            "display_value": 10.1,
+            "error": null,
+            "expression": "((hole_diameter_mm + interference_mm)) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Radius",
+            "name": "d6",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm",
+              "interference_mm"
+            ],
+            "value": 10.1
+          },
+          "d7": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Top radius",
+            "name": "d7",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d8": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Height",
+            "name": "d8",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 20.0
+          },
+          "d9": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer2",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d10": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude1",
+            "input": "Distance",
+            "name": "d10",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d11": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude2",
+            "input": "Distance",
+            "name": "d11",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d12": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "slot_corner_radius_mm",
+            "favorite": false,
+            "feature": "Fillet1",
+            "input": "Radius",
+            "name": "d12",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "slot_corner_radius_mm"
+            ],
+            "value": 0.6
+          },
+          "d13": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Chamfer3",
+            "input": "Distance",
+            "name": "d13",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d14": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d14",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d15": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude4",
+            "input": "Distance",
+            "name": "d15",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d16": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude5",
+            "input": "Distance",
+            "name": "d16",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d17": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude6",
+            "input": "Distance",
+            "name": "d17",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d18": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude7",
+            "input": "Distance",
+            "name": "d18",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d19": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude8",
+            "input": "Distance",
+            "name": "d19",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d20": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude9",
+            "input": "Distance",
+            "name": "d20",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d21": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude10",
+            "input": "Distance",
+            "name": "d21",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d22": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude11",
+            "input": "Distance",
+            "name": "d22",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          }
+        }
+      },
+      "after_geometry": [
+        {
+          "name": "FlexBenchDog",
+          "closed": true,
+          "volume_mm3": 11709.69186994837,
+          "minimum": [
+            -11.0,
+            -11.000000000000002,
+            -20.000000000000014
+          ],
+          "maximum": [
+            11.000000000000002,
+            11.0,
+            20.000000000000018
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "display_value": 0.5,
+        "errors": [],
+        "expression": "0.5",
+        "name": "slot_corner_radius_mm",
+        "recomputed": 0,
+        "restored": 29,
+        "value": 0.5
+      },
+      "after": {
+        "user": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          }
+        },
+        "all": {
+          "rim_diameter_mm": {
+            "comment": "",
+            "display_value": 22.0,
+            "error": null,
+            "expression": "22",
+            "favorite": false,
+            "name": "rim_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d1"
+            ],
+            "uses": [],
+            "value": 22.0
+          },
+          "hole_diameter_mm": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "name": "hole_diameter_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d4",
+              "d6",
+              "d7",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 20.0
+          },
+          "interference_mm": {
+            "comment": "",
+            "display_value": 0.2,
+            "error": null,
+            "expression": "0.2",
+            "favorite": false,
+            "name": "interference_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d6",
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 0.2
+          },
+          "slot_width_mm": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "name": "slot_width_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "Feature:Flex slot X",
+              "Feature:Flex slot Y"
+            ],
+            "uses": [],
+            "value": 1.5
+          },
+          "slot_corner_radius_mm": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "0.5",
+            "favorite": false,
+            "name": "slot_corner_radius_mm",
+            "source": "user",
+            "unit": "mm",
+            "used_by": [
+              "d12"
+            ],
+            "uses": [],
+            "value": 0.5
+          },
+          "d1": {
+            "comment": "",
+            "display_value": 11.0,
+            "error": null,
+            "expression": "(rim_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Radius",
+            "name": "d1",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "rim_diameter_mm"
+            ],
+            "value": 11.0
+          },
+          "d2": {
+            "comment": "",
+            "display_value": 1.5,
+            "error": null,
+            "expression": "1.5",
+            "favorite": false,
+            "feature": "Cylinder1",
+            "input": "Height",
+            "name": "d2",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.5
+          },
+          "d3": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer1",
+            "input": "Distance",
+            "name": "d3",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d4": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Radius",
+            "name": "d4",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d5": {
+            "comment": "",
+            "display_value": 18.5,
+            "error": null,
+            "expression": "18.5",
+            "favorite": false,
+            "feature": "Cylinder2",
+            "input": "Height",
+            "name": "d5",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 18.5
+          },
+          "d6": {
+            "comment": "",
+            "display_value": 10.1,
+            "error": null,
+            "expression": "((hole_diameter_mm + interference_mm)) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Radius",
+            "name": "d6",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm",
+              "interference_mm"
+            ],
+            "value": 10.1
+          },
+          "d7": {
+            "comment": "",
+            "display_value": 10.0,
+            "error": null,
+            "expression": "(hole_diameter_mm) / 2",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Top radius",
+            "name": "d7",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "hole_diameter_mm"
+            ],
+            "value": 10.0
+          },
+          "d8": {
+            "comment": "",
+            "display_value": 20.0,
+            "error": null,
+            "expression": "20",
+            "favorite": false,
+            "feature": "Cone1",
+            "input": "Height",
+            "name": "d8",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 20.0
+          },
+          "d9": {
+            "comment": "",
+            "display_value": 1.0,
+            "error": null,
+            "expression": "1",
+            "favorite": false,
+            "feature": "Chamfer2",
+            "input": "Distance",
+            "name": "d9",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 1.0
+          },
+          "d10": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude1",
+            "input": "Distance",
+            "name": "d10",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d11": {
+            "comment": "",
+            "display_value": 16.0,
+            "error": null,
+            "expression": "16",
+            "favorite": false,
+            "feature": "Extrude2",
+            "input": "Distance",
+            "name": "d11",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 16.0
+          },
+          "d12": {
+            "comment": "",
+            "display_value": 0.5,
+            "error": null,
+            "expression": "slot_corner_radius_mm",
+            "favorite": false,
+            "feature": "Fillet1",
+            "input": "Radius",
+            "name": "d12",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [
+              "slot_corner_radius_mm"
+            ],
+            "value": 0.5
+          },
+          "d13": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Chamfer3",
+            "input": "Distance",
+            "name": "d13",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d14": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude3",
+            "input": "Distance",
+            "name": "d14",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d15": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude4",
+            "input": "Distance",
+            "name": "d15",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d16": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude5",
+            "input": "Distance",
+            "name": "d16",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d17": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude6",
+            "input": "Distance",
+            "name": "d17",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d18": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude7",
+            "input": "Distance",
+            "name": "d18",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d19": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude8",
+            "input": "Distance",
+            "name": "d19",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d20": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude9",
+            "input": "Distance",
+            "name": "d20",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d21": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude10",
+            "input": "Distance",
+            "name": "d21",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          },
+          "d22": {
+            "comment": "",
+            "display_value": 0.6,
+            "error": null,
+            "expression": "0.6",
+            "favorite": false,
+            "feature": "Extrude11",
+            "input": "Distance",
+            "name": "d22",
+            "source": "feature",
+            "unit": "mm",
+            "used_by": [],
+            "uses": [],
+            "value": 0.6
+          }
+        }
+      },
+      "after_geometry": [
+        {
+          "name": "FlexBenchDog",
+          "closed": true,
+          "volume_mm3": 11711.20266687805,
+          "minimum": [
+            -11.0,
+            -11.000000000000002,
+            -20.000000000000014
+          ],
+          "maximum": [
+            11.000000000000002,
+            11.0,
+            20.000000000000018
+          ]
+        }
+      ]
+    }
+  ],
+  "change": {
+    "display_value": 0.5,
+    "errors": [],
+    "expression": "0.5",
+    "name": "slot_corner_radius_mm",
+    "recomputed": 0,
+    "restored": 29,
+    "value": 0.5
+  },
+  "after": {
+    "user": {
+      "rim_diameter_mm": {
+        "comment": "",
+        "display_value": 22.0,
+        "error": null,
+        "expression": "22",
+        "favorite": false,
+        "name": "rim_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 22.0
+      },
+      "hole_diameter_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "hole_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d4",
+          "d6",
+          "d7",
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "interference_mm": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "0.2",
+        "favorite": false,
+        "name": "interference_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d6",
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 0.2
+      },
+      "slot_width_mm": {
+        "comment": "",
+        "display_value": 1.5,
+        "error": null,
+        "expression": "1.5",
+        "favorite": false,
+        "name": "slot_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 1.5
+      },
+      "slot_corner_radius_mm": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "0.5",
+        "favorite": false,
+        "name": "slot_corner_radius_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12"
+        ],
+        "uses": [],
+        "value": 0.5
+      }
+    },
+    "all": {
+      "rim_diameter_mm": {
+        "comment": "",
+        "display_value": 22.0,
+        "error": null,
+        "expression": "22",
+        "favorite": false,
+        "name": "rim_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1"
+        ],
+        "uses": [],
+        "value": 22.0
+      },
+      "hole_diameter_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "hole_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d4",
+          "d6",
+          "d7",
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "interference_mm": {
+        "comment": "",
+        "display_value": 0.2,
+        "error": null,
+        "expression": "0.2",
+        "favorite": false,
+        "name": "interference_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d6",
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 0.2
+      },
+      "slot_width_mm": {
+        "comment": "",
+        "display_value": 1.5,
+        "error": null,
+        "expression": "1.5",
+        "favorite": false,
+        "name": "slot_width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "Feature:Flex slot X",
+          "Feature:Flex slot Y"
+        ],
+        "uses": [],
+        "value": 1.5
+      },
+      "slot_corner_radius_mm": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "0.5",
+        "favorite": false,
+        "name": "slot_corner_radius_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12"
+        ],
+        "uses": [],
+        "value": 0.5
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 11.0,
+        "error": null,
+        "expression": "(rim_diameter_mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Radius",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "rim_diameter_mm"
+        ],
+        "value": 11.0
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 1.5,
+        "error": null,
+        "expression": "1.5",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Height",
+        "name": "d2",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.5
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "feature": "Chamfer1",
+        "input": "Distance",
+        "name": "d3",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.0
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "(hole_diameter_mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Radius",
+        "name": "d4",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hole_diameter_mm"
+        ],
+        "value": 10.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 18.5,
+        "error": null,
+        "expression": "18.5",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Height",
+        "name": "d5",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 18.5
+      },
+      "d6": {
+        "comment": "",
+        "display_value": 10.1,
+        "error": null,
+        "expression": "((hole_diameter_mm + interference_mm)) / 2",
+        "favorite": false,
+        "feature": "Cone1",
+        "input": "Radius",
+        "name": "d6",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hole_diameter_mm",
+          "interference_mm"
+        ],
+        "value": 10.1
+      },
+      "d7": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "(hole_diameter_mm) / 2",
+        "favorite": false,
+        "feature": "Cone1",
+        "input": "Top radius",
+        "name": "d7",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hole_diameter_mm"
+        ],
+        "value": 10.0
+      },
+      "d8": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "feature": "Cone1",
+        "input": "Height",
+        "name": "d8",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 20.0
+      },
+      "d9": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "feature": "Chamfer2",
+        "input": "Distance",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.0
+      },
+      "d10": {
+        "comment": "",
+        "display_value": 16.0,
+        "error": null,
+        "expression": "16",
+        "favorite": false,
+        "feature": "Extrude1",
+        "input": "Distance",
+        "name": "d10",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 16.0
+      },
+      "d11": {
+        "comment": "",
+        "display_value": 16.0,
+        "error": null,
+        "expression": "16",
+        "favorite": false,
+        "feature": "Extrude2",
+        "input": "Distance",
+        "name": "d11",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 16.0
+      },
+      "d12": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "slot_corner_radius_mm",
+        "favorite": false,
+        "feature": "Fillet1",
+        "input": "Radius",
+        "name": "d12",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "slot_corner_radius_mm"
+        ],
+        "value": 0.5
+      },
+      "d13": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Chamfer3",
+        "input": "Distance",
+        "name": "d13",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d14": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude3",
+        "input": "Distance",
+        "name": "d14",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d15": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude4",
+        "input": "Distance",
+        "name": "d15",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d16": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude5",
+        "input": "Distance",
+        "name": "d16",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d17": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude6",
+        "input": "Distance",
+        "name": "d17",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d18": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude7",
+        "input": "Distance",
+        "name": "d18",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d19": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude8",
+        "input": "Distance",
+        "name": "d19",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d20": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude9",
+        "input": "Distance",
+        "name": "d20",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d21": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude10",
+        "input": "Distance",
+        "name": "d21",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d22": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Extrude11",
+        "input": "Distance",
+        "name": "d22",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      }
+    }
+  },
+  "after_geometry": [
+    {
+      "name": "FlexBenchDog",
+      "closed": true,
+      "volume_mm3": 11711.20266687805,
+      "minimum": [
+        -11.0,
+        -11.000000000000002,
+        -20.000000000000014
+      ],
+      "maximum": [
+        11.000000000000002,
+        11.0,
+        20.000000000000018
+      ]
+    }
+  ],
+  "status": "passed"
+}

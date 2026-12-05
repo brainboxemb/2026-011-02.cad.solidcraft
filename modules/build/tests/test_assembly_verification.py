@@ -1,7 +1,10 @@
 import copy
 import unittest
 
-from cad_model_build.assembly_verification import verify_assembly, physical_assembly_change, verify_local_cylinder_axes
+from cad_model_build.assembly_verification import (
+    verify_assembly, physical_assembly_change, verify_local_cylinder_axes,
+    native_cylinder_lines,
+)
 from cad_model_build.parameter_verification import _verify_edit_counters, _zero_counter_issue
 from cad_model_build.measurements import verify_measurements
 
@@ -107,6 +110,29 @@ class AssemblyVerificationTests(unittest.TestCase):
             with self.subTest(response=response), self.assertRaises(RuntimeError):
                 _verify_edit_counters(response, physical_change=True)
 
+
+    def test_physical_change_detects_local_bore_shift_without_pose_or_volume_change(self):
+        identities, _ = self.verify()
+        before = {"identities": identities, "mass": self.mass,
+                  "body_geometry": self.bodies}
+        after = copy.deepcopy(before)
+
+        def observed():
+            return physical_assembly_change(before, after, tolerance_mm=0.0001,
+                                            tolerance_mm3=0.05)
+
+        def report(origin, axis, split=False):
+            face = {"cylinder": {"origin": origin, "axis": axis, "radius": 2.7}}
+            faces = [face, copy.deepcopy(face)] if split else [face]
+            return [{"body": "seed", "native_lines": native_cylinder_lines(faces, 0.0001)}]
+
+        before["cylinder_axes"] = report([24, 0, 0], [0, 0, 1])
+        after["cylinder_axes"] = report([24, 0, 11], [0, 0, -1], split=True)
+        self.assertFalse(observed())
+        after["cylinder_axes"] = report([25, 0, 11], [0, 0, -1])
+        self.assertTrue(observed())
+        del after["cylinder_axes"]
+        self.assertFalse(observed())
 
     def test_zero_counter_exception_requires_explicit_tracked_edit(self):
         contract = {"assembly": self.contract}

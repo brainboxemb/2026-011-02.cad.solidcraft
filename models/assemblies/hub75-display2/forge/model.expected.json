@@ -1,0 +1,458 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "unordered_bodies": true,
+  "bodies": [
+    {"closed":true,"minimum":[-420,12,95],"maximum":[420,16,455],"volume_mm3":1209600},
+    {"closed":true,"minimum":[-422,0,94],"maximum":[422,12,106],"volume_mm3":119808},
+    {"closed":true,"minimum":[-422,0,444],"maximum":[422,12,456],"volume_mm3":119808},
+    {"closed":true,"minimum":[-422,0,94],"maximum":[-410,12,456],"volume_mm3":50400},
+    {"closed":true,"minimum":[410,0,94],"maximum":[422,12,456],"volume_mm3":50400},
+    {"closed":true,"minimum":[-446,0,408],"maximum":[-374,24,480],"volume_mm3":35136.38448349045},
+    {"closed":true,"minimum":[-446,96,408],"maximum":[-374,120,480],"volume_mm3":35136.38448349045},
+    {"closed":true,"minimum":[374,0,408],"maximum":[446,24,480],"volume_mm3":35136.38448349045},
+    {"closed":true,"minimum":[374,96,408],"maximum":[446,120,480],"volume_mm3":35136.38448349045},
+    {"closed":true,"minimum":[374,0,-12],"maximum":[446,24,60],"volume_mm3":35136.38448349045},
+    {"closed":true,"minimum":[374,96,-12],"maximum":[446,120,60],"volume_mm3":35136.38448349045},
+    {"closed":true,"minimum":[-446,0,-12],"maximum":[-374,24,60],"volume_mm3":35136.38448349045},
+    {"closed":true,"minimum":[-446,96,-12],"maximum":[-374,120,60],"volume_mm3":35136.38448349045},
+    {"closed":true,"minimum":[-434,0,0],"maximum":[434,120,12],"volume_mm3":1249095.9289474464},
+    {"closed":true,"minimum":[-434,0,12],"maximum":[-422,120,456],"volume_mm3":568957.6998353077},
+    {"closed":true,"minimum":[422,0,12],"maximum":[434,120,456],"volume_mm3":568957.6998353077},
+    {"closed":true,"minimum":[-434,-10,456],"maximum":[434,121,468],"volume_mm3":1363596.3891009623},
+    {"closed":true,"minimum":[-422,111,82],"maximum":[422,120,456],"volume_mm3":2662194.266447077},
+    {"closed":true,"minimum":[-399.85,25,115.14500000000001],"maximum":[-240.15,39.5,434.855],"volume_mm3":740336.4614999999},
+    {"closed":true,"minimum":[-239.85,25,115.14500000000001],"maximum":[-80.15,39.5,434.855],"volume_mm3":740336.4614999999},
+    {"closed":true,"minimum":[-79.85,25,115.14500000000001],"maximum":[79.85,39.5,434.855],"volume_mm3":740336.4614999999},
+    {"closed":true,"minimum":[80.15,25,115.14500000000001],"maximum":[239.85,39.5,434.855],"volume_mm3":740336.4614999999},
+    {"closed":true,"minimum":[240.15,25,115.14500000000001],"maximum":[399.85,39.5,434.855],"volume_mm3":740336.4614999999},
+    {"closed":true,"minimum":[-422,0,82],"maximum":[422,110,94],"volume_mm3":1114080},
+    {"closed":true,"minimum":[-176,0,12],"maximum":[-164,110,82],"volume_mm3":92400},
+    {"closed":true,"minimum":[164,0,12],"maximum":[176,110,82],"volume_mm3":92400}
+  ],
+  "assembly": {
+    "placements": [
+      {"label":"Window","definition":"Board","definition_key":"window","parent_definition":"Hub75DisplayCaseV2","no_children":true,"frame":{"origin":[0,12,95],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[-420,12,95],"maximum":[420,16,455],"volume_mm3":1209600,"material":"Plexiglass","density_g_cm3":1.19,"color":"#B7DAEF"},
+      {"label":"GlassBottom","definition":"GlassStrip","definition_key":"horizontal","parent_definition":"GlassFrame","no_children":true,"frame":{"origin":[0,0,94],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[-422,0,94],"maximum":[422,12,106],"volume_mm3":119808,"material":"PINE glazing horizontal","density_g_cm3":0.55,"color":"#E3BF80"},
+      {"label":"GlassTop","definition":"GlassStrip","definition_key":"horizontal","parent_definition":"GlassFrame","no_children":true,"frame":{"origin":[0,12,456],"x":[1,0,0],"y":[0,-1,0],"z":[0,0,-1]},"closed":true,"minimum":[-422,0,444],"maximum":[422,12,456],"volume_mm3":119808,"material":"PINE glazing horizontal","density_g_cm3":0.55,"color":"#E3BF80"},
+      {"label":"GlassLeft","definition":"GlassStrip","definition_key":"vertical","parent_definition":"GlassFrame","no_children":true,"frame":{"origin":[-422,0,275],"x":[0,0,-1],"y":[0,1,0],"z":[1,0,0]},"closed":true,"minimum":[-422,0,94],"maximum":[-410,12,456],"volume_mm3":50400,"material":"PINE glazing vertical","density_g_cm3":0.55,"color":"#A9793E"},
+      {"label":"GlassRight","definition":"GlassStrip","definition_key":"vertical","parent_definition":"GlassFrame","no_children":true,"frame":{"origin":[422,0,275],"x":[0,0,1],"y":[0,1,0],"z":[-1,0,0]},"closed":true,"minimum":[410,0,94],"maximum":[422,12,456],"volume_mm3":50400,"material":"PINE glazing vertical","density_g_cm3":0.55,"color":"#A9793E"},
+      {"label":"TopLeft-Front","definition":"CornerBracket","definition_key":"bracket","parent_definition":"CornerBrackets","no_children":true,"frame":{"origin":[-434,12,468],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[-446,0,408],"maximum":[-374,24,480],"volume_mm3":35136.38448349045,"local_cylinder_axes":[{"axis":"z","point_mm":[24,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-24],"radius_mm":2.7},{"axis":"z","point_mm":[42,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-42],"radius_mm":2.7}]},
+      {"label":"TopLeft-Rear","definition":"CornerBracket","definition_key":"bracket","parent_definition":"CornerBrackets","no_children":true,"frame":{"origin":[-434,108,468],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[-446,96,408],"maximum":[-374,120,480],"volume_mm3":35136.38448349045,"local_cylinder_axes":[{"axis":"z","point_mm":[24,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-24],"radius_mm":2.7},{"axis":"z","point_mm":[42,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-42],"radius_mm":2.7}]},
+      {"label":"TopRight-Front","definition":"CornerBracket","definition_key":"bracket","parent_definition":"CornerBrackets","no_children":true,"frame":{"origin":[434,12,468],"x":[0,0,-1],"y":[0,1,0],"z":[1,0,0]},"closed":true,"minimum":[374,0,408],"maximum":[446,24,480],"volume_mm3":35136.38448349045,"local_cylinder_axes":[{"axis":"z","point_mm":[24,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-24],"radius_mm":2.7},{"axis":"z","point_mm":[42,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-42],"radius_mm":2.7}]},
+      {"label":"TopRight-Rear","definition":"CornerBracket","definition_key":"bracket","parent_definition":"CornerBrackets","no_children":true,"frame":{"origin":[434,108,468],"x":[0,0,-1],"y":[0,1,0],"z":[1,0,0]},"closed":true,"minimum":[374,96,408],"maximum":[446,120,480],"volume_mm3":35136.38448349045,"local_cylinder_axes":[{"axis":"z","point_mm":[24,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-24],"radius_mm":2.7},{"axis":"z","point_mm":[42,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-42],"radius_mm":2.7}]},
+      {"label":"BottomRight-Front","definition":"CornerBracket","definition_key":"bracket","parent_definition":"CornerBrackets","no_children":true,"frame":{"origin":[434,12,0],"x":[-1,0,0],"y":[0,1,0],"z":[0,0,-1]},"closed":true,"minimum":[374,0,-12],"maximum":[446,24,60],"volume_mm3":35136.38448349045,"local_cylinder_axes":[{"axis":"z","point_mm":[24,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-24],"radius_mm":2.7},{"axis":"z","point_mm":[42,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-42],"radius_mm":2.7}]},
+      {"label":"BottomRight-Rear","definition":"CornerBracket","definition_key":"bracket","parent_definition":"CornerBrackets","no_children":true,"frame":{"origin":[434,108,0],"x":[-1,0,0],"y":[0,1,0],"z":[0,0,-1]},"closed":true,"minimum":[374,96,-12],"maximum":[446,120,60],"volume_mm3":35136.38448349045,"local_cylinder_axes":[{"axis":"z","point_mm":[24,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-24],"radius_mm":2.7},{"axis":"z","point_mm":[42,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-42],"radius_mm":2.7}]},
+      {"label":"BottomLeft-Front","definition":"CornerBracket","definition_key":"bracket","parent_definition":"CornerBrackets","no_children":true,"frame":{"origin":[-434,12,0],"x":[0,0,1],"y":[0,1,0],"z":[-1,0,0]},"closed":true,"minimum":[-446,0,-12],"maximum":[-374,24,60],"volume_mm3":35136.38448349045,"local_cylinder_axes":[{"axis":"z","point_mm":[24,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-24],"radius_mm":2.7},{"axis":"z","point_mm":[42,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-42],"radius_mm":2.7}]},
+      {"label":"BottomLeft-Rear","definition":"CornerBracket","definition_key":"bracket","parent_definition":"CornerBrackets","no_children":true,"frame":{"origin":[-434,108,0],"x":[0,0,1],"y":[0,1,0],"z":[-1,0,0]},"closed":true,"minimum":[-446,96,-12],"maximum":[-374,120,60],"volume_mm3":35136.38448349045,"local_cylinder_axes":[{"axis":"z","point_mm":[24,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-24],"radius_mm":2.7},{"axis":"z","point_mm":[42,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-42],"radius_mm":2.7}]},
+      {"label":"Bottom","definition":"Board","definition_key":"bottom","parent_definition":"WoodFrameV2","no_children":true,"frame":{"origin":[0,0,0],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[-434,0,0],"maximum":[434,120,12],"volume_mm3":1249095.9289474464,"material":"LIGHTPLY bottom","density_g_cm3":0.55,"color":"#CBA36B"},
+      {"label":"Left","definition":"SideBoard","definition_key":"side","parent_definition":"WoodFrameV2","no_children":true,"frame":{"origin":[-428,0,12],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[-434,0,12],"maximum":[-422,120,456],"volume_mm3":568957.6998353077,"material":"LIGHTPLY side board","density_g_cm3":0.55,"color":"#CBA36B","local_cylinder_axes":[{"axis":"x","point_mm":[0,85,177],"radius_mm":15},{"axis":"x","point_mm":[0,85,349],"radius_mm":15}]},
+      {"label":"Right","definition":"SideBoard","definition_key":"side","parent_definition":"WoodFrameV2","no_children":true,"frame":{"origin":[428,0,12],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[422,0,12],"maximum":[434,120,456],"volume_mm3":568957.6998353077,"material":"LIGHTPLY side board","density_g_cm3":0.55,"color":"#CBA36B","local_cylinder_axes":[{"axis":"x","point_mm":[0,85,177],"radius_mm":15},{"axis":"x","point_mm":[0,85,349],"radius_mm":15}]},
+      {"label":"Roof","definition":"Board","definition_key":"roof","parent_definition":"WoodFrameV2","no_children":true,"frame":{"origin":[0,-10,456],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[-434,-10,456],"maximum":[434,121,468],"volume_mm3":1363596.3891009623,"material":"LIGHTPLY roof","density_g_cm3":0.55,"color":"#CBA36B"},
+      {"label":"Rear","definition":"RearBoard","definition_key":"rear","parent_definition":"WoodFrameV2","no_children":true,"frame":{"origin":[0,111,82],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[-422,111,82],"maximum":[422,120,456],"volume_mm3":2662194.266447077,"material":"LIGHTPLY rear","density_g_cm3":0.55,"color":"#A87D4D","local_cylinder_axes":[{"axis":"y","point_mm":[-392,0,112],"radius_mm":20},{"axis":"y","point_mm":[-392,0,274],"radius_mm":20},{"axis":"y","point_mm":[392,0,112],"radius_mm":20},{"axis":"y","point_mm":[392,0,274],"radius_mm":20}]},
+      {"label":"Panel-1","definition":"Hub75Panel","definition_key":"panel","parent_definition":"HUB75Panels","no_children":true,"frame":{"origin":[-320,39.5,275],"x":[1,0,0],"y":[0,0,1],"z":[0,-1,0]},"closed":true,"minimum":[-399.85,25,115.14500000000001],"maximum":[-240.15,39.5,434.855],"volume_mm3":740336.4614999999,"material":"LED panel envelope","density_g_cm3":1.2,"color":"#242B32"},
+      {"label":"Panel-2","definition":"Hub75Panel","definition_key":"panel","parent_definition":"HUB75Panels","no_children":true,"frame":{"origin":[-160,39.5,275],"x":[1,0,0],"y":[0,0,1],"z":[0,-1,0]},"closed":true,"minimum":[-239.85,25,115.14500000000001],"maximum":[-80.15,39.5,434.855],"volume_mm3":740336.4614999999,"material":"LED panel envelope","density_g_cm3":1.2,"color":"#242B32"},
+      {"label":"Panel-3","definition":"Hub75Panel","definition_key":"panel","parent_definition":"HUB75Panels","no_children":true,"frame":{"origin":[0,39.5,275],"x":[1,0,0],"y":[0,0,1],"z":[0,-1,0]},"closed":true,"minimum":[-79.85,25,115.14500000000001],"maximum":[79.85,39.5,434.855],"volume_mm3":740336.4614999999,"material":"LED panel envelope","density_g_cm3":1.2,"color":"#242B32"},
+      {"label":"Panel-4","definition":"Hub75Panel","definition_key":"panel","parent_definition":"HUB75Panels","no_children":true,"frame":{"origin":[160,39.5,275],"x":[1,0,0],"y":[0,0,1],"z":[0,-1,0]},"closed":true,"minimum":[80.15,25,115.14500000000001],"maximum":[239.85,39.5,434.855],"volume_mm3":740336.4614999999,"material":"LED panel envelope","density_g_cm3":1.2,"color":"#242B32"},
+      {"label":"Panel-5","definition":"Hub75Panel","definition_key":"panel","parent_definition":"HUB75Panels","no_children":true,"frame":{"origin":[320,39.5,275],"x":[1,0,0],"y":[0,0,1],"z":[0,-1,0]},"closed":true,"minimum":[240.15,25,115.14500000000001],"maximum":[399.85,39.5,434.855],"volume_mm3":740336.4614999999,"material":"LED panel envelope","density_g_cm3":1.2,"color":"#242B32"},
+      {"label":"Shelf","definition":"Board","definition_key":"shelf","parent_definition":"WoodFrameV2","no_children":true,"frame":{"origin":[0,0,82],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[-422,0,82],"maximum":[422,110,94],"volume_mm3":1114080,"material":"LIGHTPLY intermediate shelf","density_g_cm3":0.55,"color":"#CBA36B"},
+      {"label":"DividerLeft","definition":"Board","definition_key":"divider","parent_definition":"WoodFrameV2","no_children":true,"frame":{"origin":[-170,0,12],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[-176,0,12],"maximum":[-164,110,82],"volume_mm3":92400,"material":"LIGHTPLY lower divider","density_g_cm3":0.55,"color":"#CBA36B"},
+      {"label":"DividerRight","definition":"Board","definition_key":"divider","parent_definition":"WoodFrameV2","no_children":true,"frame":{"origin":[170,0,12],"x":[1,0,0],"y":[0,1,0],"z":[0,0,1]},"closed":true,"minimum":[164,0,12],"maximum":[176,110,82],"volume_mm3":92400,"material":"LIGHTPLY lower divider","density_g_cm3":0.55,"color":"#CBA36B"}
+    ],
+    "contacts": []
+  },
+  "parameters": {
+    "opening_width_mm": {
+      "unit": "mm",
+      "value": 844
+    },
+    "opening_height_mm": {
+      "unit": "mm",
+      "value": 362
+    },
+    "panel_recess_depth_mm": {
+      "unit": "mm",
+      "value": 25
+    },
+    "frame_wood_thickness_mm": {
+      "unit": "mm",
+      "value": 12
+    },
+    "panel_wood_thickness_mm": {
+      "unit": "mm",
+      "value": 9
+    },
+    "cabinet_depth_mm": {
+      "unit": "mm",
+      "value": 120
+    },
+    "roof_front_overhang_mm": {
+      "unit": "mm",
+      "value": 10
+    },
+    "roof_rear_overhang_mm": {
+      "unit": "mm",
+      "value": 1
+    },
+    "corner_radius_mm": {
+      "unit": "mm",
+      "value": 4
+    },
+    "bracket_width_mm": {
+      "unit": "mm",
+      "value": 24
+    },
+    "glazing_wood_width_mm": {
+      "unit": "mm",
+      "value": 12
+    },
+    "glazing_wood_depth_mm": {
+      "unit": "mm",
+      "value": 12
+    },
+    "side_panel_depth_mm": {
+      "unit": "mm",
+      "value": 120
+    },
+    "lower_compartment_height_mm": {
+      "unit": "mm",
+      "value": 70
+    }
+  },
+  "reference_step": {
+    "file": "production-reference.step",
+    "git_blob": "065d5cdc5837b798c5f762ad589c09982b2a584c",
+    "body_count": 26,
+    "tolerance_mm": 0.05,
+    "volume_tolerance_mm3": 0.05,
+    "spacing_mm": 0.25,
+    "source_correction": {
+      "file": "rear-board-source-correction.step",
+      "git_blob": "1ed9ff932287b1ec4dd885362351bff08e37a3ef",
+      "minimum": [
+        -422,
+        111,
+        82
+      ],
+      "maximum": [
+        422,
+        120,
+        456
+      ],
+      "historical_volume_mm3": 2840904,
+      "corrected_volume_mm3": 2662194.266447077,
+      "historical_deviation_mm": 50,
+      "missing_cut_regions": 2,
+      "historical_faces": 6,
+      "corrected_faces": 18,
+      "provenance": "Original production source 02cda9b13966053e248c0cd2316a713636918cd5, rear_board.py blob f71fa5277cebc368e5d85b71545f97caaa08a936; independently reconstructed with CadQuery 2.8.0 / OpenCASCADE by reference/hand_opening_oracle.py; original STEP unchanged. Diagnostic run 47573712942 identified exactly two material regions missing from the source-intended cuts."
+    }
+  },
+  "edits": [
+    {
+      "name": "frame_wood_thickness_mm",
+      "value": 13,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {
+        "Window": {"origin":[0,12,97],"minimum":[-420,12,97],"maximum":[420,16,457]},
+        "GlassBottom": {"origin":[0,0,96],"minimum":[-422,0,96],"maximum":[422,12,108]},
+        "GlassTop": {"origin":[0,12,458],"minimum":[-422,0,446],"maximum":[422,12,458]},
+        "GlassLeft": {"origin":[-422,0,277],"minimum":[-422,0,96],"maximum":[-410,12,458]},
+        "GlassRight": {"origin":[422,0,277],"minimum":[410,0,96],"maximum":[422,12,458]},
+        "TopLeft-Front": {"origin":[-435,12,471],"minimum":[-447,0,411],"maximum":[-375,24,483],"local_cylinder_axes":[{"axis":"z","point_mm":[25,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-25],"radius_mm":2.7},{"axis":"z","point_mm":[43,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-43],"radius_mm":2.7}]},
+        "TopLeft-Rear": {"origin":[-435,108,471],"minimum":[-447,96,411],"maximum":[-375,120,483],"local_cylinder_axes":[{"axis":"z","point_mm":[25,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-25],"radius_mm":2.7},{"axis":"z","point_mm":[43,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-43],"radius_mm":2.7}]},
+        "TopRight-Front": {"origin":[435,12,471],"minimum":[375,0,411],"maximum":[447,24,483],"local_cylinder_axes":[{"axis":"z","point_mm":[25,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-25],"radius_mm":2.7},{"axis":"z","point_mm":[43,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-43],"radius_mm":2.7}]},
+        "TopRight-Rear": {"origin":[435,108,471],"minimum":[375,96,411],"maximum":[447,120,483],"local_cylinder_axes":[{"axis":"z","point_mm":[25,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-25],"radius_mm":2.7},{"axis":"z","point_mm":[43,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-43],"radius_mm":2.7}]},
+        "BottomRight-Front": {"origin":[435,12,0],"minimum":[375,0,-12],"maximum":[447,24,60],"local_cylinder_axes":[{"axis":"z","point_mm":[25,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-25],"radius_mm":2.7},{"axis":"z","point_mm":[43,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-43],"radius_mm":2.7}]},
+        "BottomRight-Rear": {"origin":[435,108,0],"minimum":[375,96,-12],"maximum":[447,120,60],"local_cylinder_axes":[{"axis":"z","point_mm":[25,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-25],"radius_mm":2.7},{"axis":"z","point_mm":[43,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-43],"radius_mm":2.7}]},
+        "BottomLeft-Front": {"origin":[-435,12,0],"minimum":[-447,0,-12],"maximum":[-375,24,60],"local_cylinder_axes":[{"axis":"z","point_mm":[25,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-25],"radius_mm":2.7},{"axis":"z","point_mm":[43,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-43],"radius_mm":2.7}]},
+        "BottomLeft-Rear": {"origin":[-435,108,0],"minimum":[-447,96,-12],"maximum":[-375,120,60],"local_cylinder_axes":[{"axis":"z","point_mm":[25,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-25],"radius_mm":2.7},{"axis":"z","point_mm":[43,0,0],"radius_mm":2.7},{"axis":"x","point_mm":[0,0,-43],"radius_mm":2.7}]},
+        "Bottom": {"minimum":[-435,0,0],"maximum":[435,120,13],"volume_mm3":1356375.9289474464},
+        "Left": {"origin":[-428.5,0,13],"minimum":[-435,0,13],"maximum":[-422,120,458],"volume_mm3":617930.84148825},
+        "Right": {"origin":[428.5,0,13],"minimum":[422,0,13],"maximum":[435,120,458],"volume_mm3":617930.84148825},
+        "Roof": {"origin":[0,-10,458],"minimum":[-435,-10,458],"maximum":[435,121,471],"volume_mm3":1480710.3891009623},
+        "Rear": {"origin":[0,111,83],"minimum":[-422,111,83],"maximum":[422,120,458],"volume_mm3":2669790.266447077},
+        "Panel-1": {"origin":[-320,39.5,277],"minimum":[-399.85,25,117.14500000000001],"maximum":[-240.15,39.5,436.855]},
+        "Panel-2": {"origin":[-160,39.5,277],"minimum":[-239.85,25,117.14500000000001],"maximum":[-80.15,39.5,436.855]},
+        "Panel-3": {"origin":[0,39.5,277],"minimum":[-79.85,25,117.14500000000001],"maximum":[79.85,39.5,436.855]},
+        "Panel-4": {"origin":[160,39.5,277],"minimum":[80.15,25,117.14500000000001],"maximum":[239.85,39.5,436.855]},
+        "Panel-5": {"origin":[320,39.5,277],"minimum":[240.15,25,117.14500000000001],"maximum":[399.85,39.5,436.855]},
+        "Shelf": {"origin":[0,0,83],"minimum":[-422,0,83],"maximum":[422,110,96],"volume_mm3":1206920},
+        "DividerLeft": {"origin":[-170.10000000000002,0,13],"minimum":[-176.60000000000002,0,13],"maximum":[-163.60000000000002,110,83],"volume_mm3":100100},
+        "DividerRight": {"origin":[170.10000000000002,0,13],"minimum":[163.60000000000002,0,13],"maximum":[176.60000000000002,110,83],"volume_mm3":100100}
+      }
+    },
+    {
+      "name": "frame_wood_thickness_mm",
+      "value": 12,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {}
+    },
+    {
+      "name": "corner_radius_mm",
+      "value": 5,
+      "placement_changes": {
+        "TopLeft-Front": {"volume_mm3":35182.89299351899},
+        "TopLeft-Rear": {"volume_mm3":35182.89299351899},
+        "TopRight-Front": {"volume_mm3":35182.89299351899},
+        "TopRight-Rear": {"volume_mm3":35182.89299351899},
+        "BottomRight-Front": {"volume_mm3":35182.89299351899},
+        "BottomRight-Rear": {"volume_mm3":35182.89299351899},
+        "BottomLeft-Front": {"volume_mm3":35182.89299351899},
+        "BottomLeft-Rear": {"volume_mm3":35182.89299351899},
+        "Bottom": {"volume_mm3":1248632.3889803847},
+        "Roof": {"volume_mm3":1363090.3579702533}
+      }
+    },
+    {
+      "name": "corner_radius_mm",
+      "value": 4,
+      "placement_changes": {}
+    },
+    {
+      "name": "bracket_width_mm",
+      "value": 26,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {
+        "TopLeft-Front": {"origin":[-434,13,468],"maximum":[-374,26,480],"volume_mm3":38256.53174226175},
+        "TopLeft-Rear": {"origin":[-434,107,468],"minimum":[-446,94,408],"volume_mm3":38256.53174226175},
+        "TopRight-Front": {"origin":[434,13,468],"maximum":[446,26,480],"volume_mm3":38256.53174226175},
+        "TopRight-Rear": {"origin":[434,107,468],"minimum":[374,94,408],"volume_mm3":38256.53174226175},
+        "BottomRight-Front": {"origin":[434,13,0],"maximum":[446,26,60],"volume_mm3":38256.53174226175},
+        "BottomRight-Rear": {"origin":[434,107,0],"minimum":[374,94,-12],"volume_mm3":38256.53174226175},
+        "BottomLeft-Front": {"origin":[-434,13,0],"maximum":[-374,26,60],"volume_mm3":38256.53174226175},
+        "BottomLeft-Rear": {"origin":[-434,107,0],"minimum":[-446,94,-12],"volume_mm3":38256.53174226175}
+      }
+    },
+    {
+      "name": "bracket_width_mm",
+      "value": 24,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {}
+    },
+    {
+      "name": "opening_width_mm",
+      "value": 854,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {
+        "GlassBottom": {"minimum":[-427,0,94],"maximum":[427,12,106],"volume_mm3":121248},
+        "GlassTop": {"minimum":[-427,0,444],"maximum":[427,12,456],"volume_mm3":121248},
+        "GlassLeft": {"origin":[-427,0,275],"minimum":[-427,0,94],"maximum":[-415,12,456]},
+        "GlassRight": {"origin":[427,0,275],"minimum":[415,0,94],"maximum":[427,12,456]},
+        "TopLeft-Front": {"origin":[-439,12,468],"minimum":[-451,0,408],"maximum":[-379,24,480]},
+        "TopLeft-Rear": {"origin":[-439,108,468],"minimum":[-451,96,408],"maximum":[-379,120,480]},
+        "TopRight-Front": {"origin":[439,12,468],"minimum":[379,0,408],"maximum":[451,24,480]},
+        "TopRight-Rear": {"origin":[439,108,468],"minimum":[379,96,408],"maximum":[451,120,480]},
+        "BottomRight-Front": {"origin":[439,12,0],"minimum":[379,0,-12],"maximum":[451,24,60]},
+        "BottomRight-Rear": {"origin":[439,108,0],"minimum":[379,96,-12],"maximum":[451,120,60]},
+        "BottomLeft-Front": {"origin":[-439,12,0],"minimum":[-451,0,-12],"maximum":[-379,24,60]},
+        "BottomLeft-Rear": {"origin":[-439,108,0],"minimum":[-451,96,-12],"maximum":[-379,120,60]},
+        "Bottom": {"minimum":[-439,0,0],"maximum":[439,120,12],"volume_mm3":1263495.9289474464},
+        "Left": {"origin":[-433,0,12],"minimum":[-439,0,12],"maximum":[-427,120,456]},
+        "Right": {"origin":[433,0,12],"minimum":[427,0,12],"maximum":[439,120,456]},
+        "Roof": {"minimum":[-439,-10,456],"maximum":[439,121,468],"volume_mm3":1379316.3891009623},
+        "Rear": {"minimum":[-427,111,82],"maximum":[427,120,456],"volume_mm3":2695854.266447077,"local_cylinder_axes":[{"axis":"y","point_mm":[-397,0,112],"radius_mm":20},{"axis":"y","point_mm":[-397,0,274],"radius_mm":20},{"axis":"y","point_mm":[397,0,112],"radius_mm":20},{"axis":"y","point_mm":[397,0,274],"radius_mm":20}]},
+        "Shelf": {"minimum":[-427,0,82],"maximum":[427,110,94],"volume_mm3":1127280},
+        "DividerLeft": {"origin":[-172,0,12],"minimum":[-178,0,12],"maximum":[-166,110,82]},
+        "DividerRight": {"origin":[172,0,12],"minimum":[166,0,12],"maximum":[178,110,82]}
+      }
+    },
+    {
+      "name": "opening_width_mm",
+      "value": 844,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {}
+    },
+    {
+      "name": "opening_height_mm",
+      "value": 366,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {
+        "Window": {"origin":[0,12,97],"minimum":[-420,12,97],"maximum":[420,16,457]},
+        "GlassTop": {"origin":[0,12,460],"minimum":[-422,0,448],"maximum":[422,12,460]},
+        "GlassLeft": {"origin":[-422,0,277],"maximum":[-410,12,460],"volume_mm3":50976},
+        "GlassRight": {"origin":[422,0,277],"maximum":[422,12,460],"volume_mm3":50976},
+        "TopLeft-Front": {"origin":[-434,12,472],"minimum":[-446,0,412],"maximum":[-374,24,484]},
+        "TopLeft-Rear": {"origin":[-434,108,472],"minimum":[-446,96,412],"maximum":[-374,120,484]},
+        "TopRight-Front": {"origin":[434,12,472],"minimum":[374,0,412],"maximum":[446,24,484]},
+        "TopRight-Rear": {"origin":[434,108,472],"minimum":[374,96,412],"maximum":[446,120,484]},
+        "Left": {"maximum":[-422,120,460],"volume_mm3":574717.6998353077},
+        "Right": {"maximum":[434,120,460],"volume_mm3":574717.6998353077},
+        "Roof": {"origin":[0,-10,460],"minimum":[-434,-10,460],"maximum":[434,121,472]},
+        "Rear": {"maximum":[422,120,460],"volume_mm3":2692578.266447077},
+        "Panel-1": {"origin":[-320,39.5,277],"minimum":[-399.85,25,117.14500000000001],"maximum":[-240.15,39.5,436.855]},
+        "Panel-2": {"origin":[-160,39.5,277],"minimum":[-239.85,25,117.14500000000001],"maximum":[-80.15,39.5,436.855]},
+        "Panel-3": {"origin":[0,39.5,277],"minimum":[-79.85,25,117.14500000000001],"maximum":[79.85,39.5,436.855]},
+        "Panel-4": {"origin":[160,39.5,277],"minimum":[80.15,25,117.14500000000001],"maximum":[239.85,39.5,436.855]},
+        "Panel-5": {"origin":[320,39.5,277],"minimum":[240.15,25,117.14500000000001],"maximum":[399.85,39.5,436.855]}
+      }
+    },
+    {
+      "name": "opening_height_mm",
+      "value": 362,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {}
+    },
+    {
+      "name": "cabinet_depth_mm",
+      "value": 125,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {
+        "TopLeft-Rear": {"origin":[-434,113,468],"minimum":[-446,101,408],"maximum":[-374,125,480]},
+        "TopRight-Rear": {"origin":[434,113,468],"minimum":[374,101,408],"maximum":[446,125,480]},
+        "BottomRight-Rear": {"origin":[434,113,0],"minimum":[374,101,-12],"maximum":[446,125,60]},
+        "BottomLeft-Rear": {"origin":[-434,113,0],"minimum":[-446,101,-12],"maximum":[-374,125,60]},
+        "Rear": {"origin":[0,116,82],"minimum":[-422,116,82],"maximum":[422,125,456]},
+        "Shelf": {"maximum":[422,115,94],"volume_mm3":1164720},
+        "DividerLeft": {"maximum":[-164,115,82],"volume_mm3":96600},
+        "DividerRight": {"maximum":[176,115,82],"volume_mm3":96600}
+      }
+    },
+    {
+      "name": "cabinet_depth_mm",
+      "value": 120,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {}
+    },
+    {
+      "name": "panel_recess_depth_mm",
+      "value": 27,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {
+        "Panel-1": {"origin":[-320,41.5,275],"minimum":[-399.85,27,115.14500000000001],"maximum":[-240.15,41.5,434.855]},
+        "Panel-2": {"origin":[-160,41.5,275],"minimum":[-239.85,27,115.14500000000001],"maximum":[-80.15,41.5,434.855]},
+        "Panel-3": {"origin":[0,41.5,275],"minimum":[-79.85,27,115.14500000000001],"maximum":[79.85,41.5,434.855]},
+        "Panel-4": {"origin":[160,41.5,275],"minimum":[80.15,27,115.14500000000001],"maximum":[239.85,41.5,434.855]},
+        "Panel-5": {"origin":[320,41.5,275],"minimum":[240.15,27,115.14500000000001],"maximum":[399.85,41.5,434.855]}
+      }
+    },
+    {
+      "name": "panel_recess_depth_mm",
+      "value": 25,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {}
+    },
+    {
+      "name": "glazing_wood_depth_mm",
+      "value": 13,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {
+        "Window": {"origin":[0,13,95],"minimum":[-420,13,95],"maximum":[420,17,455]},
+        "GlassBottom": {"maximum":[422,13,106],"volume_mm3":129792},
+        "GlassTop": {"origin":[0,13,456],"maximum":[422,13,456],"volume_mm3":129792},
+        "GlassLeft": {"maximum":[-410,13,456],"volume_mm3":54600},
+        "GlassRight": {"maximum":[422,13,456],"volume_mm3":54600}
+      }
+    },
+    {
+      "name": "glazing_wood_depth_mm",
+      "value": 12,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {}
+    },
+    {
+      "name": "panel_wood_thickness_mm",
+      "value": 10,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {
+        "Rear": {"origin":[0,110,82],"minimum":[-422,110,82],"volume_mm3":2957993.629385641}
+      }
+    },
+    {
+      "name": "panel_wood_thickness_mm",
+      "value": 9,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {}
+    },
+    {
+      "name": "roof_front_overhang_mm",
+      "value": 12,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {
+        "Roof": {"origin":[0,-12,456],"minimum":[-434,-12,456],"volume_mm3":1384414.6545834197}
+      }
+    },
+    {
+      "name": "roof_front_overhang_mm",
+      "value": 10,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {}
+    },
+    {
+      "name": "roof_rear_overhang_mm",
+      "value": 2,
+      "placement_changes": {
+        "Roof": {"maximum":[434,122,468],"volume_mm3":1374005.521842191}
+      }
+    },
+    {
+      "name": "roof_rear_overhang_mm",
+      "value": 1,
+      "placement_changes": {}
+    },
+    {
+      "name": "glazing_wood_width_mm",
+      "value": 13,
+      "placement_changes": {
+        "GlassBottom": {"maximum":[422,12,107],"volume_mm3":129636},
+        "GlassTop": {"minimum":[-422,0,443],"volume_mm3":129636},
+        "GlassLeft": {"maximum":[-409,12,456],"volume_mm3":54444},
+        "GlassRight": {"minimum":[409,0,94],"volume_mm3":54444}
+      }
+    },
+    {
+      "name": "glazing_wood_width_mm",
+      "value": 12,
+      "placement_changes": {}
+    },
+    {
+      "name": "lower_compartment_height_mm",
+      "value": 75,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {
+        "Window": {"origin":[0,12,100],"minimum":[-420,12,100],"maximum":[420,16,460]},
+        "GlassBottom": {"origin":[0,0,99],"minimum":[-422,0,99],"maximum":[422,12,111]},
+        "GlassTop": {"origin":[0,12,461],"minimum":[-422,0,449],"maximum":[422,12,461]},
+        "GlassLeft": {"origin":[-422,0,280],"minimum":[-422,0,99],"maximum":[-410,12,461]},
+        "GlassRight": {"origin":[422,0,280],"minimum":[410,0,99],"maximum":[422,12,461]},
+        "TopLeft-Front": {"origin":[-434,12,473],"minimum":[-446,0,413],"maximum":[-374,24,485]},
+        "TopLeft-Rear": {"origin":[-434,108,473],"minimum":[-446,96,413],"maximum":[-374,120,485]},
+        "TopRight-Front": {"origin":[434,12,473],"minimum":[374,0,413],"maximum":[446,24,485]},
+        "TopRight-Rear": {"origin":[434,108,473],"minimum":[374,96,413],"maximum":[446,120,485]},
+        "Left": {"maximum":[-422,120,461],"volume_mm3":576157.6998353077},
+        "Right": {"maximum":[434,120,461],"volume_mm3":576157.6998353077},
+        "Roof": {"origin":[0,-10,461],"minimum":[-434,-10,461],"maximum":[434,121,473]},
+        "Rear": {"origin":[0,111,87],"minimum":[-422,111,87],"maximum":[422,120,461],"local_cylinder_axes":[{"axis":"y","point_mm":[-392,0,107],"radius_mm":20},{"axis":"y","point_mm":[-392,0,269],"radius_mm":20},{"axis":"y","point_mm":[392,0,107],"radius_mm":20},{"axis":"y","point_mm":[392,0,269],"radius_mm":20}]},
+        "Panel-1": {"origin":[-320,39.5,280],"minimum":[-399.85,25,120.14500000000001],"maximum":[-240.15,39.5,439.855]},
+        "Panel-2": {"origin":[-160,39.5,280],"minimum":[-239.85,25,120.14500000000001],"maximum":[-80.15,39.5,439.855]},
+        "Panel-3": {"origin":[0,39.5,280],"minimum":[-79.85,25,120.14500000000001],"maximum":[79.85,39.5,439.855]},
+        "Panel-4": {"origin":[160,39.5,280],"minimum":[80.15,25,120.14500000000001],"maximum":[239.85,39.5,439.855]},
+        "Panel-5": {"origin":[320,39.5,280],"minimum":[240.15,25,120.14500000000001],"maximum":[399.85,39.5,439.855]},
+        "Shelf": {"origin":[0,0,87],"minimum":[-422,0,87],"maximum":[422,110,99]},
+        "DividerLeft": {"maximum":[-164,110,87],"volume_mm3":99000},
+        "DividerRight": {"maximum":[176,110,87],"volume_mm3":99000}
+      }
+    },
+    {
+      "name": "lower_compartment_height_mm",
+      "value": 70,
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "placement_changes": {}
+    },
+    {
+      "name": "side_panel_depth_mm",
+      "value": 122,
+      "placement_changes": {
+        "Bottom": {"maximum":[434,122,12],"volume_mm3":1269914.1944299038},
+        "Left": {"maximum":[-422,122,456],"volume_mm3":579613.6998353077},
+        "Right": {"maximum":[434,122,456],"volume_mm3":579613.6998353077},
+        "Roof": {"maximum":[434,123,468],"volume_mm3":1384414.6545834197}
+      }
+    },
+    {
+      "name": "side_panel_depth_mm",
+      "value": 120,
+      "placement_changes": {}
+    }
+  ]
+}

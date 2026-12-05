@@ -38,11 +38,17 @@ def verify_assembly(measured, tree, mass, interference, contract, *, tolerance_m
     if active != owned or any(len(definitions[o["component"]]["bodies"]) != len(o["bodies"])
                               for o in rows):
         raise RuntimeError("Unexpected direct body ownership in assembly")
-    expected_names = {p["definition"] for p in wanted}
-    if Counter(definitions[i]["name"] for i in active) != Counter(expected_names):
+    expected_names = {}
+    for p in wanted:
+        key = p.get("definition_key", p["definition"])
+        if expected_names.setdefault(key, p["definition"]) != p["definition"]:
+            raise RuntimeError("One definition key names different component types")
+    if Counter(definitions[i]["name"] for i in active) != Counter(expected_names.values()):
         raise RuntimeError("Unexpected shared component definitions")
     remaining = list(rows)
     matched = []
+    group_ids = {}
+    labeled_paths = {}
     for p in wanted:
         matches = [o for o in remaining
                    if definitions[o["component"]]["name"] == p["definition"]
@@ -53,6 +59,13 @@ def verify_assembly(measured, tree, mass, interference, contract, *, tolerance_m
         if len(matches) != 1:
             raise RuntimeError(f"Expected one native placement for {p}, got {len(matches)}")
         row = matches[0]
+        key = p.get("definition_key", p["definition"])
+        if group_ids.setdefault(key, row["component"]) != row["component"]:
+            raise RuntimeError(f"Expected linked placements for definition {key}")
+        if "label" in p:
+            if p["label"] in labeled_paths:
+                raise RuntimeError("Duplicate expected placement label")
+            labeled_paths[p["label"]] = tuple(row["path"])
         if p.get("no_children", False) and definitions[row["component"]].get("children"):
             raise RuntimeError("Unexpected child components in multi-body definition")
         pairs = _match_bodies(row, p, measured_by_name, tolerance_mm, tolerance_mm3)
@@ -66,16 +79,28 @@ def verify_assembly(measured, tree, mass, interference, contract, *, tolerance_m
                     raise RuntimeError(f"Native assembly material mismatch: {body}")
             matched.append((expected, body))
         remaining.remove(row)
+    if len(set(group_ids.values())) != len(group_ids):
+        raise RuntimeError("Distinct expected definitions share one native component")
     if (interference["unchecked"] or interference["budget_exceeded"]
             or interference.get("truncated", False) or interference["checked"] != len(measured)):
         raise RuntimeError("Incomplete native interference check")
     contacts = list(interference["interferences"])
     for allowed in contract["contacts"]:
-        pair = sorted(allowed["components"])
-        matches = [c for c in contacts
-                   if sorted((c["a_part"]["component"], c["b_part"]["component"])) == pair
-                   and _near(c["volume_mm3"], allowed["volume_mm3"], tolerance_mm3)]
-        if len(matches) != allowed["count"]:
+        if "placements" in allowed:
+            pair = sorted(labeled_paths[label] for label in allowed["placements"])
+            if len(pair) != 2 or pair[0] == pair[1]:
+                raise RuntimeError("Contact requires two distinct physical placements")
+            matches = [c for c in contacts if sorted(
+                (tuple(c["a_part"]["path_ids"]), tuple(c["b_part"]["path_ids"]))) == pair
+                and _near(c["volume_mm3"], allowed["volume_mm3"], tolerance_mm3)]
+            count = 1
+        else:
+            pair = sorted(allowed["components"])
+            matches = [c for c in contacts
+                       if sorted((c["a_part"]["component"], c["b_part"]["component"])) == pair
+                       and _near(c["volume_mm3"], allowed["volume_mm3"], tolerance_mm3)]
+            count = allowed["count"]
+        if len(matches) != count:
             raise RuntimeError(f"Unexpected contact count for {pair}: {len(matches)}")
         for contact in matches:
             contacts.remove(contact)

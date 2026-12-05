@@ -223,5 +223,40 @@ class PublishScopeTests(unittest.TestCase):
             self.assertTrue((worktree / "main/models/new/model.sc").is_file())
 
 
+    def test_qualification_only_cases_never_enter_published_scopes(self):
+        for namespace, full in (("main", True), ("dev", False), ("test", True)):
+            with self.subTest(namespace=namespace), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                worktree = root / "worktree"
+                candidate = root / "candidate"
+                for variant in ("box", "box-marked-check"):
+                    directory = candidate / "models" / variant
+                    directory.mkdir(parents=True)
+                    (directory / "model.sc").write_text(variant, encoding="utf-8")
+                plan = write_plan(candidate / "build-plan.json", namespace, "2" * 40,
+                                  [{"id": "box"},
+                                   {"id": "box-marked-check", "qualification_only": True}])
+                if namespace == "test":
+                    baseline = worktree / "dev/models/box"
+                    baseline.mkdir(parents=True)
+                    (baseline / "model.sc").write_text("old", encoding="utf-8")
+                    write_plan(worktree / "dev/build-plan.json", "dev", "1" * 40,
+                               [{"id": "box"}])
+                    _update_test_scope(worktree=worktree, candidate_scope=candidate,
+                                       candidate_plan=plan, active_ids={"box"},
+                                       baseline_namespace="dev")
+                else:
+                    _update_scope(worktree=worktree, candidate_scope=candidate,
+                                  candidate_plan=plan, active_ids={"box"},
+                                  namespace=namespace, full=full)
+                scope = worktree / namespace
+                self.assertTrue((scope / "models/box/model.sc").is_file())
+                self.assertFalse((scope / "models/box-marked-check").exists())
+                durable = json.loads((scope / "build-plan.json").read_text())
+                self.assertEqual([r["id"] for r in durable["models"]], ["box"])
+                self.assertTrue((candidate / "models/box-marked-check/model.sc").is_file())
+                self.assertEqual(len(plan["models"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

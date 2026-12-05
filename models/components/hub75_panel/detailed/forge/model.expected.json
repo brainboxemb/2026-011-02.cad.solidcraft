@@ -1,0 +1,243 @@
+{
+  "tolerance_mm": 0.0001,
+  "tolerance_mm3": 0.05,
+  "unordered_bodies": true,
+  "bodies": [
+    {"closed": true, "minimum": [-79.85, -159.855, 0], "maximum": [79.85, 159.855, 17.5], "volume_mm3": 321824.066089855},
+    {"closed": true, "minimum": [-13.95, -118.25, 2.63], "maximum": [13.95, -108.75, 13.27], "volume_mm3": 2768.8607279999997},
+    {"closed": true, "minimum": [-13.95, 108.75, 2.63], "maximum": [13.95, 118.25, 13.27], "volume_mm3": 2768.8607279999997},
+    {"closed": true, "minimum": [20.449375, -41.97099999999999, 3], "maximum": [33.449375, -21.97099999999999, 10], "volume_mm3": 1819.9999999999998},
+    {"closed": true, "minimum": [-42.2, 105.94000000000003, 2], "maximum": [-33.8, 121.06000000000003, 2.1], "volume_mm3": 5.538960000000001},
+    {"closed": true, "minimum": [-42.2, -127.07658974999998, 2], "maximum": [-33.8, -111.95658974999998, 2.1], "volume_mm3": 5.538960000000002},
+    {"closed": true, "minimum": [37.373437499999994, 34.963750000000005, 2], "maximum": [55.373437499999994, 44.963750000000005, 2.1], "volume_mm3": 7.85},
+    {"closed": true, "minimum": [37.373437499999994, -124.51658974999998, 2], "maximum": [55.373437499999994, -114.51658974999998, 2.1], "volume_mm3": 7.85}
+  ],
+  "assembly": {
+    "placements": [
+      {"definition": "Hub75PanelHousing", "frame": {"origin": [0, 0, 0], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 321824.066089855, "material": "HUB75 housing", "density_g_cm3": 1.2, "color": "#B8B8B8", "parent_definition": "Hub75PanelDetailed"},
+      {"definition": "DataConnector", "frame": {"origin": [0, -113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+      {"definition": "DataConnector", "frame": {"origin": [0, 113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+      {"definition": "PowerConnector", "frame": {"origin": [26.949375, -31.97099999999999, 3], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 1819.9999999999998, "parent_definition": "Hub75PanelDetailed"},
+      {"definition": "ArrowDown", "frame": {"origin": [-38, 113.50000000000003, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000001, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+      {"definition": "ArrowDown", "frame": {"origin": [-38, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000002, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+      {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, 39.963750000000005, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+      {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"}
+    ],
+    "contacts": []
+  },
+  "parameters": {
+    "width_mm": {
+      "unit": "mm",
+      "value": 159.7
+    },
+    "height_mm": {
+      "unit": "mm",
+      "value": 319.71
+    },
+    "depth_mm": {
+      "unit": "mm",
+      "value": 14.5
+    },
+    "front_depth_mm": {
+      "unit": "mm",
+      "value": 2
+    },
+    "rear_inset_mm": {
+      "unit": "mm",
+      "value": 1.25
+    },
+    "rear_side_rail_mm": {
+      "unit": "mm",
+      "value": 12.5
+    },
+    "rear_crossbar_mm": {
+      "unit": "mm",
+      "value": 20
+    },
+    "rear_end_rail_mm": {
+      "unit": "mm",
+      "value": 10.75
+    },
+    "mount_x_mm": {
+      "unit": "mm",
+      "value": 72
+    },
+    "mount_y_mm": {
+      "unit": "mm",
+      "value": 152
+    },
+    "hole_diameter_mm": {
+      "unit": "mm",
+      "value": 3
+    }
+  },
+  "native_commands": {
+    "solid.loft": 0
+  },
+  "edits": [
+    {
+      "name": "depth_mm",
+      "value": 15,
+      "bodies": [
+        {"closed": true, "minimum": [-79.85, -159.855, 0], "maximum": [79.85, 159.855, 18], "volume_mm3": 330626.9383475326},
+        {"closed": true, "minimum": [-13.95, -118.25, 2.63], "maximum": [13.95, -108.75, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [-13.95, 108.75, 2.63], "maximum": [13.95, 118.25, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [20.449375, -41.97099999999999, 3], "maximum": [33.449375, -21.97099999999999, 10], "volume_mm3": 1819.9999999999998},
+        {"closed": true, "minimum": [-42.2, 105.94000000000003, 2], "maximum": [-33.8, 121.06000000000003, 2.1], "volume_mm3": 5.538960000000001},
+        {"closed": true, "minimum": [-42.2, -127.07658974999998, 2], "maximum": [-33.8, -111.95658974999998, 2.1], "volume_mm3": 5.538960000000002},
+        {"closed": true, "minimum": [37.373437499999994, 34.963750000000005, 2], "maximum": [55.373437499999994, 44.963750000000005, 2.1], "volume_mm3": 7.85},
+        {"closed": true, "minimum": [37.373437499999994, -124.51658974999998, 2], "maximum": [55.373437499999994, -114.51658974999998, 2.1], "volume_mm3": 7.85}
+      ],
+      "assembly": {
+        "placements": [
+          {"definition": "Hub75PanelHousing", "frame": {"origin": [0, 0, 0], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 330626.9383475326, "material": "HUB75 housing", "density_g_cm3": 1.2, "color": "#B8B8B8", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, -113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, 113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "PowerConnector", "frame": {"origin": [26.949375, -31.97099999999999, 3], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 1819.9999999999998, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, 113.50000000000003, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000001, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000002, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, 39.963750000000005, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"}
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "depth_mm",
+      "value": 14.5,
+      "bodies": [
+        {"closed": true, "minimum": [-79.85, -159.855, 0], "maximum": [79.85, 159.855, 17.5], "volume_mm3": 321824.066089855},
+        {"closed": true, "minimum": [-13.95, -118.25, 2.63], "maximum": [13.95, -108.75, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [-13.95, 108.75, 2.63], "maximum": [13.95, 118.25, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [20.449375, -41.97099999999999, 3], "maximum": [33.449375, -21.97099999999999, 10], "volume_mm3": 1819.9999999999998},
+        {"closed": true, "minimum": [-42.2, 105.94000000000003, 2], "maximum": [-33.8, 121.06000000000003, 2.1], "volume_mm3": 5.538960000000001},
+        {"closed": true, "minimum": [-42.2, -127.07658974999998, 2], "maximum": [-33.8, -111.95658974999998, 2.1], "volume_mm3": 5.538960000000002},
+        {"closed": true, "minimum": [37.373437499999994, 34.963750000000005, 2], "maximum": [55.373437499999994, 44.963750000000005, 2.1], "volume_mm3": 7.85},
+        {"closed": true, "minimum": [37.373437499999994, -124.51658974999998, 2], "maximum": [55.373437499999994, -114.51658974999998, 2.1], "volume_mm3": 7.85}
+      ],
+      "assembly": {
+        "placements": [
+          {"definition": "Hub75PanelHousing", "frame": {"origin": [0, 0, 0], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 321824.066089855, "material": "HUB75 housing", "density_g_cm3": 1.2, "color": "#B8B8B8", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, -113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, 113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "PowerConnector", "frame": {"origin": [26.949375, -31.97099999999999, 3], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 1819.9999999999998, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, 113.50000000000003, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000001, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000002, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, 39.963750000000005, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"}
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "rear_side_rail_mm",
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "value": 13,
+      "bodies": [
+        {"closed": true, "minimum": [-79.85, -159.855, 0], "maximum": [79.85, 159.855, 17.5], "volume_mm3": 324489.64252365474},
+        {"closed": true, "minimum": [-13.95, -118.25, 2.63], "maximum": [13.95, -108.75, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [-13.95, 108.75, 2.63], "maximum": [13.95, 118.25, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [20.449375, -41.97099999999999, 3], "maximum": [33.449375, -21.97099999999999, 10], "volume_mm3": 1819.9999999999998},
+        {"closed": true, "minimum": [-42.2, 105.94000000000003, 2], "maximum": [-33.8, 121.06000000000003, 2.1], "volume_mm3": 5.538960000000001},
+        {"closed": true, "minimum": [-42.2, -127.07658974999998, 2], "maximum": [-33.8, -111.95658974999998, 2.1], "volume_mm3": 5.538960000000002},
+        {"closed": true, "minimum": [36.874374999999986, 34.963750000000005, 2], "maximum": [54.874374999999986, 44.963750000000005, 2.1], "volume_mm3": 7.85},
+        {"closed": true, "minimum": [36.874374999999986, -124.51658974999998, 2], "maximum": [54.874374999999986, -114.51658974999998, 2.1], "volume_mm3": 7.85}
+      ],
+      "assembly": {
+        "placements": [
+          {"definition": "Hub75PanelHousing", "frame": {"origin": [0, 0, 0], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 324489.64252365474, "material": "HUB75 housing", "density_g_cm3": 1.2, "color": "#B8B8B8", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, -113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, 113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "PowerConnector", "frame": {"origin": [26.949375, -31.97099999999999, 3], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 1819.9999999999998, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, 113.50000000000003, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000001, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000002, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [45.874374999999986, 39.963750000000005, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [45.874374999999986, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"}
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "rear_side_rail_mm",
+      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494",
+      "value": 12.5,
+      "bodies": [
+        {"closed": true, "minimum": [-79.85, -159.855, 0], "maximum": [79.85, 159.855, 17.5], "volume_mm3": 321824.066089855},
+        {"closed": true, "minimum": [-13.95, -118.25, 2.63], "maximum": [13.95, -108.75, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [-13.95, 108.75, 2.63], "maximum": [13.95, 118.25, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [20.449375, -41.97099999999999, 3], "maximum": [33.449375, -21.97099999999999, 10], "volume_mm3": 1819.9999999999998},
+        {"closed": true, "minimum": [-42.2, 105.94000000000003, 2], "maximum": [-33.8, 121.06000000000003, 2.1], "volume_mm3": 5.538960000000001},
+        {"closed": true, "minimum": [-42.2, -127.07658974999998, 2], "maximum": [-33.8, -111.95658974999998, 2.1], "volume_mm3": 5.538960000000002},
+        {"closed": true, "minimum": [37.373437499999994, 34.963750000000005, 2], "maximum": [55.373437499999994, 44.963750000000005, 2.1], "volume_mm3": 7.85},
+        {"closed": true, "minimum": [37.373437499999994, -124.51658974999998, 2], "maximum": [55.373437499999994, -114.51658974999998, 2.1], "volume_mm3": 7.85}
+      ],
+      "assembly": {
+        "placements": [
+          {"definition": "Hub75PanelHousing", "frame": {"origin": [0, 0, 0], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 321824.066089855, "material": "HUB75 housing", "density_g_cm3": 1.2, "color": "#B8B8B8", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, -113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, 113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "PowerConnector", "frame": {"origin": [26.949375, -31.97099999999999, 3], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 1819.9999999999998, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, 113.50000000000003, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000001, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000002, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, 39.963750000000005, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"}
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "hole_diameter_mm",
+      "value": 3.2,
+      "bodies": [
+        {"closed": true, "minimum": [-79.85, -159.855, 0], "maximum": [79.85, 159.855, 17.5], "volume_mm3": 321748.10237949115},
+        {"closed": true, "minimum": [-13.95, -118.25, 2.63], "maximum": [13.95, -108.75, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [-13.95, 108.75, 2.63], "maximum": [13.95, 118.25, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [20.449375, -41.97099999999999, 3], "maximum": [33.449375, -21.97099999999999, 10], "volume_mm3": 1819.9999999999998},
+        {"closed": true, "minimum": [-42.2, 105.94000000000003, 2], "maximum": [-33.8, 121.06000000000003, 2.1], "volume_mm3": 5.538960000000001},
+        {"closed": true, "minimum": [-42.2, -127.07658974999998, 2], "maximum": [-33.8, -111.95658974999998, 2.1], "volume_mm3": 5.538960000000002},
+        {"closed": true, "minimum": [37.373437499999994, 34.963750000000005, 2], "maximum": [55.373437499999994, 44.963750000000005, 2.1], "volume_mm3": 7.85},
+        {"closed": true, "minimum": [37.373437499999994, -124.51658974999998, 2], "maximum": [55.373437499999994, -114.51658974999998, 2.1], "volume_mm3": 7.85}
+      ],
+      "assembly": {
+        "placements": [
+          {"definition": "Hub75PanelHousing", "frame": {"origin": [0, 0, 0], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 321748.10237949115, "material": "HUB75 housing", "density_g_cm3": 1.2, "color": "#B8B8B8", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, -113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, 113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "PowerConnector", "frame": {"origin": [26.949375, -31.97099999999999, 3], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 1819.9999999999998, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, 113.50000000000003, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000001, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000002, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, 39.963750000000005, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"}
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "name": "hole_diameter_mm",
+      "value": 3,
+      "bodies": [
+        {"closed": true, "minimum": [-79.85, -159.855, 0], "maximum": [79.85, 159.855, 17.5], "volume_mm3": 321824.066089855},
+        {"closed": true, "minimum": [-13.95, -118.25, 2.63], "maximum": [13.95, -108.75, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [-13.95, 108.75, 2.63], "maximum": [13.95, 118.25, 13.27], "volume_mm3": 2768.8607279999997},
+        {"closed": true, "minimum": [20.449375, -41.97099999999999, 3], "maximum": [33.449375, -21.97099999999999, 10], "volume_mm3": 1819.9999999999998},
+        {"closed": true, "minimum": [-42.2, 105.94000000000003, 2], "maximum": [-33.8, 121.06000000000003, 2.1], "volume_mm3": 5.538960000000001},
+        {"closed": true, "minimum": [-42.2, -127.07658974999998, 2], "maximum": [-33.8, -111.95658974999998, 2.1], "volume_mm3": 5.538960000000002},
+        {"closed": true, "minimum": [37.373437499999994, 34.963750000000005, 2], "maximum": [55.373437499999994, 44.963750000000005, 2.1], "volume_mm3": 7.85},
+        {"closed": true, "minimum": [37.373437499999994, -124.51658974999998, 2], "maximum": [55.373437499999994, -114.51658974999998, 2.1], "volume_mm3": 7.85}
+      ],
+      "assembly": {
+        "placements": [
+          {"definition": "Hub75PanelHousing", "frame": {"origin": [0, 0, 0], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 321824.066089855, "material": "HUB75 housing", "density_g_cm3": 1.2, "color": "#B8B8B8", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, -113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "DataConnector", "frame": {"origin": [0, 113.5, 2.63], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 2768.8607279999997, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "PowerConnector", "frame": {"origin": [26.949375, -31.97099999999999, 3], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 1819.9999999999998, "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, 113.50000000000003, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000001, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowDown", "frame": {"origin": [-38, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 5.538960000000002, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, 39.963750000000005, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"},
+          {"definition": "ArrowRight", "frame": {"origin": [46.373437499999994, -119.51658974999998, 2], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}, "volume_mm3": 7.85, "material": "Witte opdruk", "density_g_cm3": 1.2, "color": "#FFFFFF", "parent_definition": "Hub75PanelDetailed"}
+        ],
+        "contacts": []
+      }
+    }
+  ]
+}

@@ -92,7 +92,7 @@ def resolve_plan(
                     "source": (model.root / variant.source).relative_to(repo).as_posix(),
                     "commands": f"{target}/solidcraft.json",
                     "snapshot": {
-                        "camera": model.snapshot_camera,
+                        "camera": variant.snapshot_camera if variant.snapshot_camera is not None else model.snapshot_camera,
                     },
                     "native": {
                         "sc": f"{target}/model.sc",

@@ -144,9 +144,10 @@ def _validate_model_sources(child: Path, data: dict[str, Any], path: Path) -> Pa
     if not isinstance(variants, list) or not variants:
         raise ConfigError(f"variants must be a non-empty list: {path}")
     for index, item in enumerate(variants):
-        if not isinstance(item, dict) or set(item) != {"id", "source"}:
+        if (not isinstance(item, dict) or not {"id", "source"} <= set(item)
+                or set(item) - {"id", "source", "snapshot"}):
             raise ConfigError(
-                f"variants[{index}] must contain only id and source: {path}"
+                f"variants[{index}] must contain id and source, optionally snapshot: {path}"
             )
         variant_id = item.get("id")
         if not isinstance(variant_id, str) or not _ID.fullmatch(variant_id):

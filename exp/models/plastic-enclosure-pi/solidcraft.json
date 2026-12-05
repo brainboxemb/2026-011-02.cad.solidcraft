@@ -177,7 +177,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Mounting posts",
+        "name": "Mounting post",
         "plane": {
           "face": [
             22.89449872039128,
@@ -211,46 +211,6 @@
       }
     },
     {
-      "command": "sketch.pattern.rectangular",
-      "params": {
-        "entities": [
-          "c1"
-        ],
-        "count": 2,
-        "spacing": 58,
-        "count2": 2,
-        "dir": [
-          1,
-          0
-        ],
-        "alignment": "right",
-        "alignment2": "right",
-        "reversed": false,
-        "reversed2": false,
-        "spacing2": 49
-      }
-    },
-    {
-      "command": "sketch.pattern.rectangular",
-      "params": {
-        "entities": [
-          "c2"
-        ],
-        "count": 2,
-        "spacing": 58,
-        "count2": 2,
-        "dir": [
-          1,
-          0
-        ],
-        "alignment": "right",
-        "alignment2": "right",
-        "reversed": false,
-        "reversed2": false,
-        "spacing2": 49
-      }
-    },
-    {
       "command": "sketch.finish",
       "params": {}
     },
@@ -269,32 +229,38 @@
         "distance": 4,
         "targets": [
           "PlasticEnclosurePi"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 8
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 58,
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
         ],
-        "profiles": [
-          {
-            "point": [
-              -37,
-              -24.5
-            ]
-          },
-          {
-            "point": [
-              21,
-              -24.5
-            ]
-          },
-          {
-            "point": [
-              -37,
-              24.5
-            ]
-          },
-          {
-            "point": [
-              21,
-              24.5
-            ]
-          }
+        "count2": 2,
+        "spacing2": 49,
+        "dir2": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "features": [
+          "Extrude1"
         ]
       }
     },
@@ -366,13 +332,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 9
+        "sketch": 10
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 9,
+        "sketch": 10,
         "direction": "positive",
         "operation": "cut",
         "distance": "(-wall_mm)",
@@ -423,13 +389,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 11
+        "sketch": 12
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 11,
+        "sketch": 12,
         "direction": "positive",
         "operation": "cut",
         "distance": "(-wall_mm)",
@@ -502,13 +468,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 13
+        "sketch": 14
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 13,
+        "sketch": 14,
         "direction": "negative",
         "operation": "cut",
         "through_all": true,
@@ -559,13 +525,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 15
+        "sketch": 16
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 15,
+        "sketch": 16,
         "direction": "positive",
         "operation": "cut",
         "distance": "(-((height_mm - wall_mm) + 0.6 mm))",

@@ -17,7 +17,7 @@ from models.components.hub75_frame_coupler.forge.center.center_coupler import (
     BUSHING_GAP_MM, RELIEF_RADIUS_MM, RELIEF_DEPTH_MM, TUBE_RADIUS_MM,
     TUBE_GAP_MM, TUBE_DEPTH_MM, PAD_RADIUS_MM, PAD_HEIGHT_MM,
     PIN_RADIUS_MM, PIN_HEIGHT_MM, SEAM_WIDTH_MM, TAPER_LENGTH_MM,
-    TAPER_INSET_MM, KEY_END_RADIUS_MM, SEAM_OVERLAP_MM, SOURCE_RED,
+    TAPER_INSET_MM, KEY_END_RADIUS_MM, SEAM_OVERLAP_MM,
 )
 
 from models.components.hub75_frame_coupler.forge.edge.reference_features import (
@@ -98,7 +98,7 @@ class EdgeGeometry:
                 body, self.size_mm, self.base_depth_mm, arm_x, -bottom,
             )
         body = self._tube_interface(body)
-        return body.with_appearance(SOURCE_RED)
+        return body
 
     def _tube_interface(self, body):
         return body

@@ -36,6 +36,12 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
         with phase("measure_save"):
             measurements = engine.measure()
             engine.save(saved)
+    except Exception:
+        # Keep the failing native request/response visible in CI even when
+        # execution aborts before model evidence can be published.
+        for entry in list(backend.trace[trace_start:])[-12:]:
+            print("Native failure trace: " + json.dumps(entry, default=str)[:24000], flush=True)
+        raise
     finally:
         _write(commands.with_name("session.json"), list(backend.trace[trace_start:]))
     measured = [asdict(body) for body in measurements]

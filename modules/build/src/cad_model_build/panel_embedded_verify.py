@@ -23,7 +23,7 @@ def verify(root, source):
     spec = importlib.util.spec_from_file_location("panel_reference_source", source)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    base = source.parents[3] / "subassemblies/hub75_display_frame_2panel/reference"
+    base = source.parents[4] / "subassemblies/hub75_display_frame_2panel/reference"
 
     class EmbeddedPanel(module.PanelSource):
         def sketch(self, backend, feature_id):

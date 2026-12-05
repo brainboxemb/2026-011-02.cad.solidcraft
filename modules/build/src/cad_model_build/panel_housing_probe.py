@@ -15,7 +15,7 @@ def main():
     args=parser.parse_args()
     root=args.plan.parent
     out=root/"panel-housing-oracle"
-    source=Path("/workspace/models/components/hub75_panel/forge/reference-replay.py")
+    source=Path("/workspace/models/components/hub75_panel/detailed/forge/reference-replay.py")
     spec=importlib.util.spec_from_file_location("panel_source",source)
     module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

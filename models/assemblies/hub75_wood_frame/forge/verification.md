@@ -94,3 +94,11 @@ the full cabinet failure. Add only the real WoodFrame sibling with all
 shared source root parameters; keep exact source expected geometry for
 all thirteen bodies. Test the same six states. Do not report a general
 placement defect until the failing interaction is isolated.
+
+Run 47567123157 reproduced the exact bracket volume drift with only
+WoodFrame plus CornerBrackets (13 physical bodies) and the original source
+root parameters. Eight brackets alone passed. Reverse only the order of
+these two subassemblies as a diagnostic, not as an accepted modeling
+workaround. On a geometry mismatch log changed native parameter rows to
+identify unintended cross-definition dependencies; the independent body
+contract and tolerances remain unchanged.

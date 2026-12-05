@@ -1,0 +1,34 @@
+# Model verification redesign (#394)
+
+Normal development needs independent design assertions, not a full platform
+serialization qualification on every model build.
+
+## First reversible step: named assembly edits
+
+For the existing wooden cabinet, describe one complete independent baseline,
+then name only placements whose geometry changes. An empty change map
+explicitly restores the baseline. The loader expands the sparse edit to the
+previous exact body/assembly contract. It rejects unknown labels, ambiguous
+fields and mismatched baseline body inventories. Omitted values remain
+independently expected baseline values, not observations from SolidCraft.
+Existing native checks and reference STEP stay unchanged.
+
+This is an intermediate compatibility step, not the final semantic test API.
+Next prototype a short independent model-specific assertion suite (width,
+thickness, placement, local hole positions). Check it against actual known
+defects and retain the independent reference STEP.
+
+## Execution architecture to qualify separately
+
+- Development/PR: changed models plus impacted owners, baseline geometry,
+  explicit targeted parameter cases during development.
+- Permanent dev/exp: incremental build and publication; no wait for exhaustive
+  catalog checks.
+- Independent asynchronous full-catalog regression: exact source/toolchain
+  pins, separate workflow concurrency, complete evidence, visible failure.
+- Stable promotion: require qualification of the exact candidate source.
+- Avoid repetitive save/reopen, unchanged material/color and local component
+  checks unless they protect a concrete consumer defect. Keep representative
+  persistence and linked-instance checks; do not silently lower tolerances.
+
+Initial PR retains all existing native assertions and is not a CI speed claim.

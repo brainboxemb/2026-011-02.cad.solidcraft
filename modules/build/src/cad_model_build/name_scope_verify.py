@@ -20,7 +20,7 @@ def verify(root,sources):
             except ForgeError as exc:
                 trace=list(backend.trace)
                 (out/f"name-scope-{label}-trace.json").write_text(json.dumps(trace,indent=2,default=str))
-                if not duplicate or exc.code!="BACKEND_COMMAND_FAILED" or "another feature is called Profile" not in str(exc):
+                if not duplicate or exc.code!="BACKEND_COMMAND_FAILED" or "another feature is called `Profile`" not in str(exc):
                     raise
                 requests=[row["request"] for row in trace if "request" in row]
                 command=next(r for r in reversed(requests)

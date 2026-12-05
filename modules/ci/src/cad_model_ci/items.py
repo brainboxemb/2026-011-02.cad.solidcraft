@@ -128,39 +128,49 @@ def _source_path(value: object, *, field: str, path: Path) -> Path:
     return result
 
 
+def _validate_variant_sources(child: Path, data: dict[str, Any], path: Path,
+                              field: str, seen: set[str]) -> None:
+    variants = data.get(field)
+    if not isinstance(variants, list) or not variants:
+        raise ConfigError(f"{field} must be a non-empty list: {path}")
+    for index, item in enumerate(variants):
+        if (not isinstance(item, dict) or not {"id", "source"} <= set(item)
+                or set(item) - {"id", "source", "snapshot"}):
+            raise ConfigError(
+                f"{field}[{index}] must contain id and source, optionally snapshot: {path}"
+            )
+        variant_id = item.get("id")
+        if not isinstance(variant_id, str) or not _ID.fullmatch(variant_id):
+            raise ConfigError(f"invalid {field} id: {path}")
+        if variant_id in seen:
+            raise ConfigError(f"duplicate model variant or qualification id {variant_id!r}: {path}")
+        seen.add(variant_id)
+        source = _source_path(
+            item.get("source"),
+            field=f"{field}[{index}].source",
+            path=path,
+        )
+        if not (child / source).is_file():
+            raise ConfigError(f"model source does not exist: {child / source}")
+
+
 def _validate_model_sources(child: Path, data: dict[str, Any], path: Path) -> Path | None:
     has_source = "source" in data
     has_variants = "variants" in data
     if has_source == has_variants:
         raise ConfigError(f"exactly one of source or variants is required: {path}")
-
+    source = None
+    seen: set[str] = set()
     if has_source:
         source = _source_path(data.get("source"), field="model source", path=path)
         if not (child / source).is_file():
             raise ConfigError(f"model source does not exist: {child / source}")
-        return source
-
-    variants = data.get("variants")
-    if not isinstance(variants, list) or not variants:
-        raise ConfigError(f"variants must be a non-empty list: {path}")
-    for index, item in enumerate(variants):
-        if (not isinstance(item, dict) or not {"id", "source"} <= set(item)
-                or set(item) - {"id", "source", "snapshot"}):
-            raise ConfigError(
-                f"variants[{index}] must contain id and source, optionally snapshot: {path}"
-            )
-        variant_id = item.get("id")
-        if not isinstance(variant_id, str) or not _ID.fullmatch(variant_id):
-            raise ConfigError(f"invalid variant id: {path}")
-        source = _source_path(
-            item.get("source"),
-            field=f"variants[{index}].source",
-            path=path,
-        )
-        if not (child / source).is_file():
-            raise ConfigError(f"variant source does not exist: {child / source}")
-    return None
-
+        seen.add(data["id"])
+    else:
+        _validate_variant_sources(child, data, path, "variants", seen)
+    if "qualifications" in data:
+        _validate_variant_sources(child, data, path, "qualifications", seen)
+    return source
 
 def discover_modules(repo: Path, project: ProjectConfig) -> tuple[PythonModule, ...]:
     root = repo / project.modules_root

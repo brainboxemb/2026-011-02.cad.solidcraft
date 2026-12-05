@@ -201,6 +201,34 @@ variants:
                 {"guide-rail", "guide-rail-makita"},
             )
 
+    def test_qualification_sources_are_not_public_variant_ids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            write_project(repo)
+            model = repo / "models" / "box"
+            write_source(model, "forge/model.py")
+            write_source(model, "forge/marked.py")
+            path = model / "ci.yml"
+            raw = """schema: 1
+id: box
+builder: forge
+source: forge/model.py
+qualifications:
+  - id: box-marked-check
+    source: forge/marked.py
+"""
+            path.write_text(raw, encoding="utf-8")
+            (owner,) = discover_models(repo, load_project(repo))
+            self.assertEqual([(v.id, v.qualification_only) for v in owner.variants],
+                             [("box", False), ("box-marked-check", True)])
+            self.assertEqual(active_variant_ids((owner,)), {"box"})
+            for bad in (raw.replace("box-marked-check", "box"),
+                        raw.replace("forge/marked.py", "forge/missing.py"),
+                        raw.split("qualifications:")[0] + "qualifications: []\n"):
+                path.write_text(bad, encoding="utf-8")
+                with self.assertRaises(BuildConfigError):
+                    discover_models(repo, load_project(repo))
+
     def test_variant_snapshot_camera_is_optional(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

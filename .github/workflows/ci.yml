@@ -160,7 +160,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
 
       - name: Resolve exact source
@@ -280,6 +280,7 @@ jobs:
         run: >-
           python -m cad_model_build.performance_summary
           --root build --summary "$GITHUB_STEP_SUMMARY"
+          --github-output "$GITHUB_OUTPUT"
       - name: Retain immutable qualification evidence
         if: always()
         uses: actions/upload-artifact@v7

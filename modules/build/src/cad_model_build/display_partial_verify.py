@@ -12,9 +12,10 @@ from .panel_pair_verify import HOUSING, expected_world, source_poses
 
 
 def verify(root,records,sources,*,full=False,patterned=True):
-    assert not full or patterned
-    mode="full" if full else ("partial" if patterned else "partial-plain")
-    tag="DISPLAY FULL" if full else ("DISPLAY PARTIAL" if patterned else "DISPLAY PLAIN")
+    base_mode="full" if full else "partial"
+    mode=base_mode if patterned else f"{base_mode}-plain"
+    tag=("DISPLAY FULL" if patterned else "DISPLAY FULL PLAIN") if full else (
+        "DISPLAY PARTIAL" if patterned else "DISPLAY PLAIN")
     mechanical_count=17 if full else 15
     total_count=mechanical_count+16
     definition_count=11 if full else 10
@@ -29,14 +30,17 @@ def verify(root,records,sources,*,full=False,patterned=True):
     for family,oracle in records.items():
         with SnapshotBatch(root) as batch:
             engine,backend=batch.session("build")
-            entry=sources/f"{family}_display_{mode}_probe.py"
+            entry=sources/f"{family}_display_{base_mode}_probe.py"
             if not patterned:
-                # Verification-only source in generated output, not a catalog variant.
-                text=(sources/f"{family}_display_partial_probe.py").read_text()
-                assert text.count("class Hub75DisplayPartial(DisplayPartialGeometry):")==1
-                entry=out/f"{family}-plain-probe.py"
-                entry.write_text(text.replace("class Hub75DisplayPartial(DisplayPartialGeometry):",
-                    "class Hub75DisplayPartial(DisplayPartialGeometry):\n    _reference_pattern=False"))
+                # Apply the same subassembly option to both diagnostic scopes.
+                # Generated source is evidence only, not a catalog variant.
+                text=entry.read_text()
+                declaration=("class Hub75DisplayFull(DisplayPartialGeometry):" if full
+                             else "class Hub75DisplayPartial(DisplayPartialGeometry):")
+                assert text.count(declaration)==1
+                entry=out/f"{family}-{mode}-probe.py"
+                entry.write_text(text.replace(declaration,
+                    declaration+"\n    _reference_pattern=False"))
             reset_document(engine,backend)
             model=engine.load_file_model(entry)
             (out/f"{family}-display-{mode}-ir.json").write_text(json.dumps(model.to_dict(),indent=2)+"\n")
@@ -66,10 +70,10 @@ def verify(root,records,sources,*,full=False,patterned=True):
                 assert "Corner Right" in target[0] and "Corner Right" in survivor
                 # A failed Forge session is intentionally poisoned. Retain the
                 # observed native response only; close it before the next case.
-                (out/f"{family}-display-full-blocked.json").write_text(json.dumps({
+                (out/f"{family}-display-{mode}-blocked.json").write_text(json.dumps({
                     "status":"blocked","issue":436,"error":str(exc),"remove_request":request,
                     "remove_response":payload},indent=2)+"\n")
-                print("DISPLAY FULL BLOCKED "+json.dumps({"family":family,"issue":436,
+                print(tag+" BLOCKED "+json.dumps({"family":family,"issue":436,"patterned":patterned,
                     "removed":target,"changed":payload["changed_bodies"]}),flush=True)
                 continue
             elapsed=perf_counter()-started

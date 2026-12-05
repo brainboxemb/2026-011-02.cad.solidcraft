@@ -26,6 +26,10 @@ def main():
     out=args.plan.parent/"frame-fit-oracle"
     plain=module.generate(out/"plain-reference",patterned=False)
     verify_display(args.plan.parent,plain,source.parent,patterned=False)
+    # A full plain display is not implied by the successful partial control.
+    # Run both complete interfaces independently against the plain oracle;
+    # either the exact #436 response or all 33 native bodies must be observed.
+    verify_display(args.plan.parent,plain,source.parent,full=True,patterned=False)
     comparison={}
     for family in records:
         before=json.loads((out/f"{family}-display-partial-performance.json").read_text())

@@ -1,0 +1,7 @@
+# Native S100 screen qualification candidate
+
+Retain the original SCPF fixed 2-panel grid and alternating data-chain orientation, as authored in scpf/model.py. The independent panel geometry oracle is the accepted #463 model-local detailed.expected.json, derived from retained source rather than the authored display model. Transform every source body bound using the retained absolute world matrices: upright X=local X, Y=-local Z, Z=160+local Y; reversed X=-local X, Y=-local Z, Z=160-local Y, plus the original column center. No candidate-derived numeric expectations.
+
+Require one shared eight-body Hub75Panel definition, 2 independent physical placements, 16 closed bodies, zero child components under the panel, original body appearance, zero unintended or unchecked interferences, and saved reopen. No native editable parameters for the fixed screen grid. Use the existing generic assembly verifier. Keep owner parked until independent qualification and normal activation review. No new public product IDs, no new upstream changes.
+
+Focused exact S100 run 47559328314 (2944997c) passed both screen layouts: 2 physical panel occurrences, 16 closed bodies, one linked eight-body definition without children, 10 appearance checks, no contacts or unchecked pairs, save/reopen. Combined native 15.62 s, host 29.25 s; 120 build / 28 Pages unit tests. Reconcile accepted Pi squash 1d7edc8b and requalify final head.

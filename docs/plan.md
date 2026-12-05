@@ -21,18 +21,16 @@ components. No remaining HUB75 dependency on upstream #494.
 1. HUB75 display #461: five native Standard/Rail/Receiver and patterned
    qualification cases passed S100 (47559475936, Pages 47559475952).
    Squash 45d028a3 retains process:false by the original #430 scope;
-   check permanent exp CI 47559750065. Do not equate Free fit geometry
+   permanent exp CI 47559750065 green; #430 closed. Do not equate Free fit geometry
    with a qualified Installed assembly.
 2. HUB75 screen pair/five-panel #465: focused 47559328314 and reconciled
    47559517627 green. One shared eight-body panel definition, two/five
    physical instances, 16/40 bodies, zero contacts, exact retained world
-   poses, saved reopen. Candidate activates the two existing owners only
-   after focused qualification; full active gate 47559854838 before merge.
+   poses, saved reopen. Full active gate 47559854838 passed 30 variants / 29 parameter contracts / 131 edits / 15 STEP comparisons. Squash 276ddd85 enables both owners; check permanent exp CI.
 3. Guide rail #466: both retained Festool and Makita profiles independently
    passed 47559670250 and reconciled 47559973371. One editable length_mm,
    original aluminium appearance/density, independent polygon area × length
-   and bounds, all six saved edits. Integrate after #465 and full active
-   regression; preserve the two canonical variant IDs and reference-only
+   and bounds, all six saved edits. Candidate enables the two variants after focused qualification; integrate after full 32-variant active regression; preserve the two canonical variant IDs and reference-only
    warning (third-party original STEP absent).
 4. Continue remaining catalog owners by actual source dependency, not by
    adding placeholder geometry. MFT assembly requires native MountingRailM8

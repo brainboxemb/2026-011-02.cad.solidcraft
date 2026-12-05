@@ -56,7 +56,7 @@ class FlexBenchDog:
     def build(self):
         # Stop collar: 45 degree lower seat.
         rim = Cylinder(d=self.rim_diameter_mm, h=self.RIM_THICKNESS_MM,
-                       anchor=Anchor.BOTTOM)
+                       anchor=Anchor.BOTTOM, name="FlexBenchDog")
         rim = rim.chamfer(self.RIM_SEAT_CHAMFER_MM,
                           edges=Edges.from_faces(Faces.BOTTOM))
 

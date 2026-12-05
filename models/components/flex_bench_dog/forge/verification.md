@@ -34,3 +34,18 @@ solid, bounds ±11 mm in X/Y and ±20 mm in Z, and default volume
 requirement (0.05 mm / 0.05 mm³). If this source-derived oracle disagrees
 with the original STEP, investigate the source chamfer/fillet semantics;
 do not relax the tolerance. The candidate remains process-disabled.
+
+Focused run 47563235919 passed on 9d4032f4: all five native inputs,
+ten edit/restore states, two cylinders, native cone, three chamfers,
+one fillet and eleven extrusions. Native volume 11711.202666878050 mm³;
+independent production STEP volume 11711.202666878047 mm³. Local
+CadQuery source oracle differs by less than 0.000000002 mm³. Native
+9.27 s; host 28.05 s. The exact source STEP comparison passed without
+a relaxed tolerance. Enable only in the candidate and run the complete
+active catalog after reconciling the Wall Hook integration. Preserve STL
+and underside camera requirements. Name the initial body FlexBenchDog
+rather than the generic primitive name Cylinder; no geometry change.
+
+The independent source reconstruction is reproducible with optional
+CadQuery 2.8.0 via `python reference/independent_oracle.py` from the model
+owner directory. It is not imported by the Forge model or required by CI.

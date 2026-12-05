@@ -97,7 +97,8 @@ class FlexBenchDog:
             (slot_half_mm, -slot_half_mm, slot_edge_z_mm),
         ])
         dog = dog.chamfer(self.TOP_CHAMFER_MM,
-                          edges=Edges.from_faces(Faces.TOP))
+                          edges=[(num(self.hole_diameter_mm / 2), 0,
+                                  self.ABOVE_WORKTOP_MM)])
 
         # Preserve the nine independently cut fixed source logo strips.
         for index, (p0, p1) in enumerate(self.LOGO_SEGMENTS, start=1):

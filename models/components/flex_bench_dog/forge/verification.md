@@ -17,3 +17,20 @@ and saved edit/reopen/restoration checks for the five input dimensions,
 including slot edge persistence. Derive volume from the retained production
 reference, not the candidate. Keep physical elastic preload/print behavior
 outside geometric parity. No new upstream issue or private API workaround.
+
+## First probe and independent edit oracle
+
+Run 47562930385 failed during native execution: the composite TOP selector
+requires one exact top face. Restore the original public point selection for
+that circular chamfer; no geometry substitution. The initial cross fillet
+uses the original four coordinate picks. Parameter persistence remains to be
+proven, especially the slot width and head diameter edits.
+
+The expected default and ten single-edit/restoration states are derived
+independently from the production source using CadQuery 2.8.0 / OCCT, not
+from the Forge candidate. The source reconstruction gives one valid closed
+solid, bounds ±11 mm in X/Y and ±20 mm in Z, and default volume
+11711.202666879943 mm³. Reference STEP comparison is a separate strict
+requirement (0.05 mm / 0.05 mm³). If this source-derived oracle disagrees
+with the original STEP, investigate the source chamfer/fillet semantics;
+do not relax the tolerance. The candidate remains process-disabled.

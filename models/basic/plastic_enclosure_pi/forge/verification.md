@@ -109,3 +109,20 @@ connector rectangles are explicitly authored without a Python loop. The
 engraving uses the unique rim face with depth height_mm - wall_mm + 0.6;
 all saved geometry checks passed. Explicit annular profile selection remains
 a known limitation of patterned concentric circles, not an API redesign.
+
+## Native applied extrusion pattern — S98 candidate
+
+The accepted upstream S98 #490 adds applied annular extrusion patterns.
+Use the recorded source sequence (sketch one annular post, join once, pattern
+that applied extrusion). No Boss, coordinate profile selection or new API.
+Only the history contract changes: one rectangular solid feature pattern and
+one sketch pattern for the floor vents instead of three sketch patterns.
+All reference geometry, original five parameters, six saved edits, material
+and acceptance tolerances remain unchanged. The S97 sketch-pattern version
+above remains qualified until the complete new candidate passes.
+
+## S100 consumer requalification
+
+Accepted S100 a9668ebd contains the bounded #493 shell lineage repair. Requalify the actual Pi model (including subsequent OUTER_FRONT, OUTER_RIGHT, OUTER_BOTTOM and RIM_TOP operations) with the existing independent STEP and six saved-edit contracts. No tolerance or geometry changes; no new Forge dependency beyond the approved S100 pin migration #464.
+
+Focused exact S100 run 47558756535 passed: five parameters, six saved edits, independent restored STEP (same bounds and volume 23844.172022030103 mm³), one native solid.pattern.rectangular and one sketch.pattern.rectangular. Native 13.67 s, host 31.30 s. Reconcile accepted pin-only squash 6f1f881d; re-run focused gate on this head before merge.

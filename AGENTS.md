@@ -135,7 +135,8 @@ owner remains parked for automatic selection, including its qualification cases.
 ### Experimental verification split (#394)
 
 On Forge DEV exp, ordinary CI builds and verifies the native baseline. A work
-branch can explicitly use `verification: full` in matching `build.yml` for
+branch can explicitly use `verification: focused` for model-owned Python
+checks, or `verification: full` in matching `build.yml` for
 focused model qualification (required for activation and new native capability).
 A separate full catalog qualification run is dispatched after exp promotion;
 it does not publish artifacts or advance the incremental build baseline.

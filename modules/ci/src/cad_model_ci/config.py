@@ -205,8 +205,8 @@ def load_build(repo: Path, branch: str) -> BuildSelection | None:
             )
 
     verification = data.get("verification")
-    if verification not in (None, "baseline", "full"):
-        raise ConfigError("verification must be baseline or full")
+    if verification not in (None, "baseline", "focused", "full"):
+        raise ConfigError("verification must be baseline, focused or full")
     if verification is not None and "build" not in tasks:
         raise ConfigError("verification requires the build task")
 

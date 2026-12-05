@@ -1,0 +1,33 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 154,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.export",
+          "params": {
+            "path": "/output/models/hub75-screen-2panel/model.step",
+            "format": "step"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 154,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 414183,\n  \"format\": \"Step\",\n  \"path\": \"/output/models/hub75-screen-2panel/model.step\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

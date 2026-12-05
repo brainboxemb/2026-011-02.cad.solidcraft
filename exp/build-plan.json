@@ -1250,6 +1250,92 @@
       "source": "models/components/hub75_panel/forge/basic.py"
     },
     {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "276ddd85c33cf1f5410b13eeef2b21cc87a5a71b",
+      "commands": "models/hub75-screen/solidcraft.json",
+      "dependencies": [
+        "hub75-panel"
+      ],
+      "drawings": [],
+      "id": "hub75-screen",
+      "native": {
+        "png": "models/hub75-screen/model.png",
+        "sc": "models/hub75-screen/model.sc",
+        "step": "models/hub75-screen/model.step",
+        "stl": null
+      },
+      "owner": "hub75-screen",
+      "priority": 30,
+      "root": "models/subassemblies/hub75_screen",
+      "snapshot": {
+        "camera": {
+          "distance": 920,
+          "fov": 0,
+          "pitch": 0.2,
+          "target": [
+            0,
+            0,
+            160
+          ],
+          "yaw": -0.24
+        }
+      },
+      "snapshots": [],
+      "source": "models/subassemblies/hub75_screen/forge/model.py"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "276ddd85c33cf1f5410b13eeef2b21cc87a5a71b",
+      "commands": "models/hub75-screen-2panel/solidcraft.json",
+      "dependencies": [
+        "hub75-panel"
+      ],
+      "drawings": [],
+      "id": "hub75-screen-2panel",
+      "native": {
+        "png": "models/hub75-screen-2panel/model.png",
+        "sc": "models/hub75-screen-2panel/model.sc",
+        "step": "models/hub75-screen-2panel/model.step",
+        "stl": null
+      },
+      "owner": "hub75-screen-2panel",
+      "priority": 30,
+      "root": "models/subassemblies/hub75_screen_2panel",
+      "snapshot": {
+        "camera": {
+          "distance": 500,
+          "fov": 0,
+          "pitch": 0.2,
+          "target": [
+            0,
+            0,
+            160
+          ],
+          "yaw": -0.24
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 500,
+            "fov": 0,
+            "pitch": 0.2,
+            "target": [
+              0,
+              -8,
+              160
+            ],
+            "yaw": 2.9
+          },
+          "name": "rear.png",
+          "path": "models/hub75-screen-2panel/rear.png"
+        }
+      ],
+      "source": "models/subassemblies/hub75_screen_2panel/forge/model.py"
+    },
+    {
       "artifact_options": {
         "stl": {
           "chord_mm": 0.01
@@ -1679,5 +1765,5 @@
     "version": "0.54.1"
   },
   "source_ref": "exp",
-  "source_sha": "45d028a3abfa4dfce55d0584302eb234acab9ec3"
+  "source_sha": "276ddd85c33cf1f5410b13eeef2b21cc87a5a71b"
 }

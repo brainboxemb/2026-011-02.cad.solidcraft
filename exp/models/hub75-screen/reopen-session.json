@@ -1,0 +1,1171 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"6425d800d7ec5b2377ae1d3fd1e8f0f5-1\",\n  \"revision\": 250435663307528\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"6425d800d7ec5b2377ae1d3fd1e8f0f5-2\",\n  \"revision\": 250435663307530\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/hub75-screen/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 63,\n  \"name\": \"model\",\n  \"path\": \"/output/models/hub75-screen/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          -240.15,\n          0.0,\n          319.855\n        ],\n        \"min\": [\n          -399.85,\n          -17.5,\n          0.14500000000001023\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 160,\n      \"name\": \"Box\",\n      \"volume_mm3\": 321824.066089855\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -306.05,\n          -2.63,\n          51.25\n        ],\n        \"min\": [\n          -333.95,\n          -13.27,\n          41.75\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Box46\",\n      \"volume_mm3\": 2768.860727999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -306.05,\n          -2.63,\n          278.25\n        ],\n        \"min\": [\n          -333.95,\n          -13.27,\n          268.75\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Box48\",\n      \"volume_mm3\": 2768.860727999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -286.55062499999997,\n          -3.0,\n          138.029\n        ],\n        \"min\": [\n          -299.550625,\n          -10.0,\n          118.02900000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box50\",\n      \"volume_mm3\": 1820.0000000000068\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -353.8,\n          -2.0,\n          281.06\n        ],\n        \"min\": [\n          -362.2,\n          -2.1,\n          265.94\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body3\",\n      \"volume_mm3\": 5.538960000000008\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -353.8,\n          -2.0,\n          48.04341025000002\n        ],\n        \"min\": [\n          -362.2,\n          -2.1,\n          32.92341025000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body4\",\n      \"volume_mm3\": 5.538960000000023\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -264.6265625,\n          -2.0,\n          204.96375\n        ],\n        \"min\": [\n          -282.6265625,\n          -2.1,\n          194.96375\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body5\",\n      \"volume_mm3\": 7.850000000000009\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -264.6265625,\n          -2.0,\n          45.48341025000002\n        ],\n        \"min\": [\n          -282.6265625,\n          -2.1,\n          35.48341025000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body6\",\n      \"volume_mm3\": 7.850000000000009\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -80.15,\n          0.0,\n          319.855\n        ],\n        \"min\": [\n          -239.85,\n          -17.5,\n          0.14500000000001023\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 160,\n      \"name\": \"Box (BasicHub75Screen:1/Hub75Panel:2)\",\n      \"volume_mm3\": 321824.06608985434\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -146.05,\n          -2.63,\n          278.25\n        ],\n        \"min\": [\n          -173.95,\n          -13.27,\n          268.75\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Box46 (BasicHub75Screen:1/Hub75Panel:2)\",\n      \"volume_mm3\": 2768.860727999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -146.05,\n          -2.63,\n          51.25\n        ],\n        \"min\": [\n          -173.95,\n          -13.27,\n          41.75\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Box48 (BasicHub75Screen:1/Hub75Panel:2)\",\n      \"volume_mm3\": 2768.860727999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -180.449375,\n          -3.0,\n          201.971\n        ],\n        \"min\": [\n          -193.449375,\n          -10.0,\n          181.971\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box50 (BasicHub75Screen:1/Hub75Panel:2)\",\n      \"volume_mm3\": 1820.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -117.8,\n          -2.0,\n          54.06\n        ],\n        \"min\": [\n          -126.2,\n          -2.1,\n          38.94\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body3 (BasicHub75Screen:1/Hub75Panel:2)\",\n      \"volume_mm3\": 5.5389600000000225\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -117.8,\n          -2.0,\n          287.07658975\n        ],\n        \"min\": [\n          -126.2,\n          -2.1,\n          271.95658975\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body4 (BasicHub75Screen:1/Hub75Panel:2)\",\n      \"volume_mm3\": 5.53896000000002\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -197.3734375,\n          -2.0,\n          125.03625\n        ],\n        \"min\": [\n          -215.3734375,\n          -2.1,\n          115.03625\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body5 (BasicHub75Screen:1/Hub75Panel:2)\",\n      \"volume_mm3\": 7.850000000000009\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -197.3734375,\n          -2.0,\n          284.51658975\n        ],\n        \"min\": [\n          -215.3734375,\n          -2.1,\n          274.51658975\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body6 (BasicHub75Screen:1/Hub75Panel:2)\",\n      \"volume_mm3\": 7.850000000000009\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          79.85,\n          0.0,\n          319.855\n        ],\n        \"min\": [\n          -79.85,\n          -17.5,\n          0.14500000000001023\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 160,\n      \"name\": \"Box (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"volume_mm3\": 321824.0660898546\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          13.95,\n          -2.63,\n          51.25\n        ],\n        \"min\": [\n          -13.95,\n          -13.27,\n          41.75\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Box46 (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"volume_mm3\": 2768.860728000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          13.95,\n          -2.63,\n          278.25\n        ],\n        \"min\": [\n          -13.95,\n          -13.27,\n          268.75\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Box48 (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"volume_mm3\": 2768.860728000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          33.449375,\n          -3.0,\n          138.029\n        ],\n        \"min\": [\n          20.449375,\n          -10.0,\n          118.02900000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box50 (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"volume_mm3\": 1819.999999999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -33.8,\n          -2.0,\n          281.06\n        ],\n        \"min\": [\n          -42.2,\n          -2.1,\n          265.94\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body3 (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"volume_mm3\": 5.538960000000006\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -33.8,\n          -2.0,\n          48.04341025000002\n        ],\n        \"min\": [\n          -42.2,\n          -2.1,\n          32.92341025000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body4 (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"volume_mm3\": 5.538960000000008\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          55.373437499999994,\n          -2.0,\n          204.96375\n        ],\n        \"min\": [\n          37.373437499999994,\n          -2.1,\n          194.96375\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body5 (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"volume_mm3\": 7.850000000000009\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          55.373437499999994,\n          -2.0,\n          45.48341025000002\n        ],\n        \"min\": [\n          37.373437499999994,\n          -2.1,\n          35.48341025000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body6 (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"volume_mm3\": 7.850000000000009\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          239.85,\n          0.0,\n          319.855\n        ],\n        \"min\": [\n          80.15,\n          -17.5,\n          0.14500000000001023\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 160,\n      \"name\": \"Box (BasicHub75Screen:1/Hub75Panel:4)\",\n      \"volume_mm3\": 321824.0660898546\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          173.95,\n          -2.63,\n          278.25\n        ],\n        \"min\": [\n          146.05,\n          -13.27,\n          268.75\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Box46 (BasicHub75Screen:1/Hub75Panel:4)\",\n      \"volume_mm3\": 2768.860727999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          173.95,\n          -2.63,\n          51.25\n        ],\n        \"min\": [\n          146.05,\n          -13.27,\n          41.75\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Box48 (BasicHub75Screen:1/Hub75Panel:4)\",\n      \"volume_mm3\": 2768.860727999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          139.550625,\n          -3.0,\n          201.971\n        ],\n        \"min\": [\n          126.550625,\n          -10.0,\n          181.971\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box50 (BasicHub75Screen:1/Hub75Panel:4)\",\n      \"volume_mm3\": 1820.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          202.2,\n          -2.0,\n          54.06\n        ],\n        \"min\": [\n          193.8,\n          -2.1,\n          38.94\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body3 (BasicHub75Screen:1/Hub75Panel:4)\",\n      \"volume_mm3\": 5.538960000000023\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          202.2,\n          -2.0,\n          287.07658975\n        ],\n        \"min\": [\n          193.8,\n          -2.1,\n          271.95658975\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body4 (BasicHub75Screen:1/Hub75Panel:4)\",\n      \"volume_mm3\": 5.538960000000008\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          122.6265625,\n          -2.0,\n          125.03625\n        ],\n        \"min\": [\n          104.6265625,\n          -2.1,\n          115.03625\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body5 (BasicHub75Screen:1/Hub75Panel:4)\",\n      \"volume_mm3\": 7.850000000000009\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          122.6265625,\n          -2.0,\n          284.51658975\n        ],\n        \"min\": [\n          104.6265625,\n          -2.1,\n          274.51658975\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body6 (BasicHub75Screen:1/Hub75Panel:4)\",\n      \"volume_mm3\": 7.850000000000009\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          399.85,\n          0.0,\n          319.855\n        ],\n        \"min\": [\n          240.15,\n          -17.5,\n          0.14500000000001023\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 160,\n      \"name\": \"Box (BasicHub75Screen:1/Hub75Panel:5)\",\n      \"volume_mm3\": 321824.06608985463\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          333.95,\n          -2.63,\n          51.25\n        ],\n        \"min\": [\n          306.05,\n          -13.27,\n          41.75\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Box46 (BasicHub75Screen:1/Hub75Panel:5)\",\n      \"volume_mm3\": 2768.860727999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          333.95,\n          -2.63,\n          278.25\n        ],\n        \"min\": [\n          306.05,\n          -13.27,\n          268.75\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 11,\n      \"name\": \"Box48 (BasicHub75Screen:1/Hub75Panel:5)\",\n      \"volume_mm3\": 2768.860727999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          353.44937500000003,\n          -3.0,\n          138.029\n        ],\n        \"min\": [\n          340.449375,\n          -10.0,\n          118.02900000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Box50 (BasicHub75Screen:1/Hub75Panel:5)\",\n      \"volume_mm3\": 1820.0000000000068\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          286.2,\n          -2.0,\n          281.06\n        ],\n        \"min\": [\n          277.8,\n          -2.1,\n          265.94\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body3 (BasicHub75Screen:1/Hub75Panel:5)\",\n      \"volume_mm3\": 5.538960000000008\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          286.2,\n          -2.0,\n          48.04341025000002\n        ],\n        \"min\": [\n          277.8,\n          -2.1,\n          32.92341025000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body4 (BasicHub75Screen:1/Hub75Panel:5)\",\n      \"volume_mm3\": 5.538960000000023\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          375.3734375,\n          -2.0,\n          204.96375\n        ],\n        \"min\": [\n          357.3734375,\n          -2.1,\n          194.96375\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body5 (BasicHub75Screen:1/Hub75Panel:5)\",\n      \"volume_mm3\": 7.850000000000009\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          375.3734375,\n          -2.0,\n          45.48341025000002\n        ],\n        \"min\": [\n          357.3734375,\n          -2.1,\n          35.48341025000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 9,\n      \"name\": \"Body6 (BasicHub75Screen:1/Hub75Panel:5)\",\n      \"volume_mm3\": 7.850000000000009\n    }\n  ],\n  \"body_count\": 40,\n  \"total\": {\n    \"volume_mm3\": 1646042.8273292738\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 101,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.5,\n      \"error\": null,\n      \"expression\": \"12.5\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 12.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -5.7105931375,\n      \"error\": null,\n      \"expression\": \"-5.710593137499643\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Taper angle\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"deg\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": -5.7105931375\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.5,\n      \"error\": null,\n      \"expression\": \"12.5\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 12.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"feature\": \"Hole1\",\n      \"input\": \"Depth\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.25,\n      \"error\": null,\n      \"expression\": \"(8.5 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder1\",\n      \"input\": \"Radius\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder1\",\n      \"input\": \"Height\",\n      \"name\": \"d8\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d9\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"feature\": \"Hole2\",\n      \"input\": \"Depth\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.25,\n      \"error\": null,\n      \"expression\": \"(8.5 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder2\",\n      \"input\": \"Radius\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder2\",\n      \"input\": \"Height\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole3\",\n      \"input\": \"Diameter\",\n      \"name\": \"d13\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"feature\": \"Hole3\",\n      \"input\": \"Depth\",\n      \"name\": \"d14\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.25,\n      \"error\": null,\n      \"expression\": \"(8.5 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder3\",\n      \"input\": \"Radius\",\n      \"name\": \"d15\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder3\",\n      \"input\": \"Height\",\n      \"name\": \"d16\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole4\",\n      \"input\": \"Diameter\",\n      \"name\": \"d17\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"feature\": \"Hole4\",\n      \"input\": \"Depth\",\n      \"name\": \"d18\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.25,\n      \"error\": null,\n      \"expression\": \"(8.5 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder4\",\n      \"input\": \"Radius\",\n      \"name\": \"d19\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder4\",\n      \"input\": \"Height\",\n      \"name\": \"d20\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole5\",\n      \"input\": \"Diameter\",\n      \"name\": \"d21\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"feature\": \"Hole5\",\n      \"input\": \"Depth\",\n      \"name\": \"d22\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.25,\n      \"error\": null,\n      \"expression\": \"(8.5 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder5\",\n      \"input\": \"Radius\",\n      \"name\": \"d23\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder5\",\n      \"input\": \"Height\",\n      \"name\": \"d24\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole6\",\n      \"input\": \"Diameter\",\n      \"name\": \"d25\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"feature\": \"Hole6\",\n      \"input\": \"Depth\",\n      \"name\": \"d26\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.25,\n      \"error\": null,\n      \"expression\": \"(8.5 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder6\",\n      \"input\": \"Radius\",\n      \"name\": \"d27\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 4.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder6\",\n      \"input\": \"Height\",\n      \"name\": \"d28\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(14 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder7\",\n      \"input\": \"Radius\",\n      \"name\": \"d29\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.5,\n      \"error\": null,\n      \"expression\": \"12.5\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder7\",\n      \"input\": \"Height\",\n      \"name\": \"d30\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 12.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole7\",\n      \"input\": \"Diameter\",\n      \"name\": \"d31\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole7\",\n      \"input\": \"Depth\",\n      \"name\": \"d32\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole8\",\n      \"input\": \"Diameter\",\n      \"name\": \"d33\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole8\",\n      \"input\": \"Depth\",\n      \"name\": \"d34\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(14 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder8\",\n      \"input\": \"Radius\",\n      \"name\": \"d35\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.5,\n      \"error\": null,\n      \"expression\": \"12.5\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder8\",\n      \"input\": \"Height\",\n      \"name\": \"d36\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 12.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole9\",\n      \"input\": \"Diameter\",\n      \"name\": \"d37\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole9\",\n      \"input\": \"Depth\",\n      \"name\": \"d38\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole10\",\n      \"input\": \"Diameter\",\n      \"name\": \"d39\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole10\",\n      \"input\": \"Depth\",\n      \"name\": \"d40\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(14 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder9\",\n      \"input\": \"Radius\",\n      \"name\": \"d41\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.5,\n      \"error\": null,\n      \"expression\": \"12.5\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder9\",\n      \"input\": \"Height\",\n      \"name\": \"d42\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 12.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole11\",\n      \"input\": \"Diameter\",\n      \"name\": \"d43\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole11\",\n      \"input\": \"Depth\",\n      \"name\": \"d44\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole12\",\n      \"input\": \"Diameter\",\n      \"name\": \"d45\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole12\",\n      \"input\": \"Depth\",\n      \"name\": \"d46\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(14 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder10\",\n      \"input\": \"Radius\",\n      \"name\": \"d47\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.5,\n      \"error\": null,\n      \"expression\": \"12.5\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder10\",\n      \"input\": \"Height\",\n      \"name\": \"d48\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 12.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole13\",\n      \"input\": \"Diameter\",\n      \"name\": \"d49\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole13\",\n      \"input\": \"Depth\",\n      \"name\": \"d50\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole14\",\n      \"input\": \"Diameter\",\n      \"name\": \"d51\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole14\",\n      \"input\": \"Depth\",\n      \"name\": \"d52\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(14 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder11\",\n      \"input\": \"Radius\",\n      \"name\": \"d53\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.5,\n      \"error\": null,\n      \"expression\": \"12.5\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder11\",\n      \"input\": \"Height\",\n      \"name\": \"d54\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 12.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole15\",\n      \"input\": \"Diameter\",\n      \"name\": \"d55\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole15\",\n      \"input\": \"Depth\",\n      \"name\": \"d56\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole16\",\n      \"input\": \"Diameter\",\n      \"name\": \"d57\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole16\",\n      \"input\": \"Depth\",\n      \"name\": \"d58\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(14 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder12\",\n      \"input\": \"Radius\",\n      \"name\": \"d59\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.5,\n      \"error\": null,\n      \"expression\": \"12.5\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder12\",\n      \"input\": \"Height\",\n      \"name\": \"d60\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 12.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole17\",\n      \"input\": \"Diameter\",\n      \"name\": \"d61\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole17\",\n      \"input\": \"Depth\",\n      \"name\": \"d62\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.5,\n      \"error\": null,\n      \"expression\": \"2.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole18\",\n      \"input\": \"Diameter\",\n      \"name\": \"d63\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"Hole18\",\n      \"input\": \"Depth\",\n      \"name\": \"d64\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.5,\n      \"error\": null,\n      \"expression\": \"(3 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder13\",\n      \"input\": \"Radius\",\n      \"name\": \"d65\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder13\",\n      \"input\": \"Height\",\n      \"name\": \"d66\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.5,\n      \"error\": null,\n      \"expression\": \"(3 mm) / 2\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder14\",\n      \"input\": \"Radius\",\n      \"name\": \"d67\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"feature\": \"Cylinder14\",\n      \"input\": \"Height\",\n      \"name\": \"d68\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"feature\": \"Hole19\",\n      \"input\": \"Diameter\",\n      \"name\": \"d69\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Hole19\",\n      \"input\": \"Depth\",\n      \"name\": \"d70\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"feature\": \"Hole20\",\n      \"input\": \"Diameter\",\n      \"name\": \"d71\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Hole20\",\n      \"input\": \"Depth\",\n      \"name\": \"d72\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"feature\": \"Hole21\",\n      \"input\": \"Diameter\",\n      \"name\": \"d73\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Hole21\",\n      \"input\": \"Depth\",\n      \"name\": \"d74\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"feature\": \"Hole22\",\n      \"input\": \"Diameter\",\n      \"name\": \"d75\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Hole22\",\n      \"input\": \"Depth\",\n      \"name\": \"d76\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"feature\": \"Hole23\",\n      \"input\": \"Diameter\",\n      \"name\": \"d77\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Hole23\",\n      \"input\": \"Depth\",\n      \"name\": \"d78\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"feature\": \"Hole24\",\n      \"input\": \"Diameter\",\n      \"name\": \"d79\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Hole24\",\n      \"input\": \"Depth\",\n      \"name\": \"d80\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 321.71,\n      \"error\": null,\n      \"expression\": \"321.71\",\n      \"favorite\": false,\n      \"feature\": \"Extrude4\",\n      \"input\": \"Distance\",\n      \"name\": \"d81\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 321.71\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 321.71,\n      \"error\": null,\n      \"expression\": \"321.71\",\n      \"favorite\": false,\n      \"feature\": \"Extrude5\",\n      \"input\": \"Distance\",\n      \"name\": \"d82\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 321.71\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 27.9,\n      \"error\": null,\n      \"expression\": \"27.9\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d83\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 27.9\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 9.5,\n      \"error\": null,\n      \"expression\": \"9.5\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d84\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 9.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.64,\n      \"error\": null,\n      \"expression\": \"10.64\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d85\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.64\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 21.762,\n      \"error\": null,\n      \"expression\": \"21.762\",\n      \"favorite\": false,\n      \"feature\": \"Box2\",\n      \"input\": \"Length\",\n      \"name\": \"d86\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 21.762\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.89,\n      \"error\": null,\n      \"expression\": \"5.89\",\n      \"favorite\": false,\n      \"feature\": \"Box2\",\n      \"input\": \"Width\",\n      \"name\": \"d87\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 5.89\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"feature\": \"Box2\",\n      \"input\": \"Height\",\n      \"name\": \"d88\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 27.9,\n      \"error\": null,\n      \"expression\": \"27.9\",\n      \"favorite\": false,\n      \"feature\": \"Box3\",\n      \"input\": \"Length\",\n      \"name\": \"d89\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 27.9\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 9.5,\n      \"error\": null,\n      \"expression\": \"9.5\",\n      \"favorite\": false,\n      \"feature\": \"Box3\",\n      \"input\": \"Width\",\n      \"name\": \"d90\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 9.5\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.64,\n      \"error\": null,\n      \"expression\": \"10.64\",\n      \"favorite\": false,\n      \"feature\": \"Box3\",\n      \"input\": \"Height\",\n      \"name\": \"d91\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.64\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 21.762,\n      \"error\": null,\n      \"expression\": \"21.762\",\n      \"favorite\": false,\n      \"feature\": \"Box4\",\n      \"input\": \"Length\",\n      \"name\": \"d92\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 21.762\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.89,\n      \"error\": null,\n      \"expression\": \"5.89\",\n      \"favorite\": false,\n      \"feature\": \"Box4\",\n      \"input\": \"Width\",\n      \"name\": \"d93\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 5.89\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"feature\": \"Box4\",\n      \"input\": \"Height\",\n      \"name\": \"d94\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 13.0,\n      \"error\": null,\n      \"expression\": \"13\",\n      \"favorite\": false,\n      \"feature\": \"Box5\",\n      \"input\": \"Length\",\n      \"name\": \"d95\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 13.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 20.0,\n      \"error\": null,\n      \"expression\": \"20\",\n      \"favorite\": false,\n      \"feature\": \"Box5\",\n      \"input\": \"Width\",\n      \"name\": \"d96\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 20.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"7\",\n      \"favorite\": false,\n      \"feature\": \"Box5\",\n      \"input\": \"Height\",\n      \"name\": \"d97\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.1,\n      \"error\": null,\n      \"expression\": \"0.1\",\n      \"favorite\": false,\n      \"feature\": \"Extrude6\",\n      \"input\": \"Distance\",\n      \"name\": \"d98\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.1\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.1,\n      \"error\": null,\n      \"expression\": \"0.1\",\n      \"favorite\": false,\n      \"feature\": \"Extrude7\",\n      \"input\": \"Distance\",\n      \"name\": \"d99\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.1\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.1,\n      \"error\": null,\n      \"expression\": \"0.1\",\n      \"favorite\": false,\n      \"feature\": \"Extrude8\",\n      \"input\": \"Distance\",\n      \"name\": \"d100\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.1\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.1,\n      \"error\": null,\n      \"expression\": \"0.1\",\n      \"favorite\": false,\n      \"feature\": \"Extrude9\",\n      \"input\": \"Distance\",\n      \"name\": \"d101\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.1\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"BasicHub75Screen:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Hub75Panel:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -320.0,\n              0.0,\n              160.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 68,\n          \"name\": \"Hub75Panel:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              -1.0,\n              0.0\n            ],\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -160.0,\n              0.0,\n              160.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 69,\n          \"name\": \"Hub75Panel:3\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              160.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 70,\n          \"name\": \"Hub75Panel:4\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              -1.0,\n              0.0\n            ],\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              160.0,\n              0.0,\n              160.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 71,\n          \"name\": \"Hub75Panel:5\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              320.0,\n              0.0,\n              160.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 1,\n      \"name\": \"BasicHub75Screen\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"BasicHub75Screen:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Box\",\n        \"Box46\",\n        \"Box48\",\n        \"Box50\",\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Extrude1\",\n        \"Extrude2\",\n        \"Extrude3\",\n        \"Hole1\",\n        \"Cylinder1\",\n        \"Hole2\",\n        \"Cylinder2\",\n        \"Hole3\",\n        \"Cylinder3\",\n        \"Hole4\",\n        \"Cylinder4\",\n        \"Hole5\",\n        \"Cylinder5\",\n        \"Hole6\",\n        \"Cylinder6\",\n        \"Cylinder7\",\n        \"Hole7\",\n        \"Hole8\",\n        \"Cylinder8\",\n        \"Hole9\",\n        \"Hole10\",\n        \"Cylinder9\",\n        \"Hole11\",\n        \"Hole12\",\n        \"Cylinder10\",\n        \"Hole13\",\n        \"Hole14\",\n        \"Cylinder11\",\n        \"Hole15\",\n        \"Hole16\",\n        \"Cylinder12\",\n        \"Hole17\",\n        \"Hole18\",\n        \"Cylinder13\",\n        \"Cylinder14\",\n        \"Hole19\",\n        \"Hole20\",\n        \"Hole21\",\n        \"Hole22\",\n        \"Hole23\",\n        \"Hole24\",\n        \"Extrude4\",\n        \"Combine1\",\n        \"Extrude5\",\n        \"Combine2\",\n        \"Box1\",\n        \"Box2\",\n        \"Box3\",\n        \"Box4\",\n        \"Box5\",\n        \"Extrude6\",\n        \"Extrude7\",\n        \"Extrude8\",\n        \"Extrude9\"\n      ],\n      \"id\": 3,\n      \"name\": \"Hub75Panel\",\n      \"occurrences\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Hub75Panel:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -320.0,\n              0.0,\n              160.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 68,\n          \"name\": \"Hub75Panel:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              -1.0,\n              0.0\n            ],\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -160.0,\n              0.0,\n              160.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 69,\n          \"name\": \"Hub75Panel:3\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              160.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 70,\n          \"name\": \"Hub75Panel:4\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              -1.0,\n              0.0\n            ],\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              160.0,\n              0.0,\n              160.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 71,\n          \"name\": \"Hub75Panel:5\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              320.0,\n              0.0,\n              160.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": [\n        \"Box base\",\n        \"Box upper\",\n        \"Four rear electronics bays\",\n        \"Left panel side trim\",\n        \"Right panel side trim\",\n        \"Upper down mark\",\n        \"Lower down mark\",\n        \"Upper right mark\",\n        \"Lower right mark\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          0.029984273205176347,\n          -5.922731415309368,\n          159.96425044883196\n        ],\n        \"center_of_mass_mm\": [\n          0.029984273205176347,\n          -5.922731415309368,\n          159.96425044883196\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            18725.977879328006,\n            0.03472521607300492,\n            9.685340908939697\n          ],\n          [\n            0.03472521607300492,\n            133398.6768032721,\n            -0.04055489962634734\n          ],\n          [\n            9.685340908939697,\n            -0.04055489962634743,\n            114757.00525496516\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            18725.977879328006,\n            0.03472521607300492,\n            9.685340908939697\n          ],\n          [\n            0.03472521607300492,\n            133398.6768032721,\n            -0.04055489962634734\n          ],\n          [\n            9.685340908939697,\n            -0.04055489962634743,\n            114757.00525496516\n          ]\n        ],\n        \"mass_kg\": 2.123395247254765\n      },\n      \"occurrences\": [\n        2,\n        4,\n        68,\n        69,\n        70,\n        71\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [],\n      \"component\": 1,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": null,\n      \"name\": \"BasicHub75Screen:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.41515304525591296,\n          \"material\": \"Default\",\n          \"name\": \"Box\",\n          \"volume_mm3\": 321824.06608985504\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.00357183033912,\n          \"material\": \"Default\",\n          \"name\": \"Box46\",\n          \"volume_mm3\": 2768.860728\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.0035718303391199997,\n          \"material\": \"Default\",\n          \"name\": \"Box48\",\n          \"volume_mm3\": 2768.8607279999997\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.0023478000000000006,\n          \"material\": \"Default\",\n          \"name\": \"Box50\",\n          \"volume_mm3\": 1820.0000000000005\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 7.145258400000011e-6,\n          \"material\": \"Default\",\n          \"name\": \"Body3\",\n          \"volume_mm3\": 5.538960000000008\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 7.145258400000011e-6,\n          \"material\": \"Default\",\n          \"name\": \"Body4\",\n          \"volume_mm3\": 5.538960000000008\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.000010126500000000009,\n          \"material\": \"Default\",\n          \"name\": \"Body5\",\n          \"volume_mm3\": 7.850000000000007\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.000010126500000000009,\n          \"material\": \"Default\",\n          \"name\": \"Body6\",\n          \"volume_mm3\": 7.850000000000007\n        }\n      ],\n      \"component\": 3,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          -320.0,\n          0.0,\n          160.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"z\": [\n          0.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          0.14992136602592154,\n          -0.17874775584013491,\n          5.922731415309369\n        ],\n        \"center_of_mass_mm\": [\n          -319.8500786339741,\n          -5.922731415309369,\n          159.82125224415987\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            3745.1825497998616,\n            1.926142810666947,\n            -0.03472521607300544\n          ],\n          [\n            1.926142810666947,\n            1207.824555651778,\n            0.0405548996263475\n          ],\n          [\n            -0.03472521607300544,\n            0.040554899626347424,\n            4936.145839247429\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            3745.1825497998616,\n            0.03472521607300544,\n            1.926142810666947\n          ],\n          [\n            0.03472521607300544,\n            4936.145839247429,\n            -0.040554899626347424\n          ],\n          [\n            1.926142810666947,\n            -0.0405548996263475,\n            1207.824555651778\n          ]\n        ],\n        \"mass_kg\": 0.424679049450953\n      },\n      \"name\": \"Hub75Panel:1\",\n      \"occurrence\": 4,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        4\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.41515304525591296,\n          \"material\": \"Default\",\n          \"name\": \"Box (BasicHub75Screen:1/Hub75Panel:2)\",\n          \"volume_mm3\": 321824.06608985504\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.00357183033912,\n          \"material\": \"Default\",\n          \"name\": \"Box46 (BasicHub75Screen:1/Hub75Panel:2)\",\n          \"volume_mm3\": 2768.860728\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.0035718303391199997,\n          \"material\": \"Default\",\n          \"name\": \"Box48 (BasicHub75Screen:1/Hub75Panel:2)\",\n          \"volume_mm3\": 2768.8607279999997\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.0023478000000000006,\n          \"material\": \"Default\",\n          \"name\": \"Box50 (BasicHub75Screen:1/Hub75Panel:2)\",\n          \"volume_mm3\": 1820.0000000000005\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 7.145258400000011e-6,\n          \"material\": \"Default\",\n          \"name\": \"Body3 (BasicHub75Screen:1/Hub75Panel:2)\",\n          \"volume_mm3\": 5.538960000000008\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 7.145258400000011e-6,\n          \"material\": \"Default\",\n          \"name\": \"Body4 (BasicHub75Screen:1/Hub75Panel:2)\",\n          \"volume_mm3\": 5.538960000000008\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.000010126500000000009,\n          \"material\": \"Default\",\n          \"name\": \"Body5 (BasicHub75Screen:1/Hub75Panel:2)\",\n          \"volume_mm3\": 7.850000000000007\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.000010126500000000009,\n          \"material\": \"Default\",\n          \"name\": \"Body6 (BasicHub75Screen:1/Hub75Panel:2)\",\n          \"volume_mm3\": 7.850000000000007\n        }\n      ],\n      \"component\": 3,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          -160.0,\n          0.0,\n          160.0\n        ],\n        \"x\": [\n          -1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"z\": [\n          0.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          0.14992136602594996,\n          -0.1787477558401065,\n          5.922731415309369\n        ],\n        \"center_of_mass_mm\": [\n          -160.14992136602595,\n          -5.922731415309369,\n          160.1787477558401\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            3745.1825497998616,\n            1.9261428106669511,\n            -0.0347252160730059\n          ],\n          [\n            1.9261428106669511,\n            1207.824555651778,\n            0.040554899626347535\n          ],\n          [\n            -0.0347252160730059,\n            0.040554899626347465,\n            4936.145839247429\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            3745.1825497998616,\n            -0.0347252160730059,\n            1.9261428106669511\n          ],\n          [\n            -0.0347252160730059,\n            4936.145839247429,\n            0.040554899626347465\n          ],\n          [\n            1.9261428106669511,\n            0.040554899626347535,\n            1207.824555651778\n          ]\n        ],\n        \"mass_kg\": 0.424679049450953\n      },\n      \"name\": \"Hub75Panel:2\",\n      \"occurrence\": 68,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        68\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.41515304525591296,\n          \"material\": \"Default\",\n          \"name\": \"Box (BasicHub75Screen:1/Hub75Panel:3)\",\n          \"volume_mm3\": 321824.06608985504\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.00357183033912,\n          \"material\": \"Default\",\n          \"name\": \"Box46 (BasicHub75Screen:1/Hub75Panel:3)\",\n          \"volume_mm3\": 2768.860728\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.0035718303391199997,\n          \"material\": \"Default\",\n          \"name\": \"Box48 (BasicHub75Screen:1/Hub75Panel:3)\",\n          \"volume_mm3\": 2768.8607279999997\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.0023478000000000006,\n          \"material\": \"Default\",\n          \"name\": \"Box50 (BasicHub75Screen:1/Hub75Panel:3)\",\n          \"volume_mm3\": 1820.0000000000005\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 7.145258400000011e-6,\n          \"material\": \"Default\",\n          \"name\": \"Body3 (BasicHub75Screen:1/Hub75Panel:3)\",\n          \"volume_mm3\": 5.538960000000008\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 7.145258400000011e-6,\n          \"material\": \"Default\",\n          \"name\": \"Body4 (BasicHub75Screen:1/Hub75Panel:3)\",\n          \"volume_mm3\": 5.538960000000008\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.000010126500000000009,\n          \"material\": \"Default\",\n          \"name\": \"Body5 (BasicHub75Screen:1/Hub75Panel:3)\",\n          \"volume_mm3\": 7.850000000000007\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.000010126500000000009,\n          \"material\": \"Default\",\n          \"name\": \"Body6 (BasicHub75Screen:1/Hub75Panel:3)\",\n          \"volume_mm3\": 7.850000000000007\n        }\n      ],\n      \"component\": 3,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          160.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"z\": [\n          0.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          0.14992136602592399,\n          -0.17874775584013491,\n          5.922731415309369\n        ],\n        \"center_of_mass_mm\": [\n          0.14992136602592399,\n          -5.922731415309369,\n          159.82125224415987\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            3745.1825497998616,\n            1.9261428106669507,\n            -0.034725216073005834\n          ],\n          [\n            1.9261428106669507,\n            1207.8245556517782,\n            0.0405548996263475\n          ],\n          [\n            -0.034725216073005834,\n            0.040554899626347424,\n            4936.145839247429\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            3745.1825497998616,\n            0.034725216073005834,\n            1.9261428106669507\n          ],\n          [\n            0.034725216073005834,\n            4936.145839247429,\n            -0.040554899626347424\n          ],\n          [\n            1.9261428106669507,\n            -0.0405548996263475,\n            1207.8245556517782\n          ]\n        ],\n        \"mass_kg\": 0.424679049450953\n      },\n      \"name\": \"Hub75Panel:3\",\n      \"occurrence\": 69,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        69\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.41515304525591296,\n          \"material\": \"Default\",\n          \"name\": \"Box (BasicHub75Screen:1/Hub75Panel:4)\",\n          \"volume_mm3\": 321824.06608985504\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.00357183033912,\n          \"material\": \"Default\",\n          \"name\": \"Box46 (BasicHub75Screen:1/Hub75Panel:4)\",\n          \"volume_mm3\": 2768.860728\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.0035718303391199997,\n          \"material\": \"Default\",\n          \"name\": \"Box48 (BasicHub75Screen:1/Hub75Panel:4)\",\n          \"volume_mm3\": 2768.8607279999997\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.0023478000000000006,\n          \"material\": \"Default\",\n          \"name\": \"Box50 (BasicHub75Screen:1/Hub75Panel:4)\",\n          \"volume_mm3\": 1820.0000000000005\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 7.145258400000011e-6,\n          \"material\": \"Default\",\n          \"name\": \"Body3 (BasicHub75Screen:1/Hub75Panel:4)\",\n          \"volume_mm3\": 5.538960000000008\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 7.145258400000011e-6,\n          \"material\": \"Default\",\n          \"name\": \"Body4 (BasicHub75Screen:1/Hub75Panel:4)\",\n          \"volume_mm3\": 5.538960000000008\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.000010126500000000009,\n          \"material\": \"Default\",\n          \"name\": \"Body5 (BasicHub75Screen:1/Hub75Panel:4)\",\n          \"volume_mm3\": 7.850000000000007\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.000010126500000000009,\n          \"material\": \"Default\",\n          \"name\": \"Body6 (BasicHub75Screen:1/Hub75Panel:4)\",\n          \"volume_mm3\": 7.850000000000007\n        }\n      ],\n      \"component\": 3,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          160.0,\n          0.0,\n          160.0\n        ],\n        \"x\": [\n          -1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"z\": [\n          0.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          0.14992136602589312,\n          -0.1787477558401065,\n          5.922731415309369\n        ],\n        \"center_of_mass_mm\": [\n          159.8500786339741,\n          -5.922731415309369,\n          160.1787477558401\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            3745.1825497998616,\n            1.926142810666951,\n            -0.034725216073005896\n          ],\n          [\n            1.926142810666951,\n            1207.8245556517782,\n            0.040554899626347535\n          ],\n          [\n            -0.034725216073005896,\n            0.040554899626347465,\n            4936.145839247429\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            3745.1825497998616,\n            -0.034725216073005896,\n            1.926142810666951\n          ],\n          [\n            -0.034725216073005896,\n            4936.145839247429,\n            0.040554899626347465\n          ],\n          [\n            1.926142810666951,\n            0.040554899626347535,\n            1207.8245556517782\n          ]\n        ],\n        \"mass_kg\": 0.424679049450953\n      },\n      \"name\": \"Hub75Panel:4\",\n      \"occurrence\": 70,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        70\n      ]\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.41515304525591296,\n          \"material\": \"Default\",\n          \"name\": \"Box (BasicHub75Screen:1/Hub75Panel:5)\",\n          \"volume_mm3\": 321824.06608985504\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.00357183033912,\n          \"material\": \"Default\",\n          \"name\": \"Box46 (BasicHub75Screen:1/Hub75Panel:5)\",\n          \"volume_mm3\": 2768.860728\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.0035718303391199997,\n          \"material\": \"Default\",\n          \"name\": \"Box48 (BasicHub75Screen:1/Hub75Panel:5)\",\n          \"volume_mm3\": 2768.8607279999997\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.0023478000000000006,\n          \"material\": \"Default\",\n          \"name\": \"Box50 (BasicHub75Screen:1/Hub75Panel:5)\",\n          \"volume_mm3\": 1820.0000000000005\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 7.145258400000011e-6,\n          \"material\": \"Default\",\n          \"name\": \"Body3 (BasicHub75Screen:1/Hub75Panel:5)\",\n          \"volume_mm3\": 5.538960000000008\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 7.145258400000011e-6,\n          \"material\": \"Default\",\n          \"name\": \"Body4 (BasicHub75Screen:1/Hub75Panel:5)\",\n          \"volume_mm3\": 5.538960000000008\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.000010126500000000009,\n          \"material\": \"Default\",\n          \"name\": \"Body5 (BasicHub75Screen:1/Hub75Panel:5)\",\n          \"volume_mm3\": 7.850000000000007\n        },\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 1.29,\n          \"mass_kg\": 0.000010126500000000009,\n          \"material\": \"Default\",\n          \"name\": \"Body6 (BasicHub75Screen:1/Hub75Panel:5)\",\n          \"volume_mm3\": 7.850000000000007\n        }\n      ],\n      \"component\": 3,\n      \"fixed\": false,\n      \"frame\": {\n        \"origin\": [\n          320.0,\n          0.0,\n          160.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"z\": [\n          0.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          0.14992136602592154,\n          -0.17874775584013491,\n          5.922731415309369\n        ],\n        \"center_of_mass_mm\": [\n          320.1499213660259,\n          -5.922731415309369,\n          159.82125224415987\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            3745.1825497998616,\n            1.926142810666947,\n            -0.03472521607300544\n          ],\n          [\n            1.926142810666947,\n            1207.824555651778,\n            0.0405548996263475\n          ],\n          [\n            -0.03472521607300544,\n            0.040554899626347424,\n            4936.145839247429\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            3745.1825497998616,\n            0.03472521607300544,\n            1.926142810666947\n          ],\n          [\n            0.03472521607300544,\n            4936.145839247429,\n            -0.040554899626347424\n          ],\n          [\n            1.926142810666947,\n            -0.0405548996263475,\n            1207.824555651778\n          ]\n        ],\n        \"mass_kg\": 0.424679049450953\n      },\n      \"name\": \"Hub75Panel:5\",\n      \"occurrence\": 71,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2,\n        71\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.interference",
+          "params": {
+            "budget_s": 120
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"boolean_ms\": 1124.938,\n  \"budget_exceeded\": false,\n  \"budget_s\": 120.0,\n  \"checked\": 40,\n  \"count\": 0,\n  \"interferences\": [],\n  \"ms\": 715.875,\n  \"pairs_candidate\": 35,\n  \"pairs_cleared\": 15,\n  \"pairs_excluded\": 0,\n  \"pairs_intersected\": 20,\n  \"pairs_not_checked\": 0,\n  \"skipped_pairs\": 0,\n  \"slowest\": [\n    {\n      \"a\": \"Box\",\n      \"b\": \"Body6\",\n      \"boolean_ms\": 125.067,\n      \"ms\": 125.069,\n      \"tessellate_ms\": 0.0\n    },\n    {\n      \"a\": \"Box\",\n      \"b\": \"Body5\",\n      \"boolean_ms\": 96.963,\n      \"ms\": 96.966,\n      \"tessellate_ms\": 0.0\n    },\n    {\n      \"a\": \"Box (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"b\": \"Body6 (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"boolean_ms\": 90.924,\n      \"ms\": 90.931,\n      \"tessellate_ms\": 0.0\n    },\n    {\n      \"a\": \"Box (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"b\": \"Body5 (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"boolean_ms\": 83.53,\n      \"ms\": 83.534,\n      \"tessellate_ms\": 0.0\n    },\n    {\n      \"a\": \"Box (BasicHub75Screen:1/Hub75Panel:5)\",\n      \"b\": \"Body5 (BasicHub75Screen:1/Hub75Panel:5)\",\n      \"boolean_ms\": 61.044,\n      \"ms\": 61.05,\n      \"tessellate_ms\": 0.0\n    },\n    {\n      \"a\": \"Box (BasicHub75Screen:1/Hub75Panel:4)\",\n      \"b\": \"Body6 (BasicHub75Screen:1/Hub75Panel:4)\",\n      \"boolean_ms\": 60.113,\n      \"ms\": 60.12,\n      \"tessellate_ms\": 0.0\n    },\n    {\n      \"a\": \"Box (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"b\": \"Body3 (BasicHub75Screen:1/Hub75Panel:3)\",\n      \"boolean_ms\": 55.372,\n      \"ms\": 55.378,\n      \"tessellate_ms\": 0.0\n    },\n    {\n      \"a\": \"Box\",\n      \"b\": \"Body4\",\n      \"boolean_ms\": 53.768,\n      \"ms\": 53.78,\n      \"tessellate_ms\": 0.0\n    }\n  ],\n  \"tessellate_ms\": 0.0,\n  \"threads\": 4,\n  \"truncated\": false,\n  \"unchecked\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.7215686440467834,\n      0.7215686440467834,\n      0.7215686440467834\n    ],\n    \"faces\": [],\n    \"name\": \"Box\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body3"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body3\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body4"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body4\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body5"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body5\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body6"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body6\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Box (BasicHub75Screen:1/Hub75Panel:2)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.7215686440467834,\n      0.7215686440467834,\n      0.7215686440467834\n    ],\n    \"faces\": [],\n    \"name\": \"Box\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body3 (BasicHub75Screen:1/Hub75Panel:2)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body3\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body4 (BasicHub75Screen:1/Hub75Panel:2)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body4\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body5 (BasicHub75Screen:1/Hub75Panel:2)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body5\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body6 (BasicHub75Screen:1/Hub75Panel:2)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body6\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Box (BasicHub75Screen:1/Hub75Panel:3)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.7215686440467834,\n      0.7215686440467834,\n      0.7215686440467834\n    ],\n    \"faces\": [],\n    \"name\": \"Box\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body3 (BasicHub75Screen:1/Hub75Panel:3)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body3\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body4 (BasicHub75Screen:1/Hub75Panel:3)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body4\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body5 (BasicHub75Screen:1/Hub75Panel:3)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body5\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body6 (BasicHub75Screen:1/Hub75Panel:3)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body6\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Box (BasicHub75Screen:1/Hub75Panel:4)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.7215686440467834,\n      0.7215686440467834,\n      0.7215686440467834\n    ],\n    \"faces\": [],\n    \"name\": \"Box\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body3 (BasicHub75Screen:1/Hub75Panel:4)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body3\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body4 (BasicHub75Screen:1/Hub75Panel:4)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body4\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body5 (BasicHub75Screen:1/Hub75Panel:4)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body5\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body6 (BasicHub75Screen:1/Hub75Panel:4)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body6\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Box (BasicHub75Screen:1/Hub75Panel:5)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.7215686440467834,\n      0.7215686440467834,\n      0.7215686440467834\n    ],\n    \"faces\": [],\n    \"name\": \"Box\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body3 (BasicHub75Screen:1/Hub75Panel:5)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body3\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body4 (BasicHub75Screen:1/Hub75Panel:5)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 38,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body4\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body5 (BasicHub75Screen:1/Hub75Panel:5)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 39,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body5\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body6 (BasicHub75Screen:1/Hub75Panel:5)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 40,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {\n    \"Body3\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body4\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body5\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Body6\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"Box\": {\n      \"color\": \"#b8b8b8\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  },\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#ffffff\",\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"faces\": [],\n    \"name\": \"Body6\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [\n        \"Body3\",\n        \"Body4\",\n        \"Body5\",\n        \"Body6\"\n      ],\n      \"color\": \"#ffffff\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    },\n    {\n      \"bodies\": [\n        \"Box\"\n      ],\n      \"color\": \"#b8b8b8\",\n      \"components\": [],\n      \"faces\": [],\n      \"name\": \"Custom\",\n      \"opacity\": 1.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

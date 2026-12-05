@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from cad_model_build.model_probe import AssemblyState
+from cad_model_build.model_probe import AssemblyState, single_body
 
 
 class ModelProbeTests(unittest.TestCase):
@@ -42,3 +42,19 @@ class ModelProbeTests(unittest.TestCase):
         query.return_value["faces"][0]["cylinder"]["origin"][0] = 1.5
         with self.assertRaisesRegex(RuntimeError, "Expected local cylinder axis"):
             self.state().part("Board").require_bores(expected)
+
+    def test_single_body_rejects_missing_extra_or_open_geometry(self):
+        self.assertEqual(single_body(self.measured, object(), 1e-4).size, (2, 3, 4))
+        for measured in ([], self.measured * 2, [{**self.measured[0], "closed": False}]):
+            with self.assertRaisesRegex(RuntimeError, "exactly one closed body"):
+                single_body(measured, object(), 1e-4)
+
+    @patch("cad_model_build.model_probe.query")
+    def test_single_body_checks_actual_planar_coordinates(self, query):
+        body = single_body(self.measured, object(), 1e-4)
+        expected = [{"axis": "x", "interval_mm": [-1, 3], "coordinates_mm": [1]}]
+        query.return_value = {"faces": [{"plane_normal": [1, 0, 0], "point": [1, 0, 0]}]}
+        body.require_planar_faces(expected)
+        query.return_value["faces"][0]["point"][0] = 1.5
+        with self.assertRaisesRegex(RuntimeError, "Expected internal x face coordinates"):
+            body.require_planar_faces(expected)

@@ -5,14 +5,13 @@ from pathlib import Path
 import runpy
 
 from .assembly_verification import verify_local_cylinder_axes
-from .parameter_verification import _parameter_table, verify_table
+from .parameter_verification import _parameter_table, verify_planar_faces, verify_table
 from .snapshot_batch import query, reset_document
 
 
 @dataclass
-class Part:
+class Body:
     body: dict
-    placement: dict
     backend: object
     tolerance: float
 
@@ -29,12 +28,21 @@ class Part:
         return tuple(b - a for a, b in zip(self.minimum, self.maximum, strict=True))
 
     @property
-    def origin(self):
-        return self.placement["frame"]["origin"]
-
-    @property
     def volume(self):
         return self.body["volume_mm3"]
+
+    def require_planar_faces(self, expected):
+        faces = query(self.backend, "model.faces", {"body": self.body["name"]})["faces"]
+        verify_planar_faces(faces, expected, self.tolerance)
+
+
+@dataclass
+class Part(Body):
+    placement: dict
+
+    @property
+    def origin(self):
+        return self.placement["frame"]["origin"]
 
     @property
     def component(self):
@@ -43,6 +51,12 @@ class Part:
     def require_bores(self, expected):
         faces = query(self.backend, "model.faces", {"body": self.body["name"]})["faces"]
         verify_local_cylinder_axes(faces, self.placement["frame"], expected, self.tolerance)
+
+
+def single_body(measured, backend, tolerance):
+    if len(measured) != 1 or not measured[0]["closed"]:
+        raise RuntimeError("Focused single-body geometry must contain exactly one closed body")
+    return Body(measured[0], backend, tolerance)
 
 
 class AssemblyState:
@@ -66,7 +80,7 @@ class AssemblyState:
             if name in used or name not in by_name or not by_name[name]["closed"]:
                 raise RuntimeError(f"Focused native body invalid: {label}")
             used.add(name)
-            self.parts[label] = Part(by_name[name], row, backend, tolerance)
+            self.parts[label] = Part(by_name[name], backend, tolerance, row)
 
     def part(self, label):
         return self.parts[label]
@@ -95,9 +109,12 @@ class NativeModelProbe:
         verify_table(_parameter_table(self.backend), expected,
                      self.contract.get("forbidden_parameters", []))
         measured = [asdict(b) for b in self.engine.measure()]
-        mass = query(self.backend, "assembly.mass_properties", {"every_placement": True})
-        state = AssemblyState(measured, mass, self.labels, self.backend,
-                              self.contract["tolerance_mm"])
+        if self.labels is None:
+            state = single_body(measured, self.backend, self.contract["tolerance_mm"])
+        else:
+            mass = query(self.backend, "assembly.mass_properties", {"every_placement": True})
+            state = AssemblyState(measured, mass, self.labels, self.backend,
+                                  self.contract["tolerance_mm"])
         self.edits[-1]["body_count"] = len(measured)
         return state
 
@@ -106,8 +123,15 @@ def verify_model_checks(*, saved: Path, source: Path, batch, contract: dict,
                         assembly_before: dict | None, evidence: Path):
     """Run explicit Python tests against saved native geometry, not model source."""
     path = source.with_suffix(".verify.py")
-    if not path.is_file() or not assembly_before or not assembly_before.get("placement_labels"):
-        raise RuntimeError("Focused verification needs model.verify.py and labelled assembly")
+    if not path.is_file() or "parameters" not in contract:
+        raise RuntimeError("Focused verification needs model.verify.py and native parameters")
+    labels = None
+    if "assembly" in contract:
+        if not assembly_before or not assembly_before.get("placement_labels"):
+            raise RuntimeError("Focused assembly verification needs labelled placements")
+        labels = assembly_before["placement_labels"]
+    elif len(contract["bodies"]) != 1:
+        raise RuntimeError("Focused non-assembly verification needs one body")
     namespace = runpy.run_path(str(path))
     tests = [(name, fn) for name, fn in sorted(namespace.items())
              if name.startswith("test_") and callable(fn)]
@@ -115,7 +139,7 @@ def verify_model_checks(*, saved: Path, source: Path, batch, contract: dict,
         raise RuntimeError("No focused model tests")
     engine, backend = batch.session("verify")
     probe = NativeModelProbe(saved, engine, backend, contract,
-                             assembly_before["placement_labels"])
+                             labels)
     report = {"profile": "focused", "status": "failed", "tests": []}
     try:
         for name, test in tests:

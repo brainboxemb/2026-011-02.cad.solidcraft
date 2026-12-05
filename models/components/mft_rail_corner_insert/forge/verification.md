@@ -119,3 +119,8 @@ picks only; retain all geometry, mirrored lips/lugs, material, independent
 translated STEP blob and eight saved edit contracts unchanged. Both exact
 concave cylindrical roots and all cap planes must still match. No coordinate
 fallback, no new model or variant. Run complete S95 catalog before integration.
+
+Focused actual consumer evidence 47511679245: all eight saved edits passed,
+retained STEP max deviation 4.33432265474349e-13 mm, volume difference
+2.7284841053187847e-12 mm³. Full 26-variant gate green before Pi integration;
+rerun combined catalog against the accepted 27-variant baseline.

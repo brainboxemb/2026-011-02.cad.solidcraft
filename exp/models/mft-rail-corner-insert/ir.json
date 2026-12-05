@@ -2542,19 +2542,34 @@
               }
             },
             "edges": {
-              "kind": "points",
+              "kind": "union",
               "faces": [],
-              "points": [
-                [
-                  0,
-                  -13.3,
-                  13.3
-                ],
-                [
-                  -13.3,
-                  0,
-                  13.3
-                ]
+              "points": [],
+              "members": [
+                {
+                  "kind": "join_between",
+                  "faces": [
+                    "right",
+                    "back"
+                  ],
+                  "points": [],
+                  "names": [
+                    "CornerInsert",
+                    "LipY"
+                  ]
+                },
+                {
+                  "kind": "join_between",
+                  "faces": [
+                    "back",
+                    "right"
+                  ],
+                  "points": [],
+                  "names": [
+                    "CornerInsert",
+                    "LipX"
+                  ]
+                }
               ]
             }
           },

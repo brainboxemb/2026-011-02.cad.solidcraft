@@ -267,6 +267,18 @@
       }
     },
     {
+      "command": "model.faces",
+      "params": {
+        "body": "CornerInsert"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "LipY"
+      }
+    },
+    {
       "command": "solid.combine",
       "params": {
         "operation": "join",
@@ -275,6 +287,18 @@
           "LipY"
         ],
         "keep_tools": false
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "CornerInsert"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "CornerInsert"
       }
     },
     {
@@ -323,6 +347,18 @@
       }
     },
     {
+      "command": "model.faces",
+      "params": {
+        "body": "CornerInsert"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "LipX"
+      }
+    },
+    {
       "command": "solid.combine",
       "params": {
         "operation": "join",
@@ -331,6 +367,18 @@
           "LipX"
         ],
         "keep_tools": false
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "CornerInsert"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "CornerInsert"
       }
     },
     {
@@ -411,6 +459,18 @@
       }
     },
     {
+      "command": "model.faces",
+      "params": {
+        "body": "CornerInsert"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "LugY"
+      }
+    },
+    {
       "command": "solid.combine",
       "params": {
         "operation": "join",
@@ -419,6 +479,18 @@
           "LugY"
         ],
         "keep_tools": false
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "CornerInsert"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "CornerInsert"
       }
     },
     {
@@ -467,6 +539,18 @@
       }
     },
     {
+      "command": "model.faces",
+      "params": {
+        "body": "CornerInsert"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "LugX"
+      }
+    },
+    {
       "command": "solid.combine",
       "params": {
         "operation": "join",
@@ -478,20 +562,42 @@
       }
     },
     {
+      "command": "model.faces",
+      "params": {
+        "body": "CornerInsert"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "CornerInsert"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "CornerInsert"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "CornerInsert"
+      }
+    },
+    {
       "command": "solid.fillet",
       "params": {
         "body": "CornerInsert",
         "edges": [
-          [
-            0,
-            -13.3,
-            13.3
-          ],
-          [
-            -13.3,
-            0,
-            13.3
-          ]
+          {
+            "body": "CornerInsert",
+            "index": 26
+          },
+          {
+            "body": "CornerInsert",
+            "index": 16
+          }
         ],
         "tangent_chain": false,
         "radius": "lip_root_fillet_mm",

@@ -23,9 +23,9 @@ def verify(root,records,sources,*,full=False):
     detail_records=module.generate(out/"panel-details")
     panel_expected=expected_world({**detail_records,"housing":HOUSING},source_poses(source))
     assert len(panel_expected)==16
-    with SnapshotBatch(root) as batch:
-        engine,backend=batch.session("build")
-        for family,oracle in records.items():
+    for family,oracle in records.items():
+        with SnapshotBatch(root) as batch:
+            engine,backend=batch.session("build")
             entry=sources/f"{family}_display_{mode}_probe.py"
             reset_document(engine,backend)
             model=engine.load_file_model(entry)
@@ -52,11 +52,11 @@ def verify(root,records,sources,*,full=False):
                 survivor=payload["changed_bodies"][0]
                 assert survivor not in target and survivor in payload["bodies"]
                 assert "Corner Right" in target[0] and "Corner Right" in survivor
-                measured=[asdict(b) for b in engine.measure()]
-                assert all(b["closed"] for b in measured)
+                # A failed Forge session is intentionally poisoned. Retain the
+                # observed native response only; close it before the next case.
                 (out/f"{family}-display-full-blocked.json").write_text(json.dumps({
                     "status":"blocked","issue":436,"error":str(exc),"remove_request":request,
-                    "remove_response":payload,"remaining_bodies":measured},indent=2)+"\n")
+                    "remove_response":payload},indent=2)+"\n")
                 print("DISPLAY FULL BLOCKED "+json.dumps({"family":family,"issue":436,
                     "removed":target,"changed":payload["changed_bodies"]}),flush=True)
                 continue

@@ -1,0 +1,57 @@
+"""S94 recheck of component-local sketch names without backend changes."""
+from dataclasses import asdict
+import json
+from forge import ForgeError
+from .snapshot_batch import SnapshotBatch, query, reset_document
+from .frame_native_verify import close
+
+
+def verify(root,sources):
+    out=root/"frame-fit-oracle"
+    for duplicate in (False,True):
+        label="duplicate" if duplicate else "control"
+        with SnapshotBatch(root) as batch:
+            engine,backend=batch.session("build")
+            reset_document(engine,backend)
+            model=engine.load_file_model(sources/f"name_scope_{label}.py")
+            (out/f"name-scope-{label}-ir.json").write_text(json.dumps(model.to_dict(),indent=2)+"\n")
+            try:
+                result=engine.execute(model)
+            except ForgeError as exc:
+                trace=list(backend.trace)
+                (out/f"name-scope-{label}-trace.json").write_text(json.dumps(trace,indent=2,default=str))
+                if not duplicate or exc.code!="BACKEND_COMMAND_FAILED" or "another feature is called Profile" not in str(exc):
+                    raise
+                requests=[row["request"] for row in trace if "request" in row]
+                command=next(r for r in reversed(requests)
+                             if r.get("params",{}).get("arguments",{}).get("command")=="sketch.create")
+                assert command["params"]["arguments"]["params"]["name"]=="Profile"
+                (out/f"name-scope-{label}.json").write_text(json.dumps({
+                    "status":"blocked","issue":435,"error":str(exc),"command":command},indent=2)+"\n")
+                print("LOCAL SKETCH NAME BLOCKED #435 "+str(exc),flush=True)
+                continue
+            assert not result.simulated
+            def check():
+                bodies=sorted(engine.measure(),key=lambda b:b.minimum)
+                assert len(bodies)==3 and all(b.closed for b in bodies)
+                for b,x,w,h,d in zip(bodies,(-40,0,40),(10,10,12),(8,8,6),(3,3,4),strict=True):
+                    assert close(b.volume_mm3,w*h*d,.0001)
+                    assert all(close(v,e) for v,e in zip(b.minimum,(x-w/2,-h/2,0),strict=True))
+                    assert all(close(v,e) for v,e in zip(b.maximum,(x+w/2,h/2,d),strict=True))
+                mass=query(backend,"assembly.mass_properties",{"every_placement":True})
+                rows=[o for o in mass["occurrences"] if o["bodies"]]
+                counts={}
+                for o in rows:
+                    counts[o["component"]]=counts.get(o["component"],0)+1
+                assert sorted(counts.values())==[1,2],counts
+                return {"bodies":[asdict(b) for b in bodies],"mass":mass}
+            before=check()
+            saved=out/f"name-scope-{label}.sc"
+            engine.save(saved)
+            reset_document(engine,backend)
+            query(backend,"doc.open",{"path":str(saved.resolve())})
+            after=check()
+            assert before==after
+            (out/f"name-scope-{label}.json").write_text(json.dumps({
+                "status":"passed","before":before,"after":after},indent=2)+"\n")
+            print("LOCAL SKETCH NAME QUALIFIED "+label,flush=True)

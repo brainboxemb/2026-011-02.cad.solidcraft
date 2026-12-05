@@ -38,3 +38,18 @@ qualifications and use the exact same native build and reopen gates without
 being published. The owner remains parked (process: false) until all cases
 and the publication boundary are qualified. No Installed or elastic-preload
 claim, no Small/Large acceptance, no runtime or workflow diagnostic hooks.
+
+Before panel refactor, all five normal cases passed 47555092356 (90704255):
+standard 23 bodies / zero contacts, four tube cases 33 bodies / eight exact
+contacts each. 122 build, 45 CI and 29 Pages tests, native 81.15 s.
+
+CAD #463 accepted the simpler panel on S99, squash ffbcf4f3; full run
+47557026578 passed 28 active variants and 131 edits. Reconcile this branch
+with that exact base. The two display panel occurrences now share one
+Hub75Panel definition with eight directly owned bodies each. Reuse the
+prior independent world bounds, volumes, appearances and retained poses;
+remove the obsolete artificial panel material and child ownership checks.
+Expected physical body counts remain 23/33, expected body-owning definitions
+are 5/7, physical occurrences 9/19. No relaxed tolerances or contact gates.
+Combine the generic multi-body and linked-definition-group validators and
+retain both test suites. Fresh qualification of all five cases is required.

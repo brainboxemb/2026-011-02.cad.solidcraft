@@ -4,6 +4,10 @@ This file contains unfinished work only.
 
 ## Now
 
+### #462 — simplify HUB75 panel authoring (maintainer approved)
+
+Use a single `Hub75Panel` component, public `render_detail=RenderDetail.BASIC` / `DETAILED` (ordinary Python Enum, as already used by CornerBracket), thin creation wrappers, no material definitions. Keep exact source-derived geometry, datum and saved-edit contracts. First generalize the normal verifier to accept multiple bodies owned by one linked physical component; then collapse the model geometry and update independent expectations without numerical tolerance relaxation. Preserve accepted #460 on exp until the refactored panel passes full qualification on the accepted Forge pin. Coordinate #461 after #462, not vice versa. One model-owned enum; no upstream dependency or private Forge imports.
+
 ### #331 — Forge DEV catalog migration (exp only)
 
 Accepted Step0098 `3ae10e9d2c098ee1ea34cee33d9f3141cd362a55`, catalog #457 squash 192a6bf0, full candidate 47550824982 and permanent 47551156603 passed: 27 variants, 26 parameter contracts, 125 saved edits, 15 independent STEP comparisons. Step0099 candidate `2b3370586b79c9652eacb8a42074c186b431c8ee` (upstream permanent 47551523473 and archive f1b7eb3e). Full active catalog gate before integration. Full HUB75 Free diagnostic on S98 passes 33 bodies/11 definitions for four variants (47550917696); upstream S99 #491 and consumer #456 independently pass original interleaved model authoring without a CAD ordering workaround. Full detailed panel eleven-input source parity passes all four edited states and reopen (47551506239), but two atomic changes report zero native counters (#494); strict gate retained. Pi accepted sketch-pattern model unchanged; native applied pattern candidate #458 blocked by shell provenance (#493). No Installed or Small/Large activation.

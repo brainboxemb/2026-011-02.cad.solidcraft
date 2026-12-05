@@ -84,3 +84,13 @@ The full 24-state cabinet contract is retained unchanged. This diagnostic
 is not an additional public model and cannot activate the cabinet.
 
 Run 47566901316 selected a qualification-only ID directly and executed no native models; it is not evidence. Select the parked owner explicitly with a temporary diagnostic source entry, then restore forge/model.py before any integration.
+
+Run 47566976836 was a genuine focused native run (19.28 s), eight linked
+brackets with all six thickness/radius/width edit/restore states passing
+and stable reopened occurrence identities. The thickness and width edits
+show tracked zero counters; radius has ordinary counters. This proves the
+isolated bracket geometry and placement API are not sufficient to reproduce
+the full cabinet failure. Add only the real WoodFrame sibling with all
+shared source root parameters; keep exact source expected geometry for
+all thirteen bodies. Test the same six states. Do not report a general
+placement defect until the failing interaction is isolated.

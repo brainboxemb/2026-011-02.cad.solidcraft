@@ -114,6 +114,76 @@
         60
       ],
       "volume_mm3": 35136.38448349045
+    },
+    {
+      "closed": true,
+      "minimum": [
+        -434,
+        0,
+        0
+      ],
+      "maximum": [
+        434,
+        100,
+        12
+      ],
+      "volume_mm3": 1040913.2741228718
+    },
+    {
+      "closed": true,
+      "minimum": [
+        -434,
+        0,
+        12
+      ],
+      "maximum": [
+        -422,
+        100,
+        374
+      ],
+      "volume_mm3": 434400
+    },
+    {
+      "closed": true,
+      "minimum": [
+        422,
+        0,
+        12
+      ],
+      "maximum": [
+        434,
+        100,
+        374
+      ],
+      "volume_mm3": 434400
+    },
+    {
+      "closed": true,
+      "minimum": [
+        -434,
+        -10,
+        374
+      ],
+      "maximum": [
+        434,
+        110,
+        386
+      ],
+      "volume_mm3": 1249095.9289474462
+    },
+    {
+      "closed": true,
+      "minimum": [
+        -434,
+        100,
+        0
+      ],
+      "maximum": [
+        434,
+        109,
+        374
+      ],
+      "volume_mm3": 2921688
     }
   ],
   "assembly": {
@@ -445,14 +515,258 @@
           60
         ],
         "volume_mm3": 35136.38448349045
+      },
+      {
+        "label": "Bottom",
+        "definition": "Board",
+        "definition_key": "bottom",
+        "parent_definition": "WoodFrame",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          -434,
+          0,
+          0
+        ],
+        "maximum": [
+          434,
+          100,
+          12
+        ],
+        "volume_mm3": 1040913.2741228718,
+        "material": "LIGHTPLY bottom",
+        "density_g_cm3": 0.55,
+        "color": "#CBA36B"
+      },
+      {
+        "label": "Left",
+        "definition": "Board",
+        "definition_key": "side",
+        "parent_definition": "WoodFrame",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            -428,
+            0,
+            12
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          -434,
+          0,
+          12
+        ],
+        "maximum": [
+          -422,
+          100,
+          374
+        ],
+        "volume_mm3": 434400,
+        "material": "LIGHTPLY side board",
+        "density_g_cm3": 0.55,
+        "color": "#CBA36B"
+      },
+      {
+        "label": "Right",
+        "definition": "Board",
+        "definition_key": "side",
+        "parent_definition": "WoodFrame",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            428,
+            0,
+            12
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          422,
+          0,
+          12
+        ],
+        "maximum": [
+          434,
+          100,
+          374
+        ],
+        "volume_mm3": 434400,
+        "material": "LIGHTPLY side board",
+        "density_g_cm3": 0.55,
+        "color": "#CBA36B"
+      },
+      {
+        "label": "Roof",
+        "definition": "Board",
+        "definition_key": "roof",
+        "parent_definition": "WoodFrame",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            0,
+            -10,
+            374
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          -434,
+          -10,
+          374
+        ],
+        "maximum": [
+          434,
+          110,
+          386
+        ],
+        "volume_mm3": 1249095.9289474462,
+        "material": "LIGHTPLY roof",
+        "density_g_cm3": 0.55,
+        "color": "#CBA36B"
+      },
+      {
+        "label": "Rear",
+        "definition": "Board",
+        "definition_key": "rear",
+        "parent_definition": "WoodFrame",
+        "no_children": true,
+        "frame": {
+          "origin": [
+            0,
+            100,
+            0
+          ],
+          "x": [
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            1,
+            0
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "closed": true,
+        "minimum": [
+          -434,
+          100,
+          0
+        ],
+        "maximum": [
+          434,
+          109,
+          374
+        ],
+        "volume_mm3": 2921688,
+        "material": "LIGHTPLY rear",
+        "density_g_cm3": 0.55,
+        "color": "#A87D4D"
       }
     ],
     "contacts": []
   },
   "parameters": {
+    "opening_width_mm": {
+      "unit": "mm",
+      "value": 844
+    },
+    "opening_height_mm": {
+      "unit": "mm",
+      "value": 362
+    },
     "frame_wood_thickness_mm": {
       "unit": "mm",
       "value": 12
+    },
+    "panel_wood_thickness_mm": {
+      "unit": "mm",
+      "value": 9
+    },
+    "cabinet_depth_mm": {
+      "unit": "mm",
+      "value": 100
+    },
+    "roof_front_overhang_mm": {
+      "unit": "mm",
+      "value": 10
+    },
+    "roof_rear_overhang_mm": {
+      "unit": "mm",
+      "value": 1
     },
     "corner_radius_mm": {
       "unit": "mm",
@@ -579,6 +893,76 @@
             60
           ],
           "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -435,
+            0,
+            0
+          ],
+          "maximum": [
+            435,
+            100,
+            13
+          ],
+          "volume_mm3": 1130313.274122872
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -435,
+            0,
+            13
+          ],
+          "maximum": [
+            -422,
+            100,
+            375
+          ],
+          "volume_mm3": 470600
+        },
+        {
+          "closed": true,
+          "minimum": [
+            422,
+            0,
+            13
+          ],
+          "maximum": [
+            435,
+            100,
+            375
+          ],
+          "volume_mm3": 470600
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -435,
+            -10,
+            375
+          ],
+          "maximum": [
+            435,
+            110,
+            388
+          ],
+          "volume_mm3": 1356375.9289474462
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -435,
+            100,
+            0
+          ],
+          "maximum": [
+            435,
+            109,
+            375
+          ],
+          "volume_mm3": 2936250
         }
       ],
       "assembly": {
@@ -910,6 +1294,226 @@
               60
             ],
             "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "Bottom",
+            "definition": "Board",
+            "definition_key": "bottom",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -435,
+              0,
+              0
+            ],
+            "maximum": [
+              435,
+              100,
+              13
+            ],
+            "volume_mm3": 1130313.274122872,
+            "material": "LIGHTPLY bottom",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Left",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -428.5,
+                0,
+                13
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -435,
+              0,
+              13
+            ],
+            "maximum": [
+              -422,
+              100,
+              375
+            ],
+            "volume_mm3": 470600,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Right",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                428.5,
+                0,
+                13
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              422,
+              0,
+              13
+            ],
+            "maximum": [
+              435,
+              100,
+              375
+            ],
+            "volume_mm3": 470600,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Roof",
+            "definition": "Board",
+            "definition_key": "roof",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -10,
+                375
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -435,
+              -10,
+              375
+            ],
+            "maximum": [
+              435,
+              110,
+              388
+            ],
+            "volume_mm3": 1356375.9289474462,
+            "material": "LIGHTPLY roof",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Rear",
+            "definition": "Board",
+            "definition_key": "rear",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                100,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -435,
+              100,
+              0
+            ],
+            "maximum": [
+              435,
+              109,
+              375
+            ],
+            "volume_mm3": 2936250,
+            "material": "LIGHTPLY rear",
+            "density_g_cm3": 0.55,
+            "color": "#A87D4D"
           }
         ],
         "contacts": []
@@ -1031,6 +1635,76 @@
             60
           ],
           "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            0,
+            0
+          ],
+          "maximum": [
+            434,
+            100,
+            12
+          ],
+          "volume_mm3": 1040913.2741228718
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            0,
+            12
+          ],
+          "maximum": [
+            -422,
+            100,
+            374
+          ],
+          "volume_mm3": 434400
+        },
+        {
+          "closed": true,
+          "minimum": [
+            422,
+            0,
+            12
+          ],
+          "maximum": [
+            434,
+            100,
+            374
+          ],
+          "volume_mm3": 434400
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            -10,
+            374
+          ],
+          "maximum": [
+            434,
+            110,
+            386
+          ],
+          "volume_mm3": 1249095.9289474462
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            100,
+            0
+          ],
+          "maximum": [
+            434,
+            109,
+            374
+          ],
+          "volume_mm3": 2921688
         }
       ],
       "assembly": {
@@ -1362,6 +2036,226 @@
               60
             ],
             "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "Bottom",
+            "definition": "Board",
+            "definition_key": "bottom",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              0,
+              0
+            ],
+            "maximum": [
+              434,
+              100,
+              12
+            ],
+            "volume_mm3": 1040913.2741228718,
+            "material": "LIGHTPLY bottom",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Left",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -428,
+                0,
+                12
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              0,
+              12
+            ],
+            "maximum": [
+              -422,
+              100,
+              374
+            ],
+            "volume_mm3": 434400,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Right",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                428,
+                0,
+                12
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              422,
+              0,
+              12
+            ],
+            "maximum": [
+              434,
+              100,
+              374
+            ],
+            "volume_mm3": 434400,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Roof",
+            "definition": "Board",
+            "definition_key": "roof",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -10,
+                374
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              -10,
+              374
+            ],
+            "maximum": [
+              434,
+              110,
+              386
+            ],
+            "volume_mm3": 1249095.9289474462,
+            "material": "LIGHTPLY roof",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Rear",
+            "definition": "Board",
+            "definition_key": "rear",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                100,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              100,
+              0
+            ],
+            "maximum": [
+              434,
+              109,
+              374
+            ],
+            "volume_mm3": 2921688,
+            "material": "LIGHTPLY rear",
+            "density_g_cm3": 0.55,
+            "color": "#A87D4D"
           }
         ],
         "contacts": []
@@ -1483,6 +2377,76 @@
             60
           ],
           "volume_mm3": 35182.89299351899
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            0,
+            0
+          ],
+          "maximum": [
+            434,
+            100,
+            12
+          ],
+          "volume_mm3": 1040526.9908169872
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            0,
+            12
+          ],
+          "maximum": [
+            -422,
+            100,
+            374
+          ],
+          "volume_mm3": 434400
+        },
+        {
+          "closed": true,
+          "minimum": [
+            422,
+            0,
+            12
+          ],
+          "maximum": [
+            434,
+            100,
+            374
+          ],
+          "volume_mm3": 434400
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            -10,
+            374
+          ],
+          "maximum": [
+            434,
+            110,
+            386
+          ],
+          "volume_mm3": 1248632.3889803847
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            100,
+            0
+          ],
+          "maximum": [
+            434,
+            109,
+            374
+          ],
+          "volume_mm3": 2921688
         }
       ],
       "assembly": {
@@ -1814,11 +2778,230 @@
               60
             ],
             "volume_mm3": 35182.89299351899
+          },
+          {
+            "label": "Bottom",
+            "definition": "Board",
+            "definition_key": "bottom",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              0,
+              0
+            ],
+            "maximum": [
+              434,
+              100,
+              12
+            ],
+            "volume_mm3": 1040526.9908169872,
+            "material": "LIGHTPLY bottom",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Left",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -428,
+                0,
+                12
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              0,
+              12
+            ],
+            "maximum": [
+              -422,
+              100,
+              374
+            ],
+            "volume_mm3": 434400,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Right",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                428,
+                0,
+                12
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              422,
+              0,
+              12
+            ],
+            "maximum": [
+              434,
+              100,
+              374
+            ],
+            "volume_mm3": 434400,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Roof",
+            "definition": "Board",
+            "definition_key": "roof",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -10,
+                374
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              -10,
+              374
+            ],
+            "maximum": [
+              434,
+              110,
+              386
+            ],
+            "volume_mm3": 1248632.3889803847,
+            "material": "LIGHTPLY roof",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Rear",
+            "definition": "Board",
+            "definition_key": "rear",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                100,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              100,
+              0
+            ],
+            "maximum": [
+              434,
+              109,
+              374
+            ],
+            "volume_mm3": 2921688,
+            "material": "LIGHTPLY rear",
+            "density_g_cm3": 0.55,
+            "color": "#A87D4D"
           }
         ],
         "contacts": []
-      },
-      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494"
+      }
     },
     {
       "name": "corner_radius_mm",
@@ -1935,6 +3118,76 @@
             60
           ],
           "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            0,
+            0
+          ],
+          "maximum": [
+            434,
+            100,
+            12
+          ],
+          "volume_mm3": 1040913.2741228718
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            0,
+            12
+          ],
+          "maximum": [
+            -422,
+            100,
+            374
+          ],
+          "volume_mm3": 434400
+        },
+        {
+          "closed": true,
+          "minimum": [
+            422,
+            0,
+            12
+          ],
+          "maximum": [
+            434,
+            100,
+            374
+          ],
+          "volume_mm3": 434400
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            -10,
+            374
+          ],
+          "maximum": [
+            434,
+            110,
+            386
+          ],
+          "volume_mm3": 1249095.9289474462
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            100,
+            0
+          ],
+          "maximum": [
+            434,
+            109,
+            374
+          ],
+          "volume_mm3": 2921688
         }
       ],
       "assembly": {
@@ -2266,11 +3519,230 @@
               60
             ],
             "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "Bottom",
+            "definition": "Board",
+            "definition_key": "bottom",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              0,
+              0
+            ],
+            "maximum": [
+              434,
+              100,
+              12
+            ],
+            "volume_mm3": 1040913.2741228718,
+            "material": "LIGHTPLY bottom",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Left",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -428,
+                0,
+                12
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              0,
+              12
+            ],
+            "maximum": [
+              -422,
+              100,
+              374
+            ],
+            "volume_mm3": 434400,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Right",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                428,
+                0,
+                12
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              422,
+              0,
+              12
+            ],
+            "maximum": [
+              434,
+              100,
+              374
+            ],
+            "volume_mm3": 434400,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Roof",
+            "definition": "Board",
+            "definition_key": "roof",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -10,
+                374
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              -10,
+              374
+            ],
+            "maximum": [
+              434,
+              110,
+              386
+            ],
+            "volume_mm3": 1249095.9289474462,
+            "material": "LIGHTPLY roof",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Rear",
+            "definition": "Board",
+            "definition_key": "rear",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                100,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              100,
+              0
+            ],
+            "maximum": [
+              434,
+              109,
+              374
+            ],
+            "volume_mm3": 2921688,
+            "material": "LIGHTPLY rear",
+            "density_g_cm3": 0.55,
+            "color": "#A87D4D"
           }
         ],
         "contacts": []
-      },
-      "zero_counter_issue": "brainboxemb/lib.py.cad.forge.DEV#494"
+      }
     },
     {
       "name": "bracket_width_mm",
@@ -2387,6 +3859,76 @@
             60
           ],
           "volume_mm3": 38256.53174226175
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            0,
+            0
+          ],
+          "maximum": [
+            434,
+            100,
+            12
+          ],
+          "volume_mm3": 1040913.2741228718
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            0,
+            12
+          ],
+          "maximum": [
+            -422,
+            100,
+            374
+          ],
+          "volume_mm3": 434400
+        },
+        {
+          "closed": true,
+          "minimum": [
+            422,
+            0,
+            12
+          ],
+          "maximum": [
+            434,
+            100,
+            374
+          ],
+          "volume_mm3": 434400
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            -10,
+            374
+          ],
+          "maximum": [
+            434,
+            110,
+            386
+          ],
+          "volume_mm3": 1249095.9289474462
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            100,
+            0
+          ],
+          "maximum": [
+            434,
+            109,
+            374
+          ],
+          "volume_mm3": 2921688
         }
       ],
       "assembly": {
@@ -2718,6 +4260,226 @@
               60
             ],
             "volume_mm3": 38256.53174226175
+          },
+          {
+            "label": "Bottom",
+            "definition": "Board",
+            "definition_key": "bottom",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              0,
+              0
+            ],
+            "maximum": [
+              434,
+              100,
+              12
+            ],
+            "volume_mm3": 1040913.2741228718,
+            "material": "LIGHTPLY bottom",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Left",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -428,
+                0,
+                12
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              0,
+              12
+            ],
+            "maximum": [
+              -422,
+              100,
+              374
+            ],
+            "volume_mm3": 434400,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Right",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                428,
+                0,
+                12
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              422,
+              0,
+              12
+            ],
+            "maximum": [
+              434,
+              100,
+              374
+            ],
+            "volume_mm3": 434400,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Roof",
+            "definition": "Board",
+            "definition_key": "roof",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -10,
+                374
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              -10,
+              374
+            ],
+            "maximum": [
+              434,
+              110,
+              386
+            ],
+            "volume_mm3": 1249095.9289474462,
+            "material": "LIGHTPLY roof",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Rear",
+            "definition": "Board",
+            "definition_key": "rear",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                100,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              100,
+              0
+            ],
+            "maximum": [
+              434,
+              109,
+              374
+            ],
+            "volume_mm3": 2921688,
+            "material": "LIGHTPLY rear",
+            "density_g_cm3": 0.55,
+            "color": "#A87D4D"
           }
         ],
         "contacts": []
@@ -2839,6 +4601,76 @@
             60
           ],
           "volume_mm3": 35136.38448349045
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            0,
+            0
+          ],
+          "maximum": [
+            434,
+            100,
+            12
+          ],
+          "volume_mm3": 1040913.2741228718
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            0,
+            12
+          ],
+          "maximum": [
+            -422,
+            100,
+            374
+          ],
+          "volume_mm3": 434400
+        },
+        {
+          "closed": true,
+          "minimum": [
+            422,
+            0,
+            12
+          ],
+          "maximum": [
+            434,
+            100,
+            374
+          ],
+          "volume_mm3": 434400
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            -10,
+            374
+          ],
+          "maximum": [
+            434,
+            110,
+            386
+          ],
+          "volume_mm3": 1249095.9289474462
+        },
+        {
+          "closed": true,
+          "minimum": [
+            -434,
+            100,
+            0
+          ],
+          "maximum": [
+            434,
+            109,
+            374
+          ],
+          "volume_mm3": 2921688
         }
       ],
       "assembly": {
@@ -3170,6 +5002,226 @@
               60
             ],
             "volume_mm3": 35136.38448349045
+          },
+          {
+            "label": "Bottom",
+            "definition": "Board",
+            "definition_key": "bottom",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              0,
+              0
+            ],
+            "maximum": [
+              434,
+              100,
+              12
+            ],
+            "volume_mm3": 1040913.2741228718,
+            "material": "LIGHTPLY bottom",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Left",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                -428,
+                0,
+                12
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              0,
+              12
+            ],
+            "maximum": [
+              -422,
+              100,
+              374
+            ],
+            "volume_mm3": 434400,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Right",
+            "definition": "Board",
+            "definition_key": "side",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                428,
+                0,
+                12
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              422,
+              0,
+              12
+            ],
+            "maximum": [
+              434,
+              100,
+              374
+            ],
+            "volume_mm3": 434400,
+            "material": "LIGHTPLY side board",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Roof",
+            "definition": "Board",
+            "definition_key": "roof",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                -10,
+                374
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              -10,
+              374
+            ],
+            "maximum": [
+              434,
+              110,
+              386
+            ],
+            "volume_mm3": 1249095.9289474462,
+            "material": "LIGHTPLY roof",
+            "density_g_cm3": 0.55,
+            "color": "#CBA36B"
+          },
+          {
+            "label": "Rear",
+            "definition": "Board",
+            "definition_key": "rear",
+            "parent_definition": "WoodFrame",
+            "no_children": true,
+            "frame": {
+              "origin": [
+                0,
+                100,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                1,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            "closed": true,
+            "minimum": [
+              -434,
+              100,
+              0
+            ],
+            "maximum": [
+              434,
+              109,
+              374
+            ],
+            "volume_mm3": 2921688,
+            "material": "LIGHTPLY rear",
+            "density_g_cm3": 0.55,
+            "color": "#A87D4D"
           }
         ],
         "contacts": []

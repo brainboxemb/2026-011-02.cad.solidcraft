@@ -113,6 +113,28 @@ def verify(root,records,sources,*,full=False,patterned=True):
                 (out/f"{family}-display-{mode}-{stage}-presentation.json").write_text(json.dumps(presentation,indent=2)+"\n")
                 print(tag+" PRESENTATION "+json.dumps({"family":family,"stage":stage,"checked":len(presentation)}),flush=True)
                 assert len(panel_rows)==16
+                # Independently identify the two housing and eight mark placements
+                # by retained source volumes, not by authored material assignments.
+                panel_presentation=[]
+                for occurrence in panel_rows:
+                    (body,)=occurrence["bodies"]
+                    volume=body["volume_mm3"]
+                    if close(volume,HOUSING["body"]["volume_mm3"],.05):
+                        material,density,color="HUB75 housing",1.20,"#B8B8B8"
+                    elif any(close(volume,detail_records[key]["body"]["volume_mm3"],.05)
+                             for key in ("arrow_down","arrow_right")):
+                        material,density,color="Witte opdruk",1.20,"#FFFFFF"
+                    else:
+                        continue
+                    assert body["material"]==material and close(body["density_g_cm3"],density),(material,body)
+                    assert close(body["mass_kg"],volume*density/1e6,1e-9),(material,body)
+                    look=query(backend,"appearance.list",{"body":body["name"]})
+                    assert look["body"]["appearance"]["color"].upper()==color,(material,look)
+                    panel_presentation.append({"name":body["name"],"material":material,"color":color,"mass_kg":body["mass_kg"]})
+                assert sum(p["material"]=="HUB75 housing" for p in panel_presentation)==2
+                assert sum(p["material"]=="Witte opdruk" for p in panel_presentation)==8
+                (out/f"{family}-display-{mode}-{stage}-panel-presentation.json").write_text(json.dumps(panel_presentation,indent=2)+"\n")
+                print(tag+" PANEL PRESENTATION "+json.dumps({"family":family,"stage":stage,"checked":len(panel_presentation)}),flush=True)
                 assert len({o["component"] for o in rows})==definition_count
                 for label,o in observed.items():
                     expected=mechanical[label]

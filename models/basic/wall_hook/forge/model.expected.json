@@ -1,6 +1,6 @@
 {
   "tolerance_mm": 0.0001,
-  "tolerance_mm3": 2,
+  "tolerance_mm3": 0.05,
   "bodies": [
     {
       "closed": true,
@@ -14,7 +14,7 @@
         7.5,
         57
       ],
-      "volume_mm3": 10143.69471677
+      "volume_mm3": 10142.262488640554
     }
   ],
   "parameters": {
@@ -97,5 +97,437 @@
     "solid.fillet": 2,
     "solid.chamfer": 1,
     "solid.hole": 4
-  }
+  },
+  "cylindrical_walls": [
+    {
+      "axis": "x",
+      "center_mm": [
+        0,
+        47
+      ],
+      "radius_mm": 2.1,
+      "axial_interval_mm": [
+        0.3,
+        5
+      ],
+      "sweep_deg": 360,
+      "through": true
+    },
+    {
+      "axis": "x",
+      "center_mm": [
+        0,
+        17
+      ],
+      "radius_mm": 2.1,
+      "axial_interval_mm": [
+        0.3,
+        5
+      ],
+      "sweep_deg": 360,
+      "through": true
+    }
+  ],
+  "edits": [
+    {
+      "name": "hole_diameter_mm",
+      "value": 4.4,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -7.5,
+            0
+          ],
+          "maximum": [
+            32,
+            7.5,
+            57
+          ],
+          "volume_mm3": 10125.367003349547
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            47
+          ],
+          "radius_mm": 2.2,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            17
+          ],
+          "radius_mm": 2.2,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        }
+      ]
+    },
+    {
+      "name": "hole_diameter_mm",
+      "value": 4.2,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -7.5,
+            0
+          ],
+          "maximum": [
+            32,
+            7.5,
+            57
+          ],
+          "volume_mm3": 10142.262488640554
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            47
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            17
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        }
+      ]
+    },
+    {
+      "name": "front_hole_chamfer_mm",
+      "value": 0.8,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -7.5,
+            0
+          ],
+          "maximum": [
+            32,
+            7.5,
+            57
+          ],
+          "volume_mm3": 10148.034641542748
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            47
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5.2
+          ],
+          "sweep_deg": 360,
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            17
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5.2
+          ],
+          "sweep_deg": 360,
+          "through": true
+        }
+      ]
+    },
+    {
+      "name": "front_hole_chamfer_mm",
+      "value": 1,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -7.5,
+            0
+          ],
+          "maximum": [
+            32,
+            7.5,
+            57
+          ],
+          "volume_mm3": 10142.262488640554
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            47
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            17
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        }
+      ]
+    },
+    {
+      "name": "rear_hole_relief_mm",
+      "value": 0.4,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -7.5,
+            0
+          ],
+          "maximum": [
+            32,
+            7.5,
+            57
+          ],
+          "volume_mm3": 10141.26136778161
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            47
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.4,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            17
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.4,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        }
+      ]
+    },
+    {
+      "name": "rear_hole_relief_mm",
+      "value": 0.3,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -7.5,
+            0
+          ],
+          "maximum": [
+            32,
+            7.5,
+            57
+          ],
+          "volume_mm3": 10142.262488640554
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            47
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            17
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        }
+      ]
+    },
+    {
+      "name": "upper_hole_from_top_mm",
+      "value": 11,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -7.5,
+            0
+          ],
+          "maximum": [
+            32,
+            7.5,
+            57
+          ],
+          "volume_mm3": 10142.262488640554
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            46
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            17
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        }
+      ]
+    },
+    {
+      "name": "upper_hole_from_top_mm",
+      "value": 10,
+      "bodies": [
+        {
+          "closed": true,
+          "minimum": [
+            0,
+            -7.5,
+            0
+          ],
+          "maximum": [
+            32,
+            7.5,
+            57
+          ],
+          "volume_mm3": 10142.262488640554
+        }
+      ],
+      "cylindrical_walls": [
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            47
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        },
+        {
+          "axis": "x",
+          "center_mm": [
+            0,
+            17
+          ],
+          "radius_mm": 2.1,
+          "axial_interval_mm": [
+            0.3,
+            5
+          ],
+          "sweep_deg": 360,
+          "through": true
+        }
+      ]
+    }
+  ]
 }

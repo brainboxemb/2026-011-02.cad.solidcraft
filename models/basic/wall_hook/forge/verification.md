@@ -54,3 +54,18 @@ exact independent STEP comparison separately requires <=0.05 mm deviation
 and <=0.05 mm³ difference. Tighten expected volume from independent STEP
 measurement and qualify saved edit/restore before proposing activation.
 Drawing parity remains outstanding; no geometry or drawing workaround.
+
+S94 first consumer run 47500943347 passed: independent pinned STEP
+volume 10142.262488640554 mm³; candidate 10142.262488640548 mm³; max
+surface deviation 0.004175354684813317 mm (limit 0.05), all sixteen native
+inputs and original yellow appearance. The provisional mesh sanity bound
+is now replaced by the independent BRep volume and strict 0.05 mm³ limit.
+
+Saved-hole edit oracle: for each 6 mm spine bore of radius r and 90-degree
+front/rear countersinks with radial depths f and b, removed volume is
+pi*(6*r² + r*(f²+b²) + (f³+b³)/3). Subtract both hole-volume deltas from
+the independent default STEP. Cylindrical wall spans X=b..6-f at both
+Y=0 axes; assert full wall area/axial centroid and clear rays in both X
+directions. Qualify 4.4/4.2 diameter, 0.8/1.0 entry, 0.4/0.3 wall relief,
+upper hole offset 11/10, and restore. Face chamfer edit and drawing parity
+remain separate; owner stays parked.

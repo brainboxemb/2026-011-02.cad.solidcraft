@@ -11,6 +11,20 @@ Current accepted exp baseline: Forge DEV Step0100
 v0.3.11. Benchdog Clamp #470 squash 92f0bae5: full gate 47565259156,
 41 variants, 40 parameter contracts, 167 saved edits and 19 STEP contracts.
 
+### Immediate priority — CBPF identity migration
+
+The maintainer renamed the upstream repository to
+`brainboxemb/lib.py.cad.cbpf` and selected the Python library name `cbpf`.
+First update the source URL, CI/build validation and local bootstrap while
+retaining the exact S100 pin. Upstream CBPF #526 / PR #527 owns the package
+and namespace change; the current dev and historical S100/S106 revisions
+still use `forge-dev` / `forge`. Once the new namespace is accepted, switch
+wheel selection, runtime adapter imports, model imports and authoring
+documentation together on a separate exp branch; qualify all active models
+with unchanged independent contracts. Do not modify production SCPF
+sources or historical evidence. Draft Sheet Metal Bracket PR #497 stays
+parked until the identity migration is complete.
+
 ### Current delivery order
 
 1. Wooden HUB75 cabinet #471: corrected thickness binding and all 24 native

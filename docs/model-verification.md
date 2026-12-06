@@ -39,8 +39,12 @@ Initial PR retains all existing native assertions and is not a CI speed claim.
 ## Focused model-owned Python tests (prototype)
 
 `verification: focused` runs `model.verify.py` next to the selected source.
-A named `test_*` function receives a native probe; its single `edit(name, value)`
-opens the unmodified saved baseline and applies the parameter in SolidCraft.
+A named `test_*` function receives a native probe. Its usual
+`edit(name, value)` opens the unmodified saved baseline and applies one
+parameter in SolidCraft. Use `edit_sequence(changes)` only when retaining a
+specific cumulative design contract; it opens the baseline once and yields
+each measured state before the next edit. Do not retain a state for lazy
+face or material queries after another edit.
 Assertions read actual world geometry and only request local features when
 needed. No edited-file save/reopen, no generic repeated interference/color
 checks, no STEP regression. Full qualification independently runs both the
@@ -75,3 +79,13 @@ the same bounds, volume tolerance, parameter table, derived-parameter
 prohibition and native edit counter requirement; a separate 40 mm scale
 test adds coverage. Do not remove cumulative or assembly edits just because
 a new focused test exists.
+
+Simple MFT now retains its six historical cumulative native edit states in a
+short Python sequence rather than repeating 67 cylindrical wall specifications
+per state. The independent analytic formula matches all seven prior volume
+and wall oracles, including the eight dog holes covered by slots. It preserves
+bounds, volume tolerances, through-hole rays, slot arc center/direction,
+native edit counters, parameter tables, material/mass/appearance checks and
+the original STEP reference. A separate pitch-only test protects the known
+diagonal-slot regression. The model-checks artifact stores actual parameter
+tables, measured bodies and native check observations for each edit.

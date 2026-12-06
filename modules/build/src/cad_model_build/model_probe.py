@@ -1,5 +1,5 @@
 """Native observation adapter for explicit model-owned development tests."""
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 import json
 from pathlib import Path
 import runpy
@@ -9,6 +9,7 @@ from .parameter_verification import (
     _parameter_table,
     _verify_cylindrical_walls,
     _verify_edit_result,
+    _verify_presentation,
     verify_planar_faces,
     verify_table,
 )
@@ -20,6 +21,7 @@ class Body:
     body: dict
     backend: object
     tolerance: float
+    observations: list = field(default_factory=list, kw_only=True)
 
     @property
     def minimum(self):
@@ -39,11 +41,22 @@ class Body:
 
     def require_planar_faces(self, expected):
         faces = query(self.backend, "model.faces", {"body": self.body["name"]})["faces"]
-        verify_planar_faces(faces, expected, self.tolerance)
+        observed = verify_planar_faces(faces, expected, self.tolerance)
+        self._record("planar_faces", observed)
 
     def require_cylindrical_walls(self, expected):
         """Check native cylinder geometry and, where requested, clear bore axes."""
-        _verify_cylindrical_walls(self.backend, [self.body], expected, self.tolerance)
+        observed = _verify_cylindrical_walls(
+            self.backend, [self.body], expected, self.tolerance)
+        self._record("cylindrical_walls", observed)
+
+    def require_presentation(self, expected):
+        observed = _verify_presentation(self.backend, [self.body], expected)
+        self._record("presentation", observed)
+
+    def _record(self, kind, observed):
+        self.observations.append({"kind": kind, "body": self.body["name"],
+                                  "observed": observed})
 
 
 @dataclass
@@ -60,7 +73,9 @@ class Part(Body):
 
     def require_bores(self, expected):
         faces = query(self.backend, "model.faces", {"body": self.body["name"]})["faces"]
-        verify_local_cylinder_axes(faces, self.placement["frame"], expected, self.tolerance)
+        observed = verify_local_cylinder_axes(
+            faces, self.placement["frame"], expected, self.tolerance)
+        self._record("local_cylinder_axes", observed)
 
 
 def single_body(measured, backend, tolerance):
@@ -103,32 +118,44 @@ class NativeModelProbe:
         self.edits = []
 
     def edit(self, name, value):
-        """One independent native edit; never rebuild Forge or save edited files."""
-        baseline = self.contract["parameters"]
-        if name not in baseline or baseline[name]["value"] == value:
-            raise RuntimeError(f"Focused test requires a changed native parameter: {name}")
+        """One independent native edit, starting from the saved baseline."""
+        return next(self.edit_sequence(((name, value),)))
+
+    def edit_sequence(self, changes):
+        """Yield each cumulative native state; inspect it before the next edit."""
+        expected = {name: dict(row) for name, row in self.contract["parameters"].items()}
+        forbidden = self.contract.get("forbidden_parameters", [])
         reset_document(self.engine, self.backend)
         query(self.backend, "doc.open", {"path": str(self.saved.resolve())})
-        verify_table(_parameter_table(self.backend), baseline,
-                     self.contract.get("forbidden_parameters", []))
-        response = query(self.backend, "parameters.change", {"name": name, "expression": value})
-        self.edits.append({"parameter": name, "value": value, "native_response": response})
-        if self.labels is None:
-            _verify_edit_result(response, {name: value}, baseline)
-        elif response["errors"]:
-            raise RuntimeError(f"Focused native edit failed: {response}")
-        expected = {**baseline, name: {**baseline[name], "value": value}}
-        verify_table(_parameter_table(self.backend), expected,
-                     self.contract.get("forbidden_parameters", []))
-        measured = [asdict(b) for b in self.engine.measure()]
-        if self.labels is None:
-            state = single_body(measured, self.backend, self.contract["tolerance_mm"])
-        else:
-            mass = query(self.backend, "assembly.mass_properties", {"every_placement": True})
-            state = AssemblyState(measured, mass, self.labels, self.backend,
-                                  self.contract["tolerance_mm"])
-        self.edits[-1]["body_count"] = len(measured)
-        return state
+        verify_table(_parameter_table(self.backend), expected, forbidden)
+        for name, value in changes:
+            if name not in expected or expected[name]["value"] == value:
+                raise RuntimeError(f"Focused test requires a changed native parameter: {name}")
+            response = query(self.backend, "parameters.change", {"name": name, "expression": value})
+            edit = {"parameter": name, "value": value, "native_response": response,
+                    "checks": []}
+            self.edits.append(edit)
+            if self.labels is None:
+                _verify_edit_result(response, {name: value}, expected)
+            elif response["errors"]:
+                raise RuntimeError(f"Focused native edit failed: {response}")
+            expected[name]["value"] = value
+            table = _parameter_table(self.backend)
+            edit["parameters"] = table
+            verify_table(table, expected, forbidden)
+            measured = [asdict(b) for b in self.engine.measure()]
+            edit["geometry"] = measured
+            edit["body_count"] = len(measured)
+            if self.labels is None:
+                state = single_body(measured, self.backend, self.contract["tolerance_mm"])
+                state.observations = edit["checks"]
+            else:
+                mass = query(self.backend, "assembly.mass_properties", {"every_placement": True})
+                state = AssemblyState(measured, mass, self.labels, self.backend,
+                                      self.contract["tolerance_mm"])
+                for part in state.parts.values():
+                    part.observations = edit["checks"]
+            yield state
 
 
 def verify_model_checks(*, saved: Path, source: Path, batch, contract: dict,
@@ -160,12 +187,19 @@ def verify_model_checks(*, saved: Path, source: Path, batch, contract: dict,
             report["tests"].append(row)
             try:
                 test(probe)
-                if len(probe.edits) != start + 1:
-                    raise RuntimeError("Each focused test must make one native edit")
+                if len(probe.edits) == start:
+                    raise RuntimeError("Each focused test must make at least one native edit")
                 row["status"] = "passed"
             finally:
                 row["edits"] = probe.edits[start:]
         report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print("Focused model verification: " + json.dumps(report), flush=True)
+    # Keep console output compact; the artifact contains the measured evidence.
+    summary = {**report, "tests": [
+        {**row, "edits": [{k: v for k, v in edit.items()
+                           if k not in ("parameters", "geometry", "checks")}
+                          for edit in row["edits"]]}
+        for row in report["tests"]
+    ]}
+    print("Focused model verification: " + json.dumps(summary), flush=True)

@@ -8,6 +8,7 @@ from .assembly_verification import verify_local_cylinder_axes
 from .parameter_verification import (
     _parameter_table,
     _verify_cylindrical_walls,
+    _verify_edit_result,
     verify_planar_faces,
     verify_table,
 )
@@ -112,7 +113,9 @@ class NativeModelProbe:
                      self.contract.get("forbidden_parameters", []))
         response = query(self.backend, "parameters.change", {"name": name, "expression": value})
         self.edits.append({"parameter": name, "value": value, "native_response": response})
-        if response["errors"]:
+        if self.labels is None:
+            _verify_edit_result(response, {name: value}, baseline)
+        elif response["errors"]:
             raise RuntimeError(f"Focused native edit failed: {response}")
         expected = {**baseline, name: {**baseline[name], "value": value}}
         verify_table(_parameter_table(self.backend), expected,

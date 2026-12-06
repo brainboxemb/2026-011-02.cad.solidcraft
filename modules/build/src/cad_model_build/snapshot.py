@@ -51,6 +51,11 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
         raise RuntimeError("Focused verification needs a model contract")
     if expectation.is_file():
         contract = json.loads(expectation.read_text(encoding="utf-8"))
+        required_checks = contract.get("model_checks", False)
+        if type(required_checks) is not bool:
+            raise RuntimeError("model_checks must be a boolean")
+        if required_checks and not has_model_checks:
+            raise RuntimeError("Model contract requires its model-owned Python tests")
         verify_measurements(measured, contract)
         print(f"Native geometry verified: {expectation}", flush=True)
         assembly_before = None

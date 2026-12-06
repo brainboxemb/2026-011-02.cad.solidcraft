@@ -9,7 +9,8 @@ from cad_model_build.snapshot import execute_model
 
 
 class SnapshotVerificationTests(unittest.TestCase):
-    def execute(self, profile, *, sidecar=True, contract=True, fail_checks=False):
+    def execute(self, profile, *, sidecar=True, contract=True,
+                fail_checks=False, required_checks=False):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / "model.py"
@@ -18,6 +19,7 @@ class SnapshotVerificationTests(unittest.TestCase):
             if contract:
                 source.with_suffix(".expected.json").write_text(json.dumps({
                     "parameters": {}, "reference_step": {},
+                    "model_checks": required_checks,
                 }))
             engine, backend = Mock(), Mock(trace=[])
             engine.measure.return_value = []
@@ -61,3 +63,13 @@ class SnapshotVerificationTests(unittest.TestCase):
     def test_full_sidecar_requires_independent_contract(self):
         with self.assertRaisesRegex(RuntimeError, "needs a model contract"):
             self.execute("full", contract=False)
+
+    def test_migrated_contract_cannot_silently_lose_model_checks(self):
+        for profile in ("baseline", "focused", "full"):
+            with self.subTest(profile=profile):
+                with self.assertRaisesRegex(RuntimeError, "requires its model-owned Python tests"):
+                    self.execute(profile, sidecar=False, required_checks=True)
+
+    def test_model_checks_declaration_must_be_boolean(self):
+        with self.assertRaisesRegex(RuntimeError, "must be a boolean"):
+            self.execute("full", required_checks="yes")

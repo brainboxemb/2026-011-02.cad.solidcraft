@@ -61,3 +61,17 @@ verify the actual cylindrical wall positions and through-bore clearance,
 including parameter changes that do not alter volume. Each focused test
 starts from the same saved baseline; the legacy full sequence still
 covers cumulative edits and remains unchanged until equivalence is proven.
+
+### Retiring duplicate legacy edit data
+
+A model whose independent Python checks replace the legacy edit list declares
+`"model_checks": true` in its remaining baseline JSON contract. All profiles
+fail closed if the required sidecar disappears. Full verification retains
+the independent saved-baseline check and STEP reference where applicable;
+the model-owned tests now own parameter geometry. The single-body probe
+retains the existing native recompute/restore result check without extra
+RPC calls. CSG Cube is the first exact migration: the 60 mm edit preserves
+the same bounds, volume tolerance, parameter table, derived-parameter
+prohibition and native edit counter requirement; a separate 40 mm scale
+test adds coverage. Do not remove cumulative or assembly edits just because
+a new focused test exists.

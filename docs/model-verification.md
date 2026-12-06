@@ -136,3 +136,19 @@ reproduce every historical face, cone, planar coordinate and bound oracle;
 Bracket also has analytic volume. The more complex solid volumes retain the
 original independent per-state values, including the previous tolerances.
 Retain existing saved baseline, presentation/appearance and STEP assertions.
+
+### Atomic solid edits and PR evidence
+
+An `edit_sequence` step can be a `(name, value)` pair or a nonempty parameter
+change map. The map is sent in one native transaction and one observation,
+including a coupled restoration; it is never decomposed into independent
+edits. Unknown or wholly unchanged maps fail before editing. Sample Plate,
+both guide rails, the frame tube, both tube clamps, Plastic Enclosure Pi and
+Flex Bench Dog retain all 37 previous edit states and five STEP comparisons.
+Analytic or retained independent volume expectations are unchanged.
+
+Each PR retains its own source-SHA-scoped verification artifact with the build
+plan, actual model-check observations and available baseline/STEP evidence,
+also after a failed verification. Failed model tests retain the error type
+and message rather than only a failed status. This is diagnostic evidence,
+not publication or a new qualification requirement.

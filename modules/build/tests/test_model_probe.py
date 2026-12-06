@@ -142,7 +142,10 @@ class ModelProbeTests(unittest.TestCase):
                 verify_model_checks(saved=root / "model.sc", source=source,
                                     batch=batch, contract={"parameters": {}, "bodies": [{}]},
                                     assembly_before=None, evidence=evidence)
-            self.assertEqual(json.loads(evidence.read_text())["status"], "failed")
+            report = json.loads(evidence.read_text())
+            self.assertEqual(report["status"], "failed")
+            self.assertEqual(report["tests"][0]["error"]["type"], "RuntimeError")
+            self.assertIn("at least one native edit", report["tests"][0]["error"]["message"])
 
     @patch("cad_model_build.model_probe._verify_cylindrical_walls")
     @patch("cad_model_build.model_probe.query")

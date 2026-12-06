@@ -215,16 +215,19 @@ def verify_model_checks(*, saved: Path, source: Path, batch, contract: dict,
                 if len(probe.edits) == start:
                     raise RuntimeError("Each focused test must make at least one native edit")
                 row["status"] = "passed"
+            except Exception as exc:
+                row["error"] = {"type": type(exc).__name__, "message": str(exc)}
+                raise
             finally:
                 row["edits"] = probe.edits[start:]
         report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    # Keep console output compact; the artifact contains the measured evidence.
-    summary = {**report, "tests": [
-        {**row, "edits": [{k: v for k, v in edit.items()
-                           if k not in ("parameters", "geometry", "checks")}
-                          for edit in row["edits"]]}
-        for row in report["tests"]
-    ]}
-    print("Focused model verification: " + json.dumps(summary), flush=True)
+        # Keep console output compact; the artifact contains the measured evidence.
+        summary = {**report, "tests": [
+            {**row, "edits": [{k: v for k, v in edit.items()
+                               if k not in ("parameters", "geometry", "checks")}
+                              for edit in row["edits"]]}
+            for row in report["tests"]
+        ]}
+        print("Focused model verification: " + json.dumps(summary), flush=True)

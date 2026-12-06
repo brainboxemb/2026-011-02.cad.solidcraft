@@ -94,6 +94,20 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertNotIn("cad_model_build.publish", steps)
         self.assertNotIn("pages.yml", steps)
 
+    def test_pr_retains_verification_evidence_even_after_failure(self):
+        import yaml
+
+        workflow = yaml.safe_load(Path(".github/workflows/ci.yml").read_text())
+        steps = workflow["jobs"]["verify"]["steps"]
+        step = next(s for s in steps if s["name"] == "Retain current PR verification evidence")
+        self.assertIn("always()", step["if"])
+        self.assertIn("steps.source.outputs.sha", step["with"]["name"])
+        for path in ("build/*/build-plan.json", "build/*/models/*/*verification*.json",
+                     "build/*/models/*/model-checks.json",
+                     "build/*/models/*/reference-comparison.json"):
+            self.assertIn(path, step["with"]["path"])
+        self.assertEqual(step["with"]["if-no-files-found"], "warn")
+
     def test_workflow_actions_use_readable_release_tags(self):
         for path in Path(".github/workflows").glob("*.yml"):
             text = path.read_text(encoding="utf-8")

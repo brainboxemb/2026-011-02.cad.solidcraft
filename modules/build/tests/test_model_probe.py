@@ -189,3 +189,42 @@ class ModelProbeTests(unittest.TestCase):
         verify.side_effect = RuntimeError("Native appearance mismatch")
         with self.assertRaisesRegex(RuntimeError, "Native appearance mismatch"):
             body.require_appearance(expected)
+
+    @patch("cad_model_build.model_probe._parameter_table")
+    @patch("cad_model_build.model_probe.query")
+    @patch("cad_model_build.model_probe.reset_document")
+    def test_atomic_edit_and_restore_are_single_transactions(self, reset, query, table):
+        def rows(a, b):
+            values = {"a": {"value": a, "unit": "mm"},
+                      "b": {"value": b, "unit": "mm"}}
+            return {"user": values, "all": values}
+        table.side_effect = [rows(1, 2), rows(3, 4), rows(1, 2)]
+        query.side_effect = [{}, {"errors": [], "recomputed": 2, "restored": 0},
+                             {"errors": [], "recomputed": 0, "restored": 2}]
+        engine = Mock()
+        engine.measure.return_value = self.measured
+        probe = NativeModelProbe(Path("model.sc"), engine, object(),
+                                 {"parameters": rows(1, 2)["user"], "tolerance_mm": 1e-4},
+                                 None)
+        with patch("cad_model_build.model_probe.asdict", side_effect=lambda row: row):
+            states = list(probe.edit_sequence(({"a": 3, "b": 4}, {"a": 1, "b": 2})))
+        self.assertEqual(len(states), 2)
+        reset.assert_called_once()
+        self.assertEqual([c.args[2] for c in query.call_args_list[1:]],
+                         [{"changes": {"a": 3, "b": 4}}, {"changes": {"a": 1, "b": 2}}])
+        self.assertEqual(probe.edits[1]["changes"], {"a": 1, "b": 2})
+        self.assertEqual(probe.edits[1]["parameters"]["user"], rows(1, 2)["user"])
+
+    @patch("cad_model_build.model_probe._parameter_table")
+    @patch("cad_model_build.model_probe.query")
+    @patch("cad_model_build.model_probe.reset_document")
+    def test_atomic_edit_rejects_empty_unknown_and_noop_maps(self, reset, query, table):
+        baseline = {"a": {"value": 1, "unit": "mm"}}
+        table.return_value = {"user": baseline, "all": baseline}
+        for change in ({}, {"missing": 2}, {"a": 1}):
+            query.reset_mock()
+            probe = NativeModelProbe(Path("model.sc"), Mock(), object(),
+                                     {"parameters": baseline}, None)
+            with self.assertRaises(RuntimeError):
+                list(probe.edit_sequence((change,)))
+            self.assertEqual([c.args[1] for c in query.call_args_list], ["doc.open"])

@@ -1,6 +1,6 @@
 schema: 1
-branch: feature/394-focused-basic-solids
-modules: [build]
-models: [csg-cube, plate, bolted-flange]
+branch: feature/394-full-model-checks
+modules: [ci, build]
+models: [csg-cube, plate, bolted-flange, vent-plate]
 tasks: [test, build]
-verification: focused
+verification: full

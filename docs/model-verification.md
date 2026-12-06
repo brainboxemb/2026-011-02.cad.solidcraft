@@ -41,4 +41,6 @@ opens the unmodified saved baseline and applies the parameter in SolidCraft.
 Assertions read actual world geometry and only request local features when
 needed. No edited-file save/reopen, no generic repeated interference/color
 checks, no STEP regression. Full qualification remains available independently.
-Only single-body labelled assembly placements are supported in this pilot.
+A single-body model returns its measured body directly; an assembly returns
+labelled single-body placements. Model-owned tests can inspect dimensions,
+volume and planar face coordinates without duplicating complete edit snapshots.

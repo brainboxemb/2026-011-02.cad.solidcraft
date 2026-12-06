@@ -97,3 +97,22 @@ Keep distinct independent baseline edits as separate named tests; remove
 only the one first-edit test per model that exactly duplicates the initial
 cumulative state. For round openings the native cylinder check also checks
 the exact radius-specific hole inventory using the same face observation.
+
+### Representative edited persistence: HUB75 wood frame V1
+
+The legacy full cabinet contract contains 24 edit/restore states. Each still
+checks native parameter values, measured bodies, placement ownership and
+identity, transforms, contacts, local cylinder axes, material/appearance and
+the existing recompute/restore exception evidence. The 23 independent STEP
+body comparisons are unchanged.
+
+Edited-file persistence has a distinct purpose: confirm that a non-default
+design survives serialization. The V1 contract now selects five explicit
+reopens: changed/restored frame thickness (all 23 placements), a changed
+corner radius (feature geometry), changed opening width (linked occurrence
+positions), and the final restored baseline. The other 19 edits remain
+fully observed in memory. This deliberately reduces repeated serialization
+coverage, not design-state coverage. The saved baseline is still reopened
+before edits. Other assembly contracts keep their previous all-edits default.
+The evidence marks each edited reopen as passed or not_requested and never
+reuses a preceding state's reopen evidence.

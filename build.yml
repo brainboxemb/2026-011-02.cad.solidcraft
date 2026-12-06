@@ -1,5 +1,6 @@
 schema: 1
-branch: feature/394-exact-model-verification-scope
-modules: [ci]
-models: []
-tasks: [test]
+branch: feature/394-corner-bracket-semantic-checks
+modules: [build]
+models: [corner-bracket]
+tasks: [test, build]
+verification: full

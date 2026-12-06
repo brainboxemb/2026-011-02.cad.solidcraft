@@ -10,6 +10,7 @@ from .parameter_verification import (
     _verify_cylindrical_walls,
     _verify_edit_result,
     _verify_presentation,
+    verify_conical_faces,
     verify_hole_centers,
     verify_planar_faces,
     verify_table,
@@ -45,16 +46,19 @@ class Body:
         observed = verify_planar_faces(faces, expected, self.tolerance)
         self._record("planar_faces", observed)
 
-    def require_cylindrical_walls(self, expected, *, holes=None):
-        """Check cylinder geometry, optional exact hole inventory and clear bore axes."""
-        if holes is None:
+    def require_cylindrical_walls(self, expected, *, holes=None, cones=None):
+        """Check cylindrical walls, clear bore axes and optional countersinks."""
+        if holes is None and cones is None:
             observed = _verify_cylindrical_walls(
                 self.backend, [self.body], expected, self.tolerance)
         else:
             faces = query(self.backend, "model.faces", {"body": self.body["name"]})["faces"]
-            self._record("hole_centers", verify_hole_centers(faces, holes, self.tolerance))
+            if holes is not None:
+                self._record("hole_centers", verify_hole_centers(faces, holes, self.tolerance))
             observed = _verify_cylindrical_walls(
                 self.backend, [self.body], expected, self.tolerance, faces=faces)
+            if cones is not None:
+                self._record("conical_faces", verify_conical_faces(faces, cones, self.tolerance))
         self._record("cylindrical_walls", observed)
 
     def require_presentation(self, expected):

@@ -27,6 +27,30 @@ class ConfigTests(unittest.TestCase):
             self.assertEqual(config.modules_root, Path("modules"))
             self.assertEqual(config.output_root, Path("build"))
 
+    def test_renamed_repository_accepts_only_immutable_snapshot_pin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            path = repo / "ci.yml"
+            raw = (
+                "schema: 1\n"
+                "branches: {stable: main, development: dev, experimental: exp}\n"
+                "dependencies:\n"
+                "  forge:\n"
+                "    repository: brainboxemb/lib.py.cad.cbpf\n"
+                "    version: " + "a" * 40 + "\n"
+                "    snapshot: step0100\n"
+                "roots: {modules: modules, models: models, output: build}\n"
+            )
+            path.write_text(raw, encoding="utf-8")
+            self.assertEqual(load_project(repo).forge.repository, "brainboxemb/lib.py.cad.cbpf")
+            for invalid in (
+                raw.replace("lib.py.cad.cbpf", "lib.py.cad.forge.DEV"),
+                raw.replace("a" * 40, "dev"),
+            ):
+                path.write_text(invalid, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "exact snapshot and commit SHA"):
+                    load_project(repo)
+
     def test_matching_build_yml_is_used(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

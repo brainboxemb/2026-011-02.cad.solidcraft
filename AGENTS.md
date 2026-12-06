@@ -271,9 +271,11 @@ Forge compiler/API behavior remains owned by
 Normal repository CI/build/merge/cleanup behavior is inherited from the
 accepted template architecture and remains local to this repository.
 
-## Forge DEV consumer pin (exp only)
+## CBPF consumer pin (exp only)
 
-From S83 the upstream repository has one active root package (`src/forge`,
+The upstream repository is `brainboxemb/lib.py.cad.cbpf` (renamed from
+Forge DEV on 2026-12-06). The repository name does not determine the Python
+package at an immutable revision. From S83 the historical upstream has one active root package (`src/forge`,
 `pyproject.toml`, distribution `forge-dev`). Install from the exact accepted
 commit in `dependencies.forge.version`, without a subdirectory. The
 `snapshot: stepXXXX` field identifies the milestone in build evidence and
@@ -282,6 +284,10 @@ standalone snapshots are archived upstream on `archive/steps` and tagged
 `snapshot/stepXXXX`; resolve an exact commit before pinning. Never use a
 moving branch as a consumer pin. Requalify all active exp owners when changing
 this pin. Production release installation from `cadlib/` is unchanged.
+The current S100 pin still exports `forge` and distribution `forge-dev`.
+Switch models, wheel selection and runtime imports together only against an
+accepted CBPF namespace revision (#526/#527 upstream). Do not add a package
+alias, change an old snapshot, or mix the identity migration with geometry.
 
 ## Forge model authoring boundary (exp)
 

@@ -52,7 +52,7 @@ class BuildConfigTests(unittest.TestCase):
             with self.assertRaisesRegex(BuildConfigError, "requires Forge DEV"):
                 load_project(repo)
             dev = PROJECT.replace("brainboxemb/lib.py.solidcraft.forge",
-                                  "brainboxemb/lib.py.cad.forge.DEV").replace(
+                                  "brainboxemb/lib.py.cad.cbpf").replace(
                 "version: v0.14.0", "version: " + "a" * 40 + "\n    snapshot: step0085")
             for workers in (1, 2, 3, 4):
                 config.write_text(dev + f"\nexecution:\n  native_workers: {workers}\n", encoding="utf-8")

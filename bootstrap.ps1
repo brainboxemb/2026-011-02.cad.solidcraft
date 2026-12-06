@@ -47,88 +47,9 @@ $version = Read-ForgeValue 'version'
 
 $snapshot = Read-ForgeValue 'snapshot' -Optional
 if ($snapshot) {
-    if ($repository -ne 'brainboxemb/lib.py.cad.forge.DEV' -or
-        $snapshot -cnotmatch '^step[0-9]{4} '^v\d+\.\d+\.\d+$') {
-    throw "Forge version must be a v-prefixed release tag; found $version"
-}
-
-$remote = "https://github.com/$repository.git"
-$install = "git+$remote@$version#subdirectory=cadlib"
-
-& python -m pip install --disable-pip-version-check --no-deps --upgrade --force-reinstall $install
-if ($LASTEXITCODE -ne 0) {
-    throw "Failed to install Forge $version"
-}
-
-$expectedPackageVersion = $version.Substring(1)
-$actualPackageVersion = (& python -c "from importlib.metadata import version; print(version('scpf'))").Trim()
-if ($LASTEXITCODE -ne 0 -or $actualPackageVersion -ne $expectedPackageVersion) {
-    throw "SCPF version mismatch: expected $expectedPackageVersion, found $actualPackageVersion"
-}
-
-$solidcraftMatch = [regex]::Match(
-    $source,
-    '(?ms)^  solidcraft:\s*\r?\n(?<body>.*?)(?=^\S|\z)'
-)
-if (-not $solidcraftMatch.Success) {
-    throw 'Missing dependencies.solidcraft in ci.yml'
-}
-$scVersionMatch = [regex]::Match(
-    $solidcraftMatch.Groups['body'].Value,
-    '(?m)^    version:\s*(\S+)\s*$'
-)
-if (-not $scVersionMatch.Success) {
-    throw 'Missing dependencies.solidcraft.version in ci.yml'
-}
-$expectedSolidCraft = $scVersionMatch.Groups[1].Value.Trim()
-$qualifiedSolidCraft = (& python -c "from scpf.version import TESTED_SOLIDCRAFT_VERSION; print(TESTED_SOLIDCRAFT_VERSION)").Trim()
-if ($LASTEXITCODE -ne 0 -or $qualifiedSolidCraft -ne $expectedSolidCraft) {
-    throw "Forge $version qualifies SolidCraft $qualifiedSolidCraft, but ci.yml pins $expectedSolidCraft"
-}
-
-Write-Host "Ready: Forge $version (SCPF $actualPackageVersion)"
-Write-Host "Qualified SolidCraft: $qualifiedSolidCraft"
- -or $version -cnotmatch '^[0-9a-f]{40} '^v\d+\.\d+\.\d+$') {
-    throw "Forge version must be a v-prefixed release tag; found $version"
-}
-
-$remote = "https://github.com/$repository.git"
-$install = "git+$remote@$version#subdirectory=cadlib"
-
-& python -m pip install --disable-pip-version-check --no-deps --upgrade --force-reinstall $install
-if ($LASTEXITCODE -ne 0) {
-    throw "Failed to install Forge $version"
-}
-
-$expectedPackageVersion = $version.Substring(1)
-$actualPackageVersion = (& python -c "from importlib.metadata import version; print(version('scpf'))").Trim()
-if ($LASTEXITCODE -ne 0 -or $actualPackageVersion -ne $expectedPackageVersion) {
-    throw "SCPF version mismatch: expected $expectedPackageVersion, found $actualPackageVersion"
-}
-
-$solidcraftMatch = [regex]::Match(
-    $source,
-    '(?ms)^  solidcraft:\s*\r?\n(?<body>.*?)(?=^\S|\z)'
-)
-if (-not $solidcraftMatch.Success) {
-    throw 'Missing dependencies.solidcraft in ci.yml'
-}
-$scVersionMatch = [regex]::Match(
-    $solidcraftMatch.Groups['body'].Value,
-    '(?m)^    version:\s*(\S+)\s*$'
-)
-if (-not $scVersionMatch.Success) {
-    throw 'Missing dependencies.solidcraft.version in ci.yml'
-}
-$expectedSolidCraft = $scVersionMatch.Groups[1].Value.Trim()
-$qualifiedSolidCraft = (& python -c "from scpf.version import TESTED_SOLIDCRAFT_VERSION; print(TESTED_SOLIDCRAFT_VERSION)").Trim()
-if ($LASTEXITCODE -ne 0 -or $qualifiedSolidCraft -ne $expectedSolidCraft) {
-    throw "Forge $version qualifies SolidCraft $qualifiedSolidCraft, but ci.yml pins $expectedSolidCraft"
-}
-
-Write-Host "Ready: Forge $version (SCPF $actualPackageVersion)"
-Write-Host "Qualified SolidCraft: $qualifiedSolidCraft"
-) {
+    if ($repository -ne 'brainboxemb/lib.py.cad.cbpf' -or
+        $snapshot -cnotmatch '^step[0-9]{4}$' -or
+        $version -cnotmatch '^[0-9a-f]{40}$') {
         throw 'Forge DEV requires a milestone and an exact commit SHA.'
     }
     $install = "git+https://github.com/$repository.git@$version"

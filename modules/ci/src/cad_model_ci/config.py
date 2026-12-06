@@ -124,7 +124,7 @@ def load_project(repo: Path) -> ProjectConfig:
         if not isinstance(version, str) or not _VERSION.fullmatch(version):
             raise ConfigError(f"Forge version must be a v-prefixed release tag: {path}")
     elif (
-        repository != "brainboxemb/lib.py.cad.forge.DEV"
+        repository != "brainboxemb/lib.py.cad.cbpf"
         or not isinstance(snapshot, str)
         or not re.fullmatch(r"step[0-9]{4}", snapshot)
         or not isinstance(version, str)

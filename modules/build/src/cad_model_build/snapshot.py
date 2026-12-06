@@ -45,7 +45,9 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
     _write(commands.with_name("measurements.json"), measured)
     print(f"Native measurements for {source}: {json.dumps(measured)}", flush=True)
     expectation = source.with_suffix(".expected.json")
-    if verification == "focused" and not expectation.is_file():
+    has_model_checks = source.with_suffix(".verify.py").is_file()
+    run_model_checks = verification == "focused" or (verification == "full" and has_model_checks)
+    if run_model_checks and not expectation.is_file():
         raise RuntimeError("Focused verification needs a model contract")
     if expectation.is_file():
         contract = json.loads(expectation.read_text(encoding="utf-8"))
@@ -71,7 +73,7 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
                 with phase("baseline_parameter_verification"):
                     _write(commands.with_name("parameter-baseline.json"),
                            verify_current_parameters(backend, measured, contract))
-        if verification == "focused":
+        if run_model_checks:
             with phase("focused_model_checks"):
                 verify_model_checks(saved=saved, source=source, batch=batch,
                                     contract=contract, assembly_before=assembly_before,
@@ -99,6 +101,7 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
     _write(commands.with_name("verification-scope.json"), {
         "profile": verification,
         "model_contract": expectation.is_file(),
+        "model_checks": run_model_checks,
         "qualification": ("deferred" if verification != "full" else
                           "performed" if expectation.is_file() else "no-contract"),
     })

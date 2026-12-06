@@ -43,7 +43,10 @@ A named `test_*` function receives a native probe; its single `edit(name, value)
 opens the unmodified saved baseline and applies the parameter in SolidCraft.
 Assertions read actual world geometry and only request local features when
 needed. No edited-file save/reopen, no generic repeated interference/color
-checks, no STEP regression. Full qualification remains available independently.
+checks, no STEP regression. Full qualification independently runs both the
+legacy full contracts and any model-owned Python tests; baseline runs neither
+edit suite. This intentionally retains overlapping coverage during migration.
+The full qualification artifact also contains model-checks.json.
 A single-body model returns its measured body directly; an assembly returns
 labelled single-body placements. Model-owned tests can inspect dimensions,
 volume and planar face coordinates without duplicating complete edit snapshots.

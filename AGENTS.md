@@ -138,7 +138,8 @@ On Forge DEV exp, ordinary CI builds and verifies the native baseline. A work
 branch can explicitly use `verification: focused` for model-owned Python
 checks, or `verification: full` in matching `build.yml` for
 focused model qualification (required for activation and new native capability).
-A separate full catalog qualification run is dispatched after exp promotion;
+A separate full catalog qualification run includes available model-owned
+Python tests alongside legacy full contracts and is dispatched after exp promotion;
 it does not publish artifacts or advance the incremental build baseline.
 Keep its exact source SHA and toolchain evidence distinct from build success.
 Qualification runs use the requested immutable exp commit, even if exp advances

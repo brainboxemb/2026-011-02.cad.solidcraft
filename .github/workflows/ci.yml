@@ -79,6 +79,18 @@ jobs:
             build/*/native-batch-sessions.json
           if-no-files-found: error
 
+      - name: Retain current PR verification evidence
+        if: always() && steps.source.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: cad-verification-${{ steps.source.outputs.sha }}-${{ github.run_id }}
+          path: |
+            build/*/build-plan.json
+            build/*/models/*/*verification*.json
+            build/*/models/*/model-checks.json
+            build/*/models/*/reference-comparison.json
+          if-no-files-found: warn
+
       - name: Detect rolling test output
         id: test-output
         run: |

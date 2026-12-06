@@ -2,7 +2,7 @@ from pathlib import Path
 import unittest
 
 from cad_model_ci.items import CadModel, PythonModule
-from cad_model_ci.config import BuildSelection
+from cad_model_ci.config import BuildSelection, ConfigError
 from cad_model_ci.selection import changed_selection, expand_model_dependents
 
 
@@ -83,6 +83,11 @@ class SelectionTests(unittest.TestCase):
         )
         result = expand_model_dependents(selection, MODELS)
         self.assertEqual(result.models, ("box", "screen", "case"))
+
+    def test_unknown_selected_model_is_not_silently_discarded(self):
+        selection = BuildSelection("dev", (), ("missing",), ("build",))
+        with self.assertRaisesRegex(ConfigError, "unknown model"):
+            expand_model_dependents(selection, MODELS)
 
     def test_dependent_expansion_preserves_build_overrides(self):
         selection = BuildSelection(

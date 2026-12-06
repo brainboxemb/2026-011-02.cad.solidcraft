@@ -14,7 +14,7 @@ parts below keep their pre-move source coordinates and the assembly applies the
 same final placement once per occurrence.
 """
 
-from forge import (
+from cbpf import (
     Anchor,
     Axis,
     Box,

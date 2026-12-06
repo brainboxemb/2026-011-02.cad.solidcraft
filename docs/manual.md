@@ -19,8 +19,9 @@ changes:
 The bootstrap reads `dependencies.forge.version` from root `ci.yml`,
 installs SCPF directly from that release tag's `cadlib/` package and checks the installed package
 version plus the SolidCraft version qualified by that Forge release.
-On exp, historical Forge DEV S83+ installs the root distribution `forge-dev` directly
-from the renamed CBPF repository (`brainboxemb/lib.py.cad.cbpf`) at its exact commit SHA. `snapshot: stepXXXX` is a milestone label, not a
+On exp, the CBPF S107 revision installs the root distribution `cbpf` directly
+from `brainboxemb/lib.py.cad.cbpf` at its exact commit SHA. Older consumer
+commits retain their original `forge-dev` distribution and `forge` import. `snapshot: stepXXXX` is a milestone label, not a
 subdirectory. Bootstrap checks the installed VCS commit; the pinned native
 runtime is checked in CI. Historical root snapshots use upstream
 `archive/steps` / `snapshot/stepXXXX` tags resolved to immutable commits.

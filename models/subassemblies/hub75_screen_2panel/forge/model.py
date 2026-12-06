@@ -1,5 +1,5 @@
 """Two upright HUB75 panels on the retained 160 mm grid."""
-from forge import assembly
+from cbpf import assembly
 
 from models.components.hub75_panel.forge.component import Hub75Panel, RenderDetail
 

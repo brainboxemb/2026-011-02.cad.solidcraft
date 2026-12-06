@@ -1,5 +1,5 @@
 """Purchased aluminum frame tube, centered along local X."""
-from forge import Circle2D, Direction, Plane, Sketch, component
+from cbpf import Circle2D, Direction, Plane, Sketch, component
 
 OUTER_DIAMETER_MM = 10
 WALL_MM = 1

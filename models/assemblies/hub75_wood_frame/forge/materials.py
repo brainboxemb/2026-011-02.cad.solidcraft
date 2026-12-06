@@ -1,5 +1,5 @@
 """Source cabinet materials, selected by assembly role."""
-from forge import Material
+from cbpf import Material
 
 BOTTOM_PLY = Material("LIGHTPLY bottom", density_g_cm3=0.55, color="#CBA36B")
 SIDE_PLY = Material("LIGHTPLY side board", density_g_cm3=0.55, color="#CBA36B")

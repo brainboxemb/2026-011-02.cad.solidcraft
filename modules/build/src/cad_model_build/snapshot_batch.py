@@ -34,8 +34,8 @@ class SnapshotBatch:
     def session(self, role: str):
         """Open a role once, using Forge's existing native process connector."""
         if role not in self._sessions:
-            from forge.backend.solidcraft import SolidCraftBackend, SolidCraftConnector
-            from forge.forge import Forge
+            from cbpf.backend.solidcraft import SolidCraftBackend, SolidCraftConnector
+            from cbpf.forge import Forge
 
             starts = self.starts
 

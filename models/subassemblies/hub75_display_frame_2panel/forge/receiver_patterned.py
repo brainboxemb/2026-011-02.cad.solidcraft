@@ -1,5 +1,5 @@
 """Fixed-Medium receiver frame with retained markings and Free clamps."""
-from forge import assembly
+from cbpf import assembly
 from models.subassemblies.hub75_display_frame_2panel.forge.display_frame import DisplayFrameGeometry
 
 

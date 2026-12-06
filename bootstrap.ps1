@@ -3,7 +3,7 @@
     Install the exact Forge revision pinned by this CAD repository.
 .DESCRIPTION
     Reads dependencies.forge.version and dependencies.solidcraft.version from
-    ci.yml. Production uses a release tag; exp uses an exact Forge DEV
+    ci.yml. Production uses a release tag; exp uses an exact CBPF
     root-package commit with a milestone label.
 #>
 [CmdletBinding()]
@@ -50,16 +50,16 @@ if ($snapshot) {
     if ($repository -ne 'brainboxemb/lib.py.cad.cbpf' -or
         $snapshot -cnotmatch '^step[0-9]{4}$' -or
         $version -cnotmatch '^[0-9a-f]{40}$') {
-        throw 'Forge DEV requires a milestone and an exact commit SHA.'
+        throw 'CBPF requires a milestone and an exact commit SHA.'
     }
     $install = "git+https://github.com/$repository.git@$version"
     & python -m pip install --disable-pip-version-check --no-deps --upgrade --force-reinstall $install
-    if ($LASTEXITCODE -ne 0) { throw "Failed to install Forge DEV $version" }
-    $installedCommit = (& python -c "import json; from importlib.metadata import distribution; import forge; print(json.loads(distribution('forge-dev').read_text('direct_url.json'))['vcs_info']['commit_id'])").Trim()
+    if ($LASTEXITCODE -ne 0) { throw "Failed to install CBPF $version" }
+    $installedCommit = (& python -c "import json; from importlib.metadata import distribution; import cbpf; print(json.loads(distribution('cbpf').read_text('direct_url.json'))['vcs_info']['commit_id'])").Trim()
     if ($LASTEXITCODE -ne 0 -or $installedCommit -ne $version) {
-        throw "Forge DEV commit mismatch: expected $version, found $installedCommit"
+        throw "CBPF commit mismatch: expected $version, found $installedCommit"
     }
-    Write-Host "Ready: Forge DEV $snapshot ($version); native runtime qualification is performed by CI."
+    Write-Host "Ready: CBPF $snapshot ($version); native runtime qualification is performed by CI."
     return
 }
 

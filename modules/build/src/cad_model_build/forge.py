@@ -39,7 +39,7 @@ def build_wheel(
         ],
         check=True,
     )
-    distribution = "forge_dev" if pin.snapshot else "scpf"
+    distribution = "cbpf" if pin.snapshot else "scpf"
     wheels = tuple(wheel_dir.glob(f"{distribution}-*.whl"))
     if len(wheels) != 1:
         raise RuntimeError(f"expected one Forge wheel, found {len(wheels)}")

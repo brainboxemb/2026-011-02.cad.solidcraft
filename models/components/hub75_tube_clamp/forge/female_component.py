@@ -1,5 +1,5 @@
 """Female-slot clamp: original Free/print geometry, including parent chamfer."""
-from forge import Direction, Plane, Polygon2D, RoundedRectangle2D, Sketch, component, num
+from cbpf import Direction, Plane, Polygon2D, RoundedRectangle2D, Sketch, component, num
 from models.components.hub75_tube_clamp.forge.common import (
     CLAMP_WIDTH_MM, DOVE_DEPTH_MM, DOVE_RUN_MM, FreeClampGeometry,
 )

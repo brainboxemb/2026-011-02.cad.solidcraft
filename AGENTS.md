@@ -284,15 +284,16 @@ standalone snapshots are archived upstream on `archive/steps` and tagged
 `snapshot/stepXXXX`; resolve an exact commit before pinning. Never use a
 moving branch as a consumer pin. Requalify all active exp owners when changing
 this pin. Production release installation from `cadlib/` is unchanged.
-The current S100 pin still exports `forge` and distribution `forge-dev`.
-Switch models, wheel selection and runtime imports together only against an
-accepted CBPF namespace revision (#526/#527 upstream). Do not add a package
-alias, change an old snapshot, or mix the identity migration with geometry.
+The S107 consumer uses distribution and public namespace `cbpf`.
+Promotion requires an accepted upstream CBPF namespace revision (#526/#527)
+and full catalog qualification at the exact pin. Previous consumer commits retain their
+original package and immutable upstream pins. Do not add a package alias,
+change an old snapshot, or mix the identity migration with geometry.
 
 ## Forge model authoring boundary (exp)
 
 Normal model sources, including imported model helpers, use only documented
-public Forge APIs. Do not import forge.frontend, forge.ir, forge.backend, or
+public CBPF APIs. Do not import cbpf.frontend, cbpf.ir, cbpf.backend, or
 other internal implementation modules, even for typing or temporary fixes.
 A missing public capability is an upstream issue, not permission to bypass
 it. Keep the affected model or variant unqualified or defer it; never merge

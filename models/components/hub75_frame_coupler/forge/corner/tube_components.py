@@ -1,5 +1,5 @@
 """Reusable native Corner tube-interface components."""
-from forge import component
+from cbpf import component
 from models.components.hub75_frame_coupler.forge.corner.corner_geometry import CornerGeometry
 from models.components.hub75_frame_coupler.forge.edge.tube_interfaces import corner_tube_interface
 

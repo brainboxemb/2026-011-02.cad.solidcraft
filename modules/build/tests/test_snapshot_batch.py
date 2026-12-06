@@ -35,9 +35,9 @@ class SnapshotBatchTests(unittest.TestCase):
 
         closed = []
         modules = {
-            "forge.backend.solidcraft": types.SimpleNamespace(
+            "cbpf.backend.solidcraft": types.SimpleNamespace(
                 SolidCraftConnector=Connector, SolidCraftBackend=Backend),
-            "forge.forge": types.SimpleNamespace(Forge=Forge),
+            "cbpf.forge": types.SimpleNamespace(Forge=Forge),
         }
         with patch.dict(sys.modules, modules):
             with SnapshotBatch(Path(".")) as batch:

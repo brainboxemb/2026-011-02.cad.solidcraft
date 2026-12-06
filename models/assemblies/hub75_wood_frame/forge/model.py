@@ -1,5 +1,5 @@
 """Original five-panel plywood cabinet; native S100 component assembly."""
-from forge import assembly
+from cbpf import assembly
 
 from models.assemblies.hub75_wood_frame.forge.assemblies import (
     CornerBrackets, GlassFrame, HUB75Panels, WoodFrame,

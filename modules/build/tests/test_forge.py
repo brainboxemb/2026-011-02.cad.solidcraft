@@ -64,12 +64,12 @@ class ForgeBuildTests(unittest.TestCase):
             self.assertTrue(wheel.name.startswith("cbpf-"))
 
     @patch("cad_model_build.forge.subprocess.run")
-    def test_dev_wheel_rejects_old_step_distribution(self, run):
+    def test_cbpf_wheel_rejects_previous_forge_distribution(self, run):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
 
             def fake_run(command, **_kwargs):
-                (directory / "forge_dev_step0107-0.1.0-py3-none-any.whl").touch()
+                (directory / "forge_dev-0.1.0-py3-none-any.whl").touch()
 
             run.side_effect = fake_run
             with self.assertRaisesRegex(RuntimeError, "expected one Forge wheel"):

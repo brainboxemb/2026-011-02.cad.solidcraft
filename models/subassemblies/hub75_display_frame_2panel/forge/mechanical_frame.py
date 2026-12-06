@@ -1,5 +1,5 @@
 """Reusable fixed-Medium coupler frame and optional tube/Free-clamp hardware."""
-from forge import assembly
+from cbpf import assembly
 from models.components.hub75_frame_coupler.forge.center.component import CenterCoupler
 from models.components.hub75_frame_coupler.forge.appearance import SOURCE_RED
 from models.components.hub75_frame_coupler.forge.edge.edge_geometry import EdgeCoupler

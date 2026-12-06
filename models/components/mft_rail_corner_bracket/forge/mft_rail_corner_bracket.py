@@ -1,6 +1,6 @@
 """Printable MFT rail corner bracket; support-foot underside at local Z=0."""
 
-from forge import (
+from cbpf import (
     FRONT, LEFT, Axis, Close, CountersinkHole, Down, Hole, Left, LineTo,
     Path2D, Plane, Right, Sketch, Start, Up, Vector, component, half,
 )

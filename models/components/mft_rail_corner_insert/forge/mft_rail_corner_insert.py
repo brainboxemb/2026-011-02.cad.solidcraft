@@ -2,7 +2,7 @@
 
 from math import sqrt
 
-from forge import (
+from cbpf import (
     ArcTo, Close, Down, Edges, Faces, Left, LineBy, LineTo, Path2D, Plane,
     Right, Sketch, Start, Up, component, half,
 )

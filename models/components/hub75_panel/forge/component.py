@@ -5,7 +5,7 @@ The Basic and Detailed representations use the same local datum.
 """
 from enum import Enum
 from math import sqrt
-from forge import (
+from cbpf import (
     Anchor, ArcTo, Box, Close, Cylinder, Direction, Hole, LineTo,
     Path2D, Plane, Polygon2D, Sketch, Start, TaperedBox, Vector,
     component,

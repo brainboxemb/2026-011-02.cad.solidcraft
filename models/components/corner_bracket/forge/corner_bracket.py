@@ -2,7 +2,7 @@
 
 from enum import Enum
 
-from forge import (
+from cbpf import (
     Close, CountersinkHole, Direction, Down, Edges, Faces, Hole, Left,
     Path2D, Plane, Right, Sketch, Start, Up, Vector, component,
 )

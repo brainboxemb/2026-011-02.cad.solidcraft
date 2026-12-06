@@ -1,5 +1,5 @@
 """Male dovetail clamp: final active Free source profile, not suppressed trials."""
-from forge import Direction, Plane, Polygon2D, Sketch, component
+from cbpf import Direction, Plane, Polygon2D, Sketch, component
 from models.components.hub75_tube_clamp.forge.common import (
     DOVE_DEPTH_MM, DOVE_GROOVE_FLAT_MM, DOVE_HEAD_MM, DOVE_LAND_HEAD_MM,
     DOVE_LAND_ROOT_MM, DOVE_ROUND_MM, DOVE_RUN_MM, FreeClampGeometry,

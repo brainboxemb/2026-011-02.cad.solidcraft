@@ -1,5 +1,5 @@
 """Reusable geometry for the wooden HUB75 cabinet; no presentation policy."""
-from forge import Anchor, Box, Direction, Edges, Plane, Polygon2D, Sketch, component
+from cbpf import Anchor, Box, Direction, Edges, Plane, Polygon2D, Sketch, component
 
 
 @component

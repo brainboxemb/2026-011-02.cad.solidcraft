@@ -3,7 +3,7 @@
 The male rail accepts the female-slot clamp; the female receiver accepts
 the male-dovetail clamp. Fixed source datums describe the Medium interface.
 """
-from forge import (
+from cbpf import (
     Anchor, ArcTo, Axis, Box, Close, Cylinder, Direction, LineTo, Path2D,
     Plane, Sketch, Start, cadmath,
 )

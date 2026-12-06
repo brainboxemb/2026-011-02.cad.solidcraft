@@ -1,7 +1,7 @@
 """One reusable guide rail; fixed source cross-section, editable length."""
 from enum import Enum
 
-from forge import Direction, Plane, Polygon2D, Sketch, component
+from cbpf import Direction, Plane, Polygon2D, Sketch, component
 
 from models.components.guide_rail.scpf.profiles import festool, makita
 

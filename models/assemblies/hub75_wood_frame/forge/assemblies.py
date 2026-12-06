@@ -1,5 +1,5 @@
 """Source cabinet subassemblies using the accepted S100 component factories."""
-from forge import assembly
+from cbpf import assembly
 
 from models.assemblies.hub75_wood_frame.forge.parts import Board, GlassStrip
 from models.assemblies.hub75_wood_frame.forge.materials import (

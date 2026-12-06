@@ -1,7 +1,7 @@
 """Exact plain Corner geometry shared by both handed variants."""
 import math
 
-from forge import (
+from cbpf import (
     Anchor, ArcBy, ArcTo, Axis, Close, Cylinder, Direction, Hole,
     LineTo, Loft, Path2D, Plane, Sketch, Start, Vector, cadmath, component,
 )

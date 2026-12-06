@@ -47,3 +47,14 @@ checks, no STEP regression. Full qualification remains available independently.
 A single-body model returns its measured body directly; an assembly returns
 labelled single-body placements. Model-owned tests can inspect dimensions,
 volume and planar face coordinates without duplicating complete edit snapshots.
+
+### Basic solid design checks
+
+Use independent dimensional and analytic volume relationships for simple
+solids. For a scaled CSG cube, use the retained independent 50 mm volume
+oracle and cubic scaling; do not generate expected volume from Forge.
+For plates and flanges, calculate material volume from dimensions and
+verify the actual cylindrical wall positions and through-bore clearance,
+including parameter changes that do not alter volume. Each focused test
+starts from the same saved baseline; the legacy full sequence still
+covers cumulative edits and remains unchanged until equivalence is proven.

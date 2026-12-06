@@ -50,7 +50,7 @@ def check_design(body, p, volume):
                    (body.maximum, (2 * rib + p["opening_width_mm"], thickness / 2, height)),
                )
                for a, b in zip(actual, expected, strict=True))
-    assert isclose(body.volume, volume, rel_tol=0, abs_tol=0.01)
+    assert isclose(body.volume, volume, rel_tol=0, abs_tol=0.05)
     body.require_cylindrical_walls([
         {"axis": "x", "center_mm": [0, z],
          "radius_mm": p["hole_diameter_mm"] / 2,

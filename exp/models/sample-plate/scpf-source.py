@@ -1,5 +1,5 @@
 """Sample plate: three native sketches and one applied hole-cut pattern."""
-from forge import Anchor, Circle2D, Cylinder, Edges, Faces, Plane, Rectangle2D, Sketch, component, half
+from cbpf import Anchor, Circle2D, Cylinder, Edges, Faces, Plane, Rectangle2D, Sketch, component, half
 
 
 @component

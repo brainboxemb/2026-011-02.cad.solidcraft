@@ -1,6 +1,6 @@
 """Standalone bracket instance for the retained PETG prototype."""
 
-from forge import Material
+from cbpf import Material
 from models.components.mft_rail_corner_bracket.forge.mft_rail_corner_bracket import (
     MFTRailCornerBracket,
 )

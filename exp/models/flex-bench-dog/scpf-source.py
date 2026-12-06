@@ -1,6 +1,6 @@
 """Native FlexBenchDog: worktop at Z=0, flex stem below, working head above."""
 
-from forge import (
+from cbpf import (
     Anchor, Cone, Cylinder, Edges, Faces, Plane, Polygon2D, Rectangle2D,
     Sketch, component, num,
 )

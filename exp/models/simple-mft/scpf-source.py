@@ -6,7 +6,7 @@ intentionally deferred until the actual worktop has been measured.
 
 from math import sqrt
 
-from forge import (
+from cbpf import (
     BOTTOM, Axis, Box, Circle2D, Edges, Faces, Sketch, SlotCenterToCenter2D,
     Vector, component,
 )

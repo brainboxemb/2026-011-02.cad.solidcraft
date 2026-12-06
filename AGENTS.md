@@ -138,6 +138,12 @@ On Forge DEV exp, ordinary CI builds and verifies the native baseline. A work
 branch can explicitly use `verification: focused` for model-owned Python
 checks, or `verification: full` in matching `build.yml` for
 focused model qualification (required for activation and new native capability).
+On an exp-targeted work branch, explicit focused/full model selections are
+exact: choose additional consumers when the change affects their design.
+Ordinary baseline selection and permanent integration still expand downstream
+dependencies; rolling test publication keeps its existing impact expansion.
+This avoids requiring every downstream owner to have a focused sidecar or
+repeating full assembly qualification when editing one component's tests.
 A separate full catalog qualification run includes available model-owned
 Python tests alongside legacy full contracts and is dispatched after exp promotion;
 it does not publish artifacts or advance the incremental build baseline.

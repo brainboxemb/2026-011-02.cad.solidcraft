@@ -1,7 +1,8 @@
 import unittest
-from unittest.mock import patch
+from pathlib import Path
+from unittest.mock import Mock, patch
 
-from cad_model_build.model_probe import AssemblyState, single_body
+from cad_model_build.model_probe import AssemblyState, NativeModelProbe, single_body
 
 
 class ModelProbeTests(unittest.TestCase):
@@ -70,3 +71,17 @@ class ModelProbeTests(unittest.TestCase):
         verify.side_effect = RuntimeError("blocked through bore")
         with self.assertRaisesRegex(RuntimeError, "blocked through bore"):
             body.require_cylindrical_walls(walls)
+
+    @patch("cad_model_build.model_probe._parameter_table")
+    @patch("cad_model_build.model_probe.query")
+    @patch("cad_model_build.model_probe.reset_document")
+    def test_single_body_edit_rejects_missing_native_recompute_or_restore(self, reset, query, table):
+        baseline = {"size_mm": {"value": 50, "unit": "mm"}}
+        table.return_value = {"user": baseline, "all": baseline}
+        query.side_effect = [{}, {"errors": [], "recomputed": 0, "restored": 0}]
+        engine = Mock()
+        probe = NativeModelProbe(Path("model.sc"), engine, object(),
+                                 {"parameters": baseline}, None)
+        with self.assertRaisesRegex(RuntimeError, "Native parameter edit failed"):
+            probe.edit("size_mm", 60)
+        engine.measure.assert_not_called()

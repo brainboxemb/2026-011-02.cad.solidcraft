@@ -59,7 +59,8 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
                 raise RuntimeError("Assembly occurrence identity changed after reopen")
         report["edits"] = []
         previous_assembly = report.get("before_assembly")
-        for authored_edit in edits:
+        for authored_edit, reopen in zip(edits, _edited_reopen_flags(contract, edits), strict=True):
+            report.pop("after_assembly_reopened", None)
             edit = expand_placement_edit(contract, authored_edit)
             zero_counter_issue = _zero_counter_issue(contract, edit)
             request, values = _edit_request(edit, expected)
@@ -125,31 +126,56 @@ def verify_saved_parameters(*, saved: Path, batch: SnapshotBatch, contract: dict
                 if report["after_edit_telemetry"]["counter_discrepancy"]:
                     print(f"Native edit telemetry discrepancy: {changed}", flush=True)
 
-                # Reopen each edited native assembly and recheck all expectations.
-                edit_file = evidence.with_name("assembly-edit.sc")
-                engine.save(edit_file)
-                reset_document(engine, backend)
-                _query(backend, "doc.open", {"path": str(edit_file.resolve())})
-                reopened = [asdict(body) for body in engine.measure()]
-                verify_measurements(reopened, {**contract, "bodies": edit["bodies"]})
-                verify_table(_parameter_table(backend), expected, contract.get("forbidden_parameters", []))
-                report["after_assembly_reopened"] = observe_assembly(
-                    backend, reopened, edit.get("assembly", contract["assembly"]),
-                    tolerance_mm=contract["tolerance_mm"],
-                    tolerance_mm3=contract["tolerance_mm3"],
-                )
-                if report["after_assembly_reopened"]["identities"] != report["before_assembly"]["identities"]:
-                    raise RuntimeError("Assembly occurrence identity changed after edited reopen")
-                previous_assembly = report["after_assembly_reopened"]
-                edit_file.unlink()
+                previous_assembly = report["after_assembly"]
+                report["after_persistence"] = "not_requested"
+                if reopen:
+                    # Persistence is independent of the in-memory design assertions.
+                    with phase("edited_assembly_save_reopen"):
+                        edit_file = evidence.with_name("assembly-edit.sc")
+                        engine.save(edit_file)
+                        reset_document(engine, backend)
+                        _query(backend, "doc.open", {"path": str(edit_file.resolve())})
+                        reopened = [asdict(body) for body in engine.measure()]
+                        verify_measurements(reopened, {**contract, "bodies": edit["bodies"]})
+                        verify_table(_parameter_table(backend), expected,
+                                     contract.get("forbidden_parameters", []))
+                        report["after_assembly_reopened"] = observe_assembly(
+                            backend, reopened, edit.get("assembly", contract["assembly"]),
+                            tolerance_mm=contract["tolerance_mm"],
+                            tolerance_mm3=contract["tolerance_mm3"],
+                        )
+                        if report["after_assembly_reopened"]["identities"] != report["before_assembly"]["identities"]:
+                            raise RuntimeError("Assembly occurrence identity changed after edited reopen")
+                        previous_assembly = report["after_assembly_reopened"]
+                        edit_file.unlink()
+                    report["after_persistence"] = "passed"
             report["edits"].append({key: report[key] for key in
-                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces", "after_presentation", "after_appearance", "after_assembly", "after_assembly_reopened", "after_edit_telemetry") if key in report})
+                ("change", "after", "after_geometry", "after_holes", "after_planar_faces", "after_cylindrical_walls", "after_conical_faces", "after_presentation", "after_appearance", "after_assembly", "after_assembly_reopened", "after_persistence", "after_edit_telemetry") if key in report})
         report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
         evidence.with_name("reopen-session.json").write_text(
             json.dumps(list(backend.trace[trace_start:]), indent=2, default=str) + "\n", encoding="utf-8")
     print(f"Native parameter verification: {json.dumps(report)}", flush=True)
+
+
+def _edited_reopen_flags(contract: dict, edits: list[dict]) -> tuple[bool, ...]:
+    """Default to all legacy reopens; explicit representative selections fail closed."""
+    if "edited_reopen" not in contract:
+        return (True,) * len(edits)
+    selectors = contract["edited_reopen"]
+    if "assembly" not in contract or not isinstance(selectors, list) or not selectors:
+        raise RuntimeError("edited_reopen requires a nonempty assembly edit selection")
+    selected = set()
+    for selector in selectors:
+        if not isinstance(selector, dict) or set(selector) not in ({"name", "value"}, {"changes"}):
+            raise RuntimeError("edited_reopen selector must identify an exact parameter edit")
+        matches = [i for i, edit in enumerate(edits)
+                   if all(key in edit and edit[key] == value for key, value in selector.items())]
+        if len(matches) != 1 or matches[0] in selected:
+            raise RuntimeError("edited_reopen selector must match one unique edit")
+        selected.add(matches[0])
+    return tuple(i in selected for i in range(len(edits)))
 
 
 def expand_placement_edit(contract: dict, edit: dict) -> dict:

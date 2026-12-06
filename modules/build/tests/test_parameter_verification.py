@@ -1,6 +1,9 @@
 import unittest
 
-from cad_model_build.parameter_verification import _edit_request, _verify_edit_result, verify_appearance, verify_presentation, verify_table
+from cad_model_build.parameter_verification import (
+    _edit_request, _edited_reopen_flags, _verify_edit_result,
+    verify_appearance, verify_presentation, verify_table,
+)
 
 
 class ParameterVerificationTests(unittest.TestCase):
@@ -155,3 +158,37 @@ class CompactAssemblyEditTests(unittest.TestCase):
         self.contract["bodies"] = []
         with self.assertRaisesRegex(RuntimeError, "baseline body/placement mismatch"):
             expand_placement_edit(self.contract, {"placement_changes": {}})
+
+
+class EditedPersistencePolicyTests(unittest.TestCase):
+    def setUp(self):
+        self.edits = [{"name": "width_mm", "value": 4},
+                      {"name": "width_mm", "value": 3},
+                      {"changes": {"height_mm": 5, "depth_mm": 2}}]
+
+    def test_existing_assembly_contract_still_reopens_every_edit(self):
+        self.assertEqual(_edited_reopen_flags({"assembly": {}}, self.edits),
+                         (True, True, True))
+
+    def test_explicit_representative_states_are_selected_exactly(self):
+        contract = {"assembly": {}, "edited_reopen": [
+            {"name": "width_mm", "value": 4},
+            {"changes": {"height_mm": 5, "depth_mm": 2}},
+        ]}
+        self.assertEqual(_edited_reopen_flags(contract, self.edits), (True, False, True))
+
+    def test_missing_ambiguous_or_empty_selection_fails_closed(self):
+        for selectors in (
+            [],
+            [{"name": "width_mm"}],
+            [{"name": "width_mm", "value": 99}],
+            [self.edits[0], self.edits[0]],
+            "selected",
+        ):
+            with self.subTest(selectors=selectors), self.assertRaises(RuntimeError):
+                _edited_reopen_flags({"assembly": {}, "edited_reopen": selectors}, self.edits)
+        with self.assertRaises(RuntimeError):
+            _edited_reopen_flags({"edited_reopen": [self.edits[0]]}, self.edits)
+        with self.assertRaises(RuntimeError):
+            _edited_reopen_flags({"assembly": {}, "edited_reopen": [self.edits[0]]},
+                                 [self.edits[0], self.edits[0]])

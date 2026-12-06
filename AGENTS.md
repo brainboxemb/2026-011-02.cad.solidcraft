@@ -141,7 +141,12 @@ focused model qualification (required for activation and new native capability).
 A separate full catalog qualification run is dispatched after exp promotion;
 it does not publish artifacts or advance the incremental build baseline.
 Keep its exact source SHA and toolchain evidence distinct from build success.
-Production dev/main policy stays unchanged until separately promoted.
+Qualification runs use the requested immutable exp commit, even if exp advances
+before dispatch. Different source SHAs do not cancel each other. Do not wait
+for an unrelated full qualification before continuing a work branch. Inspect
+its actual outcome and retain independent reference evidence; never infer
+qualification from Pages or baseline success. Production dev/main policy stays
+unchanged until separately promoted.
 
 ### dev
 
@@ -247,8 +252,9 @@ to compensate for temporary migration fragmentation.
 
 Workflow YAML stays thin and bootstraps only its owning module.
 
-The CI workflow uses concurrency with cancellation so a newer run supersedes an
-older run for the same Git ref.
+Normal CI verify/build jobs use ref-scoped concurrency with cancellation so a
+newer run supersedes an older build. The exp qualification scheduler is not in
+that concurrency group; full qualification is isolated by exact source SHA.
 
 ## External ownership
 

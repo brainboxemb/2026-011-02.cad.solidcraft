@@ -6,6 +6,7 @@ import runpy
 
 from .assembly_verification import verify_local_cylinder_axes
 from .parameter_verification import (
+    _edit_request,
     _parameter_table,
     _verify_cylindrical_walls,
     _verify_edit_result,
@@ -138,24 +139,32 @@ class NativeModelProbe:
         return next(self.edit_sequence(((name, value),)))
 
     def edit_sequence(self, changes):
-        """Yield each cumulative native state; inspect it before the next edit."""
+        """Yield cumulative states after one native transaction per tuple or change map."""
         expected = {name: dict(row) for name, row in self.contract["parameters"].items()}
         forbidden = self.contract.get("forbidden_parameters", [])
         reset_document(self.engine, self.backend)
         query(self.backend, "doc.open", {"path": str(self.saved.resolve())})
         verify_table(_parameter_table(self.backend), expected, forbidden)
-        for name, value in changes:
-            if name not in expected or expected[name]["value"] == value:
-                raise RuntimeError(f"Focused test requires a changed native parameter: {name}")
-            response = query(self.backend, "parameters.change", {"name": name, "expression": value})
-            edit = {"parameter": name, "value": value, "native_response": response,
-                    "checks": []}
+        for change in changes:
+            if isinstance(change, dict):
+                authored = {"changes": dict(change)}
+                identity = authored
+            else:
+                name, value = change
+                authored = {"name": name, "value": value}
+                identity = {"parameter": name, "value": value}
+            request, values = _edit_request(authored, expected)
+            if not any(expected[name]["value"] != value for name, value in values.items()):
+                raise RuntimeError(f"Focused test requires a changed native parameter: {values}")
+            response = query(self.backend, "parameters.change", request)
+            edit = {**identity, "native_response": response, "checks": []}
             self.edits.append(edit)
             if self.labels is None:
-                _verify_edit_result(response, {name: value}, expected)
+                _verify_edit_result(response, values, expected)
             elif response["errors"]:
                 raise RuntimeError(f"Focused native edit failed: {response}")
-            expected[name]["value"] = value
+            for name, value in values.items():
+                expected[name]["value"] = value
             table = _parameter_table(self.backend)
             edit["parameters"] = table
             verify_table(table, expected, forbidden)

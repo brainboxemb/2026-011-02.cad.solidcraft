@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from fnmatch import fnmatchcase
 
-from .config import BuildSelection, full_selection
+from .config import BuildSelection, ConfigError, full_selection
 from .items import CadModel, PythonModule
 
 
@@ -59,6 +59,9 @@ def expand_model_dependents(
         return selection
 
     selected = set(selection.models)
+    unknown = selected - {model.id for model in models}
+    if unknown:
+        raise ConfigError(f"unknown model(s): {', '.join(sorted(unknown))}")
     changed = True
     while changed:
         changed = False

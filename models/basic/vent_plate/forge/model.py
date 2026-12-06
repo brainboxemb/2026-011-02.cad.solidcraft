@@ -28,5 +28,5 @@ plate = plate - sketch.extrude(through_all=True)
 plate = plate.rectangular_pattern(
     plate,
     count=(columns_count, rows_count),
-    spacing=(pitch_x_mm, pitch_y_mm),
+    spacing=(pitch_x_mm - (pitch_x_mm - 16) / 2, pitch_y_mm),
 )

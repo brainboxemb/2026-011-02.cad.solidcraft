@@ -10,6 +10,7 @@ from .parameter_verification import (
     _verify_cylindrical_walls,
     _verify_edit_result,
     _verify_presentation,
+    _verify_appearance,
     verify_conical_faces,
     verify_hole_centers,
     verify_planar_faces,
@@ -64,6 +65,10 @@ class Body:
     def require_presentation(self, expected):
         observed = _verify_presentation(self.backend, [self.body], expected)
         self._record("presentation", observed)
+
+    def require_appearance(self, expected):
+        observed = _verify_appearance(self.backend, [self.body], expected)
+        self._record("appearance", observed)
 
     def _record(self, kind, observed):
         self.observations.append({"kind": kind, "body": self.body["name"],

@@ -127,3 +127,12 @@ intersecting print relief and structural bevel volume is not a simple
 analytic primitive. Preserve the 12/12/11 cumulative edits and the fillet
 STEP reference; no tolerance changes. Sharp still forbids the unused
 inner-corner parameter. Baseline JSON retains its independent geometry.
+
+### Remaining ordinary solid sequences
+
+MFT Rail Corner Bracket/Insert, Wall Hook and Bracket retain their historical
+10/8/8/7 cumulative native edits, including restores. Independent formulas
+reproduce every historical face, cone, planar coordinate and bound oracle;
+Bracket also has analytic volume. The more complex solid volumes retain the
+original independent per-state values, including the previous tolerances.
+Retain existing saved baseline, presentation/appearance and STEP assertions.

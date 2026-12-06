@@ -177,3 +177,15 @@ class ModelProbeTests(unittest.TestCase):
         faces[0]["cone"]["axis"] = [0, 0, -1]
         with self.assertRaisesRegex(RuntimeError, "Expected conical surface"):
             body.require_cylindrical_walls([], cones=cones)
+
+    @patch("cad_model_build.model_probe._verify_appearance")
+    def test_appearance_only_records_actual_color_and_propagates_mismatch(self, verify):
+        body = single_body(self.measured, object(), 1e-4)
+        verify.return_value = {"color": "#FFD21A"}
+        expected = {"color": "#FFD21A"}
+        body.require_appearance(expected)
+        verify.assert_called_once_with(body.backend, self.measured, expected)
+        self.assertEqual(body.observations[0]["observed"], expected)
+        verify.side_effect = RuntimeError("Native appearance mismatch")
+        with self.assertRaisesRegex(RuntimeError, "Native appearance mismatch"):
+            body.require_appearance(expected)

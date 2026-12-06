@@ -1,8 +1,12 @@
 import unittest
+import json
 from pathlib import Path
+import tempfile
 from unittest.mock import Mock, patch
 
-from cad_model_build.model_probe import AssemblyState, NativeModelProbe, single_body
+from cad_model_build.model_probe import (
+    AssemblyState, NativeModelProbe, single_body, verify_model_checks,
+)
 
 
 class ModelProbeTests(unittest.TestCase):
@@ -85,3 +89,57 @@ class ModelProbeTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Native parameter edit failed"):
             probe.edit("size_mm", 60)
         engine.measure.assert_not_called()
+
+    @patch("cad_model_build.model_probe._parameter_table")
+    @patch("cad_model_build.model_probe.query")
+    @patch("cad_model_build.model_probe.reset_document")
+    def test_cumulative_sequence_opens_once_and_retains_changes(self, reset, query, table):
+        def rows(a, b):
+            values = {"a": {"value": a, "unit": "mm"},
+                      "b": {"value": b, "unit": "mm"}}
+            return {"user": values, "all": values}
+        table.side_effect = [rows(1, 2), rows(3, 2), rows(3, 4)]
+        response = {"errors": [], "recomputed": 1, "restored": 0}
+        query.side_effect = [{}, response, response]
+        engine = Mock()
+        engine.measure.return_value = self.measured
+        probe = NativeModelProbe(Path("model.sc"), engine, object(),
+                                 {"parameters": rows(1, 2)["user"], "tolerance_mm": 1e-4},
+                                 None)
+        with patch("cad_model_build.model_probe.asdict", side_effect=lambda row: row):
+            states = list(probe.edit_sequence((("a", 3), ("b", 4))))
+        self.assertEqual(len(states), 2)
+        reset.assert_called_once()
+        self.assertEqual([c.args[1] for c in query.call_args_list],
+                         ["doc.open", "parameters.change", "parameters.change"])
+        self.assertEqual(probe.edits[1]["parameters"]["user"], rows(3, 4)["user"])
+        self.assertEqual(probe.edits[0]["geometry"], self.measured)
+        self.assertIs(states[1].observations, probe.edits[1]["checks"])
+
+    @patch("cad_model_build.model_probe._verify_presentation")
+    @patch("cad_model_build.model_probe._verify_cylindrical_walls")
+    def test_native_checks_retain_observed_evidence(self, walls, presentation):
+        body = single_body(self.measured, object(), 1e-4)
+        walls.return_value = [{"radius_mm": 2}]
+        presentation.return_value = {"body": {"material": "MDF"}}
+        body.require_cylindrical_walls([])
+        body.require_presentation({"material": "MDF"})
+        self.assertEqual(body.observations, [
+            {"kind": "cylindrical_walls", "body": "B", "observed": [{"radius_mm": 2}]},
+            {"kind": "presentation", "body": "B",
+             "observed": {"body": {"material": "MDF"}}},
+        ])
+
+    def test_model_test_without_native_edit_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "model.py"
+            source.with_suffix(".verify.py").write_text("def test_empty(model): pass\n")
+            batch = Mock()
+            batch.session.return_value = (Mock(), Mock())
+            evidence = root / "model-checks.json"
+            with self.assertRaisesRegex(RuntimeError, "at least one native edit"):
+                verify_model_checks(saved=root / "model.sc", source=source,
+                                    batch=batch, contract={"parameters": {}, "bodies": [{}]},
+                                    assembly_before=None, evidence=evidence)
+            self.assertEqual(json.loads(evidence.read_text())["status"], "failed")

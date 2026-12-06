@@ -102,6 +102,21 @@ def verification_mode(project, branch, selection, *, qualification=False):
     return selection.verification or "baseline"
 
 
+def model_selection(project, branch, selection, models, *, qualification=False):
+    """Honor explicit experimental verification scopes; expand normal impacts."""
+    permanent = {
+        project.stable_branch, project.development_branch, project.experimental_branch,
+    }
+    target = os.environ.get("GITHUB_BASE_REF", "").strip()
+    if (not qualification and project.forge.snapshot
+            and branch not in permanent
+            and target in ("", project.experimental_branch)
+            and selection.verification in ("focused", "full")
+            and selection.output_scope is None):
+        return selection
+    return expand_model_dependents(selection, models)
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--qualification", action="store_true",
@@ -113,10 +128,11 @@ def main(argv=None) -> None:
 
     modules = discover_modules(repo, project)
     models = discover_models(repo, project)
-    selection = expand_model_dependents(
+    selection = model_selection(
+        project, branch,
         full_selection(branch) if args.qualification else
         _selection(repo, project, branch, modules, models),
-        models,
+        models, qualification=args.qualification,
     )
 
     selection = replace(selection, verification=verification_mode(

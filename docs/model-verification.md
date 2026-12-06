@@ -25,7 +25,10 @@ defects and retain the independent reference STEP.
 - Permanent dev/exp: incremental build and publication; no wait for exhaustive
   catalog checks.
 - Independent asynchronous full-catalog regression: exact source/toolchain
-  pins, separate workflow concurrency, complete evidence, visible failure.
+  pins, source-SHA scoped concurrency, complete evidence, visible failure.
+  The dispatch ref may advance; checkout and artifacts use the requested
+  promoted ancestor SHA, not the moving ref head. Build cancellation does not
+  cancel the scheduler or a distinct qualification.
 - Stable promotion: require qualification of the exact candidate source.
 - Avoid repetitive save/reopen, unchanged material/color and local component
   checks unless they protect a concrete consumer defect. Keep representative

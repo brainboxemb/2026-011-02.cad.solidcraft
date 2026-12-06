@@ -116,3 +116,14 @@ coverage, not design-state coverage. The saved baseline is still reopened
 before edits. Other assembly contracts keep their previous all-edits default.
 The evidence marks each edited reopen as passed or not_requested and never
 reuses a preceding state's reopen evidence.
+
+### Corner bracket variants
+
+Fillet, chamfer and sharp now share one independent model-owned screw-seat
+check. The formulas reproduce all 16 cylindrical walls, four signed conical
+faces, four clear through bores and the bounding box at every old cumulative
+state. Retain the original numeric volume oracle per state because the
+intersecting print relief and structural bevel volume is not a simple
+analytic primitive. Preserve the 12/12/11 cumulative edits and the fillet
+STEP reference; no tolerance changes. Sharp still forbids the unused
+inner-corner parameter. Baseline JSON retains its independent geometry.

@@ -159,3 +159,21 @@ class ModelProbeTests(unittest.TestCase):
         faces.append({"cylinder": {"radius": 1, "origin": [2, 2, 0]}})
         with self.assertRaisesRegex(RuntimeError, "Expected bore centers"):
             body.require_cylindrical_walls([], holes=holes)
+
+    @patch("cad_model_build.model_probe._verify_cylindrical_walls")
+    @patch("cad_model_build.model_probe.query")
+    def test_countersinks_share_native_faces_and_reject_wrong_signed_axis(self, query, verify):
+        body = single_body(self.measured, object(), 1e-4)
+        faces = [{"cone": {"apex": [1, 2, 0], "axis": [0, 0, 1],
+                          "half_angle_deg": 45}, "area": 10}]
+        query.return_value = {"faces": faces}
+        verify.return_value = []
+        cones = [{"apex_mm": [1, 2, 0], "axis": [0, 0, 1],
+                  "half_angle_deg": 45, "area_mm2": 10}]
+        body.require_cylindrical_walls([], cones=cones)
+        query.assert_called_once_with(body.backend, "model.faces", {"body": "B"})
+        verify.assert_called_once_with(body.backend, self.measured, [], 1e-4, faces=faces)
+        self.assertEqual(body.observations[0]["kind"], "conical_faces")
+        faces[0]["cone"]["axis"] = [0, 0, -1]
+        with self.assertRaisesRegex(RuntimeError, "Expected conical surface"):
+            body.require_cylindrical_walls([], cones=cones)

@@ -284,9 +284,9 @@ standalone snapshots are archived upstream on `archive/steps` and tagged
 `snapshot/stepXXXX`; resolve an exact commit before pinning. Never use a
 moving branch as a consumer pin. Requalify all active exp owners when changing
 this pin. Production release installation from `cadlib/` is unchanged.
-The S107 consumer candidate uses distribution and public namespace `cbpf`.
+The S107 consumer uses distribution and public namespace `cbpf`.
 Promotion requires an accepted upstream CBPF namespace revision (#526/#527)
-and full catalog qualification. Previous consumer commits retain their
+and full catalog qualification at the exact pin. Previous consumer commits retain their
 original package and immutable upstream pins. Do not add a package alias,
 change an old snapshot, or mix the identity migration with geometry.
 

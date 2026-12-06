@@ -25,10 +25,14 @@ with unchanged independent contracts. Do not modify production SCPF
 sources or historical evidence. Draft Sheet Metal Bracket PR #497 stays
 parked until the identity migration is complete.
 
-The namespace work branch tests upstream S107 candidate `563c549804609bbc6938af4a4f8c05769a8692bd`
-without treating the open upstream PR as accepted. Before integration,
-refresh the pin to the exact accepted upstream revision, rerun the complete
-catalog, and preserve the S100 rollback path. Model-owner `forge/` folders
+The original namespace work branch qualified 42 active variants against S107
+candidate `563c549804609bbc6938af4a4f8c05769a8692bd` (run 47639008919).
+The pin now targets accepted S107 source `bfc300f6c6aced8dbbc8c9f28967f5ee1e4928d0`
+(primary qualification 47639554392, archive tag snapshot/step0107). Rerun the
+complete catalog at this exact pin before integration. Upstream extended run
+47639908233 failed because SimpleMFT was imported from the previous namespace;
+keep this distinct from primary acceptance and verify the consumer independently.
+Preserve the S100 rollback path. Model-owner `forge/` folders
 and the neutral existing CI schema are intentionally unchanged in this
 identity-only migration; Python imports and installed distribution change.
 

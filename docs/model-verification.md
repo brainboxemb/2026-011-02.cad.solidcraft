@@ -89,3 +89,11 @@ native edit counters, parameter tables, material/mass/appearance checks and
 the original STEP reference. A separate pitch-only test protects the known
 diagonal-slot regression. The model-checks artifact stores actual parameter
 tables, measured bodies and native check observations for each edit.
+
+Plate, Bolted Flange and Vent Plate now use the same direct Python sequence
+for their 3, 8 and 9 historical cumulative edit states. Their analytical
+volumes and independent face/center contracts match every old state.
+Keep distinct independent baseline edits as separate named tests; remove
+only the one first-edit test per model that exactly duplicates the initial
+cumulative state. For round openings the native cylinder check also checks
+the exact radius-specific hole inventory using the same face observation.

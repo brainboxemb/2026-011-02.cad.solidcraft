@@ -143,3 +143,19 @@ class ModelProbeTests(unittest.TestCase):
                                     batch=batch, contract={"parameters": {}, "bodies": [{}]},
                                     assembly_before=None, evidence=evidence)
             self.assertEqual(json.loads(evidence.read_text())["status"], "failed")
+
+    @patch("cad_model_build.model_probe._verify_cylindrical_walls")
+    @patch("cad_model_build.model_probe.query")
+    def test_exact_hole_inventory_shares_face_query_and_rejects_extra_hole(self, query, verify):
+        body = single_body(self.measured, object(), 1e-4)
+        faces = [{"cylinder": {"radius": 1, "origin": [1, 2, 0]}}]
+        query.return_value = {"faces": faces}
+        verify.return_value = []
+        holes = {"radius_mm": 1, "centers": [[1, 2]]}
+        body.require_cylindrical_walls([], holes=holes)
+        query.assert_called_once_with(body.backend, "model.faces", {"body": "B"})
+        verify.assert_called_once_with(body.backend, self.measured, [], 1e-4, faces=faces)
+        self.assertEqual(body.observations[0]["observed"], [[1, 2]])
+        faces.append({"cylinder": {"radius": 1, "origin": [2, 2, 0]}})
+        with self.assertRaisesRegex(RuntimeError, "Expected bore centers"):
+            body.require_cylindrical_walls([], holes=holes)

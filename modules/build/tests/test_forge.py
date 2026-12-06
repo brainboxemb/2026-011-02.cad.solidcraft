@@ -55,13 +55,13 @@ class ForgeBuildTests(unittest.TestCase):
             ref = "a" * 40
             def fake_run(command, **_kwargs):
                 self.assertEqual(command[-1], f"git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@{ref}")
-                (directory / "forge_dev-0.1.0-py3-none-any.whl").touch()
+                (directory / "cbpf-0.1.0-py3-none-any.whl").touch()
             run.side_effect = fake_run
             wheel = build_wheel(
-                ForgePin("brainboxemb/lib.py.cad.cbpf", ref, "step0083"),
+                ForgePin("brainboxemb/lib.py.cad.cbpf", ref, "step0107"),
                 directory,
             )
-            self.assertTrue(wheel.name.startswith("forge_dev-"))
+            self.assertTrue(wheel.name.startswith("cbpf-"))
 
     @patch("cad_model_build.forge.subprocess.run")
     def test_dev_wheel_rejects_old_step_distribution(self, run):
@@ -69,12 +69,12 @@ class ForgeBuildTests(unittest.TestCase):
             directory = Path(tmp)
 
             def fake_run(command, **_kwargs):
-                (directory / "forge_dev_step0083-0.1.0-py3-none-any.whl").touch()
+                (directory / "forge_dev_step0107-0.1.0-py3-none-any.whl").touch()
 
             run.side_effect = fake_run
             with self.assertRaisesRegex(RuntimeError, "expected one Forge wheel"):
                 build_wheel(
-                    ForgePin("brainboxemb/lib.py.cad.cbpf", "a" * 40, "step0083"),
+                    ForgePin("brainboxemb/lib.py.cad.cbpf", "a" * 40, "step0107"),
                     directory,
                 )
 

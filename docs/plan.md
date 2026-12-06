@@ -25,6 +25,13 @@ with unchanged independent contracts. Do not modify production SCPF
 sources or historical evidence. Draft Sheet Metal Bracket PR #497 stays
 parked until the identity migration is complete.
 
+The namespace work branch tests upstream S107 candidate `563c549804609bbc6938af4a4f8c05769a8692bd`
+without treating the open upstream PR as accepted. Before integration,
+refresh the pin to the exact accepted upstream revision, rerun the complete
+catalog, and preserve the S100 rollback path. Model-owner `forge/` folders
+and the neutral existing CI schema are intentionally unchanged in this
+identity-only migration; Python imports and installed distribution change.
+
 ### Current delivery order
 
 1. Wooden HUB75 cabinet #471: corrected thickness binding and all 24 native

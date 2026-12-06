@@ -5,7 +5,12 @@ from pathlib import Path
 import runpy
 
 from .assembly_verification import verify_local_cylinder_axes
-from .parameter_verification import _parameter_table, verify_planar_faces, verify_table
+from .parameter_verification import (
+    _parameter_table,
+    _verify_cylindrical_walls,
+    verify_planar_faces,
+    verify_table,
+)
 from .snapshot_batch import query, reset_document
 
 
@@ -34,6 +39,10 @@ class Body:
     def require_planar_faces(self, expected):
         faces = query(self.backend, "model.faces", {"body": self.body["name"]})["faces"]
         verify_planar_faces(faces, expected, self.tolerance)
+
+    def require_cylindrical_walls(self, expected):
+        """Check native cylinder geometry and, where requested, clear bore axes."""
+        _verify_cylindrical_walls(self.backend, [self.body], expected, self.tolerance)
 
 
 @dataclass

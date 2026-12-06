@@ -58,3 +58,15 @@ class ModelProbeTests(unittest.TestCase):
         query.return_value["faces"][0]["point"][0] = 1.5
         with self.assertRaisesRegex(RuntimeError, "Expected internal x face coordinates"):
             body.require_planar_faces(expected)
+
+    @patch("cad_model_build.model_probe._verify_cylindrical_walls")
+    def test_single_body_cylinder_contract_uses_observed_body(self, verify):
+        backend = object()
+        body = single_body(self.measured, backend, 1e-4)
+        walls = [{"center_mm": [1, 2], "radius_mm": 0.5,
+                  "z_interval_mm": [0, 4], "through": True}]
+        body.require_cylindrical_walls(walls)
+        verify.assert_called_once_with(backend, self.measured, walls, 1e-4)
+        verify.side_effect = RuntimeError("blocked through bore")
+        with self.assertRaisesRegex(RuntimeError, "blocked through bore"):
+            body.require_cylindrical_walls(walls)

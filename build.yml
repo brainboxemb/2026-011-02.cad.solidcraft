@@ -1,5 +1,6 @@
 schema: 1
-branch: feature/394-independent-qualification
-modules: [ci]
-models: []
-tasks: [test]
+branch: feature/394-focused-basic-solids
+modules: [build]
+models: [csg-cube, plate, bolted-flange]
+tasks: [test, build]
+verification: focused
